@@ -37,6 +37,36 @@ Lấy lớp theo \(M\) cho \([r][a]=1\), nên \([r]\) là nghịch đảo của
 Khi cần dùng các phép toán nghịch đảo và chia trong Lean,
 ta dùng cấu trúc \Verb|Field|.
 
+\section{Khi hai phần tử lũy linh giao hoán}
+\label{sec:paper-nilpotent-add}
+
+Một phần tử \(x\) gọi là lũy linh (\emph{nilpotent}) nếu
+\(x^m=0\) với một số nguyên dương \(m\).
+Mathlib viết tính chất này là \Verb|IsNilpotent x| và cho phép
+chỉ số mũ bằng \(0\). Hai cách phát biểu tương đương vì từ
+\(x^m=0\) ta luôn có \(x^{m+1}=0\).
+
+Giả sử \(x^m=y^n=0\) với \(m,n>0\). Khi \(xy=yx\), ta triển
+khai \((x+y)^{m+n-1}\) theo công thức nhị thức. Mỗi số hạng
+chứa ít nhất \(m\) thừa số \(x\) hoặc ít nhất \(n\) thừa số \(y\).
+Vì vậy mọi số hạng đều bằng \(0\). Bổ đề
+\Verb|Commute.isNilpotent_add| nhận chứng minh \Verb|Commute x y|.
+Trong vành giao hoán, \Verb|Commute.all x y| cho chứng minh đó.
+
+\LeanCode{ch21-nilpotent-add}
+
+Trong vành ma trận \(2\times2\) trên \(\mathbb Z\), lấy
+\[
+  A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+  B=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+Ta có \(A^2=B^2=0\), còn \((A+B)^2=I\). Nếu \((A+B)^k=0\),
+nâng hai vế lên bình phương cho \((A+B)^{2k}=0\), trong khi
+\(((A+B)^2)^k=I\). Vậy tổng của hai phần tử lũy linh có thể
+không lũy linh khi bỏ điều kiện giao hoán. Cách tìm bổ đề qua
+giả thiết \Verb|Commute x y| lấy từ bài 3.9 ở buổi 4.
+\href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{Đề bài buổi 4 của Michail Karatarakis}.
+
 \section{Hạng, số chiều và giả thiết hữu hạn chiều}
 
 Mathlib dùng \Verb|Module K V| để nói rằng nhóm cộng abel \(V\)

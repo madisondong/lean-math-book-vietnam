@@ -77,6 +77,28 @@ Nếu có \(q\), dùng \texttt{Or.inl} để chọn vế trái.
 \texttt{shared\_result} viết cách xét hai trường hợp
 này cho một mục tiêu \(r\) bất kỳ.
 
+\subsection{Khi cần biết dữ liệu đến từ vế nào}
+
+Xét hai giá trị kiểu \texttt{Nat ⊕ Nat} cùng mang số
+\(0\). \texttt{Sum.inl 0} đặt số \(0\) ở vế trái.
+\texttt{Sum.inr 0} đặt số \(0\) ở vế phải.
+Hàm dưới đây trả về \texttt{true} đúng khi giá trị
+đến từ vế phải.
+
+\LeanCode{ch05-sum-tag}
+
+Với chứng minh của \texttt{True ∨ True}, cách so khớp
+hai hàm dựng của \texttt{Or} để trả về \texttt{Bool}
+bị Lean từ chối. Khi xét một phép tuyển bằng
+\texttt{Or.elim}, kết quả phải là chứng minh của một
+mệnh đề. Dòng cuối cho thấy với bất kỳ hàm
+\texttt{readSide} nào nhận một chứng minh như vậy,
+hai cách dựng chứng minh cho cùng kết quả Boolean.
+Chương~\ref{ch:phu-dinh-co-dien} giải thích vì sao
+\texttt{rfl} đủ ở đây.
+
+\LeanCode{ch05-or-tag-restriction}
+
 \section{Kiểm tra phát biểu trước khi chứng minh}
 
 Cuối buổi 5, mệnh đề mang tên \texttt{and\_or\_assoc} trong ghi
@@ -149,4 +171,9 @@ liệu đòi hai phép hợp trả lại đúng dữ liệu ban đầu.
     câu 3.1–3.7, và
     \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework3.lean}{Homework 3},
     câu 1.2 về phép phân phối.
+  \item Florent Schaffhauser, \emph{Lean Compact Course},
+    \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture1.html\#the-sum-of-two-types}{buổi 1, tr.~21}
+    và \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture2.html\#disjunctions}{buổi 2, tr.~12},
+    về \texttt{Sum} và \texttt{Or}. Hàm đọc vế phải
+    có trong tệp thực hành \texttt{LeanSyntax.lean}.
 \end{itemize}

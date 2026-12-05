@@ -38,6 +38,14 @@ example {A : Type} {P : A → Prop} (u : Σ' x : A, P x) : toPSigma (ofPSigma u)
   | ⟨_, _⟩ => rfl
 -- END: ch11-dependent-pairs
 
+-- BEGIN: ch11-sigma-projection
+def pr₂.{u, v} {A : Type u} {B : A → Type v} (p : Sigma B) : B p.1 :=
+  p.2
+
+example (p : Sigma BoolList) : p.2.1.length = p.1 :=
+  (pr₂ p).2
+-- END: ch11-sigma-projection
+
 -- BEGIN: ch11-point
 structure Point where
   x : Nat := 0

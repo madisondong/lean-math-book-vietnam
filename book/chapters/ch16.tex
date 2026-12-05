@@ -57,9 +57,30 @@ thứ hai, \Verb|field_simp [hy] at h| khử mẫu ngay trong giả thiết
 \LeanCode{ch16-denominators}
 
 Ở ví dụ cuối, \Verb|positivity| dùng \(x^2\geq0\) để thấy mẫu
-\(x^2+1\) dương. Tử số dương theo giả thiết. Phép chia cho \(0\)
-có giá trị quy ước trong Lean. Vì vậy, khi khử mẫu bằng cách nhân
-hai vế với mẫu số, ta phải kiểm tra điều kiện mẫu khác \(0\).
+\(x^2+1\) dương. Tử số dương theo giả thiết.
+
+\subsection{Thử mẫu số bằng không}
+\label{sec:kiem-mau-so}
+
+Trên giấy, khi viết \((a/b)b=a\), ta thường ngầm hiểu \(b\ne0\).
+Trên \(\mathbb Q\) trong Mathlib, phép chia được định nghĩa cho cả
+mẫu số \(0\), với \(a/0=0\). Vậy phát biểu đẳng thức cho mọi
+\(a,b\in\mathbb Q\) có đúng không?
+
+\LeanCode{ch16-rational-counterexample}
+\LeanOutput{ch16-rational-counterexample}
+
+Lệnh \Verb|#eval| tính vế trái khi \(a=1\) và \(b=0\).
+Để chứng minh \Verb|¬ Statement|, ta giả sử có chứng minh \Verb|h|
+của \Verb|Statement| rồi dùng \Verb|h 1 0|. Kết quả buộc
+\(0=1\), và \Verb|norm_num| chỉ ra mâu thuẫn. Với giả thiết
+\(b\ne0\), bổ đề \Verb|div_mul_cancel₀| cho đúng đẳng thức cần chứng minh.
+
+\LeanCode{ch16-rational-cancellation}
+
+Nhật ký Buổi 3 của BGSMath ghi lại phản ví dụ này. Trợ lý giữ
+nguyên \Verb|Statement| và chứng minh phủ định. Bản có thêm điều
+kiện \(b\ne0\) là một định lý riêng.
 
 \section{Đọc tên bổ đề trong Mathlib}
 
@@ -131,3 +152,4 @@ biểu diễn số nhị phân và thuật toán sắp xếp.
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture16.lean}{Dalhousie, Lecture 16}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}.
+\href{https://github.com/mkaratarakis/from-paper-to-proof}{BGSMath, Buổi 2, bài khởi động B (tr. 18–19 của PDF), và Buổi 3, lượt 1, bài 4}.

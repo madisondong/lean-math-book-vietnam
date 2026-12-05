@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Data.Rat.Defs
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.Contrapose
@@ -69,6 +70,28 @@ example (x y : ℝ) (hy : y ≠ 0) (h : x / y = 5) : x = y * 5 := by
 example (x : ℝ) (hx : 0 < x) : 0 < x / (x ^ 2 + 1) := by
   positivity
 -- END: ch16-denominators
+
+namespace RationalCancellation
+
+-- BEGIN: ch16-rational-counterexample
+def Statement : Prop :=
+  ∀ a b : ℚ, a / b * b = a
+
+#eval (1 : ℚ) / 0 * 0
+
+theorem statement_is_false : ¬ Statement := by
+  intro h
+  have h1 := h 1 0
+  norm_num at h1
+-- END: ch16-rational-counterexample
+
+-- BEGIN: ch16-rational-cancellation
+theorem div_mul_self (a b : ℚ) (hb : b ≠ 0) :
+    a / b * b = a :=
+  div_mul_cancel₀ a hb
+-- END: ch16-rational-cancellation
+
+end RationalCancellation
 
 -- BEGIN: ch16-names
 #check @add_comm

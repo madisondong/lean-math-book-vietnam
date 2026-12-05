@@ -32,6 +32,24 @@ Dãy hằng có sai số bằng \(0\) tại mọi chỉ số. Vì vậy,
 số \(n\) và giả thiết \(n\geq0\). Cả hai đều không được dùng
 trong phép tính sai số.
 
+\subsection{Khi một mốc dùng được cho mọi sai số}
+
+Nếu \(s(n)=a\) với mọi \(n\geq N\), dãy hằng từ chỉ số
+\(N\) trở đi (\emph{eventually constant}). Mốc này dùng được
+cho mọi \(\varepsilon>0\) vì sai số bằng \(0\). Đây là
+lập luận đằng sau bài tập về dãy hằng từ một chỉ số trở
+đi trong Lean Compact Course.
+
+Chiều ngược cũng đúng. Giả sử một mốc \(N\) dùng được
+với mọi sai số dương. Với bất kỳ \(n\geq N\), nếu
+\(s(n)\ne a\), chọn chính \(\varepsilon=|s(n)-a|>0\).
+Ước lượng sẽ nói rằng \(|s(n)-a|<|s(n)-a|\), điều không
+thể xảy ra. Như vậy, đổi thứ tự lượng từ ở trên biến
+điều kiện hội tụ thành điều kiện dãy bằng \(a\) từ mốc
+\(N\) trở đi.
+
+\LeanCode{ch18-fixed-threshold}
+
 \section{Cộng hai dãy hội tụ}
 
 Giả sử \(s\) hội tụ về \(a\) và \(t\) hội tụ về \(b\). Cho
@@ -132,3 +150,4 @@ Bài đọc bổ sung là \Verb|ConvergentSequences.lean|.
 \href{https://leanprover-community.github.io/mathematics_in_lean/C03_Logic.html\#sequences-and-convergence}{MIL, Sequences and Convergence}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.
+\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#stationary-sequences-are-convergent}{Florent Schaffhauser, Lean Compact Course, buổi 3, tr.~22}.

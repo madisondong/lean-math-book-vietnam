@@ -30,6 +30,18 @@ theorem convergesTo_const (a : ℝ) : ConvergesTo (fun _ ↦ a) a := by
   simpa only [sub_self, abs_zero] using hε
 -- END: ch18-definition
 
+-- BEGIN: ch18-fixed-threshold
+theorem fixed_threshold_iff {s : ℕ → ℝ} {a : ℝ} {N : ℕ} :
+    (∀ ε > 0, ∀ n ≥ N, |s n - a| < ε) ↔ (∀ n ≥ N, s n = a) := by
+  constructor
+  · intro h n hn
+    by_contra hne
+    have hpos : 0 < |s n - a| := abs_pos.mpr (sub_ne_zero.mpr hne)
+    exact (lt_irrefl _) (h _ hpos n hn)
+  · intro h ε hε n hn
+    simpa only [h n hn, sub_self, abs_zero] using hε
+-- END: ch18-fixed-threshold
+
 -- BEGIN: ch18-sum
 theorem convergesTo_add {s t : ℕ → ℝ} {a b : ℝ}
     (hs : ConvergesTo s a) (ht : ConvergesTo t b) :

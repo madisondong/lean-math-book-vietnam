@@ -1,0 +1,36 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=3.9cm,y=3.8cm,>=stealth]
+    \draw[->] (0,0) -- (1.17,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,1.15) node[above] {$y$};
+    \draw[densely dashed,black!60] (0,0) -- (1,1)
+      node[above right] {$y=x$};
+    \draw[BookTeal,very thick] (0,0.25) -- (1,0.75)
+      node[right,BookTeal] {$y=f(x)$};
+    \draw[densely dotted] (0.5,0.5) -- (0.5,0);
+    \fill[BookTeal] (0.5,0.5) circle[radius=1.6pt];
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (0.5,0) {$c$};
+    \draw (1,0.025) -- (1,-0.025) node[below] {$1$};
+
+    \begin{scope}[shift={(1.85,0.46)}]
+      \draw[->] (0,0) -- (1.17,0) node[right] {$x$};
+      \draw[->] (0,-0.39) -- (0,0.49) node[above] {$y$};
+      \draw[BookTeal,very thick] (0,0.25) -- (1,-0.25)
+        node[right,BookTeal] {$y=g(x)$};
+      \draw[densely dotted] (1,-0.25) -- (1,0);
+      \fill[BookTeal] (0,0.25) circle[radius=1.6pt];
+      \fill[BookTeal] (0.5,0) circle[radius=1.6pt];
+      \fill[BookTeal] (1,-0.25) circle[radius=1.6pt];
+      \node[below left] at (0,0) {$0$};
+      \node[below] at (0.5,0) {$c$};
+      \node[above] at (1,0) {$1$};
+      \node[left] at (0,0.25) {$g(0)$};
+      \node[below] at (1,-0.25) {$g(1)$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Với \(f(x)=1/4+x/2\), hai đồ thị ở hình trái cắt nhau
+  tại hoành độ \(c=1/2\). Cùng điểm đó là nghiệm của
+  \(g(x)=f(x)-x\) ở hình phải.}
+  \label{fig:paper-fixed-point}
+\end{figure}

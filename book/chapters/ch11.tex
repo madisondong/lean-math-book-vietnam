@@ -29,6 +29,29 @@ phép thành phần thứ hai là một chứng minh. Hai hàm
 \texttt{toPSigma} và \texttt{ofPSigma} chuyển qua lại giữa trường
 hợp này và kiểu con.
 \LeanCode{ch11-dependent-pairs}
+
+Để lập một giá trị của kiểu \(\Sigma\) (\emph{Sigma type}),
+ta chọn một chỉ số \(n\), rồi chọn một giá trị ở cột
+tương ứng trong Hình~\ref{fig:compact-sigma}.
+Chẳng hạn, cặp \texttt{p} được chọn có \(n=2\) và danh sách
+\texttt{[true, false]}. Phép chiếu \texttt{p.1} lấy chỉ số \(2\).
+Phép chiếu \texttt{p.2} lấy danh sách kèm chứng minh độ dài,
+nên kết quả có kiểu \texttt{BoolList p.1}. Khai báo
+\texttt{pr₂} dưới đây viết kiểu đó cho một họ kiểu bất kỳ.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/compact-sigma}
+  \caption{Ba cột đầu của họ \texttt{BoolList}. Hình làm nổi bật
+    một cặp có chỉ số \(2\) và chỉ ghi phần danh sách của mỗi
+    giá trị minh họa.
+    Hình vẽ theo ý tưởng trong
+    \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#representation-of-a--type}{Lean Compact Course, buổi 3, tr.~9–11}.}
+  \label{fig:compact-sigma}
+\end{figure}
+
+\LeanCode{ch11-sigma-projection}
+
 Khảo sát B của Homework 5 so sánh mức vũ trụ, các phép chiếu và
 điều kiện bằng nhau trong từng trường hợp. Xem Mục~\ref{app:hw5-b}.
 
@@ -104,6 +127,34 @@ cấu trúc đã cho. Nếu \(c\) lũy đẳng, tức \(c\star c=c\), luật
 đơn vị phải cho \(c\star c=c\star e\). Giản ước trái suy ra
 \(c=e\). Tệp lời giải chứng minh cả hai luật giản ước và thêm
 luật giao hoán vào \texttt{Ab}.
+
+\subsection{Hai đường ép kiểu cho cùng một monoid}
+\label{sec:compact-coercion-diamond}
+
+Một nhóm giao hoán có thể cho ta một monoid theo hai đường.
+Qua \texttt{Group}, ta bỏ luật giao hoán rồi bỏ nghịch đảo.
+Qua \texttt{CommMonoid}, ta bỏ nghịch đảo rồi bỏ luật giao hoán.
+Hình~\ref{fig:compact-coercion-diamond} vẽ các phép chiếu
+(\emph{projections}) của hai đường, với \texttt{Group} và
+\texttt{Monoid} lấy từ đoạn mã trên.
+
+\input{figures/compact_coercion_diamond}
+
+Bốn khai báo \texttt{local instance} cho Lean dùng các phép
+chiếu làm phép ép kiểu \texttt{Coe}.
+Trong đoạn mã, hai hợp thành bằng nhau theo định nghĩa, nên
+\texttt{rfl} đủ để kiểm tra chúng. Khi gọi \texttt{chosenUnit G},
+Lean tự chèn phép ép kiểu để đưa \texttt{G} về monoid mà hàm cần.
+Kiểu kết quả \texttt{M} của hàm lại dùng \texttt{CoeSort} để
+lấy \texttt{M.carrier}, như đường nét đứt trong hình.
+
+\LeanCode{compact-coercion-diamond}
+
+Hai đường ép kiểu đi từ cùng một kiểu đến cùng một kiểu đích
+tạo thành một hình thoi ép kiểu (\emph{coercion diamond}). Khi
+gặp hình thoi như vậy, có thể viết rõ từng phép chiếu và thử
+\texttt{rfl} để kiểm tra hai đường có bằng nhau theo định nghĩa
+hay không. \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture4.html#22}{Florent Schaffhauser, buổi 4, hình ép kiểu ở trang 22}.
 
 \section{Bài tập}
 

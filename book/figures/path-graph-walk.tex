@@ -1,0 +1,17 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[vertex/.style={circle,draw=BookTeal,thick,
+      fill=BookTint,minimum size=7mm,inner sep=0pt}]
+    \node[vertex] (v0) at (0,0) {$0$};
+    \node[vertex] (v1) at (2,0) {$1$};
+    \node[vertex] (v2) at (4,0) {$2$};
+    \node[vertex] (v3) at (6,0) {$3$};
+    \draw[BookTeal,very thick] (v0) -- (v1) -- (v2);
+    \draw[black!55,thick] (v2) -- (v3);
+    \draw[BookTeal] (0,-0.55) -- (0,-0.70) -- (4,-0.70) -- (4,-0.55);
+    \node[below] at (2,-0.75) {$0\to1\to2$};
+  \end{tikzpicture}
+  \caption{Đồ thị đường đi trên bốn đỉnh. Dãy \(0,1,2\) đi qua hai
+  cạnh được tô đậm.}
+  \label{fig:paper-path-graph}
+\end{figure}

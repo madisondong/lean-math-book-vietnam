@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.NumberTheory.SumTwoSquares
 import Mathlib.NumberTheory.Wilson
 import Mathlib.RingTheory.Ideal.Quotient.Basic
+import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.Tactic.Push
 
 set_option autoImplicit false
@@ -10,6 +11,12 @@ set_option autoImplicit false
 open scoped BigOperators
 
 namespace LeanBook.Ch21
+
+-- BEGIN: ch21-nilpotent-add
+theorem nil_add {R : Type*} [CommRing R] {x y : R}
+    (hx : IsNilpotent x) (hy : IsNilpotent y) : IsNilpotent (x + y) :=
+  (Commute.all x y).isNilpotent_add hx hy
+-- END: ch21-nilpotent-add
 
 -- BEGIN: ch21-ideals
 theorem exists_maximal_above {R : Type*} [CommRing R] {I : Ideal R}

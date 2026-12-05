@@ -1,0 +1,25 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=stealth, every node/.style={inner sep=3pt}]
+    \node at (-1.8,0) {Trong \(C\)};
+    \node (x) at (0,0) {$X$};
+    \node (y) at (3.1,0) {$Y$};
+    \node (z) at (6.2,0) {$Z$};
+    \draw[->] (x) -- node[above] {$f$} (y);
+    \draw[->] (y) -- node[above] {$g$} (z);
+    \draw[->,BookTeal,thick] (x) to[bend right=18]
+      node[below] {$f\gg g$} (z);
+
+    \node at (-1.8,-1.85) {Trong \(D\)};
+    \node (fx) at (0,-1.85) {$F(X)$};
+    \node (fy) at (3.1,-1.85) {$F(Y)$};
+    \node (fz) at (6.2,-1.85) {$F(Z)$};
+    \draw[->] (fx) -- node[above] {$F(f)$} (fy);
+    \draw[->] (fy) -- node[above] {$F(g)$} (fz);
+    \draw[->,BookTeal,thick] (fx) to[bend right=18]
+      node[below] {$F(f\gg g)=F(f)\gg F(g)$} (fz);
+  \end{tikzpicture}
+  \caption{Dưới tác động của hàm tử \(F\), hợp thành hai cấu xạ
+  cho cùng kết quả dù lấy ảnh trước hay sau khi hợp thành.}
+  \label{fig:paper-functor-composition}
+\end{figure}

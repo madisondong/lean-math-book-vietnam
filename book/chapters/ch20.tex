@@ -150,6 +150,65 @@ Mỗi phần tử lũy đẳng nhưng \(rb=r\ne b=br\).
 
 \LeanCode{ch20-monoid}
 
+\section{Phần tử nguyên tố và phần tử bất khả quy}
+\label{sec:compact-prime-irreducible}
+
+Trong một monoid giao hoán, phần tử \(u\) khả nghịch (\emph{unit})
+nếu có \(v\) với \(uv=1\). Phần tử bất khả quy
+(\emph{irreducible element}) là phần tử không khả nghịch mà trong
+mọi cách viết \(p=ab\), ít nhất một thừa số phải khả nghịch.
+Trong monoid không có phần tử \(0\) được chỉ định, gọi \(p\) là
+phần tử nguyên tố (\emph{prime element}) nếu \(p\) không khả
+nghịch và thỏa bổ đề Euclid
+\[
+  p\mid ab \ \Longrightarrow\ p\mid a\ \lor\ p\mid b.
+\]
+Ở đây \(p\mid a\) có nghĩa là \(a=pc\) với một \(c\) trong monoid.
+
+Giả sử monoid còn có luật giản ước và \(p\) là nguyên tố. Để xét
+một phân tích \(p=ab\), dùng bổ đề Euclid vì \(p\mid ab\).
+Nếu \(p\mid a\), viết \(a=pc\). Thay \(p=ab\) cho ta
+\(a\cdot1=a\cdot(bc)\). Giản ước \(a\) để được \(bc=1\), nên
+\(b\) khả nghịch. Nếu \(p\mid b\), dùng tính giao hoán để viết
+\(p=ba\) rồi áp dụng cùng lập luận. Đây là chỗ
+\texttt{unit\_of\_factor\_dvd} được dùng hai lần.
+
+\LeanCode{compact-prime-to-irreducible}
+
+\subsection{Một phản ví dụ cho chiều đảo}
+
+Xét các lũy thừa hình thức \(t^n\) với \(n=0\) hoặc \(n\geq2\).
+Nhân bằng cách cộng số mũ, nên \(t^0\) là đơn vị và phép nhân có
+luật giản ước. Chỉ \(t^0\) khả nghịch vì tổng hai số mũ tự nhiên
+chỉ bằng \(0\) khi cả hai bằng \(0\). Hai số mũ khác \(0\) có
+tổng ít nhất \(4\), nên \(t^2\) bất khả quy.
+
+Tuy vậy, \(t^2\) chia \(t^3t^3=t^6\), với thương \(t^4\).
+Nó không chia \(t^3\), vì thương khi ấy phải có số mũ \(1\),
+đã bị loại khỏi monoid. Vậy \(t^2\) bác bỏ chiều từ bất khả quy
+đến nguyên tố, ngay cả khi có luật giản ước.
+
+\LeanCode{compact-prime-example-model}
+
+\texttt{AddSubmonoid} giữ tập số mũ cùng phép cộng.
+\texttt{Multiplicative} viết phép cộng ấy bằng ký hiệu nhân.
+Hai định lý dưới đây dùng các bất đẳng thức về số mũ vừa nêu.
+Xem chứng minh đầy đủ trong \path{LeanBook/CompactPrime.lean}.
+
+\LeanCode{compact-prime-counterexample-result}
+
+Khi làm việc trong vành, dùng \texttt{Prime} của Mathlib. Định
+nghĩa ấy yêu cầu thêm \(p\ne0\). Giả thiết \texttt{IsCancelMulZero}
+cho phép giản ước thừa số khác \(0\). Nếu có thêm điều kiện
+phân rã của quan hệ chia hết trong \texttt{DecompositionMonoid},
+Mathlib có cả chiều đảo. Điều kiện này cho phép tách một ước
+của tích thành tích hai ước của hai thừa số tương ứng. Giả thiết
+\texttt{GCDMonoid} cung cấp điều kiện này nhờ dữ liệu ước chung
+lớn nhất (\emph{greatest common divisor}) của từng cặp phần tử.
+\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture5.html}{Florent Schaffhauser, buổi 5, trang 4–16}.
+
+\LeanCode{compact-prime-mathlib}
+
 \section{Bài tập}
 
 \begin{exercise}[Số phần tử và song ánh]

@@ -1,10 +1,23 @@
 import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Combinatorics.SimpleGraph.Hasse
 import Mathlib.Combinatorics.SimpleGraph.Walk.Basic
 import Mathlib.Data.Finset.Card
 
 -- Mô hình và các phát biểu theo HexPath/Statement.lean của Peter Selinger.
 -- Thông báo bản quyền và giấy phép MIT nằm ở LICENSES/HexPath.txt.
 namespace LeanBook.Ch22
+
+-- BEGIN: ch22-path-graph
+open SimpleGraph in
+theorem g1_6 : (pathGraph 4).Adj 1 2 ∧ ¬ (pathGraph 4).Adj 0 2 := by
+  simp only [pathGraph_adj]
+  decide
+
+open SimpleGraph in
+example : Nonempty ((pathGraph 4).Walk 0 2) := by
+  have h01 : (pathGraph 4).Adj 0 1 := pathGraph_adj.mpr (Or.inl rfl)
+  exact ⟨.cons h01 (.cons g1_6.1 .nil)⟩
+-- END: ch22-path-graph
 
 -- BEGIN: ch22-model
 abbrev Cell (n : ℕ) := Fin n × Fin n

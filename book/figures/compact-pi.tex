@@ -1,0 +1,15 @@
+\begin{tikzpicture}[
+  output/.style={draw=BookRule, fill=BookTint, rounded corners=2pt,
+    minimum width=43mm, minimum height=13mm, align=center, inner sep=4pt},
+  input/.style={text=BookTeal, font=\small, inner sep=3pt}
+]
+  \node[output] (strings) at (-2.65,1.7)
+    {\(T(\texttt{false})=\texttt{String}\)\\[2pt]\texttt{"Hi"}};
+  \node[output] (naturals) at (2.65,1.7)
+    {\(T(\texttt{true})=\texttt{Nat}\)\\[2pt]\(5\)};
+  \node[input] (false) at (-2.65,0) {\texttt{false}};
+  \node[input] (true) at (2.65,0) {\texttt{true}};
+  \draw[->,semithick,BookTeal] (false.north) -- (strings.south);
+  \draw[->,semithick,BookTeal] (true.north) -- (naturals.south);
+  \node[text=BookTeal, font=\small] at (0,0.72) {\texttt{f\_fixed}};
+\end{tikzpicture}

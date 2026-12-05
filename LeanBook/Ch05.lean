@@ -21,6 +21,33 @@ theorem shared_result {p q r : Prop}
   fun h => Or.elim h hp hq
 -- END: ch05-or
 
+-- BEGIN: ch05-sum-tag
+def characteristic_function_of_second_summand {X Y : Type} : X ⊕ Y → Bool
+  | .inl _ => false
+  | .inr _ => true
+
+example : characteristic_function_of_second_summand
+    (Sum.inl 0 : Nat ⊕ Nat) = false := rfl
+
+example : characteristic_function_of_second_summand
+    (Sum.inr 0 : Nat ⊕ Nat) = true := rfl
+-- END: ch05-sum-tag
+
+-- BEGIN: ch05-or-tag-restriction
+/--
+error: Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Or.casesOn` can only eliminate into `Prop`
+-/
+#guard_msgs (error, substring := true) in
+example (h : True ∨ True) : Bool :=
+  match h with
+  | .inl _ => false
+  | .inr _ => true
+
+example (readSide : True ∨ True → Bool) :
+    readSide (Or.inl True.intro) = readSide (Or.inr True.intro) := rfl
+-- END: ch05-or-tag-restriction
+
 -- BEGIN: ch05-counterexample
 theorem and_or_assoc_counterexample :
     ¬ (True ∨ (False ∧ False) → (True ∨ False) ∧ False) :=

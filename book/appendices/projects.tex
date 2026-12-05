@@ -84,6 +84,26 @@ sang phạm trù đích. Cấu xạ mới phải có đúng nguồn và đích,
 Khi viết một tương đương phạm trù, ghi hướng của từng đẳng
 cấu tự nhiên để Lean kiểm tra đúng hai vế. \href{https://www.mathstat.dal.ca/~selinger/4680/files/CategoryTheory.lean}{Đề bài lý thuyết phạm trù}.
 
+\paragraph{Đọc thứ tự hợp thành.}
+Với \(f:X\to Y\) và \(g:Y\to Z\), Lean viết \Verb|f ≫ g|
+theo thứ tự đi trên sơ đồ. Trong phạm trù các kiểu ở cùng một mức
+vũ trụ \Verb|Type u|, cấu xạ là hàm. Tại \(x\), ta tính \(f(x)\)
+trước rồi mới tính \(g(f(x))\). Điều này giải thích vì sao phép
+hợp thành theo cách viết quen thuộc là \(g\circ f\).
+
+\input{figures/functor-composition}
+
+Hình~\ref{fig:paper-functor-composition} cho thấy cả hai vế của
+luật bảo toàn hợp thành đều đi từ \(F(X)\) đến \(F(Z)\).
+\Verb|F.map (f ≫ g)| lấy ảnh của cấu xạ đã hợp thành.
+\Verb|F.map f ≫ F.map g| hợp thành hai cấu xạ sau khi lấy ảnh.
+Đẳng thức giữa chúng là trường \Verb|F.map_comp| của hàm tử.
+
+\LeanCode{project-functor-composition}
+
+Xem các bài 4.3 và 4.5 trong
+\href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{bài tập buổi 4 của Michail Karatarakis}.
+
 \subsection{Số thực từ dãy Cauchy hữu tỉ}
 
 Bắt đầu bằng kiểu các dãy Cauchy trong \(\mathbb Q\). Hai dãy tương đương khi hiệu tiến về \(0\). Chứng minh tính phản xạ, đối xứng và bắc cầu trước khi lập kiểu thương. Với phép nhân trên thương, chứng minh thay đại diện vẫn cho cùng lớp tương đương.
@@ -105,3 +125,67 @@ Khi so sánh hai tô pô, ghi quan hệ bao hàm giữa hai họ tập mở trư
 Chọn một kết quả có thể giải thích đầy đủ trên vài trang. Viết miền xác định, giả thiết và kết luận trong phát biểu toán học, rồi đối chiếu với khai báo Lean. Tái sử dụng định nghĩa Mathlib nếu khớp. Với định nghĩa riêng, ghi những tính chất cần chứng minh để so sánh hai mô hình.
 
 Với một cận tối ưu, tách cận trên khỏi chứng cứ đạt cận như Chương~\ref{ch:hex}. Với chương trình kiểm tra, tách chứng minh tính đúng khỏi phép chạy như Chương~\ref{ch:collatz}. Cuối dự án, ghi lại phiên bản, lệnh dựng, phần của bài báo đã chứng minh và kết quả \texttt{\#print axioms}. \href{https://www.mathstat.dal.ca/~selinger/4680/Project3.html}{Đề bài hình thức hóa bài báo}.
+
+\subsection{Một dự án mẫu về điểm bất động}
+\label{sec:paper-fixed-point}
+
+Cho \(f:[0,1]\to[0,1]\) liên tục. Ta muốn tìm một điểm bất động
+(\emph{fixed point}), tức là \(c\in[0,1]\) sao cho \(f(c)=c\).
+Trong mã, ta dùng hàm \(f:\mathbb R\to\mathbb R\), rồi ghi rõ
+hai tính chất trên khoảng \texttt{Icc 0 1}. Giả thiết
+\texttt{ContinuousOn} giới hạn tính liên tục vào khoảng ấy.
+Giả thiết \texttt{MapsTo} bảo đảm mỗi đầu vào trong khoảng
+được gửi tới một giá trị cũng thuộc khoảng.
+
+\LeanCode{project-fixed-statement}
+
+Hai giả thiết cùng đúng với \(f(x)=1/4+x/2\), vì trên \([0,1]\)
+hàm liên tục này nhận giá trị trong \([1/4,3/4]\).
+Bỏ \texttt{MapsTo}, hàm \(x\mapsto x+1\) vẫn liên tục nhưng
+không có điểm bất động. Bỏ \texttt{ContinuousOn}, lấy hàm bằng
+\(1\) khi \(x<1/2\) và bằng \(0\) khi \(x\ge1/2\).
+Hàm này gửi cả khoảng vào \(\{0,1\}\). Trong nhánh đầu,
+\(f(x)=1>x\), còn trong nhánh sau, \(f(x)=0<x\). Hai ví dụ sau
+được kiểm tra trực tiếp trong Lean.
+
+\LeanCode{project-fixed-tests}
+
+\input{figures/fixed-point}
+
+Đặt \(g(x)=f(x)-x\). Hình~\ref{fig:paper-fixed-point} dùng
+hàm tuyến tính ở trên để minh họa phép đổi bài toán. Nghiệm
+của \(g(c)=0\) đúng là điểm cần tìm. Với \(f\) bất kỳ thỏa giả
+thiết, \(g\) liên tục trên khoảng. Từ \(f(0)\ge0\) và \(f(1)\le1\),
+ta có \(g(0)\ge0\) và \(g(1)\le0\). Định lý giá trị trung gian
+cho một nghiệm của \(g\) trong \([0,1]\), kể cả khi nghiệm nằm
+ngay ở một đầu mút.
+
+Ta ghi đúng dạng định lý giá trị trung gian cần dùng trong
+\texttt{IVT}. Định lý \texttt{main\_of\_ivt} nhận \texttt{IVT}
+làm giả thiết. Từ đó ta kiểm tra riêng được đoạn đổi bài toán
+và biết chính xác bước nào còn phải chứng minh.
+
+\LeanCode{project-fixed-conditional}
+
+\Needspace{14\baselineskip}
+Thư viện có \Verb|intermediate_value_Icc'| cho thứ tự
+\(g(1)\le 0\le g(0)\). Bổ đề cho biết \(0\) thuộc ảnh của
+\([0,1]\) qua \(g\). Kiểu của chứng minh thuộc ảnh cung cấp
+\(c\), chứng minh \(c\in[0,1]\) và đẳng thức \(g(c)=0\).
+Dùng \texttt{ivt} để giải giả thiết của \texttt{main\_of\_ivt},
+ta được \texttt{main} có đúng kiểu \texttt{Statement}.
+
+\LeanCode{project-fixed-proof}
+\LeanOutput{project-fixed-proof}
+
+Đọc lại \texttt{main\_of\_ivt}, ta thấy \texttt{hmaps} chỉ được
+dùng ở \(0\) và \(1\). Nếu phát biểu với hai điều kiện
+\(f(0)\ge0\) và \(f(1)\le1\), cùng chứng minh vẫn cho một điểm
+bất động. Chẳng hạn, \(f(x)=8x(1-x)\) thỏa hai điều kiện ở
+đầu mút. Tuy nhiên, \(f(1/2)=2\) nên hàm này không gửi toàn bộ
+khoảng vào chính nó. Đây là một trường hợp mà phát biểu theo
+hai đầu mút áp dụng được.
+
+Lời giải dựa trên ví dụ mở đầu
+\href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Session4.lean}{buổi 4 của Michail Karatarakis}.
+Mã của sách nằm trong \texttt{LeanBook/FixedPoint.lean}.

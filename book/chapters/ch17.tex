@@ -35,6 +35,17 @@ Mathlib của dự án và xem các bổ đề gần đó.
 \href{https://leansearch.net/}{LeanSearch},
 \href{https://leanprover-community.github.io/mathlib4_docs/}{tài liệu Mathlib}.
 
+\subsection{Khi tìm không thấy bổ đề}
+
+Trên \(\mathbb R\), hãy thử tìm bổ đề cho \((\sqrt x)^2=x\).
+Nếu chưa có điều kiện về \(x\), mục tiêu này sai tại \(x=-1\).
+Mathlib đặt \(\sqrt{x}=0\) khi \(x<0\), nên hai vế lần lượt
+là \(0\) và \(-1\). Khi đã có \(0\leq x\), bổ đề
+\Verb|Real.sq_sqrt| áp dụng được ngay. Nếu công cụ tìm kiếm
+thất bại, thử kiểm tra các giá trị biên hoặc các giả thiết về dấu.
+
+\LeanCode{ch17-sqrt-search}
+
 \section{Một nhóm có \texorpdfstring{\(x^2=1\)}{x bình phương bằng 1} với mọi phần tử}
 
 \begin{examplebox}[Tìm bổ đề về nghịch đảo của một tích]
@@ -70,6 +81,49 @@ là số lẻ ngay cả khi \(n\) chẵn. \Verb|refine| áp dụng bổ đề v�
 
 \LeanCode{ch17-even-square}
 
+\section{Đọc phát biểu trước khi kiểm tra chứng minh}
+\label{sec:kiem-phat-bieu}
+
+Mọi số tự nhiên dương đều có số liền trước. Trong \Verb|Known| dưới đây,
+giả thiết \(0<n\) bị bỏ sót. Lệnh \Verb|#print Known| cho thấy
+\(n=0\) vẫn nằm trong phạm vi của lượng từ. Nếu giả sử \Verb|Known|
+đúng, ta có số tự nhiên \(m\) thỏa \(m+1=0\). Từ mâu thuẫn ấy,
+\Verb|omega| giải được cả mục tiêu \(2+2=5\).
+
+\LeanCode{ch17-predecessor-axioms}
+\LeanOutput{ch17-predecessor-axioms}
+
+Điều kiện \Verb|h : Known| nằm ngay trong chữ ký của \Verb|new_result|.
+Nó là giả thiết của định lý có điều kiện, nên \Verb|#print axioms|
+không liệt kê \Verb|h|. Lệnh này truy ra các tiên đề mà khai báo
+phụ thuộc, kể cả khi chúng nằm trong bổ đề được gọi. Vì vậy, nếu
+kết quả in ra có \Verb|sorryAx|, ta biết có một bước còn bỏ trống
+trong chuỗi phụ thuộc. Các tên như \Verb|propext| hay \Verb|Quot.sound|
+là những tiên đề chuẩn của Lean. Muốn biết định lý đã chứng minh
+đúng câu toán học cần hình thức hóa hay chưa, ta vẫn phải đọc chữ ký
+và những định nghĩa mà nó dùng. Xem thêm cách so sánh các tiên đề
+trong Chương~\ref{ch:lagrange-cauchy}.
+
+Trong trường hợp này, ta chứng minh được \Verb|¬ Known|. Khi khôi phục
+điều kiện \(0<n\) trong \Verb|KnownFixed|, chọn \(m=n-1\).
+Giả thiết dương cho phép suy ra \((n-1)+1=n\) trong \(\mathbb N\).
+
+\LeanCode{ch17-predecessor-statements}
+
+Trước khi nhờ người khác hoặc một trợ lý AI viết chứng minh, có thể
+đặt tên cho phát biểu đã duyệt bằng \Verb|def Statement : Prop| như
+ở Mục~\ref{sec:kiem-mau-so}. Giữ nguyên phần định nghĩa khi thử chứng
+minh. Nếu tìm được phản ví dụ, hãy kiểm tra nó đối với chính phát biểu
+đó. Hình~\ref{fig:ch17-statement-audit} cho thấy khi nào quay lại sửa
+phát biểu và khi nào đọc các tiên đề của một khai báo đã được Lean kiểm tra.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch17-statement-audit}
+  \caption{Các bước đối chiếu một phát biểu và kiểm tra một chứng minh hoặc phản ví dụ.}
+  \label{fig:ch17-statement-audit}
+\end{figure}
+
 \section{Bài tập}
 
 \begin{exercise}[Hai bổ đề cần tìm]
@@ -100,3 +154,4 @@ yêu cầu số mũ khác \(0\).
 \href{https://www.mathstat.dal.ca/~selinger/4680/\#reading}{Lịch đọc, MIL chương 1–3}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.
+\href{https://github.com/mkaratarakis/from-paper-to-proof}{BGSMath, Buổi 1 (tr. 28, 51–52 của PDF), Buổi 2 (tr. 26, 35), và Buổi 3 (tr. 12–13, 22–23, 57–58)}.
