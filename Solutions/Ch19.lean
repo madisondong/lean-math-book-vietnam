@@ -8,6 +8,7 @@ set_option autoImplicit false
 namespace Solutions.Ch19
 
 -- 19.1.
+-- BEGIN: ch19-old-1-solution
 example {G : Type*} [Group G] (a b : G) : a⁻¹ * (a * b) = b :=
   inv_mul_cancel_left a b
 
@@ -18,13 +19,23 @@ example {G : Type*} [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹ :=
   mul_inv_rev a b
 
 #synth AddCommGroup ℤ
+-- END: ch19-old-1-solution
 
 -- 19.2. Nâng f x lên bậc của x sẽ được f 1 = 1.
+-- BEGIN: ch19-old-2-solution
 example {G Q : Type*} [Group G] [Group Q] (f : G →* Q) (x : G) :
     orderOf (f x) ∣ orderOf x :=
   orderOf_map_dvd f x
 
+example {G Q : Type*} [Group G] [Group Q] [Finite G] (f : G →* Q) (x : G) :
+    orderOf (f x) ∣ Nat.card G := by
+  let _ := Fintype.ofFinite G
+  rw [Nat.card_eq_fintype_card]
+  exact (orderOf_map_dvd f x).trans (orderOf_dvd_card (x := x))
+-- END: ch19-old-2-solution
+
 -- 19.3. Ép kiểu là phép chèn đơn ánh.
+-- BEGIN: ch19-old-3-solution
 example {G : Type*} [Group G] [Finite G] (H : Subgroup G) :
     Nat.card H ≤ Nat.card G :=
   Nat.card_le_card_of_injective (fun x : H ↦ (x : G)) Subtype.val_injective
@@ -43,10 +54,12 @@ example : ¬ Nat.card (⊥ : Subgroup (Multiplicative ℤ)) ≤
     Nat.card (Multiplicative ℤ) := by
   rw [Nat.card_eq_zero_of_infinite (α := Multiplicative ℤ), Subgroup.card_eq_one.mpr rfl]
   decide
+-- END: ch19-old-3-solution
 
 namespace Homework6
 
 -- 6–9. Phát biểu theo lớp kiểu của Mathlib.
+-- BEGIN: ch19-old-4-solution
 theorem inv_unique {G : Type*} [Group G] (a b : G) (h : b * a = 1) :
     b = a⁻¹ :=
   (inv_eq_of_mul_eq_one_left h).symm
@@ -64,6 +77,7 @@ theorem mul_eq_iff {G : Type*} [Group G] (a b x : G) :
 theorem eq_mul_iff {G : Type*} [Group G] (a b y : G) :
     y * a = b ↔ y = b * a⁻¹ := by
   rw [eq_mul_inv_iff_mul_eq]
+-- END: ch19-old-4-solution
 
 -- BEGIN: ch19-semigroup-axioms
 def IsGroup (S : Type*) [Semigroup S] : Prop :=
@@ -86,6 +100,7 @@ theorem group_of_left_axioms {S : Type*} [Semigroup S] (e : S)
   rw [← hba, ← mul_assoc, hab, he]
 -- END: ch19-semigroup-axioms
 
+-- BEGIN: ch19-old-4-right
 theorem group_of_right_axioms {S : Type*} [Semigroup S] (e : S)
     (he : ∀ a, a * e = a) (hi : ∀ a : S, ∃ b, a * b = e) : IsGroup S := by
   have hleft (a : Sᵐᵒᵖ) : MulOpposite.op e * a = a :=
@@ -123,7 +138,9 @@ theorem group_has_right_inverses {S : Type*} [Semigroup S] (h : IsGroup S)
   have heu : e = u := (hu e).symm.trans (he u)
   obtain ⟨b, _, hb⟩ := hi a
   exact ⟨b, hb.trans heu.symm⟩
+-- END: ch19-old-4-right
 
+-- BEGIN: ch19-old-4-solvability
 theorem group_has_mul_solutions {S : Type*} [Semigroup S] (h : IsGroup S)
     (a b : S) : ∃ x, a * x = b := by
   obtain ⟨e, he, _, hi⟩ := h
@@ -148,6 +165,7 @@ theorem group_of_solutions {S : Type*} [Semigroup S] [Nonempty S]
 
 example {S : Type*} [Semigroup S] [IsEmpty S] : ¬ IsGroup S :=
   fun ⟨e, _⟩ ↦ isEmptyElim e
+-- END: ch19-old-4-solvability
 
 -- Mô hình Mathlib để đối chiếu với hai biểu diễn bên dưới.
 abbrev D4 := DihedralGroup 4
@@ -240,6 +258,7 @@ end Square
 
 namespace SquarePoint
 
+-- BEGIN: ch19-old-5-coordinates
 abbrev Vertex := Bool × Bool
 
 def fromInductive : Square.Vertex → Vertex
@@ -265,7 +284,9 @@ theorem fromInductive_toInductive (v : Vertex) :
     fromInductive (toInductive v) = v := by
   obtain ⟨x, y⟩ := v
   cases x <;> cases y <;> rfl
+-- END: ch19-old-5-coordinates
 
+-- BEGIN: ch19-old-5-transport
 theorem fromInductive_opposite (v : Square.Vertex) :
     fromInductive (Square.opposite v) = opposite (fromInductive v) := by
   cases v <;> rfl
@@ -287,11 +308,31 @@ def vertexEquiv : Square.Vertex ≃ Vertex where
 def Symmetry : Subgroup (Equiv.Perm Vertex) :=
   Square.Symmetry.map (Equiv.permCongrHom vertexEquiv).toMonoidHom
 
+theorem mem_symmetry (f : Equiv.Perm Vertex) :
+    f ∈ Symmetry ↔ ∀ p, f (opposite p) = opposite (f p) := by
+  rw [Symmetry, Subgroup.mem_map_equiv, Square.mem_symmetry]
+  let e := vertexEquiv
+  have hop (v : Square.Vertex) : opposite (e v) = e (Square.opposite v) :=
+    (fromInductive_opposite v).symm
+  change (∀ v, e.symm.permCongr f (Square.opposite v) =
+    Square.opposite (e.symm.permCongr f v)) ↔ _
+  constructor
+  · intro h p
+    obtain ⟨v, rfl⟩ := e.surjective p
+    simpa only [Equiv.permCongr_apply, Equiv.symm_symm, Equiv.apply_symm_apply, ← hop]
+      using congrArg e (h v)
+  · intro h v
+    apply e.injective
+    simpa only [Equiv.permCongr_apply, Equiv.symm_symm, Equiv.apply_symm_apply, ← hop]
+      using h (e v)
+
 abbrev D4 := ↥Symmetry
 
 def symmetryEquiv : Square.D4 ≃* D4 :=
   (Equiv.permCongrHom vertexEquiv).subgroupMap Square.Symmetry
+-- END: ch19-old-5-transport
 
+-- BEGIN: ch19-old-5-solution
 def rotationD4 : D4 := symmetryEquiv Square.rotationD4
 
 def reflectionD4 : D4 := symmetryEquiv Square.reflectionD4
@@ -308,8 +349,16 @@ theorem not_commutative : rotationD4 * reflectionD4 ≠ reflectionD4 * rotationD
   apply symmetryEquiv.injective
   simpa only [rotationD4, reflectionD4, map_mul] using h
 
+example : rot90 (reflectX (fromInductive .v1)) = (true, false) := rfl
+example : reflectX (rot90 (fromInductive .v1)) = (false, true) := rfl
+
 example : rot90 (reflectX (fromInductive .v1)) ≠
     reflectX (rot90 (fromInductive .v1)) := by decide
+
+#check Solutions.Ch19.Homework6.rotation_four
+#check Solutions.Ch19.Homework6.reflection_square
+#check Solutions.Ch19.Homework6.not_commutative
+-- END: ch19-old-5-solution
 
 end SquarePoint
 

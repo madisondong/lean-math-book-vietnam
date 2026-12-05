@@ -124,20 +124,47 @@ Viết lời giải trong \texttt{Exercises/Ch05.lean}. Hãy thử viết
 kiểu của từng nhánh trước khi đối chiếu \texttt{Solutions/Ch05.lean}.
 
 \begin{exercise}[Đổi thứ tự ghép phép hội]
+\label{ex:ch05-old-1}
 Dùng \texttt{And.left}, \texttt{And.right} và \texttt{And.intro}
 để chứng minh \((p\land q)\land r\to p\land(q\land r)\).
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch05-old-1}.}
+Từ \(h:(p\land q)\land r\), lấy \(p\) ở
+\texttt{h.left.left}, \(q\) ở \texttt{h.left.right}
+và \(r\) ở \texttt{h.right}. Dùng \texttt{And.intro}
+ghép \(q,r\) trước, rồi ghép \(p\) với kết quả.
+\LeanCode{ch05-old-1-solution}
+
 \begin{exercise}[Ba khả năng]
+\label{ex:ch05-old-2}
 Chứng minh \((p\lor q)\lor r\to p\lor(q\lor r)\).
 Sau đó chứng minh \((p\lor q)\to(p\to r)\to(q\to r)\to r\).
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch05-old-2}.}
+Xét hai vế của \((p\lor q)\lor r\). Vế trái lại
+tách thành hai trường hợp. Chứng minh \(p\) đi vào vế trái ngoài,
+chứng minh \(q\) đi vào vế phải ngoài rồi vế trái trong.
+Từ chứng minh \(r\), chọn vế phải ở cả hai lớp.
+Với kết luận \(r\) ở phần sau, \texttt{Or.elim} áp dụng
+\(p\to r\) hay \(q\to r\) theo vế có chứng minh.
+\LeanCode{ch05-old-2-solution}
+
 \begin{exercise}[Chiều còn lại của phép phân phối]
+\label{ex:ch05-old-3}
 Chứng minh \((p\lor q)\land(p\lor r)\to p\lor(q\land r)\)
 bằng \texttt{Or.elim}. Trong nhánh đã biết \(p\), hãy dựng luôn
 kết quả. Trong nhánh biết \(q\), hãy xét phép tuyển thứ hai.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch05-old-3}.}
+Nếu giả thiết \(p\lor q\) cho \(p\), chọn vế trái
+của kết luận. Nếu nó cho \(q\), xét tiếp \(p\lor r\).
+Vế \(p\) vẫn cho ngay kết luận. Vế \(r\) cung cấp
+chứng minh thứ hai để ghép \(q\land r\) và chọn
+vế phải.
+\LeanCode{ch05-old-3-solution}
 
 \begin{exercise}[Đọc cả hai nhãn của kiểu tổng]
 \label{ex:ch05-compact-sum-tags}

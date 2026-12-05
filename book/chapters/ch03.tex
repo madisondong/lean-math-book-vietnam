@@ -122,24 +122,52 @@ Viết lời giải trong \texttt{Exercises/Ch03.lean}. Tệp
 \texttt{Solutions/Ch03.lean} có các lệnh thử với nhiều kiểu.
 
 \begin{exercise}[Đổi cách truyền kiểu]
+\label{ex:ch03-old-1}
 Viết \texttt{mySnd : (A B : Type) → A × B → B} và phiên bản
 \texttt{mySndI} với hai đối số kiểu ẩn. Dùng cả hai để lấy thành
 phần thứ hai của \texttt{(5, true)}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch03-old-1}.}
+Cả hai phiên bản đều dùng \texttt{pair.2} để lấy giá trị
+có kiểu \(B\). Khi gọi \texttt{mySnd}, ta ghi hai kiểu
+\texttt{Nat} và \texttt{Bool}. Với \texttt{mySndI}, Lean
+suy hai kiểu ấy từ cặp \texttt{(5, true)}. Cả hai lần gọi
+đều cho \texttt{true}.
+\LeanCode{ch03-old-1-solution}
+\LeanOutput{ch03-old-1-solution}
+
 \begin{exercise}[Áp dụng một hàm hai lần]
+\label{ex:ch03-old-2}
 Viết hàm \texttt{twice} nhận \(f:A\to A\) và trả về hàm
 \(x\mapsto f(f(x))\). Thử một lần với hàm cộng \(5\) trên
 \texttt{Nat} và một lần với \texttt{Bool.not}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch03-old-2}.}
+Khi nhận \(x\), hàm kết quả tính \(f(x)\) rồi gọi \(f\)
+thêm một lần. Hàm cộng \(5\) đưa \(2\) thành \(7\), rồi
+thành \(12\). \texttt{Bool.not} đổi \texttt{false} thành
+\texttt{true}, rồi đổi lại thành \texttt{false}.
+\LeanCode{ch03-old-2-solution}
+\LeanOutput{ch03-old-2-solution}
+
 \begin{exercise}[Tự chọn một nhánh có kiểu phụ thuộc]
+\label{ex:ch03-old-3}
 Tệp bài tập định nghĩa \texttt{Result b} là \texttt{Nat} nếu
 \texttt{b} là \texttt{true}, và \texttt{Bool} nếu \texttt{b}
 là \texttt{false}. Viết \texttt{defaultFor : (b : Bool) → Result b}
 bằng hai mẫu. Hãy cho hàm trả về \(0\) và \texttt{false} ở hai
 trường hợp tương ứng.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch03-old-3}.}
+Mẫu \texttt{true} làm kiểu kết quả rút gọn thành
+\texttt{Nat}, nên trả về \(0\). Ở mẫu \texttt{false},
+kiểu kết quả là \texttt{Bool} và giá trị cần trả là
+\texttt{false}. Hai đẳng thức cuối dùng \texttt{rfl}
+vì Lean tính được kết quả cho từng mẫu.
+\LeanCode{ch03-old-3-solution}
 
 \begin{exercise}[Danh sách số \(0\) có độ dài cho trước]
 \label{ex:ch03-compact-zero-tuple}

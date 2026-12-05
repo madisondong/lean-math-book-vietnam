@@ -110,13 +110,30 @@ trình vẫn đúng vì không có đầu vào, nhưng đơn vị không tồn t
 \section{Bài tập}
 
 \begin{exercise}[Ôn luật nhóm]
+\label{ex:ch19-old-1}
 Từ các tiên đề nhóm, chứng minh \(a^{-1}(ab)=b\),
 \(ab=ac\Rightarrow b=c\) và \((ab)^{-1}=b^{-1}a^{-1}\).
 Sau đó kiểm tra \((\mathbb Z,+)\) là nhóm abel bằng cấu trúc
 \Verb|AddCommGroup ℤ|. Các bài ôn dùng một số kết quả của Homework 6, câu 1–9 và 16.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch19-old-1}.}
+
+Dùng tính kết hợp để viết \(a^{-1}(ab)=(a^{-1}a)b=1b=b\).
+Từ \(ab=ac\), nhân trái hai vế với \(a^{-1}\) rồi áp dụng
+đẳng thức vừa có, được \(b=c\).
+Để tính nghịch đảo của tích, ta có
+\((b^{-1}a^{-1})(ab)=b^{-1}(a^{-1}a)b=1\), nên tính duy nhất
+của nghịch đảo cho \((ab)^{-1}=b^{-1}a^{-1}\).
+Ba bổ đề dưới đây đóng gói các phép biến đổi đó. Với
+\((\mathbb Z,+)\), \texttt{\#synth} tìm thể hiện nhóm giao hoán viết
+theo phép cộng.
+
+\LeanCode{ch19-old-1-solution}
+
+
 \begin{exercise}[Cấp của phần tử qua đồng cấu]
+\label{ex:ch19-old-2}
 Cho \(f:G\to Q\) là đồng cấu nhóm. Chứng minh cấp phần tử
 \(\operatorname{ord}(f(x))\) là ước của \(\operatorname{ord}(x)\),
 tức \(\operatorname{ord}(f(x))\mid\operatorname{ord}(x)\).
@@ -126,7 +143,24 @@ Hãy giữ điều kiện hữu hạn của đề Homework 8, câu 2d khi đối
 hai phát biểu. Bổ đề cho cấp của ảnh còn đúng khi bỏ điều kiện này.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch19-old-2}.}
+
+Đặt \(n=\operatorname{ord}(x)\).
+Từ \(x^n=1\) suy ra \((f(x))^n=f(x^n)=1\). Cấp của \(f(x)\)
+chia mọi số mũ đưa nó về đơn vị, nên \(\operatorname{ord}(f(x))\mid n\).
+Lean dùng cấp \(0\) cho phần tử có cấp vô hạn. Khi đó kết luận
+là cấp của \(f(x)\) chia \(0\).
+Trong nhóm hữu hạn, \(n\mid |G|\), do đó tính bắc cầu của chia
+hết cho kết luận yếu hơn. Ví dụ, nếu \(n=2\) và \(|G|=4\),
+điều kiện chỉ nhìn vế phải \(|G|\) vẫn cho phép một ước bằng
+\(4\), trong khi \(4\) không chia \(n=2\).
+Khai báo thứ hai giữ \texttt{Finite G} như trong Homework 8.
+
+\LeanCode{ch19-old-2-solution}
+
+
 \begin{exercise}[Số phần tử của nhóm con]
+\label{ex:ch19-old-3}
 Với nhóm hữu hạn \(G\) và \(H\leq G\), chứng minh
 \(|H|\leq|G|\) bằng phép chèn đơn ánh. Đọc quy ước
 \Verb|Nat.card| trên kiểu vô hạn và chỉ ra vì sao phải giữ
@@ -136,7 +170,23 @@ Giữ cùng phép chèn và dùng \Verb|Cardinal.mk| nếu muốn phát biểu
 so sánh lực lượng cho cả nhóm vô hạn.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch19-old-3}.}
+
+Phép \(x\mapsto (x:G)\) đơn ánh vì hai phần tử của kiểu
+con bằng nhau khi chúng có cùng giá trị trong \(G\).
+Trên nhóm hữu hạn, nó cho \(\lvert H\rvert\leq\lvert G\rvert\).
+Trên nhóm vô hạn, \texttt{Nat.card} quy ước bằng \(0\).
+Lấy \(G\) là nhóm cộng \(\mathbb Z\) viết theo phép nhân qua
+\texttt{Multiplicative ℤ}, và \(H=\bot\) chỉ gồm đơn vị. Phát
+biểu không có giả thiết hữu hạn sẽ cho \(1\leq0\).
+Với \texttt{Cardinal.mk}, chính phép chèn vẫn cho so sánh lực lượng
+mà không cần giả thiết hữu hạn.
+
+\LeanCode{ch19-old-3-solution}
+
+
 \begin{exercise}[Luật nhóm và phương trình nhân]
+\label{ex:ch19-old-4}
 Làm Homework 6, câu 6–12. Chứng minh tính duy nhất của nghịch
 đảo, nghịch đảo của nghịch đảo và công thức nghịch đảo của tích.
 Giải hai phương trình \(ax=b\), \(ya=b\) trong một nhóm. Sau đó
@@ -145,7 +195,42 @@ tương đương với điều kiện nhóm, và giải thích vai trò của
 \Verb|Nonempty| trong chiều dùng tính giải được của hai phương trình.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch19-old-4}.}
+
+Nếu \(ba=1\), nhân phải với \(a^{-1}\) cho \(b=a^{-1}\).
+Áp dụng kết quả này cho \(a^{-1}\) và cho \(ab\) lần lượt được
+\((a^{-1})^{-1}=a\) và \((ab)^{-1}=b^{-1}a^{-1}\).
+Nhân \(ax=b\) từ trái với \(a^{-1}\) cho \(x=a^{-1}b\).
+Nhân \(ya=b\) từ phải với \(a^{-1}\) cho \(y=ba^{-1}\).
+Thế hai biểu thức trở lại để có các chiều ngược.
+
+\LeanCode{ch19-old-4-solution}
+
+Ở câu 10, giả sử \(ba=e\) và lấy thêm \(c\) sao cho \(cb=e\).
+Khi đó \(ab=(cb)(ab)=c((ba)b)=cb=e\). Từ đó suy ra
+\(ae=a(ba)=(ab)a=ea=a\). Vậy đơn vị và nghịch đảo đã cho đều
+dùng được ở cả hai phía. Câu 11 đổi thứ tự phép nhân bằng
+\Verb|MulOpposite| để áp dụng đúng lập luận ấy. Theo chiều từ
+nhóm về điều kiện một phía, lấy đơn vị và nghịch đảo từ
+\texttt{IsGroup}. Nếu đơn vị một phía được nêu riêng, nhân nó
+với đơn vị hai phía để chứng minh hai phần tử bằng nhau.
+
+\LeanCode{ch19-semigroup-axioms}
+\LeanCode{ch19-old-4-right}
+
+Ở câu 12, một nhóm luôn có nghiệm cho cả hai họ phương trình
+nhờ các công thức trên. Theo chiều ngược, chọn \(t\in S\),
+giải \(et=t\) rồi viết một phần tử bất kỳ \(a\) thành \(tx\).
+Ta có \(ea=(et)x=a\), nên \(e\) là đơn vị trái. Giải tiếp \(ba=e\)
+để lấy nghịch đảo trái và áp dụng câu 10. Bước chọn \(t\)
+dùng \texttt{Nonempty S}. Khi \(S\) rỗng, hai họ phương trình
+không có đầu vào nhưng cũng không thể chọn đơn vị.
+
+\LeanCode{ch19-old-4-solvability}
+
+
 \begin{exercise}[Đối xứng của hình vuông]
+\label{ex:ch19-old-5}
 Hai khảo sát của Homework 6 dùng bốn đỉnh kiểu quy nạp và
 cặp tọa độ trong \(\{0,1\}^2\). Viết hai hàm đổi biểu diễn
 bảo toàn các cặp đỉnh đối diện. Kiểm tra phép quay một phần tư
@@ -154,6 +239,32 @@ và hai thứ tự hợp thành. \Verb|Symmetry| gồm các hoán vị giao hoá
 với phép đổi đỉnh đối diện. Dùng song ánh đổi tọa độ để chuyển nhóm
 sang mô hình còn lại. Đối chiếu với \Verb|DihedralGroup 4|.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch19-old-5}.}
+
+Đổi đỉnh thành tọa độ theo thứ tự
+\(v_1\mapsto(0,1)\), \(v_2\mapsto(1,1)\),
+\(v_3\mapsto(1,0)\), \(v_4\mapsto(0,0)\).
+Hàm ngược đọc bảng theo chiều ngược lại. Trên tọa độ, đổi
+đỉnh đối diện là \((x,y)\mapsto(1-x,1-y)\), phép quay là
+\(r(x,y)=(1-y,x)\), và phản xạ qua đường ngang \(y=1/2\) là
+\(s(x,y)=(x,1-y)\). Dùng \texttt{Bool} để biểu diễn \(0\) và \(1\),
+rồi kiểm tra ba phép toán bằng cách xét bốn đỉnh.
+
+Nếu \(u\) là song ánh đổi tọa độ và \(f\) bảo toàn đỉnh đối
+diện, \(u\circ f\circ u^{-1}\) cũng bảo toàn đỉnh đối diện vì
+\(u\) bảo toàn phép đổi đỉnh ấy. Vì vậy phép liên hợp chuyển cả
+nhóm \texttt{Symmetry}, giữ đơn vị và hợp thành.
+Tại \(v_1\), hai thứ tự hợp thành cho
+\(r(s(0,1))=(1,0)\) và \(s(r(0,1))=(0,1)\).
+Đối chiếu \texttt{DihedralGroup 4}, các phép sinh tương ứng
+cùng thỏa quay bốn lần và phản xạ hai lần đều cho đơn vị,
+và thứ tự nhân hai phép sinh làm đổi kết quả.
+
+\LeanCode{ch19-old-5-coordinates}
+\LeanCode{ch19-old-5-transport}
+\LeanCode{ch19-old-5-solution}
+
 
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture19.lean}{Dalhousie, Lecture 19}.

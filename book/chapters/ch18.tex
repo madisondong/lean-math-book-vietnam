@@ -108,12 +108,24 @@ tiêu con cần giải.
 \section{Bài tập}
 
 \begin{exercise}[Một số nhỏ hơn hoặc bằng mọi số dương]
+\label{ex:ch18-old-1}
 Giả sử \(x\leq\varepsilon\) với mọi \(\varepsilon>0\) trên
 \(\mathbb R\). Chứng minh \(x\leq0\). Nếu \(x>0\), thử
 \(\varepsilon=x/2\). Bài phát triển từ Homework 7, câu 21.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch18-old-1}.}
+
+Giả sử \(x>0\). Khi đó \(\varepsilon=x/2>0\), nên giả
+thiết cho \(x\leq x/2\). Suy ra \(x\leq0\), mâu thuẫn.
+Trong Lean, \texttt{half\_pos} cho tính dương của \(x/2\),
+rồi \texttt{linarith} giải bất đẳng thức.
+
+\LeanCode{ch18-old-1-solution}
+
+
 \begin{exercise}[Đổi hữu hạn số hạng]
+\label{ex:ch18-old-2}
 Giả sử \(s\) hội tụ về \(a\) và \(s(n)=t(n)\) với mọi \(n\geq K\)
 cho một \(K\in\mathbb N\). Chứng minh \(t\) hội tụ về \(a\).
 Đây là Homework 8, câu 1a, \Verb|limit_of_eventual_agreement|.
@@ -122,12 +134,34 @@ của \(s\). Từ mốc \(\max(K,N)\), vừa có ước lượng sai số, vừa
 có đẳng thức \(s(n)=t(n)\).
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch18-old-2}.}
+
+Cho \(\varepsilon>0\). Lấy \(K\) sao cho hai dãy bằng
+nhau từ \(K\), và \(N\) sao cho \(|s(n)-a|<\varepsilon\)
+từ \(N\). Nếu \(n\geq\max(K,N)\) thì đồng thời \(n\geq K\)
+và \(n\geq N\). Viết \(t(n)=s(n)\) trong sai số rồi áp dụng
+bất đẳng thức của dãy \(s\) ở đúng chỉ số ấy.
+
+\LeanCode{ch18-old-2-solution}
+
+
 \begin{exercise}[Giới hạn dương]
+\label{ex:ch18-old-3}
 Nếu \(s\) hội tụ về \(a>0\), chứng minh
 \(\exists N\in\mathbb N,\ \forall n\geq N,\ s(n)>0\).
 Chọn \(\varepsilon=a/2\), rồi lấy cận dưới cho \(s(n)-a\).
 Đây là Homework 8, câu 1b, \Verb|eventually_positive|.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch18-old-3}.}
+
+Dùng \(\varepsilon=a/2>0\), lấy \(N\) sao cho
+\(|s(n)-a|<a/2\) khi \(n\geq N\). Dùng \texttt{abs\_lt.mp}
+và lấy thành phần thứ nhất để được \(-a/2<s(n)-a\). Cộng \(a\)
+vào hai vế, được \(s(n)>a/2>0\).
+
+\LeanCode{ch18-old-3-solution}
+
 
 Đối chiếu kiểu của dãy, thứ tự lượng từ và dấu bất đẳng thức
 của hai định lý với đề bài. Dưới đây là kết quả kiểm tra tiên
@@ -136,11 +170,23 @@ của hai định lý với đề bài. Dưới đây là kết quả kiểm tra
 \LeanOutput{ch18-homework-check}
 
 \begin{exercise}[Bổ sung từ Lean Compact Course]
+\label{ex:ch18-old-4}
 Giả sử tồn tại \(a\in\mathbb R\) và \(N\in\mathbb N\) sao cho
 \(s(n)=a\) với mọi \(n\geq N\). Chứng minh \(s\) hội tụ về \(a\). Dùng
 \Verb|limit_of_eventual_agreement| và định lý dãy hằng.
 Bài đọc bổ sung là \Verb|ConvergentSequences.lean|.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch18-old-4}.}
+
+Xét dãy hằng \(t(n)=a\). Nó hội tụ về \(a\) vì sai số
+\(|t(n)-a|\) bằng \(0\). Từ chỉ số \(N\), \(t(n)=s(n)\),
+nên áp dụng bài~\ref{ex:ch18-old-2} để chuyển giới hạn từ
+\(t\) sang \(s\). Trong mã, giả thiết cho \(s(n)=t(n)\), nên
+dùng \texttt{.symm} để đổi chiều trước khi gọi bổ đề.
+
+\LeanCode{ch18-old-4-solution}
+
 
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture18.lean}{Dalhousie, Lecture 18}.

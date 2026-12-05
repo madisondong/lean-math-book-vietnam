@@ -6,6 +6,7 @@ namespace Solutions.Ch12
 open LeanBook.Ch11 (Rect)
 open Solutions.Ch11 (unitSquare wide tall)
 
+-- BEGIN: ch12-old-1-solution
 class HasArea (α : Type) where
   area : α → Nat
 
@@ -21,8 +22,10 @@ instance listHasArea {α : Type} [a : HasArea α] : HasArea (List α) where
 
 open HasArea
 
-#synth HasArea (Rect × List Rect)
 example : area (wide, [tall, unitSquare]) = 41 := rfl
+-- END: ch12-old-1-solution
+-- BEGIN: ch12-old-2-solution
+#synth HasArea (Rect × List Rect)
 
 /-- error: failed to synthesize instance of type class -/
 #guard_msgs (error, substring := true) in
@@ -30,14 +33,18 @@ example : area (wide, [tall, unitSquare]) = 41 := rfl
 
 -- Thể hiện cho tích cần HasArea Rect và HasArea String.
 -- Chỉ HasArea Rect đã có ở đây.
+-- END: ch12-old-2-solution
 
+-- BEGIN: ch12-old-5-solution
 instance listMonoid (α : Type) : LeanBook.Ch12.Monoid (List α) where
   mul := List.append
   one := []
   mul_assoc := List.append_assoc
   one_mul := List.nil_append
   mul_one := List.append_nil
+-- END: ch12-old-5-solution
 
+-- BEGIN: ch12-old-3-solution
 -- Homework 6, câu 13–16.
 namespace Semigroup
 
@@ -60,7 +67,9 @@ theorem mynat_is_not_group : ¬ IsGroup MyNat.toSemigroup :=
       let nb : Nat := b
       let h : nb + 1 = 0 := hb.trans he0
       Nat.succ_ne_zero nb h
+-- END: ch12-old-3-solution
 
+-- BEGIN: ch12-old-3-positive
 inductive Pos : Nat → Prop where
   | base : Pos 1
   | step {n : Nat} : Pos n → Pos (n + 1)
@@ -99,7 +108,9 @@ theorem myposnat_is_not_monoid : ¬ IsMonoid MyPosNat :=
   fun ⟨e, he, _⟩ =>
     let h : e.val + 1 = 0 + 1 := congrArg PosNat.val (he ⟨1, .base⟩)
     pos_ne_zero e.positive (Nat.add_right_cancel h)
+-- END: ch12-old-3-positive
 
+-- BEGIN: ch12-old-3-integers
 def MyInt : Group where
   carrier := Int
   nonempty := ⟨0⟩
@@ -115,7 +126,9 @@ def MyInt : Group where
 theorem myint_is_abelian : IsAbelian MyInt.toSemigroup := Int.add_comm
 
 end Semigroup
+-- END: ch12-old-3-integers
 
+-- BEGIN: ch12-old-4-solution
 -- Homework 6, câu 17. Các hoán vị của ba phần tử.
 namespace Nonabelian
 
@@ -171,7 +184,9 @@ theorem mygroup_is_not_abelian : ¬ IsAbelian MyGroup.toSemigroup :=
     (show (1 : Fin 3) ≠ 2 from by decide) h0
 
 end Nonabelian
+-- END: ch12-old-4-solution
 
+-- BEGIN: ch12-old-4-finite
 -- Homework 6, câu 18–19.
 namespace Finiteness
 
@@ -199,5 +214,6 @@ def boolGroup : Group where
 theorem boolGroup_is_finite : IsFinite boolGroup.carrier := bool_is_finite
 
 end Finiteness
+-- END: ch12-old-4-finite
 
 end Solutions.Ch12

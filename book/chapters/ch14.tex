@@ -84,12 +84,24 @@ ta thường dùng bổ đề, quy nạp hoặc một thủ tục riêng cho bà
 \section{Bài tập}
 
 \begin{exercise}[Tính trên một kiểu hữu hạn]
+\label{ex:ch14-old-1}
 Dùng \texttt{decide} để chứng minh \(n.\mathrm{val}\cdot n.\mathrm{val}\leq 25\)
 với mọi \texttt{n : Fin 6}. Giải thích \texttt{n.val} có thể nhận
 những giá trị nào. Đây là Homework 7, câu 4.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch14-old-1}.}
+
+Một phần tử \texttt{n : Fin 6} mang một số tự nhiên \texttt{n.val}
+cùng chứng minh \texttt{n.val < 6}. Sáu giá trị là \(0,1,2,3,4,5\),
+có bình phương lần lượt là \(0,1,4,9,16,25\). Lệnh \texttt{decide}
+kiểm tra mệnh đề trên cả sáu phần tử.
+
+\LeanCode{ch14-old-1-solution}
+
+
 \begin{exercise}[Quyết định một hình chữ nhật có vuông hay không]
+\label{ex:ch14-old-2}
 Với kiểu \texttt{Rect} và hình \texttt{tall} kích thước \(5\times7\)
 như trong Homework 7, câu 25.1, đặt
 \texttt{IsSquare r} là mệnh đề hai cạnh bằng nhau. Dùng
@@ -97,7 +109,19 @@ như trong Homework 7, câu 25.1, đặt
 để kiểm tra hình \(4\times4\) và chứng minh \texttt{tall} không vuông.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch14-old-2}.}
+
+Khi khởi tạo \texttt{wide}, chiều cao lấy giá trị mặc định \(1\).
+Bản ghi \texttt{tall} giữ chiều rộng \(5\), đổi chiều cao thành \(7\).
+Mở định nghĩa \texttt{IsSquare r} thì mục tiêu là đẳng thức trên
+\texttt{Nat}. Bởi vậy, thủ tục \texttt{Nat.decEq} áp dụng trực tiếp.
+Nó cho chứng cứ của \(4=4\) và của \(5\ne 7\) ở hai ví dụ.
+
+\LeanCode{ch14-old-2-solution}
+
+
 \begin{exercise}[Phạm vi của thủ tục kiểm tra]
+\label{ex:ch14-old-3}
 Trả lời hai ý của Homework 7, câu 25.3.
 \begin{enumerate}
   \item Vì sao cách liệt kê sáu giá trị của \texttt{Fin 6} không chứng minh
@@ -108,13 +132,48 @@ Trả lời hai ý của Homework 7, câu 25.3.
 \end{enumerate}
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch14-old-3}.}
+
+Trên \(\mathbb N\), sáu trường hợp chỉ xét được sáu đầu vào.
+Ta quy nạp theo \(n\). Ở \(n=0\), dùng \texttt{Div3.zero}. Khi
+tăng \(n\) lên \(n+1\), đẳng thức \(3(n+1)=3n+3\) cho phép áp dụng
+\texttt{Div3.step} vào giả thiết quy nạp.
+
+Một giá trị \texttt{Decidable (Div3 n)} mang theo chứng minh.
+Nhánh \texttt{isTrue} cần một hạng kiểu \texttt{Div3 n}. Nhánh
+\texttt{isFalse} cần một hàm từ \texttt{Div3 n} đến \texttt{False}.
+Hai điều kiện này buộc kết quả phù hợp với mệnh đề đã
+kiểm tra. Định lý \texttt{div3Dec\_correct} viết tính chất ấy
+cho kết quả Boolean, theo đó \texttt{decide (Div3 n) = true}
+khi và chỉ khi \texttt{Div3 n}.
+
+\LeanCode{ch14-old-3-solution}
+
+
 \begin{exercise}[Quyết định chia hết cho ba]
+\label{ex:ch14-old-4}
 Khai báo \texttt{Div3} bằng trường hợp cơ sở tại \(0\) và bước
 cộng \(3\). Chứng minh \texttt{not\_div3\_one}, \texttt{not\_div3\_two}
 và \texttt{div3\_of\_step}. Định nghĩa \texttt{div3Dec} rồi đăng ký
 thể hiện \texttt{Decidable}. Kiểm tra \texttt{Div3 27} và
 \(\neg\)\texttt{Div3 100} bằng \texttt{decide}. Đây là Homework 7, câu 25.2.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch14-old-4}.}
+
+Chỉ số của \texttt{Div3.zero} là \(0\) và chỉ số của
+\texttt{Div3.step} có dạng \(n+3\). Vì vậy cả hai hàm dựng đều
+loại được ở chỉ số \(1\) và \(2\), nên dùng \texttt{nomatch}.
+Với chỉ số \(n+3\), chỉ còn trường hợp \texttt{step h}, từ đó
+lấy được \texttt{h : Div3 n}. Thủ tục xét \(0,1,2\) trực tiếp.
+Ở \(n+3\), nó gọi đệ quy tại \(n\), rồi dùng
+\texttt{step} để chuyển chứng cứ đúng hoặc dùng
+\texttt{div3\_of\_step} để chuyển chứng cứ phủ định.
+Cuối cùng, thể hiện \texttt{Decidable} cho phép gọi \texttt{decide}
+trên hai số cụ thể.
+
+\LeanCode{ch14-old-4-solution}
+
 
 Viết mã trong \texttt{Exercises/Ch14.lean}. Xem lời giải ở
 \texttt{Solutions/Ch14.lean}.

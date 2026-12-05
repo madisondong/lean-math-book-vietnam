@@ -5,11 +5,16 @@ namespace Solutions.Ch11
 
 open LeanBook.Ch11
 
+-- BEGIN: ch11-old-1-solution
 def verticalPoint : Point := { y := 5 }
 
 example : sumFields verticalPoint = 5 := rfl
+#eval sumFields verticalPoint
+-- END: ch11-old-1-solution
 
+-- BEGIN: ch11-old-2-solution
 theorem liftY_y (p : Point) : (liftY p).y = p.y + 1 := rfl
+-- END: ch11-old-2-solution
 
 namespace CompactSizedList
 -- BEGIN: ch11-compact-sized-list-maps
@@ -56,6 +61,7 @@ theorem toSizedList_toVec {X : Type} {n : Nat} (xs : SizedList X n) :
 -- END: ch11-compact-sized-list-inverses
 end CompactSizedList
 
+-- BEGIN: ch11-old-3-solution
 def trivialGroup : Bundled.Group where
   carrier := Unit
   mul := fun _ _ => ()
@@ -64,7 +70,9 @@ def trivialGroup : Bundled.Group where
   mul_assoc := fun _ _ _ => rfl
   one_mul := fun a => match a with | () => rfl
   inv_mul := fun _ => rfl
+-- END: ch11-old-3-solution
 
+-- BEGIN: ch11-old-4-solution
 -- Homework 5, câu 1.4–1.8.
 example {q : Prop} : LeanBook.Ch11.Logic.False → q := LeanBook.Ch11.Logic.False.elim
 
@@ -90,7 +98,9 @@ theorem not_exists_and :
   fun h =>
     match h with
     | .intro _ ⟨ht, hf⟩ => Bool.noConfusion (ht.symm.trans hf)
+-- END: ch11-old-4-solution
 
+-- BEGIN: ch11-old-5-solution
 -- Homework 5, câu 5.1–5.6. Mỗi cấu trúc dùng đối số tường minh.
 namespace Monoid
 
@@ -147,7 +157,9 @@ theorem one_unique {A : Type} (M : Monoid A) (e : A) (h : ∀ a, M.mul e a = a) 
   (M.mul_one e).symm.trans (h M.one)
 
 end Monoid
+-- END: ch11-old-5-solution
 
+-- BEGIN: ch11-old-5-bundled-group
 -- Homework 5, câu 6.1 ở đầu tệp. Các kết quả 6.2–6.3 nằm ở chương.
 example (G : Bundled.Group) (a b c : G.carrier) :
     G.mul a b = G.mul a c → b = c := Bundled.left_cancel G a b c
@@ -155,7 +167,9 @@ example (G : Bundled.Group) (a : G.carrier) : G.mul a (G.inv a) = G.one :=
   Bundled.mul_inv G a
 example (G : Bundled.Group) (a : G.carrier) : G.mul a G.one = a :=
   Bundled.mul_one G a
+-- END: ch11-old-5-bundled-group
 
+-- BEGIN: ch11-old-5-hierarchy
 -- Homework 6, câu 1–5. Dùng hệ cấu trúc đóng gói của chương.
 namespace Semigroup
 
@@ -192,7 +206,9 @@ theorem idemp_eq_one (G : Group) (c : G) (h : G.mul c c = c) : c = G.one :=
 
 end Group
 end Semigroup
+-- END: ch11-old-5-hierarchy
 
+-- BEGIN: ch11-old-6-solution
 -- Homework 7, câu 24.1–24.2.
 def unitSquare : Rect := {}
 def wide : Rect := { width := 5 }
@@ -202,6 +218,7 @@ def Rect.area : Rect → Nat
   | { width := w, height := h } => w * h
 
 example : Rect.area tall = 35 := rfl
+-- END: ch11-old-6-solution
 
 namespace CompactStructures
 

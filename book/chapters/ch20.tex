@@ -213,6 +213,7 @@ lớn nhất (\emph{greatest common divisor}) của từng cặp phần tử.
 \section{Bài tập}
 
 \begin{exercise}[Số phần tử và song ánh]
+\label{ex:ch20-old-1}
 Dùng \Verb|cosetCoordinates| để suy ra
 \(\operatorname{Nat.card}(G)=\operatorname{Nat.card}(G/H)
   \operatorname{Nat.card}(H)\).
@@ -221,13 +222,43 @@ Với \(G\) hữu hạn, dùng kết quả để kiểm tra \(|H|\leq|G|\).
 Câu cuối tiếp nối Homework 8, câu 2f.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch20-old-1}.}
+Song ánh \Verb|cosetCoordinates H| có kiểu
+\(G\simeq(G\mathbin{\big/}H)\times H\). Nó đưa mỗi phần tử
+sang một cặp và có hàm ngược. Đẳng thức về số phần tử là một
+mệnh đề suy ra từ dữ liệu ấy. Dùng \Verb|Nat.card_congr| cho
+song ánh rồi dùng \Verb|Nat.card_prod| để đếm kiểu tích.
+
+Theo đẳng thức vừa có, \(\operatorname{Nat.card}(H)\) chia
+\(\operatorname{Nat.card}(G)\). Đó cũng là nội dung của bổ đề
+\Verb|lagrange H|. Khi \(G\) hữu hạn, \(G\) có phần tử đơn vị
+nên \(\operatorname{Nat.card}(G)>0\). Một ước tự nhiên của
+số dương không vượt quá số ấy, theo \Verb|Nat.le_of_dvd|.
+
+\LeanCode{ch20-old-1-solution}
+
 \begin{exercise}[Nhóm cấp bình phương của số nguyên tố]
+\label{ex:ch20-old-2}
 Phát biểu rằng nếu \(p\) nguyên tố và \(G\) có cấp \(p^2\) thì
 \(G\) giao hoán. Tìm bổ đề cho biết thương theo tâm có một phần tử sinh, rồi dùng
 kết quả ở chương trước. Bài phát triển từ Homework 8, câu 3a.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch20-old-2}.}
+Ta ghi tính nguyên tố của \(p\) thành thể hiện \Verb|Fact p.Prime|
+để dùng bổ đề về nhóm thương theo tâm. Vì \(p\) nguyên tố,
+\(p^2>0\). Điều kiện cấp vì thế cũng loại trường hợp \(G\) vô
+hạn, khi \Verb|Nat.card G| bằng \(0\).
+
+\Verb|IsPGroup.cyclic_center_quotient_of_card_eq_prime_sq|
+cho biết \(G/Z(G)\) có một phần tử sinh. Áp dụng kết quả ở
+Chương~\ref{ch:nhom-con} cho nhóm thương này, ta có \(ab=ba\)
+với mọi \(a,b\in G\).
+
+\LeanCode{ch20-old-2-solution}
+
 \begin{exercise}[Bình phương và lập phương]
+\label{ex:ch20-old-3}
 Giả sử mọi cặp bình phương giao hoán và mọi cặp lập phương giao hoán
 trong một nhóm. Chứng minh nhóm giao hoán. Với \(x,y\), đặt
 \(u=x^2\), \(v=y^3\) và \(t=uvu^{-1}v^{-1}\). Viết \(t\) lần
@@ -240,6 +271,32 @@ cho \(t^2=t^{-3}=1\), nên \(t=1\). Lệnh \Verb|group| giúp
 kiểm tra các phép rút gọn tích theo luật nhóm. Các bước dùng giả
 thiết giao hoán nằm trong những bổ đề về \Verb|Commute|.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch20-old-3}.}
+Đặt \(u=x^2\), \(v=y^3\) và \(t=uvu^{-1}v^{-1}\) như trong
+đề. Dùng công thức lũy thừa của phần tử liên hợp để viết
+\[
+t=x^2(vx^{-1}v^{-1})^2=(uyu^{-1})^3(y^{-1})^3.
+\]
+Dạng thứ nhất cho thấy \(t\) giao hoán với mọi bình phương.
+Dạng thứ hai cho thấy \(t\) giao hoán với mọi lập phương.
+Vì \(g=g^3(g^{-1})^2\), \(t\) giao hoán với mọi \(g\).
+
+Từ \(tv=uvu^{-1}\), bình phương hai vế cho
+\(t^2v^2=uv^2u^{-1}=v^2\), do \(u=x^2\) giao hoán với \(v^2\).
+Từ \(t^{-1}u=vuv^{-1}\), lập phương hai vế cho
+\((t^{-1})^3u^3=vu^3v^{-1}=u^3\), do \(v=y^3\) giao hoán với \(u^3\).
+Giản ước ở vế phải, ta có \(t^2=(t^{-1})^3=1\), nên
+\(t^{-1}=(t^{-1})^3t^2=1\). Thay \(t=1\) vào \(tv=uvu^{-1}\)
+rồi nhân thêm \(u\) bên phải, ta được \(uv=vu\).
+
+Vậy mọi bình phương giao hoán với mọi lập phương. Tách cả
+\(a\) lẫn \(b\) theo \(g=g^3(g^{-1})^2\), ta đổi chỗ được
+từng thừa số của \(a\) với từng thừa số của \(b\), nên \(ab=ba\).
+Trong mã, \Verb|group| rút gọn tích theo luật nhóm.
+Các bước đổi chỗ dùng giả thiết hoặc kết quả \Verb|mixed|.
+
+\LeanCode{ch20-old-3-solution}
 
 \begin{exercise}[Dùng ước chung lớn nhất để chứng minh tính nguyên tố]
 \label{ex:compact-prime-gcd}

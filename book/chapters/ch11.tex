@@ -167,28 +167,73 @@ hay không. \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lec
 \section{Bài tập}
 
 \begin{exercise}[Giá trị mặc định]
+\label{ex:ch11-old-1}
 Tạo một điểm bằng cách chỉ ghi \texttt{y := 5}. Tính
 \texttt{sumFields} của điểm đó và kiểm tra kết quả bằng Lean.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch11-old-1}.}
+Khi chỉ ghi \texttt{y := 5}, Lean lấy giá trị mặc định \(0\)
+cho \texttt{x}. Do đó \texttt{sumFields verticalPoint} tính
+\(0+5=5\). Kết quả tính được hiện bên dưới và \texttt{rfl} kiểm
+tra cùng đẳng thức.
+
+\LeanCode{ch11-old-1-solution}
+\LeanOutput{ch11-old-1-solution}
+
 \begin{exercise}[Tọa độ sau khi cập nhật]
+\label{ex:ch11-old-2}
 Với mọi điểm \(p\), chứng minh tọa độ thứ hai của
 \texttt{liftY p} bằng \texttt{p.y + 1}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch11-old-2}.}
+\texttt{liftY} giữ các trường của \(p\) và thay \texttt{y} bằng
+\texttt{p.y + 1}. Mở định nghĩa rồi lấy trường \texttt{y} cho
+đúng vế phải, nên dùng được \texttt{rfl}.
+
+\LeanCode{ch11-old-2-solution}
+
 \begin{exercise}[Nhóm một phần tử]
+\label{ex:ch11-old-3}
 Dùng kiểu \texttt{Unit} làm kiểu nền của một \texttt{Bundled.Group}.
 Viết phép toán, đơn vị, nghịch đảo rồi cung cấp ba chứng minh.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch11-old-3}.}
+Mọi tích, nghịch đảo và phần tử đơn vị đều là \texttt{()}.
+Hai vế của luật kết hợp và luật nghịch đảo trái rút gọn về
+\texttt{()}. Ở luật đơn vị trái, xét \texttt{a : Unit} để vế
+phải cũng rút gọn về phần tử duy nhất đó.
+
+\LeanCode{ch11-old-3-solution}
+
 \begin{exercise}[Tồn tại và phép hội]
+\label{ex:ch11-old-4}
 Làm các câu 1.4–1.8 của Homework 5. Để suy ra hai mệnh đề
 tồn tại từ một phần tử làm chứng chung, dùng phần tử đó hai lần.
 Để bác bỏ chiều ngược, chọn hai vị từ trên \texttt{Bool}, một
 vị từ chỉ đúng tại \texttt{true}, vị từ kia chỉ đúng tại \texttt{false}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch11-old-4}.}
+Câu 1.4 dùng \texttt{False.elim}, vì kiểu mệnh đề tự định nghĩa
+\texttt{Logic.False} không có hàm dựng. Câu 1.5 chọn \(2\) và
+\texttt{rfl} cho \(2+2=4\). Ở 1.6, \texttt{Exists.elim} đưa
+phần tử làm chứng và chứng minh của nó vào hàm \texttt{k} để
+thu được kết luận \texttt{q}.
+
+Ở 1.7, từ một \(x\) thỏa \(P(x)\land Q(x)\), dùng cùng \(x\)
+để dựng một chứng minh tồn tại cho mỗi vị từ. Chiều ngược lại
+sai. Chọn \texttt{true} làm chứng cho \(x=\mathrm{true}\) và
+\texttt{false} cho \(x=\mathrm{false}\). Nếu một \(x\) thỏa cả
+hai thì nối hai đẳng thức sẽ cho \(\mathrm{true}=\mathrm{false}\),
+mâu thuẫn vì chúng là hai hàm dựng khác nhau.
+
+\LeanCode{ch11-old-4-solution}
+
 \begin{exercise}[Các mô hình monoid và luật nhóm]
+\label{ex:ch11-old-5}
 Làm các câu 5.1–5.6 và 6.1–6.3 của Homework 5, rồi làm các
 câu 1–5 của Homework 6. Thử phép cộng, phép nối danh sách,
 phép toán theo từng tọa độ, phép toán đảo hai đối số và phép
@@ -196,13 +241,52 @@ hợp thành. Chứng minh tính duy nhất của đơn vị bằng cách
 tính cùng một tích theo hai luật đơn vị.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch11-old-5}.}
+Ở Homework 5, câu 5.1–5.2, chọn \(0\) cho phép cộng trên
+\texttt{Nat} và \texttt{[]} cho phép nối. Câu 5.3 lấy phép toán
+và đơn vị theo từng tọa độ. \texttt{Prod.ext} ghép hai đẳng thức
+tọa độ để chứng minh luật của tích. Ở 5.4, đảo thứ tự hai đối số
+nên hai luật đơn vị đổi vai, còn luật kết hợp dùng theo chiều ngược.
+Đảo hai lần cho lại cấu trúc cũ. Câu 5.5 dùng hợp thành và hàm
+đồng nhất. Trong 5.6, tích \(eM.\mathrm{one}\) vừa bằng \(e\)
+theo luật đơn vị phải vừa bằng \(M.\mathrm{one}\) theo giả thiết.
+
+\LeanCode{ch11-old-5-solution}
+
+Câu 6.1 là Bài~\ref{ex:ch11-old-3}. Với 6.2, nhân hai vế ở
+bên trái với nghịch đảo rồi dùng kết hợp. Cùng thao tác này
+chứng minh được đơn vị phải, rồi nghịch đảo phải, như trong mục
+về nhóm đóng gói. Đoạn mã dưới gọi lại ba chứng minh đó.
+
+\LeanCode{ch11-old-5-bundled-group}
+
+Ở Homework 6, câu 1–2, lấy đơn vị sẵn có của \texttt{Monoid}
+để làm chứng cho \texttt{IsMonoid} và thêm luật giao hoán vào
+\texttt{Group} để được \texttt{Ab}. Câu 3 tính tích với đơn vị
+như ở trên. Câu 4 viết \(cc=c1\) rồi giản ước bên trái để được
+\(c=1\). Câu 5 dùng nghịch đảo bên trái hoặc bên phải, tùy vị trí
+thừa số chung trong giả thiết.
+
+\LeanCode{ch11-old-5-hierarchy}
+
 \begin{exercise}[Hình chữ nhật và mẫu tên trường]
+\label{ex:ch11-old-6}
 Trong Homework 7, câu 24.1–24.2, dùng cấu trúc \texttt{Rect}
 có mặc định \(1\) ở cả hai cạnh. Khai báo \texttt{unitSquare},
 \texttt{wide} và \texttt{tall} như mô tả trong tệp bài tập.
 Viết \texttt{Rect.area} bằng mẫu tên trường. Chương tiếp
 theo dùng lại các hình này để suy ra thể hiện \texttt{HasArea}.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch11-old-6}.}
+\texttt{unitSquare} dùng cả hai kích thước mặc định. Với
+\texttt{wide}, chỉ thay chiều rộng. Cú pháp cập nhật cấu trúc
+lấy lại chiều rộng \(5\) của \texttt{wide} và đặt chiều cao
+của \texttt{tall} thành \(7\). Hàm \texttt{Rect.area} dùng mẫu
+theo tên trường để lấy hai kích thước, nên diện tích \texttt{tall}
+là \(5\cdot7=35\).
+
+\LeanCode{ch11-old-6-solution}
 
 \begin{exercise}[Hai cách lưu một danh sách có độ dài cho trước]
 \label{ex:ch11-compact-sized-list}

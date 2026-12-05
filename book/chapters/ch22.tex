@@ -190,22 +190,95 @@ nằm trong dự án gốc.
 \section{Bài tập}
 
 \begin{exercise}[Bàn rỗng]
+\label{ex:ch22-old-1}
 Chứng minh rằng không có tập nối hai biên trên bàn \(0\times0\).
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch22-old-1}.}
+Một chứng minh của \Verb|IsWinningConnection S| phải chứa ô
+đầu \(a\). Trên bàn \(0\times0\), tọa độ hàng \Verb|a.1|
+phải có kiểu \Verb|Fin 0|. Kiểu này rỗng. Dùng
+\Verb|Fin.elim0| với tọa độ ấy để chứng minh giả thiết về
+đường nối dẫn tới mâu thuẫn.
+
+\LeanCode{ch22-old-1-solution}
 \begin{exercise}[Chọn đúng đơn vị]
+\label{ex:ch22-old-2}
 Tính cận của Định lý 4 ở \(n=7\) và \(n=9\). Viết một biểu thức Lean trên \(\mathbb Q\) kiểm tra từng giá trị. Sau đó giải thích vì sao một hành trình có \(0\) cạnh vẫn có thể chứng minh một tập ô nối hai biên.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch22-old-2}.}
+Vì \(7\) dư \(7\) khi chia cho \(8\), cận là
+\(49/2-7/4+1/4=23\). Với \(9\), số dư khi chia cho \(4\)
+là \(1\), nên cận là \(81/2-9/4-1/4=38\). Cả hai phép tính
+trong Lean dùng kiểu \(\mathbb Q\) để giữ nguyên các phân số.
+
+Trên bàn \(1\times 1\), ô duy nhất thuộc cả hàng trên lẫn
+hàng dưới. Hành trình \Verb|.nil| bắt đầu và kết thúc ở ô
+đó. Nó có \(0\) cạnh và danh sách đỉnh gồm đúng một ô. Cận
+của định lý đếm ô của tập, còn \Verb|w.length| đếm cạnh
+của hành trình.
+
+\LeanCode{ch22-old-2-solution}
 \begin{exercise}[Bản ghi kiểm tra của một định lý]
+\label{ex:ch22-old-3}
 Chọn một trong bốn định lý của dự án gốc. Ghi đối tượng, giả thiết, kết luận và đơn vị đếm. Đọc \texttt{\#print axioms}, rồi chỉ ra tiên đề nào thuộc Lean thông thường và tiên đề nào đến từ tính toán đã biên dịch. Bài tập này chuẩn bị cho Dự án 3 ở Phụ lục~\ref{app:projects}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch22-old-3}.}
+Chọn \Verb|Hex.main_nine| trong dự án gốc. Đối tượng là các
+tập ô trên bàn Hex \(9\times9\). Kích thước \(9\) là cố định.
+Một tập được xét cho cận trên phải là đường thắng, nghĩa là
+nối hai biên và tối tiểu theo bao hàm. Kết luận có hai phần.
+Có một đường thắng gồm đúng \(37\) ô, và mọi đường thắng trên
+bàn này có nhiều nhất \(37\) ô.
+
+Tệp \texttt{HexPath/Main.lean} chạy \Verb|#print axioms Hex.main_nine|.
+Bản ghi của dự án liệt kê \Verb|propext|, \Verb|Classical.choice|,
+\Verb|Quot.sound| và tiên đề của lần chạy \Verb|native_decide|
+trong \Verb|Hex.dpMax_nine|. Ba tên đầu là tiên đề chuẩn. Tiên
+đề thêm vào, \path{Hex.dpMax_nine._native.native_decide.ax_1_1},
+ghi kết quả của phép tính đã biên dịch \(\mathrm{dpMax}(9)=37\).
+Đoạn mã dưới đây đọc dạng phát biểu \(9\times9\) và kiểm tra
+tiên đề của chứng minh cho bàn một ô trong dự án của sách.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/hex-path-lean-README.html}{Bản ghi và phạm vi kết quả của dự án Hex}.
+
+\LeanCode{ch22-old-3-local-audit}
+\LeanOutput{ch22-old-3-local-audit}
+
 \begin{exercise}[Hai cách đi trên biên]
+\label{ex:ch22-old-4}
 Vẽ ba ô trên một đoạn biên với ô giữa trống. Nếu hai ô có quân
 kề nhau trong đồ thị Hex mà không liên tiếp dọc biên, hãy giải
 thích vì sao phải đếm hai thành phần biên. Tìm \texttt{predA}
 và \texttt{equation2\_eq} trong \texttt{RegionA.lean}, rồi ghi
 đúng miền áp dụng của đẳng thức.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch22-old-4}.}
+Lấy \(n=4\) và đi dọc theo hai cạnh của vùng A quanh góc.
+Dấu \(\bullet\) chỉ ô có quân, dấu \(\circ\) chỉ ô trống.
+\[
+ \boxed{(0,1)\ \bullet}\ \longrightarrow\
+ \boxed{(0,2)\ \circ}\ \longrightarrow\
+ \boxed{(1,1)\ \bullet}.
+\]
+Hai ô có quân kề nhau trong bàn Hex vì cùng cột và cách
+nhau một hàng. Theo thứ tự dọc biên, ô trống ở giữa ngắt
+hai đoạn. Nếu tập quân chỉ có hai ô đã đánh dấu thì mỗi ô
+là ô đầu của một đoạn. Cụ thể, \Verb|predA| lấy ô ngay bên
+trái trên cạnh trên và ô chéo lên phải trên cạnh phải.
+Hai ô đứng trước hai quân trong hình lần lượt là \((0,0)\)
+và \((0,2)\), đều trống.
+
+\Verb|equation2_eq| dùng tập quân \(B\) thỏa
+\Verb|LocalPath n B| và \(1\le n\). Đẳng thức cho vùng A là
+\(n-1=b+t_{\downarrow}-t_{\uparrow}\), với \(b\) là số
+đoạn có quân dọc biên, còn hai số \(t\) đếm tam giác trống.
+Sơ đồ chỉ dùng để kiểm tra cách đếm \(b\). Để áp dụng đẳng
+thức còn phải kiểm tra điều kiện \Verb|LocalPath|.
+
+\LeanCode{ch22-old-4-solution}
 
 \begin{exercise}[Đi qua cạnh khép vòng]
 \label{ex:bgsmath-square-walk}

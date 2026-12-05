@@ -124,27 +124,71 @@ Viết lời giải trong \texttt{Exercises/Ch06.lean}, dùng chứng
 minh dưới dạng hạng và đối chiếu với \texttt{Solutions/Ch06.lean}.
 
 \begin{exercise}[Hai chiều của luật hấp thụ]
+\label{ex:ch06-old-1}
 Chứng minh \(p\land(p\lor q)\leftrightarrow p\) bằng
 \texttt{Iff.intro}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch06-old-1}.}
+Chiều thuận lấy \(p\) ở thành phần thứ nhất của phép hội.
+Chiều ngược dùng chứng minh của \(p\) hai lần. Lần đầu làm
+thành phần trái, lần sau dùng \texttt{Or.inl} để dựng
+\(p\lor q\) cho thành phần phải. \texttt{Iff.intro}
+ghép hai chiều.
+\LeanCode{ch06-old-1-solution}
+
 \begin{exercise}[Phủ định ba lần]
+\label{ex:ch06-old-2}
 Chứng minh \(\neg\neg\neg p\leftrightarrow\neg p\)
 bằng các quy tắc kiến thiết. Viết kiểu của mỗi phủ định
 dưới dạng hàm có đích \texttt{False} để tìm đối số cần đưa vào.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch06-old-2}.}
+Đặt \(N=p\to\mathrm{False}\). Ba phủ định
+\(\neg p,\neg\neg p,\neg\neg\neg p\) lần lượt là
+\(N\), \(N\to\mathrm{False}\) và
+\((N\to\mathrm{False})\to\mathrm{False}\).
+Giả sử \(h:\neg\neg\neg p\).
+Để chứng minh \(p\to\mathrm{False}\), nhận \(h_p:p\).
+Hàm gửi \(h_{\neg p}\) đến \(h_{\neg p}(h_p)\) là chứng minh
+của \(\neg\neg p\), nên đưa được vào \(h\).
+Theo chiều ngược, nếu có \(h_{\neg p}:\neg p\) và
+\(h_{\neg\neg p}:\neg\neg p\), áp dụng
+\(h_{\neg\neg p}\) cho \(h_{\neg p}\) sẽ cho \(\mathrm{False}\).
+\LeanCode{ch06-old-2-solution}
+
 \begin{exercise}[Phủ định một phép tuyển]
+\label{ex:ch06-old-3}
 Chứng minh \(\neg(p\lor q)\leftrightarrow(\neg p\land\neg q)\).
 Trong chiều thuận, thử dựng từng vế cần chứng minh bằng cách
 đưa giả thiết vào phép tuyển.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch06-old-3}.}
+Giả sử \(h:\neg(p\lor q)\). Có \(p\) thì đưa vào
+phép tuyển bằng \texttt{Or.inl} rồi áp dụng \(h\) để
+được mâu thuẫn. Làm tương tự với \(q\) và \texttt{Or.inr}.
+Theo chiều ngược, xét chứng minh của \(p\lor q\).
+Mỗi vế mâu thuẫn với phủ định tương ứng trong
+\(\neg p\land\neg q\).
+\LeanCode{ch06-old-3-solution}
+
 \begin{exercise}[Đổi mệnh đề dùng để xét trường hợp]
+\label{ex:ch06-old-4}
 Chứng minh \(\neg(p\land q)\to\neg p\lor\neg q\) bằng
 \texttt{Classical.em q}. Dùng \texttt{\#print axioms} để đọc
 các phụ thuộc của kết quả.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch06-old-4}.}
+Xét \(q\lor\neg q\). Nếu có \(q\) thì một chứng minh
+của \(p\) sẽ cho \(p\land q\), mâu thuẫn với giả thiết.
+Vì vậy ta dựng được \(\neg p\). Nếu đã có \(\neg q\),
+chọn ngay vế phải. \texttt{\#print axioms} liệt kê
+các phụ thuộc của chứng minh dùng \texttt{Classical.em}.
+\LeanCode{ch06-old-4-solution}
+\LeanOutput{ch06-old-4-solution}
 
 \subsection{Bài luyện theo Homework 3}
 

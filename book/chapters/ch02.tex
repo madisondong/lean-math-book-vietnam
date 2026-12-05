@@ -110,24 +110,57 @@ Viết lời giải trong \texttt{Exercises/Ch02.lean}, rồi đối chiếu v�
 \texttt{Solutions/Ch02.lean}.
 
 \begin{exercise}[Tên lồng nhau]
+\label{ex:ch02-old-1}
 Tạo hai không gian tên lồng nhau bằng hai lệnh \texttt{namespace}. Trong
 khối trong cùng, khai báo \texttt{number : Nat := 7}. Sau khi đóng cả hai
 khối, dùng \texttt{\#eval} với tên đầy đủ. Nêu tên nào có thể dùng khi
 chỉ mở không gian tên ngoài cùng.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch02-old-1}.}
+Hai tiền tố \texttt{Board} và \texttt{Score} nối với tên
+\texttt{number}. Sau khi đóng hai khối, gọi
+\texttt{Board.Score.number} cho \(7\). Trong khối
+\texttt{section} có \texttt{open Board}, có thể bỏ tiền tố
+\texttt{Board} và viết \texttt{Score.number}.
+\LeanCode{ch02-old-1-solution}
+\LeanOutput{ch02-old-1-solution}
+
 \begin{exercise}[Dự đoán kiểu và hoán đổi thành phần]
+\label{ex:ch02-old-2}
 Dự đoán kiểu của \texttt{(true, (3, false))} trước khi chạy
 \texttt{\#check}. Liệt kê các phần tử của \texttt{Bool × Bool}.
 Viết \texttt{swap : Bool × Nat → Nat × Bool} và thử với
 \texttt{(true, 3)}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch02-old-2}.}
+Thành phần đầu có kiểu \texttt{Bool}, thành phần sau
+là cặp kiểu \texttt{Nat × Bool}. Vì vậy cả biểu thức có
+kiểu \texttt{Bool × (Nat × Bool)}. Lean in \texttt{Bool × Nat × Bool}
+vì dấu tích kết hợp về bên phải. Tích \texttt{Bool × Bool}
+có bốn cặp \texttt{(false, false)}, \texttt{(false, true)},
+\texttt{(true, false)} và \texttt{(true, true)}.
+Hàm \texttt{swap} đặt \texttt{p.2} trước \texttt{p.1},
+nên \texttt{(true, 3)} thành \texttt{(3, true)}.
+\LeanCode{ch02-old-2-solution}
+\LeanOutput{ch02-old-2-solution}
+
 \begin{exercise}[Hai kiểu của một phép tính]
+\label{ex:ch02-old-3}
 Viết một hàm tính \(2n+k\) khi nhận \(n\) và \(k\) lần lượt, rồi viết
 phiên bản nhận một cặp. Cố định \(n=4\) trong hàm đầu và tính kết quả
 khi \(k=9\).
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch02-old-3}.}
+\texttt{score} nhận \(n\) rồi nhận \(k\). Hàm
+\texttt{scorePair} lấy hai thành phần của cặp và đưa chúng
+vào \texttt{score}. Truyền \(4\) cho đối số đầu tạo hàm
+\texttt{atFour}. Khi đối số còn lại là \(9\), kết quả
+là \(2\cdot4+9=17\).
+\LeanCode{ch02-old-3-solution}
+\LeanOutput{ch02-old-3-solution}
 
 \subsection{Bài luyện theo Homework 1}
 

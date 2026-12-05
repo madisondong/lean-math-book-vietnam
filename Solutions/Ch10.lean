@@ -4,21 +4,30 @@ namespace Solutions.Ch10
 
 open LeanBook.Ch10
 
+-- BEGIN: ch10-old-1-solution
 inductive Odd : Nat → Prop where
   | base : Odd 1
   | step {n : Nat} : Odd n → Odd (n + 2)
+-- END: ch10-old-1-solution
 
+-- BEGIN: ch10-old-2-solution
 example : Even 6 ∧ ¬ Even 3 :=
   ⟨.step (.step (.step .base)), fun h => one_not_even (n_minus_two_even h)⟩
+-- END: ch10-old-2-solution
 
+-- BEGIN: ch10-old-3-solution
 example : Collatz 5 :=
   .odd 5 ⟨2, rfl⟩ (.even 8 (.even 4 (.even 2 (.even 1 .base))))
+-- END: ch10-old-3-solution
 
+-- BEGIN: ch10-old-4-solution
 -- Homework 5, câu 1.1–1.3. Định nghĩa ở chương đã cho các chứng minh.
 example {p q : Prop} : Logic.And p q → p := Logic.And.left
 example {p q : Prop} : Logic.And p q → q := Logic.And.right
 example {p q r : Prop} : Logic.Or p q → (p → r) → (q → r) → r := Logic.Or.elim
+-- END: ch10-old-4-solution
 
+-- BEGIN: ch10-old-4-odd
 -- Homework 5, câu 2.1–2.5.
 theorem nine_odd : Odd 9 := .step (.step (.step (.step .base)))
 
@@ -31,7 +40,9 @@ theorem add_four {n : Nat} (h : Odd n) : Odd (n + 4) := .step (.step h)
 
 theorem odd_sub_two_false : ¬ (∀ n, Odd n → Odd (n - 2)) :=
   fun h => nomatch (h 1 .base)
+-- END: ch10-old-4-odd
 
+-- BEGIN: ch10-old-4-parity
 -- Homework 5, câu 3.1–3.8.
 theorem even_to_odd {n : Nat} (h : Even n) : Odd (n + 1) :=
   match h with
@@ -68,7 +79,9 @@ theorem odd_udd (n : Nat) : Odd n ↔ Udd n :=
     fun h =>
       match h with
       | .intro h' => even_to_odd h'⟩
+-- END: ch10-old-4-parity
 
+-- BEGIN: ch10-old-4-exhaustive
 theorem even_or_odd : ∀ n : Nat, Even n ∨ Odd n
   | 0 => Or.inl .base
   | n + 1 =>
@@ -86,7 +99,9 @@ theorem not_even_and_odd (n : Nat) : ¬ (Even n ∧ Odd n) :=
 
 example (n : Nat) : Even n ↔ ∃ k : Nat, n = 2 * k :=
   ⟨even_is_2k, k2_is_even⟩
+-- END: ch10-old-4-exhaustive
 
+-- BEGIN: ch10-old-5-solution
 -- Homework 5, câu 4.1–4.3.
 inductive LabeledChain (n : Nat) : Type where
   | base : LabeledChain n
@@ -100,11 +115,15 @@ def labeledTwo : LabeledChain 2 := .step (.step .base)
 def countedTwo : CountedChain 2 := .step (.step .base)
 def labeledThree : LabeledChain 2 := .step (.step (.step .base))
 -- Ba lần step từ base cho CountedChain 3, kiểu đích khác CountedChain 2.
+-- END: ch10-old-5-solution
 
+-- BEGIN: ch10-old-5-vectors
 namespace VectorSolution
 inductive Vec (A : Type) : Nat → Type where
   | nil : Vec A 0
   | cons {n : Nat} : A → Vec A n → Vec A (n + 1)
+
+example : Vec Bool 2 := .cons true (.cons false .nil)
 
 def Vec.head {A : Type} {n : Nat} : Vec A (n + 1) → A
   | .cons a _ => a
@@ -119,7 +138,9 @@ theorem Vec.length_toList {A : Type} {n : Nat} (v : Vec A n) :
   | .nil => rfl
   | .cons _ tail => congrArg Nat.succ tail.length_toList
 end VectorSolution
+-- END: ch10-old-5-vectors
 
+-- BEGIN: ch10-old-5-relations
 -- Homework 5, câu 4.4–4.7.
 inductive Le (n : Nat) : Nat → Prop where
   | refl : Le n n
@@ -137,7 +158,9 @@ example : Le 2 4 := .step (.step .refl)
 example : Le' 2 4 := .succ (.succ .zero)
 example : Reach (fun m n : Nat => n = m + 1) 0 3 :=
   .step (.step (.step .refl rfl) rfl) rfl
+-- END: ch10-old-5-relations
 
+-- BEGIN: ch10-old-5-equivalence
 theorem le'_refl : ∀ n, Le' n n
   | 0 => .zero
   | n + 1 => .succ (le'_refl n)
@@ -168,5 +191,6 @@ theorem Le'.toLe {n m : Nat} (h : Le' n m) : Le n m :=
 
 theorem le_iff_le' (n m : Nat) : Le n m ↔ Le' n m :=
   ⟨Le.toLe', Le'.toLe⟩
+-- END: ch10-old-5-equivalence
 
 end Solutions.Ch10

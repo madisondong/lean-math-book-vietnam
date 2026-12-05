@@ -80,6 +80,7 @@ rõ \texttt{natMulMonoid}, nên cho \(6\).
 \section{Bài tập}
 
 \begin{exercise}[Diện tích của từng thành phần]
+\label{ex:ch12-old-1}
 Dùng \texttt{Rect} và ba hình từ Chương~11. Trong Homework 7,
 câu 24.3, tạo lớp kiểu \texttt{HasArea} và các thể hiện cho
 hình chữ nhật, tích và danh sách. Mỗi cặp hoặc danh sách dùng
@@ -87,7 +88,17 @@ tổng diện tích thành phần. Kiểm tra
 \texttt{area (wide, [tall, unitSquare]) = 41}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch12-old-1}.}
+Thể hiện trên \texttt{Rect} gọi hàm diện tích ở chương trước.
+Thể hiện trên tích cộng hai diện tích; thể hiện trên danh sách
+cộng bằng \texttt{List.foldr}, bắt đầu từ \(0\). Ba hình trong
+ví dụ có diện tích \(5\), \(35\) và \(1\), nên tổng là \(41\).
+Mọi giá trị đã cụ thể nên \texttt{rfl} kiểm tra được phép tính.
+
+\LeanCode{ch12-old-1-solution}
+
 \begin{exercise}[Tìm thể hiện của kiểu tích]
+\label{ex:ch12-old-2}
 Trong câu 24.4, dự đoán thể hiện Lean dùng cho
 \texttt{HasArea (Rect × List Rect)} rồi kiểm tra bằng \texttt{\#synth}.
 Giải thích thông báo lỗi khi thay danh sách bằng chuỗi
@@ -95,7 +106,22 @@ Giải thích thông báo lỗi khi thay danh sách bằng chuỗi
 \texttt{HasArea String}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch12-old-2}.}
+\texttt{\#synth} tìm \texttt{prodHasArea}. Để dùng nó, Lean
+cần \texttt{HasArea Rect} và \texttt{HasArea (List Rect)}.
+\texttt{rectHasArea} giải yêu cầu đầu; \texttt{listHasArea}
+dùng lại \texttt{rectHasArea} để giải yêu cầu thứ hai. Với
+\texttt{(wide, "hello")}, đối số thứ hai có kiểu \texttt{String}.
+Quy tắc cho tích lúc này cần \texttt{HasArea String}, nhưng
+chưa có thể hiện đó. Thông báo ghi \texttt{HasArea (Rect × String)}
+vì đó là yêu cầu của cả cặp. Khối \texttt{\#guard\_msgs} kiểm tra
+rằng lệnh báo lỗi tìm thể hiện như dự kiến.
+
+\LeanCode{ch12-old-2-solution}
+\LeanOutput{ch12-old-2-solution}
+
 \begin{exercise}[Những cấu trúc khác nhau từ phép cộng]
+\label{ex:ch12-old-3}
 Làm các câu 13–16 của Homework 6 với hệ cấu trúc đóng gói ở
 chương trước. Phép cộng trên \(\mathbb N\) có đơn vị \(0\),
 nhưng \(1\) không có nghịch đảo cộng trong kiểu đó. Phép cộng
@@ -104,7 +130,33 @@ trái \(e\), xét \(e+1=1\) sẽ suy ra \(e=0\), trái điều kiện dương.
 Với \(\mathbb Z\), số đối làm nghịch đảo và phép cộng giao hoán.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch12-old-3}.}
+Ở câu 13, dùng \(0\) làm đơn vị cùng ba bổ đề về cộng trên
+\texttt{Nat}. Nếu phép cộng này lập thành một nhóm như câu 14,
+áp dụng luật đơn vị trái vào \(0\) cho biết đơn vị phải là \(0\).
+Nghịch đảo của \(1\) sẽ là một số \(b\) với \(b+1=0\), trái
+với \texttt{Nat.succ\_ne\_zero}.
+
+\LeanCode{ch12-old-3-solution}
+
+Ở câu 15, khi cộng một số tự nhiên với một số dương, kết quả
+vẫn dương. Chứng minh này cho phép định nghĩa phép cộng trên
+\texttt{PosNat}. Phép cộng kết hợp vì giá trị tự nhiên kết hợp,
+còn trường chứng minh tính dương không ảnh hưởng đến đẳng thức.
+Nếu tồn tại đơn vị trái \(e\), lấy \(e+1=1\) và giản ước \(1\)
+ở bên phải để được \(e=0\), mâu thuẫn với điều kiện dương của \(e\).
+
+\LeanCode{ch12-old-3-positive}
+
+Ở câu 16, trên \(\mathbb Z\) lấy \(0\) làm đơn vị và \(-a\)
+làm nghịch đảo của \(a\). Các bổ đề của \texttt{Int} cho hai
+luật đơn vị và hai luật nghịch đảo. \texttt{Int.add\_comm}
+cho tính giao hoán.
+
+\LeanCode{ch12-old-3-integers}
+
 \begin{exercise}[Nhóm và kiểu hữu hạn, bài mở rộng]
+\label{ex:ch12-old-4}
 Các câu 17–19 của Homework 6 dùng nhóm hoán vị để tìm phản ví dụ
 cho giao hoán, và dùng một danh sách chứa mọi giá trị để biểu
 diễn tính hữu hạn. Trên \texttt{Bool}, lấy \texttt{false} làm đơn
@@ -112,12 +164,42 @@ vị và phép tuyển loại trừ (\emph{exclusive or}) làm phép toán.
 Các bài khảo sát của bộ đề tiếp tục với đối xứng của hình vuông.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch12-old-4}.}
+Ở câu 17, một hoán vị lưu hàm thuận và hàm ngược. Khi hợp thành,
+hàm ngược phải dùng hai hàm ngược theo thứ tự đảo lại. Để bác
+bỏ tính giao hoán, lấy \(p\) đổi \(0\) với \(1\) và \(q\) đổi
+\(1\) với \(2\). Ta có \(p(q(0))=1\), còn \(q(p(0))=2\).
+\texttt{congrArg} lấy giá trị tại \(0\) từ đẳng thức giả định
+giữa hai hoán vị, dẫn đến \(1=2\).
+
+\LeanCode{ch12-old-4-solution}
+
+Ở câu 18, xét hai hàm dựng của \texttt{Bool} để chứng minh
+mỗi giá trị đều nằm trong danh sách \texttt{[false, true]}.
+Ở câu 19, phép tuyển loại trừ có đơn vị \texttt{false}. Mỗi
+phần tử là nghịch đảo của chính nó vì \(a\) tuyển loại trừ với
+chính \(a\) cho \texttt{false}. Xét các trường hợp Boolean để
+kiểm tra những luật còn lại. Kiểu nền của nhóm ấy vẫn là
+\texttt{Bool}, nên dùng lại danh sách hai giá trị.
+
+\LeanCode{ch12-old-4-finite}
+
 \begin{exercise}[Monoid của danh sách]
+\label{ex:ch12-old-5}
 Cho kiểu \(\alpha\), dựng một thể hiện của lớp \texttt{Monoid} của
 chương trên \texttt{List α}. Lấy phép nối làm phép toán và danh
 sách rỗng làm đơn vị. Tra các bổ đề về tính kết hợp và hai luật
 đơn vị của phép nối trong Lean.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch12-old-5}.}
+Ta lấy phép nối làm \texttt{mul} và danh sách rỗng làm \texttt{one}.
+
+Dùng \texttt{List.append\_assoc} cho tính kết hợp,
+\texttt{List.nil\_append} cho luật đơn vị trái và
+\texttt{List.append\_nil} cho luật đơn vị phải.
+
+\LeanCode{ch12-old-5-solution}
 
 Tệp thực hành là \texttt{Exercises/Ch12.lean}. Lời giải nằm trong
 \texttt{Solutions/Ch12.lean}.

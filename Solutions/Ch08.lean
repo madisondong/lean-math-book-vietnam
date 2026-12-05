@@ -2,15 +2,20 @@
 
 namespace Solutions.Ch08
 
+-- BEGIN: ch08-old-1-solution
 example (a b c : Nat) : a + b + c = a + (c + b) :=
   calc
     a + b + c = a + (b + c) := Nat.add_assoc a b c
     _ = a + (c + b) :=
       Eq.subst (motive := fun t => a + (b + c) = a + t) (Nat.add_comm b c) rfl
+-- END: ch08-old-1-solution
 
+-- BEGIN: ch08-old-5-solution
 example {A : Type} {a b c : A} (hab : a = b) (hbc : b = c) : a = c :=
   Eq.subst (motive := fun x => a = x) hbc hab
+-- END: ch08-old-5-solution
 
+-- BEGIN: ch08-old-6-solution
 inductive Heading where
   | north | east | south | west
 
@@ -21,8 +26,10 @@ def halfTurn : Heading → Heading
   | .west => .east
 
 example : halfTurn (halfTurn Heading.east) = Heading.east := rfl
+-- END: ch08-old-6-solution
 
 -- Homework 4, câu 1.1–1.10. Dùng hạng chứng minh.
+-- BEGIN: ch08-old-2-solution
 section
 
 variable (a b c d : Nat)
@@ -37,10 +44,8 @@ example : a + b + c = a + (c + b) :=
 example : (a + b) + c = (b + a) + c :=
   congrArg (fun t => t + c) (Nat.add_comm a b)
 example : a * (b * c) = b * (a * c) :=
-  calc
-    a * (b * c) = (a * b) * c := (Nat.mul_assoc a b c).symm
-    _ = (b * a) * c := congrArg (fun t => t * c) (Nat.mul_comm a b)
-    _ = b * (a * c) := Nat.mul_assoc b a c
+  ((Nat.mul_assoc a b c).symm.trans
+    (congrArg (fun t => t * c) (Nat.mul_comm a b))).trans (Nat.mul_assoc b a c)
 example : a ^ 2 = a * a := congrArg (fun t => t * a) (Nat.one_mul a)
 example : a + c = c + b → a = b :=
   fun h => Nat.add_right_cancel (h.trans (Nat.add_comm c b))
@@ -49,7 +54,9 @@ example : (∀ n : Nat, a + n = n + b) ↔ a = b :=
   ⟨fun h => (h 0).trans (Nat.zero_add b), fun h n => h ▸ Nat.add_comm a n⟩
 
 end
+-- END: ch08-old-2-solution
 
+-- BEGIN: ch08-old-2-substitution
 -- Homework 4, câu 2.1 ở trên, tiếp theo là 2.2–2.4.
 example (n m : Nat) (h : n = m) : m + 1 = n + 1 :=
   Eq.subst (motive := fun t => t + 1 = n + 1) h rfl
@@ -60,7 +67,9 @@ example {A B : Type} {a b : A} (R : A → B → Prop) :
 
 example {A : Type} (a : A) (P : A → Prop) : (∃ x : A, x = a ∧ P x) ↔ P a :=
   ⟨fun ⟨_, h, hp⟩ => Eq.subst (motive := P) h hp, fun ha => ⟨a, rfl, ha⟩⟩
+-- END: ch08-old-2-substitution
 
+-- BEGIN: ch08-old-2-calculations
 -- Homework 4, câu 3.1–3.6. Mỗi dòng calc nêu một biến đổi.
 example (x y z : Nat) : x = y + 1 → y = z * z → x = z * z + 1 :=
   fun h₁ h₂ => calc
@@ -107,7 +116,9 @@ example (m : Nat → Nat → Nat) (e a b c : Nat)
     _ = m (m a b) c := (assoc a b c).symm
     _ = m e c := congrArg (fun t => m t c) h₁
     _ = c := unitl c
+-- END: ch08-old-2-calculations
 
+-- BEGIN: ch08-old-3-solution
 -- Homework 4, câu 5.1–5.5. Cùng đẳng thức với cú pháp khác.
 example (a : Nat) : a ^ 2 = a * a :=
   have h : 1 * a = a := Nat.one_mul a
@@ -128,7 +139,9 @@ example (a b c : Nat) : a * (b * c) = b * (a * c) :=
     _ = b * (a * c) := Nat.mul_assoc b a c
 
 example (a b c : Nat) : (a + b) + c = (b + a) + c := Nat.add_comm a b ▸ rfl
+-- END: ch08-old-3-solution
 
+-- BEGIN: ch08-old-3-signals
 -- Homework 4, câu 6.1–6.4.
 namespace Signals
 
@@ -153,7 +166,9 @@ example (P : Signal → Prop) :
     fun ⟨s, h⟩ => ⟨s, (three_steps s).symm ▸ h⟩⟩
 
 end Signals
+-- END: ch08-old-3-signals
 
+-- BEGIN: ch08-old-4-solution
 -- Homework 4, câu 7.1–7.4. Mở rộng từ Nat sang ba kiểu tùy ý.
 def curry {A B C : Type} (f : A × B → C) (a : A) (b : B) : C := f (a, b)
 
@@ -165,7 +180,9 @@ example {A B C : Type} (f : A × B → C) : uncurry (curry f) = f := funext (fun
 example {A B C : Type} (g : A → B → C) : curry (uncurry g) = g := funext (fun _ => rfl)
 example {A B C : Type} : @uncurry A B C ∘ @curry A B C = id := funext (fun _ => rfl)
 example {A B C : Type} : @curry A B C ∘ @uncurry A B C = id := funext (fun _ => rfl)
+-- END: ch08-old-4-solution
 
+-- BEGIN: ch08-old-4-indiscernibility
 -- Homework 4, câu 9.1–9.5.
 def Indisc {A : Type} (a b : A) : Prop := ∀ P : A → Prop, P a → P b
 
@@ -184,7 +201,9 @@ example {A : Type} (a b : A) (h : ∀ P : A → Prop, P a ↔ P b) : a = b :=
 def P (_ : Nat) : Prop := True
 example : P 0 → P 1 := fun _ => True.intro
 example : ¬ ((0 : Nat) = 1) := Nat.zero_ne_one
+-- END: ch08-old-4-indiscernibility
 
+-- BEGIN: ch08-old-4-rules
 -- Homework 4, câu 9.6. Thao tác trên quan hệ tự định nghĩa.
 namespace Leibniz
 
@@ -205,5 +224,6 @@ theorem congr {A B : Type} {a b : A} (f : A → B) (h : LEq a b) : LEq (f a) (f 
   fun P => h (fun t => P (f t))
 
 end Leibniz
+-- END: ch08-old-4-rules
 
 end Solutions.Ch08

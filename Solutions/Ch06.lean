@@ -2,25 +2,33 @@
 
 namespace Solutions.Ch06
 
+-- BEGIN: ch06-old-1-solution
 example (p q : Prop) : p ∧ (p ∨ q) ↔ p :=
   Iff.intro (fun h => h.left) (fun hp => ⟨hp, Or.inl hp⟩)
+-- END: ch06-old-1-solution
 
+-- BEGIN: ch06-old-2-solution
 example (p : Prop) : ¬¬¬p ↔ ¬p :=
   Iff.intro
     (fun h hp => h (fun hnp => hnp hp))
     (fun hnp hnnp => hnnp hnp)
+-- END: ch06-old-2-solution
 
+-- BEGIN: ch06-old-3-solution
 example (p q : Prop) : ¬ (p ∨ q) ↔ ¬p ∧ ¬q :=
   Iff.intro
     (fun h => ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩)
     (fun h hpq => Or.elim hpq h.left h.right)
+-- END: ch06-old-3-solution
 
+-- BEGIN: ch06-old-4-solution
 theorem de_morgan_and (p q : Prop) : ¬ (p ∧ q) → ¬p ∨ ¬q :=
   fun h => (Classical.em q).elim
     (fun hq => Or.inl (fun hp => h ⟨hp, hq⟩))
     (fun hnq => Or.inr hnq)
 
 #print axioms de_morgan_and
+-- END: ch06-old-4-solution
 
 namespace Homework3
 variable {p q r : Prop}

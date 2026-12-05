@@ -121,12 +121,22 @@ Viết lời giải trong \texttt{Exercises/Ch08.lean}. Tệp
 \texttt{Solutions/Ch08.lean} đưa một cách viết cho mỗi bài.
 
 \begin{exercise}[Một chuỗi biến đổi của phép cộng]
+\label{ex:ch08-old-1}
 Dùng \texttt{calc} chứng minh \(a+b+c=a+(c+b)\) với
 \(a,b,c:\texttt{Nat}\). Tách riêng bước kết hợp lại và bước
 đổi thứ tự hai số ở trong ngoặc.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch08-old-1}.}
+Dùng \texttt{Nat.add\_assoc} để đưa \(b+c\) vào trong ngoặc.
+Sau đó áp dụng \texttt{Nat.add\_comm b c} dưới phép cộng với \(a\).
+Vị từ của \texttt{Eq.subst} giữ nguyên vế trái \(a+(b+c)\) và
+thay chỗ trống ở vế phải từ \(b+c\) sang \(c+b\).
+
+\LeanCode{ch08-old-1-solution}
+
 \begin{exercise}[Đối chiếu các câu 1.1–3.6 của Homework 4]
+\label{ex:ch08-old-2}
 Tệp bài tập giữ từng số câu. Viết hạng chứng minh cho nhóm 1,
 dùng \texttt{Eq.subst} với \texttt{motive} tường minh cho nhóm 2,
 và viết từng phép biến đổi của nhóm 3 bằng \texttt{calc}.
@@ -134,14 +144,63 @@ Trong câu 2.4, chọn \(a\) làm phần tử làm chứng cho chiều từ
 \(P(a)\) tới mệnh đề tồn tại.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch08-old-2}.}
+Ở nhóm 1, nối các đẳng thức bằng \texttt{.trans} và dùng
+\texttt{congrArg} khi chỉ cần đổi một phần của biểu thức. Ở câu
+1.6, đổi cách đặt ngoặc để đưa \(a,b\) thành hai thừa số đứng cạnh
+nhau, rồi đổi thứ tự và đặt ngoặc lại. Ở câu 1.8, đổi \(c+b\)
+thành \(b+c\) để khử \(c\) ở bên phải. Câu 1.9 chọn \(n=c\).
+Câu 1.10 lấy trường hợp \(n=0\) để suy ra \(a=b\), rồi dùng giao
+hoán cho chiều ngược lại.
+
+\LeanCode{ch08-old-2-solution}
+
+Câu 2.1 được giải ở Bài~\ref{ex:ch08-old-5}. Ở câu 2.2, dùng
+vị từ \(t+1=n+1\), vốn đúng tại \(t=n\). Câu 2.3 thay đối số
+đầu của \(R\) và giữ lượng từ trên đối số còn lại. Ở câu 2.4,
+viết lại chứng minh theo đẳng thức \(x=a\) ở chiều thuận. Ở chiều
+ngược, chọn \(x=a\) và ghép \texttt{rfl} với chứng minh của \(P(a)\).
+
+\LeanCode{ch08-old-2-substitution}
+
+Ở 3.1 và 3.2, áp dụng \texttt{congrArg} cho hàm lần lượt là
+\(t\mapsto t+1\) và \(t\mapsto 2t-1\). Câu 3.3 phân phối phép nhân
+rồi gom các số hạng. Câu 3.4 viết \(3x=x+2x=x+y\). Câu 3.5 áp dụng
+quy tắc tăng của \(f\) tại \(2,1,0\) để đưa \(f(3)\) về \(f(0)+6\).
+Câu 3.6 tính cùng một tích \(m(a,m(b,c))\) theo hai cách, thay
+\(m(b,c)=e\) hoặc dùng kết hợp rồi thay \(m(a,b)=e\).
+
+\LeanCode{ch08-old-2-calculations}
+
 \begin{exercise}[Cú pháp khác và tín hiệu tuần hoàn]
+\label{ex:ch08-old-3}
 Làm các câu 5.1–5.5 và 6.1–6.4 trong tệp bài tập. Ví dụ
 \texttt{Signal} có chu kỳ ba bước. Khi dùng định lý
 \texttt{three\_steps} với lượng từ tồn tại, vận chuyển chứng cứ
 qua đẳng thức và giữ nguyên phần tử làm chứng.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch08-old-3}.}
+Ở 5.1, đặt tên cho đẳng thức \(1\cdot a=a\) bằng \texttt{have}.
+Ở 5.2, khớp mẫu cả \(a\) lẫn chứng minh \(a=b+c\). Nhánh
+\texttt{rfl} đưa mục tiêu về phân phối phép nhân qua phép cộng.
+Câu 5.3 ghi mục tiêu với \texttt{show}. Câu 5.4 đặt ba bước đổi
+ngoặc, đổi thứ tự, rồi đặt ngoặc lại trong một khối \texttt{calc}.
+Câu 5.5 dùng \texttt{▸} để đổi \(a+b\) thành \(b+a\) dưới phép
+cộng bên phải với \(c\).
+
+\LeanCode{ch08-old-3-solution}
+
+Với tín hiệu cụ thể \texttt{red}, Lean tính hết chu kỳ, nên
+\texttt{rfl} là đủ. Với tín hiệu \texttt{s} bất kỳ, xét ba hàm dựng.
+Ở mỗi chiều của mệnh đề tồn tại, giữ nguyên \texttt{s} và chỉ đổi
+chứng minh của \texttt{P} bằng \texttt{three\_steps s} hoặc đẳng
+thức ngược của nó.
+
+\LeanCode{ch08-old-3-signals}
+
 \begin{exercise}[Hai chiều của luật Leibniz, bài nối tiếp]
+\label{ex:ch08-old-4}
 Các câu 7.1–7.4 và 9.1–9.6 có đề và lời giải trong tệp Lean.
 Ở câu 9.1, xét vị từ \(P(t)\) có nghĩa \(a=t\).
 Ở câu 9.5, một vị từ chỉ nhận giá trị \(\mathrm{True}\) đủ
@@ -150,20 +209,66 @@ chứng tỏ giả thiết về một vị từ đã chọn không xác định 
 từ phép thay thế và phản xạ. Phần 8 về rút gọn thuộc Chương~9.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch08-old-4}.}
+Các câu 7.1–7.2 đổi cách truyền đối số giữa một cặp và hai đối số
+riêng. Chẳng hạn, \texttt{uncurry (curry f) p} rút gọn về
+\texttt{f (p.1, p.2)}, rồi quy tắc eta cho tích trả lại \texttt{f p}.
+Dùng \texttt{funext} ở 7.3 để chuyển từ đẳng thức tại từng đối số
+sang đẳng thức hai hàm. Ở 7.4, viết \texttt{@curry A B C} và
+\texttt{@uncurry A B C} để chỉ rõ kiểu trước khi hợp thành.
+
+\LeanCode{ch08-old-4-solution}
+
+Để suy ra \(a=b\) ở 9.1, dùng \(P(t)=(a=t)\). Ta có \(P(a)\)
+nhờ phản xạ, nên giả thiết cho \(P(b)\). Ngược lại, từ \(a=b\)
+dùng \texttt{Eq.subst} để chuyển chứng minh của mọi \(P(a)\) sang
+\(P(b)\). Qua đẳng thức này ta có tính đối xứng. Lập luận chọn
+\(P(t)=(a=t)\) cũng dùng được khi giả thiết cho tương đương hai
+chiều. Riêng \(P(t)=\mathrm{True}\) đúng cả ở \(0\) lẫn \(1\),
+dù \(0\ne1\), nên biết một vị từ thôi chưa đủ.
+
+\LeanCode{ch08-old-4-indiscernibility}
+
+Ở 9.6, \texttt{Leibniz.refl} đóng vai trò của hàm dựng
+\texttt{Eq.refl}, còn \texttt{Leibniz.subst} đóng vai trò của quy
+tắc thay thế. Cả hai chứng minh chỉ dài một dòng. Đối xứng dùng
+vị từ \(t\mapsto\mathrm{LEq}(t,a)\), vốn đúng tại \(a\) nhờ
+\texttt{Leibniz.refl}. Bắc cầu chuyển chứng minh qua hai quan hệ liên
+tiếp. Để chuyển quan hệ qua hàm \(f\), thay \(P\) bằng
+\(t\mapsto P(f(t))\).
+
+\LeanCode{ch08-old-4-rules}
+
 \begin{exercise}[Tính bắc cầu qua phép thay thế]
+\label{ex:ch08-old-5}
 Cho \texttt{hab : a = b} và \texttt{hbc : b = c}.
 Chứng minh \texttt{a = c} bằng \texttt{Eq.subst} với
 \texttt{motive} tường minh. Hãy viết vị từ \(P\) sao cho
 \texttt{hab} là chứng minh của \(P(b)\).
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch08-old-5}.}
+Chọn \(P(t)\) là \(a=t\). Khi đó \texttt{hab} chứng minh
+\(P(b)\). Dùng \texttt{hbc} để chuyển nó thành chứng minh của
+\(P(c)\), tức \(a=c\). Đây cũng là lời giải Homework 4, câu 2.1.
+
+\LeanCode{ch08-old-5-solution}
+
 \begin{exercise}[Đổi hướng hai lần]
+\label{ex:ch08-old-6}
 Kiểu \texttt{Heading} trong tệp bài tập có bốn hàm dựng
 \texttt{north}, \texttt{east}, \texttt{south}, \texttt{west}.
 Định nghĩa \texttt{halfTurn} đổi bắc với nam, đông với tây.
 Chứng minh bằng \texttt{rfl} rằng đổi hướng đông hai lần
 thu lại hướng đông.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch08-old-6}.}
+Đổi \texttt{east} được \texttt{west}, rồi đổi \texttt{west} được
+\texttt{east}. Vì đã biết hàm dựng ở mỗi lần gọi, Lean tính cả
+hai bước và \texttt{rfl} chứng minh đẳng thức.
+
+\LeanCode{ch08-old-6-solution}
 
 \begin{chaptersummary}
 Trước một đẳng thức, hãy thử rút gọn hai vế. Nếu cần dùng một

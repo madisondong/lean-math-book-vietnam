@@ -136,14 +136,51 @@ cận, số lượt và bộ kiểm tra. Dùng \texttt{\#print axioms}
 \section{Bài tập}
 
 \begin{exercise}[Hết lượt]
+\label{ex:ch23-old-1}
 Chứng minh bằng Lean rằng \texttt{reaches 0 n = false} với mọi \(n\). Kiểm tra trường hợp \(n=1\) rồi giải thích vì sao \texttt{false} ở đây không phủ định \texttt{Collatz n}.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch23-old-1}.}
+Phương trình đầu của \Verb|reaches| xét số lượt trước. Khi
+đã hết lượt, hàm trả \Verb|false| với mọi \(n\), nên dùng
+\Verb|rfl|. Chẳng hạn, tại \(n=1\), kết quả vẫn là
+\Verb|false| dù \Verb|Collatz.one| đã chứng minh
+\Verb|Collatz 1|. Kết quả Boolean cho biết phép thử đã hết
+lượt mà chưa xác nhận được điểm đến.
+
+\LeanCode{ch23-old-1-solution}
 \begin{exercise}[Một số cụ thể]
+\label{ex:ch23-old-2}
 Tính bằng tay dãy từ \(13\) đến \(1\). Chọn \texttt{fuel} từ số bước đã tính, rồi dùng \texttt{reaches\_sound} chứng minh \texttt{Collatz 13}.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch23-old-2}.}
+Dãy bắt đầu từ \(13\) như sau.
+\[
+13\to40\to20\to10\to5\to16\to8\to4\to2\to1.
+\]
+Có chín bước chuyển. Phải chừa thêm một lượt để
+\Verb|reaches| kiểm tra giá trị \(1\) ở cuối, nên chọn
+\Verb|fuel = 10|. Lean rút gọn phép thử bằng \Verb|decide|.
+\Verb|reaches_sound| dùng kết quả \Verb|true| để suy ra
+\Verb|Collatz 13|.
+
+\LeanCode{ch23-old-2-solution}
 \begin{exercise}[Từ Boolean đến định lý]
+\label{ex:ch23-old-3}
 Chứng minh \texttt{CollatzUpTo 8} với \texttt{checkNaive\_sound}. Kiểm tra tiên đề và giải thích ở đâu đã dùng cận \(8\).
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch23-old-3}.}
+\Verb|CollatzUpTo 8| nói rằng mọi \(n\) thỏa \(0<n\le 8\)
+đều có tính chất Collatz. Đặt \(N=8\) trong
+\Verb|checkNaive_sound| và chọn \(20\) lượt cho mỗi số.
+Lệnh \Verb|decide +kernel| kiểm tra phép tính Boolean với
+đúng cận đó. Trong định lý kết quả, cận \(8\) vẫn xuất
+hiện trong điều kiện \(n\le 8\).
+
+\LeanCode{ch23-old-3-solution}
+\LeanOutput{ch23-old-3-solution}
 
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/CollatzCheck/Lecture23.lean}{Lecture 23, bộ kiểm tra}.

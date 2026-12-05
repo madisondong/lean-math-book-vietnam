@@ -4,9 +4,12 @@ import LeanBook.Ch05
 
 namespace Solutions.Ch05
 
+-- BEGIN: ch05-old-1-solution
 example (p q r : Prop) : (p ∧ q) ∧ r → p ∧ (q ∧ r) :=
   fun h => And.intro h.left.left (And.intro h.left.right h.right)
+-- END: ch05-old-1-solution
 
+-- BEGIN: ch05-old-2-solution
 example (p q r : Prop) : (p ∨ q) ∨ r → p ∨ (q ∨ r) :=
   fun h => Or.elim h
     (fun hpq => Or.elim hpq (fun hp => Or.inl hp) (fun hq => Or.inr (Or.inl hq)))
@@ -14,13 +17,16 @@ example (p q r : Prop) : (p ∨ q) ∨ r → p ∨ (q ∨ r) :=
 
 example (p q r : Prop) : (p ∨ q) → (p → r) → (q → r) → r :=
   fun hpq hp hq => Or.elim hpq hp hq
+-- END: ch05-old-2-solution
 
+-- BEGIN: ch05-old-3-solution
 example (p q r : Prop) : (p ∨ q) ∧ (p ∨ r) → p ∨ (q ∧ r) :=
   fun h => Or.elim h.left
     (fun hp => Or.inl hp)
     (fun hq => Or.elim h.right
       (fun hp => Or.inl hp)
       (fun hr => Or.inr ⟨hq, hr⟩))
+-- END: ch05-old-3-solution
 
 namespace Homework2
 variable {A B C : Prop}

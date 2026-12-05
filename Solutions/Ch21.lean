@@ -17,13 +17,16 @@ open Filter
 open scoped Topology
 
 -- 21.1. Mệnh đề hai chiều, áp dụng cho tự đồng cấu của V.
+-- BEGIN: ch21-old-1-solution
 example {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] (f : V →ₗ[K] V) :
     Function.Injective f ↔ Function.Surjective f :=
   LinearMap.injective_iff_surjective
+-- END: ch21-old-1-solution
 
 -- 21.2. Bézout cho l*k + m*n = 1. Điều kiện 0 < n xác định miền
 -- bài toán, còn lập luận chia hết bên dưới đúng cả khi n = 0.
+-- BEGIN: ch21-old-2-solution
 theorem modular_inverse (k : ℤ) (n : ℕ) (_hn : 0 < n)
     (h : IsCoprime k (n : ℤ)) : ∃ l : ℤ, k * l ≡ 1 [ZMOD (n : ℤ)] := by
   obtain ⟨l, m, hbezout⟩ := h
@@ -32,7 +35,12 @@ theorem modular_inverse (k : ℤ) (n : ℕ) (_hn : 0 < n)
     1 - k * l = (l * k + m * (n : ℤ)) - k * l := by rw [hbezout]
     _ = (n : ℤ) * m := by ring
 
+example (k : ℤ) : k * 0 ≡ 1 [ZMOD (1 : ℤ)] :=
+  Int.modEq_iff_dvd.mpr (one_dvd _)
+-- END: ch21-old-2-solution
+
 -- 21.3. Đếm toàn bộ hai kiểu Fin để có một cặp trùng ảnh.
+-- BEGIN: ch21-old-3-solution
 example (n : ℕ) (f : Fin (n + 1) → Fin n) : ¬ Function.Injective f :=
   Fintype.not_injective_of_card_lt f (by simp)
 
@@ -44,12 +52,15 @@ example (n : ℕ) (hn : 0 < n) (f : Fin (n + 1) → ℤ) :
     simp
   obtain ⟨i, j, hij, hsame⟩ := Fintype.exists_ne_map_eq_of_card_lt g hcard
   exact ⟨i, j, hij, (ZMod.intCast_eq_intCast_iff' (f i) (f j) n).mp hsame⟩
+-- END: ch21-old-3-solution
 
 -- Homework 8, câu 2b: phát biểu gốc đã đúng.
+-- BEGIN: ch21-old-4-solution
 theorem compact_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : X → Y) (hf : Continuous f) (K : Set X)
     (hK : IsCompact K) : IsCompact (f '' K) :=
   hK.image hf
+-- END: ch21-old-4-solution
 
 -- BEGIN: ch21-hw8-nat
 theorem diagnostic_subtraction :
@@ -107,6 +118,12 @@ theorem all_zero_of_tsum_eq_zero (a : ℕ → ℝ) (hs : Summable a)
 
 -- END: ch21-hw8-tsum
 
+-- BEGIN: ch21-old-5-audit
+#print axioms square_sub_int
+#print axioms differentiable_constant
+#print axioms all_zero_of_tsum_eq_zero
+-- END: ch21-old-5-audit
+
 -- BEGIN: ch21-hw8-maximum
 theorem extreme_value (a b : ℝ) (hab : a ≤ b)
     (f : Set.Icc a b → ℝ) (hf : Continuous f) :
@@ -116,6 +133,15 @@ theorem extreme_value (a b : ℝ) (hab : a ≤ b)
     ⟨⟨a, le_rfl, hab⟩, Set.mem_univ _⟩
   obtain ⟨x, _, hx⟩ := isCompact_univ.exists_isMaxOn hnonempty hf.continuousOn
   exact ⟨x, fun y ↦ hx (Set.mem_univ y)⟩
+
+example (a : ℝ) (f : Set.Icc a a → ℝ) : ∃ x, ∀ y, f y ≤ f x := by
+  let x : Set.Icc a a := ⟨a, le_rfl, le_rfl⟩
+  refine ⟨x, fun y => ?_⟩
+  have hy : y = x := Subtype.ext (le_antisymm y.property.2 y.property.1)
+  rw [hy]
+
+example (a b : ℝ) (h : b < a) : IsEmpty (Set.Icc a b) :=
+  ⟨fun x => (not_le_of_gt h) (x.property.1.trans x.property.2)⟩
 -- END: ch21-hw8-maximum
 
 -- BEGIN: ch21-ex-nilpotent-square

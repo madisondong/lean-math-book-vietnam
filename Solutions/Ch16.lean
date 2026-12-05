@@ -6,10 +6,13 @@ set_option autoImplicit false
 namespace Solutions.Ch16
 
 -- 16.1. Đẳng thức đầu là đẳng thức đa thức, đẳng thức sau dùng luật hợp thành.
+-- BEGIN: ch16-old-1-solution
 example (x : ℝ) : (x - 1) * (x ^ 2 + x + 1) = x ^ 3 - 1 := by ring
 example (f : ℕ → ℕ) : id ∘ f = f := by rfl
+-- END: ch16-old-1-solution
 
 -- 16.2. Đưa giả thiết về đẳng thức tuyến tính.
+-- BEGIN: ch16-old-2-solution
 example (x y : ℝ) (hy : y ≠ 0) (hxy : x / y = 3) (hsum : x + y = 8) :
     y = 2 := by
   field_simp [hy] at hxy
@@ -19,8 +22,10 @@ example (u : ℝ) (h : u ^ 2 ≠ 1) : u ≠ 1 := by
   intro heq
   subst u
   exact h (by norm_num)
+-- END: ch16-old-2-solution
 
 -- 16.3.
+-- BEGIN: ch16-old-3-solution
 #check @add_le_add
 #check @sub_nonneg
 #check @le_of_lt
@@ -29,24 +34,30 @@ example (u : ℝ) (h : u ^ 2 ≠ 1) : u ≠ 1 := by
 #check @ne_of_gt
 #check @min_le_left
 #check @mul_pos
+-- END: ch16-old-3-solution
 
 -- 16.4. Từ (a-b)² ≥ 0, ab = 1 và a+b > 0, loại a+b < 2.
+-- BEGIN: ch16-old-4-solution
 example (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a * b = 1) :
     2 ≤ a + b := by
   by_contra! h
   have hpos : 0 < a + b := add_pos ha hb
   nlinarith [sq_nonneg (a - b), mul_pos (sub_pos.mpr h) (show 0 < 2 + (a + b) by linarith)]
+-- END: ch16-old-4-solution
 
 -- 16.5. Tương ứng: có bình phương, phép tính thực, phương trình trên ℝ,
 -- bất đẳng thức có dùng giả thiết. Mỗi dạng có một cách chứng minh trực tiếp.
+-- BEGIN: ch16-old-5-solution
 example (x y : ℝ) : 0 ≤ (x + y) ^ 2 := sq_nonneg _
 example : (2 : ℝ) + 2 = 4 := by norm_num
 example (x : ℝ) (hx : 2 * x = 6) : x = 3 := by linarith
 example (x y : ℝ) (h : x ≤ y) : x + 1 ≤ y + 1 := by linarith
+-- END: ch16-old-5-solution
 
 -- 16.6. Khử mẫu trong đẳng thức phụ trước khi dùng positivity.
 -- Chỉ đưa bình phương không âm cho nlinarith chưa cung cấp quan hệ
 -- x * (1 / x) = 1. Ở bài 16.4, quan hệ tích bằng 1 có sẵn trong giả thiết.
+-- BEGIN: ch16-old-6-solution
 example (x : ℝ) (hx : 0 < x) : 2 ≤ x + 1 / x := by
   apply sub_nonneg.mp
   have heq : x + 1 / x - 2 = (x - 1) ^ 2 / x := by
@@ -57,10 +68,13 @@ example (x : ℝ) (hx : 0 < x) : 2 ≤ x + 1 / x := by
 
 example (a b c : ℝ) : a * b + b * c + c * a ≤ a ^ 2 + b ^ 2 + c ^ 2 := by
   nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)]
+-- END: ch16-old-6-solution
 
 -- 16.7. `decide` tính thể hiện quyết định mặc định. Mô-đun
 -- NormNum.Prime cho `norm_num` một cách dựng chứng minh số nguyên tố.
+-- BEGIN: ch16-old-7-solution
 example : Nat.Prime 104729 := by norm_num
+-- END: ch16-old-7-solution
 
 -- 16.8. BGSMath, Exercises2.lean, câu 3.4.
 -- BEGIN: ch16-bgsmath-reciprocal

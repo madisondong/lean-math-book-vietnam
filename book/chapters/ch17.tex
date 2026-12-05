@@ -126,27 +126,75 @@ cho biết cách xử lý khi có chứng minh, có phản ví dụ hoặc còn 
 \section{Bài tập}
 
 \begin{exercise}[Hai bổ đề cần tìm]
+\label{ex:ch17-old-1}
 Tìm bổ đề cho \(A\cap(A\cup B)=A\) trên các tập con của \(\mathbb N\) và
 cho \(|a|-|b|\leq|a+b|\) trên \(\mathbb R\). Ghi lại công cụ tra cứu và
 dùng \Verb|#check| trước khi áp dụng. Nguồn bài là Homework 7, câu 2 và 5.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch17-old-1}.}
+
+Với phép giao và hợp, có thể tra theo dạng \(A\sqcap(A\sqcup B)=A\)
+trong Loogle rồi dùng \texttt{\#check} với \texttt{inf\_sup\_self}.
+Ở bài trị tuyệt đối, tra \texttt{abs\_sub\_abs\_le\_abs\_add}.
+Để tự kiểm tra bất đẳng thức thứ hai, áp dụng bất đẳng thức tam
+giác cho \(a+b\) và \(-b\). Khi rút gọn, ta có
+\(|a|\leq |a+b|+|b|\). Trừ \(|b|\) ở hai vế.
+
+\LeanCode{ch17-old-1-solution}
+
+
 \begin{exercise}[Dùng bổ đề với số thực]
+\label{ex:ch17-old-2}
 Viết một ví dụ trên \(\mathbb R\) cho mỗi bổ đề \Verb|min_le_left|,
 \Verb|abs_of_nonneg| và \Verb|mul_pos|. Homework 8, câu 2 cũng yêu cầu đọc kiểu để đối chiếu với một phát biểu bằng lời.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch17-old-2}.}
+
+Bổ đề \texttt{min\_le\_left} cho \(\min(a,b)\leq a\).
+Nếu có \(0\leq a\), dùng \texttt{abs\_of\_nonneg} để được
+\(|a|=a\). Với \(a,b>0\), \texttt{mul\_pos} cho \(ab>0\).
+Các ví dụ dưới đây chọn kiểu \(\mathbb R\) để kiểm tra cả kiểu
+đối số lẫn thứ tự các giả thiết.
+
+\LeanCode{ch17-old-2-solution}
+
+
 \begin{exercise}[Tổng các số chẵn]
+\label{ex:ch17-old-3}
 Trong \(\mathbb N\), chứng minh \(\sum_{0\le i<n}2i=n(n-1)\).
 Đưa thừa số \(2\) ra ngoài dấu tổng. Khi đó có thể áp dụng bổ đề
 \Verb|Finset.sum_range_id_mul_two|.
 Nguồn bài là Homework 7, câu 19.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch17-old-3}.}
+
+Viết \(2i=i\cdot 2\), rồi đưa \(2\) ra ngoài tổng bằng
+\texttt{Finset.sum\_mul}. Khi đó
+\(\bigl(\sum_{0\leq i<n}i\bigr)\cdot 2=n(n-1)\) đúng theo
+\texttt{Finset.sum\_range\_id\_mul\_two}. Khi \(n=0\), tổng rỗng
+và tích đều bằng \(0\).
+
+\LeanCode{ch17-old-3-solution}
+
+
 \begin{exercise}[Vì sao phải loại số mũ bằng không?]
+\label{ex:ch17-old-4}
 Dùng \(n=2\) và số mũ \(0\) để giải thích vì sao \Verb|Nat.even_pow'|
 yêu cầu số mũ khác \(0\).
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch17-old-4}.}
+
+Lấy cơ số \(2\). Ta có \(2\) chẵn nhưng \(2^0=1\) lẻ.
+Nếu bỏ điều kiện số mũ khác \(0\), bổ đề sẽ cho một tương đương
+sai ở cặp cơ số \(2\) và số mũ \(0\). Đoạn mã chứng minh cả
+hai tính chất bằng cách xét số dư khi chia cho \(2\).
+
+\LeanCode{ch17-old-4-solution}
+
 
 \begin{exercise}[Đối chiếu giả thiết với đề toán]
 \label{ex:ch17-audit-square}

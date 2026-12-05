@@ -8,6 +8,7 @@ set_option autoImplicit false
 namespace Solutions.Ch20
 
 -- 20.1. Song ánh là dữ liệu; đẳng thức số phần tử là một mệnh đề.
+-- BEGIN: ch20-old-1-solution
 example {G : Type*} [Group G] (H : Subgroup G) :
     Nat.card G = Nat.card (G ⧸ H) * Nat.card H := by
   rw [Nat.card_congr (LeanBook.Ch20.cosetCoordinates H), Nat.card_prod]
@@ -15,15 +16,19 @@ example {G : Type*} [Group G] (H : Subgroup G) :
 example {G : Type*} [Group G] [Finite G] (H : Subgroup G) :
     Nat.card H ≤ Nat.card G :=
   Nat.le_of_dvd Nat.card_pos (LeanBook.Ch20.lagrange H)
+-- END: ch20-old-1-solution
 
 -- 20.2. Thương theo tâm là cyclic; đẳng thức cấp đã loại trường hợp vô hạn.
+-- BEGIN: ch20-old-2-solution
 example {G : Type*} [Group G] {p : ℕ} (hp : p.Prime)
     (hcard : Nat.card G = p ^ 2) (a b : G) : a * b = b * a := by
   let _ : Fact p.Prime := ⟨hp⟩
   exact LeanBook.Ch19.comm_of_cyclic_center_quotient
     (IsPGroup.cyclic_center_quotient_of_card_eq_prime_sq hcard) a b
+-- END: ch20-old-2-solution
 
 -- 20.3. Tách mỗi phần tử thành tích một lập phương và một bình phương.
+-- BEGIN: ch20-old-3-solution
 theorem squares_cubes_commute {G : Type*} [Group G]
     (hs : ∀ x y : G, Commute (x ^ 2) (y ^ 2))
     (hc : ∀ x y : G, Commute (x ^ 3) (y ^ 3))
@@ -72,6 +77,7 @@ theorem squares_cubes_commute {G : Type*} [Group G]
   have ab := ((hc a b).mul_right (mixed b⁻¹ a).symm).mul_left
     ((mixed a⁻¹ b).mul_right (hs a⁻¹ b⁻¹))
   exact (decompose a).symm ▸ (decompose b).symm ▸ ab
+-- END: ch20-old-3-solution
 
 -- BEGIN: sol-compact-gcd-spec
 structure isGCD {R : Type*} [CommMonoid R] (a b d : R) : Prop where

@@ -158,24 +158,54 @@ Viết lời giải trong \texttt{Exercises/Ch04.lean} và chạy từng
 lệnh trước khi đối chiếu với \texttt{Solutions/Ch04.lean}.
 
 \begin{exercise}[Tham số của một khai báo]
+\label{ex:ch04-old-1}
 Trong một \texttt{section} với \texttt{variable \{α : Type\}},
 định nghĩa \texttt{pushFront} nhận \texttt{x : α} và
 \texttt{xs : List α}, trả về \texttt{x :: xs}. Sau \texttt{end},
 dùng \texttt{\#check} để xem đối số nào đã được thêm vào chữ ký.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch04-old-1}.}
+\texttt{pushFront} dùng \(\alpha\) trong kiểu của
+cả \texttt{x} lẫn \texttt{xs}. Lean đưa
+\texttt{\{α : Type\}} vào chữ ký làm đối số ẩn.
+Sau \texttt{end}, \texttt{\#check pushFront} vẫn in
+đối số đó vì nó thuộc chữ ký của chính hàm.
+\LeanCode{ch04-old-1-solution}
+\LeanOutput{ch04-old-1-solution}
+
 \begin{exercise}[Hai mức vũ trụ]
+\label{ex:ch04-old-2}
 Dự đoán kiểu của \texttt{Nat → Nat} và
 \texttt{(A : Type) → A → A}. Dùng \texttt{\#check} để kiểm tra.
 Viết một hàm đồng nhất nhận kiểu \texttt{A : Type u} ở mức \(u\)
 bất kỳ.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch04-old-2}.}
+\texttt{Nat → Nat} có kiểu \texttt{Type}, vì miền và
+đích đều là kiểu số tự nhiên. Trong
+\texttt{(A : Type) → A → A}, đối số \(A\) chạy qua
+các kiểu trong \texttt{Type}, mà \texttt{Type} thuộc
+\texttt{Type 1}. Cả kiểu hàm vì thế thuộc \texttt{Type 1}.
+Hàm \texttt{idAt} dùng mức \(u\) tùy ý và trả lại
+nguyên đối số \(x\).
+\LeanCode{ch04-old-2-solution}
+\LeanOutput{ch04-old-2-solution}
+
 \begin{exercise}[Dùng phép kéo theo hai lần]
+\label{ex:ch04-old-3}
 Cho \texttt{h : p → q} và \texttt{hp : p}. Viết hạng có kiểu
 \texttt{q}. Dùng cùng quy tắc để chứng minh
 \(\bigl(p\to q\bigr)\to\bigl(q\to r\bigr)\to p\to r\).
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch04-old-3}.}
+Áp dụng \texttt{h} cho \texttt{hp} cho chứng minh
+\texttt{h hp : q}. Với hai phép kéo theo liên tiếp,
+trước hết dùng \texttt{hpq hp} để chứng minh \(q\),
+rồi đưa kết quả đó vào \texttt{hqr} để chứng minh \(r\).
+\LeanCode{ch04-old-3-solution}
 
 \subsection{Bài luyện theo Homework 1 và Homework 2}
 

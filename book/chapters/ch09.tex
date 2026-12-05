@@ -96,22 +96,50 @@ là \(2\) và \(1\).
 \section{Bài tập}
 
 \begin{exercise}[Quy nạp trên \texttt{N}]
+\label{ex:ch09-old-1}
 Chứng minh \texttt{add N.zero n = n} với mọi \texttt{n : N}.
 Chỉ ra lý do nhánh kế tiếp dùng được \texttt{congrArg}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch09-old-1}.}
+Định nghĩa \texttt{add} xét đối số thứ hai. Với \texttt{N.zero},
+cả hai vế rút gọn về \texttt{N.zero}. Trong nhánh kế tiếp, vế
+trái rút gọn thành \texttt{N.succ (add N.zero n)}. Dùng
+\texttt{congrArg N.succ} để áp dụng \texttt{N.succ} cho cả hai
+vế của giả thiết quy nạp.
+
+\LeanCode{ch09-old-1-solution}
+
 \begin{exercise}[Đổi thứ tự hai số hạng]
+\label{ex:ch09-old-2}
 Từ \texttt{length\_append}, suy ra
 \(\ell(xs\mathbin{+\!\!+}ys)=\ell(xs)+\ell(ys)\).
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch09-old-2}.}
+\texttt{length\_append} cho vế phải theo thứ tự \(\ell(ys)+\ell(xs)\).
+Dùng \texttt{Nat.add\_comm} để đổi hai số hạng, rồi nối hai
+đẳng thức bằng \texttt{.trans}.
+
+\LeanCode{ch09-old-2-solution}
+
 \begin{exercise}[Độ dài của danh sách sau khi áp dụng hàm]
+\label{ex:ch09-old-3}
 Định nghĩa \texttt{map} cho \texttt{L}. Với hàm \(f:\alpha\to\beta\),
 chứng minh danh sách nhận được khi áp dụng \(f\) cho từng phần tử
 có cùng độ dài với danh sách ban đầu.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch09-old-3}.}
+\texttt{map} giữ danh sách rỗng. Với phần tử đầu \(x\) và đuôi
+\(xs\), nó đặt \(f(x)\) trước \texttt{map f xs}. Do đó hai độ dài
+trong bước quy nạp đều bằng độ dài đuôi tương ứng cộng \(1\).
+Dùng \texttt{congrArg} để cộng \(1\) vào hai vế của giả thiết quy nạp.
+
+\LeanCode{ch09-old-3-solution}
+
 \begin{exercise}[Phép cộng, phép nhân và phép nối]
+\label{ex:ch09-old-4}
 Làm các câu 4.1–4.10 của Homework 4 theo số câu trong tệp Lean.
 Dùng \texttt{zero\_add} và \texttt{succ\_add} cho giao hoán.
 Trong \texttt{mul\_one}, mở định nghĩa tới \texttt{add N.zero m}
@@ -120,13 +148,69 @@ rồi dùng bổ đề đã có. Với \texttt{zero\_mul}, xét từng nhánh c�
 trực tiếp rồi so sánh với cách đổi thứ tự hai số hạng.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch09-old-4}.}
+Câu 4.1 là Bài~\ref{ex:ch09-old-1}. Với kết hợp của phép cộng,
+quy nạp trên đối số cuối để cả hai vế cùng bỏ được một lớp
+\texttt{N.succ}. Với giao hoán, nhánh \(0\) dùng \texttt{zero\_add},
+còn nhánh kế tiếp dùng \texttt{succ\_add} để đưa số kế tiếp ra
+ngoài. Trong \texttt{mul\_one}, phép tính rút gọn về \texttt{add N.zero m}.
+Với \texttt{zero\_mul}, cộng \texttt{N.zero} ở bên phải trong
+nhánh kế tiếp rút gọn ngay về kết quả của lời gọi đệ quy.
+
+\LeanCode{ch09-old-4-solution}
+
+Với phép nối, quy nạp theo danh sách đứng trước. Giữ nguyên phần
+tử đầu và dùng kết quả quy nạp cho phần đuôi. Trong chứng minh
+độ dài trực tiếp, bước rỗng cần \texttt{Nat.zero\_add}, còn bước
+có phần tử đầu cần \texttt{Nat.succ\_add} để đưa dấu kế tiếp vào
+số hạng bên trái. Bài~\ref{ex:ch09-old-2} cho cách ngắn hơn khi
+đã có \texttt{length\_append} với hai số hạng theo thứ tự ngược.
+
+\LeanCode{ch09-old-4-lists}
+
 \begin{exercise}[Dự đoán kết quả của \texttt{rfl}]
+\label{ex:ch09-old-5}
 Tệp Lean liệt kê các câu 8.1–8.4. Đoán trước những đẳng thức
 đóng được bằng \texttt{rfl} rồi dùng \texttt{\#reduce}. Xét
 cả trường hợp hàm, tích và kiểu có nhiều hàm dựng. Cuối cùng
 tự viết một hàm đệ quy và giải thích vì sao một đẳng thức đúng
 về nó cần định lý thay vì chỉ dùng phản xạ.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch09-old-5}.}
+Trong 8.1, \texttt{rfl} giải được \((n+1)+1=n+2\),
+\((n+1)-1=n\), hai đẳng thức về hàm và tích, và \texttt{[] ++ xs = xs}.
+Các đẳng thức còn lại cần bổ đề như trong mã.
+
+\LeanCode{ch09-old-5-solution}
+
+Ở 8.2, thử ba vế trái dưới đây với \texttt{\#reduce}. Phép cộng
+\(0+n\) và phép nhân \(1\cdot n\) xét đối số thứ hai. Vì \(n\)
+là biến, Lean chưa chọn được nhánh \(0\) hay nhánh kế tiếp.
+Tương tự, \texttt{xs ++ []} phải xét danh sách đầu \texttt{xs},
+vốn chưa biết là rỗng hay có phần tử. Kết quả còn
+\texttt{Nat.rec} chờ \(n\) hoặc \texttt{List.rec} chờ \texttt{xs},
+trong khi hai vế phải giữ nguyên biến. \texttt{rfl} dùng đẳng
+thức theo định nghĩa (\emph{definitional equality}). Nếu quá
+trình rút gọn còn kẹt và hai vế chưa trùng nhau theo các quy tắc
+của Lean, ta cần một lập luận khác.
+
+\LeanCode{ch09-old-5-reduce}
+
+Ở 8.3, hai hàm lồng và cặp \texttt{Prod} thỏa quy tắc eta.
+Trường hợp \texttt{Bool} phải biết biến là \texttt{true} hay
+\texttt{false} mới chọn được nhánh. Xét hai trường hợp thì mỗi
+nhánh đóng bằng \texttt{rfl}.
+
+Ở 8.4, phương trình \texttt{triple (n + 1) = triple n + 3}
+chính là nhánh kế tiếp trong định nghĩa. Khi chỉ có \texttt{triple n},
+phép rút gọn dừng ở bộ đệ quy theo \(n\). Còn \(n\cdot3\) có
+đối số phải cố định, nên phép nhân mở ra thành các phép cộng.
+Để nối hai biểu thức, quy nạp trên \(n\) và dùng \texttt{Nat.succ\_mul}
+trong bước kế tiếp.
+
+\LeanCode{ch09-old-5-eta-recursion}
+\LeanCode{ch09-old-5-triple-reduce}
 
 Viết mã trong \texttt{Exercises/Ch09.lean} rồi đối chiếu với
 \texttt{Solutions/Ch09.lean}. Nếu muốn luyện đệ quy thêm, hãy xem

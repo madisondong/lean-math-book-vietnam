@@ -173,12 +173,28 @@ một hằng kiểu \texttt{Nat} và một hằng kiểu \texttt{Bool}. Sau
 \texttt{Nat}.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch01-que-huong}.}
+Ví dụ chọn tên \texttt{Ottawa}. Sau \texttt{end Ottawa},
+hằng \texttt{favoriteNumber} có tên đầy đủ
+\texttt{Ottawa.favoriteNumber}. Lệnh \texttt{\#eval} dùng tên đó
+và cho \(8\). Hằng \texttt{Ottawa.isCapital} có kiểu \texttt{Bool}.
+\LeanCode{ch01-old-1-solution}
+\LeanOutput{ch01-old-1-solution}
+
 \begin{exercise}[Đặt tên có ít nhất bốn thành phần]
 \label{ex:ch01-ten-dai}
 Viết một khai báo \texttt{def} bên ngoài mọi khối
 \texttt{namespace}. Đặt tên hằng với ít nhất bốn thành phần
 ngăn cách bằng dấu chấm. Dùng \texttt{\#eval} với tên vừa đặt.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch01-ten-dai}.}
+Bốn thành phần của tên là \texttt{Book}, \texttt{Part},
+\texttt{Section} và \texttt{item}. Dấu chấm thuộc tên khai báo
+dù quanh nó không có khối \texttt{namespace}. Dùng cả bốn
+thành phần để gọi hằng và nhận \(3\).
+\LeanCode{ch01-old-2-solution}
+\LeanOutput{ch01-old-2-solution}
 
 \Needspace{13\baselineskip}
 \begin{exercise}[Dự đoán tên đầy đủ]
@@ -190,12 +206,31 @@ Viết lệnh \texttt{\#check} sau \texttt{end Foo} để kiểm tra.
 Nếu kết quả khác dự đoán, hãy viết lại quy tắc đặt tên.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch01-tien-to}.}
+Bên trong khối \texttt{namespace Foo}, Lean thêm tiền tố
+\texttt{Foo.} vào tên được viết sau \texttt{def}. Vì tên
+viết sẵn là \texttt{Foo.baz}, tên đầy đủ là \texttt{Foo.Foo.baz}.
+Lệnh dưới đây kiểm tra tên ấy sau khi đóng khối.
+\LeanCode{ch01-old-3-solution}
+\LeanOutput{ch01-old-3-solution}
+
 \begin{exercise}[Đọc và sửa thông báo]
+\label{ex:ch01-old-4}
 Dự đoán kết quả của \texttt{\#check (2 + 1)} và
 \texttt{\#eval (2 + 1)}, rồi đối chiếu trong InfoView.
 Thử viết hai khai báo trùng tên trong cùng không gian tên. Đổi tên
 khai báo thứ hai và kiểm tra rằng có thể gọi cả hai hằng.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch01-old-4}.}
+Lệnh \texttt{\#check} in biểu thức với kiểu \texttt{Nat},
+còn \texttt{\#eval} tính ra \(3\). Khai báo thứ hai mang
+tên \texttt{Diagnostic.n} bị từ chối vì tên đã có. Đổi tên
+nó thành \texttt{next} thì \texttt{n} và \texttt{next} lần lượt
+cho \(3\) và \(4\). \texttt{\#guard\_msgs} giữ thông báo lỗi
+trong tệp để Lean vẫn kiểm tra được các dòng bên dưới.
+\LeanCode{ch01-old-4-solution}
+\LeanOutput{ch01-old-4-solution}
 
 \chapterreferences
 \begin{itemize}

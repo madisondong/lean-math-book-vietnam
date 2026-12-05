@@ -95,12 +95,24 @@ một lệnh tự động chưa giải được mục tiêu.
 \section{Bài tập}
 
 \begin{exercise}[Áp dụng giả thiết tại hai giá trị]
+\label{ex:ch15-old-1}
 Với \(f:\mathbb{N}\to\mathbb{N}\) và \(f(n)\leq n\) với mọi \(n\),
 chứng minh \(f(3)+f(5)\leq 8\). Lấy riêng hai trường hợp của giả
 thiết rồi dùng số học tuyến tính.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch15-old-1}.}
+
+Áp dụng giả thiết cho \(3\) và \(5\) để được \(f(3)\leq 3\)
+và \(f(5)\leq 5\). Cộng hai bất đẳng thức cho
+\(f(3)+f(5)\leq 3+5=8\). Lệnh \texttt{omega} thực hiện bước số
+học tuyến tính trên \(\mathbb N\).
+
+\LeanCode{ch15-old-1-solution}
+
+
 \begin{exercise}[Phép tuyển trong một phép hội]
+\label{ex:ch15-old-2}
 Chứng minh \((p\lor q)\land r\iff(p\land r)\lor(q\land r)\).
 Dùng \texttt{constructor} để tách hai chiều và dùng mẫu trong
 \texttt{rintro} để tách chứng minh theo từng trường hợp.
@@ -108,42 +120,128 @@ Sau khi hoàn tất \texttt{and\_or\_distrib}, dùng \texttt{\#print}
 để tìm chỗ lấy từng thành phần của phép hội và chỗ tách hai nhánh của phép tuyển.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch15-old-2}.}
+
+Ở chiều thuận, tách chứng minh của \(p\lor q\) và \(r\), rồi
+ghép chứng minh của \(r\) vào nhánh \(p\) hoặc nhánh \(q\).
+Ở chiều ngược, cả hai nhánh đều cho \(r\). Thành phần còn lại
+cho \(p\lor q\) qua \texttt{Or.inl} hoặc \texttt{Or.inr}.
+Khi in \texttt{and\_or\_distrib}, \texttt{And.casesOn} tách cặp
+chứng minh của phép hội và \texttt{Or.casesOn} tách hai trường hợp
+của phép tuyển. Các hạng \texttt{Or.inl} và \texttt{Or.inr}
+dựng kết quả ở từng nhánh.
+
+\LeanCode{ch15-old-2-solution}
+
+\LeanCode{ch15-old-2-print}
+\LeanOutput{ch15-old-2-print}
+
+
 \begin{exercise}[Ba mục tiêu con]
+\label{ex:ch15-old-3}
 Với \(x:\mathbb{R}\) và \(x>0\), chứng minh đồng thời
 \(0<x\), \(x\leq x+1\) và \(0\leq x^2+1\).
 Viết một lời giải dùng \texttt{<;>} với \texttt{first}.
 Trong lời giải thứ hai, dùng \texttt{all\_goals try} để thử một lệnh trên tất cả mục tiêu, rồi xử lý riêng những mục tiêu còn lại.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch15-old-3}.}
+
+Ba lỗ trống do \texttt{refine} tạo ra tương ứng với ba
+mệnh đề cần chứng minh. \texttt{exact hx} giải \(0<x\),
+\texttt{linarith} dùng \(x+1-x=1\) để giải \(x\leq x+1\), và
+\texttt{positivity} dùng tính không âm của bình phương.
+Ở cách đầu, \texttt{<;>} áp dụng \texttt{first} lên từng mục tiêu.
+Ở cách sau, \texttt{all\_goals try exact hx} giải mục tiêu thứ
+nhất và giữ hai mục tiêu còn lại để xử lý riêng.
+
+\LeanCode{ch15-old-3-solution}
+
+
 \begin{exercise}[Phép tuyển cổ điển]
+\label{ex:ch15-old-4}
 Từ \(p\to q\), chứng minh \(\neg p\lor q\) bằng cách chia trường hợp
 theo \(p\). Xác định bước dùng logic cổ điển. Nguồn bài là Homework 7, câu 3.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch15-old-4}.}
+
+Bước dùng logic cổ điển là tách hai trường hợp \texttt{by\_cases hp : p}
+sau khi bật \texttt{classical}. Nếu có \(p\), áp dụng giả thiết
+\(p\to q\) rồi dùng nhánh phải của phép tuyển. Nếu có \(\neg p\),
+dùng nhánh trái.
+
+\LeanCode{ch15-old-4-solution}
+
+
 \begin{exercise}[Cộng hai số nguyên lẻ]
+\label{ex:ch15-old-5}
 Cho \(a,b\in\mathbb Z\) đều có số dư \(1\) khi chia cho \(2\). Chứng minh
 \((a+b)\bmod 2=0\). Giữ kiểu \texttt{Int} để bài gồm cả các giá trị âm.
 Nguồn bài là Homework 7, câu 9.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch15-old-5}.}
+
+Viết \(a=2u+1\), \(b=2v+1\) với \(u,v\in\mathbb Z\).
+Khi ấy \(a+b=2(u+v+1)\), nên số dư là \(0\).
+Lệnh \texttt{omega} xử lý phép lấy số dư với số chia cố định \(2\).
+Lập luận vẫn áp dụng khi \(a\) hoặc \(b\) âm vì \(u,v\) là số nguyên.
+
+\LeanCode{ch15-old-5-solution}
+
+
 \begin{exercise}[Số tự nhiên khác không]
+\label{ex:ch15-old-6}
 Cho \(n\in\mathbb N\) với \(n\ne 0\). Dùng \texttt{cases} để chứng minh
 có \(k\in\mathbb N\) sao cho \(n=k+1\). Trong nhánh \(0\), chỉ ra
 mâu thuẫn với giả thiết. Nguồn bài là Homework 7, câu 10.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch15-old-6}.}
+
+Trong nhánh \texttt{zero}, \texttt{hn rfl} cho \texttt{False}.
+Trong nhánh \texttt{succ k}, chọn chính \(k\) và dùng \texttt{rfl}
+để kiểm tra đẳng thức \(\operatorname{succ}(k)=k+1\).
+
+\LeanCode{ch15-old-6-solution}
+
+
 \begin{exercise}[Dùng một giả thiết hai lần]
+\label{ex:ch15-old-7}
 Cho \(f:\mathbb N\to\mathbb N\) và \(f(x)=2x\) với mọi \(x\).
 Chứng minh \(f(f(1))=4\) bằng một lần gọi \texttt{simp}.
 Viết lời giải thứ hai chỉ dùng \texttt{rw} với hai đẳng thức
 ứng với hai đối số khác nhau. Nguồn bài là Homework 7, câu 12.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch15-old-7}.}
+
+Viết lại lời gọi ngoài bằng \(h(f(1))\) để được \(2f(1)\),
+rồi dùng \(h(1)\) để được \(2(2\cdot1)=4\).
+\texttt{simp [h]} tự dùng quy tắc ở cả hai lời gọi. Với
+\texttt{rw}, truyền đúng đối số vào \texttt{h} ở từng bước.
+
+\LeanCode{ch15-old-7-solution}
+
+
 \begin{exercise}[Nối các bước bất đẳng thức]
+\label{ex:ch15-old-8}
 Từ \(a\leq 2b\) và \(b\leq 3\) trên \(\mathbb R\), chứng minh \(a\leq 6\)
 bằng \texttt{calc}. Trong bước giữa, viện dẫn trực tiếp bổ đề nhân
 bất đẳng thức với một số không âm. Nguồn bài là Homework 7, câu 16.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch15-old-8}.}
+
+Nhân \(b\leq3\) với \(2\geq0\) nhờ
+\texttt{mul\_le\_mul\_of\_nonneg\_left}. Nối
+\(a\leq2b\leq2\cdot3=6\) bằng \texttt{calc}. Lệnh
+\texttt{norm\_num} chứng minh điều kiện \(0\leq2\) và phép tính
+ở cuối chuỗi.
+
+\LeanCode{ch15-old-8-solution}
+
 
 Thực hành trong \texttt{Exercises/Ch15.lean}, rồi xem
 \texttt{Solutions/Ch15.lean}.

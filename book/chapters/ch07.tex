@@ -179,42 +179,105 @@ thuộc tập giả thiết và nằm ngoài tập kết luận.
 
 Năm bài đầu tương ứng với Homework 3, câu 2.1–2.5. Viết chứng minh
 bằng biểu thức trong \texttt{Exercises/Ch07.lean} rồi đối chiếu
-với \texttt{Solutions/Ch07.lean}. Hai bài cuối tính tập mở trên giấy.
+với \texttt{Solutions/Ch07.lean}. Hai bài cuối dùng mô hình tập mở.
+Lời giải trình bày các phép tính trên giấy và kiểm tra một số
+kết luận bằng Lean.
 
 \begin{exercise}[Đưa phép hội vào trong lượng từ]
+\label{ex:ch07-old-1}
 Chứng minh \((\forall x:A,\ P(x))\land(\forall x:A,\ Q(x))
 \to\forall x:A,\ P(x)\land Q(x)\).
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch07-old-1}.}
+    Gọi \(x\) là phần tử bất kỳ của \(A\). Hai thành phần
+của giả thiết cho \(P(x)\) và \(Q(x)\) khi áp dụng
+vào cùng \(x\). Ghép hai chứng minh đó rồi trả kết quả
+cho mỗi \(x\).
+\LeanCode{ch07-old-1-solution}
+
 \begin{exercise}[Chọn một vế tuyển dùng chung]
+\label{ex:ch07-old-2}
 Từ \((\forall x:A,\ P(x))\lor(\forall x:A,\ Q(x))\), suy ra
 \(\forall x:A,\ P(x)\lor Q(x)\). Xét vế nào của giả thiết tuyển đã
 được chứng minh.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch07-old-2}.}
+    Trước hết nhận một \(x\) bất kỳ. Nếu đã có \(P\) tại
+mọi điểm, áp dụng giả thiết vào \(x\) rồi dùng
+\texttt{Or.inl}. Nếu đã có \(Q\) tại mọi điểm, áp dụng
+giả thiết còn lại và dùng \texttt{Or.inr}.
+\LeanCode{ch07-old-2-solution}
+
 \begin{exercise}[Đổi thứ tự hai lượng từ]
+\label{ex:ch07-old-3}
 Từ \(\exists x:A,\ \forall y:B,\ R(x,y)\), suy ra
 \(\forall y:B,\ \exists x:A,\ R(x,y)\). Giải thích vị trí dùng lại
 cùng một phần tử làm chứng.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch07-old-3}.}
+    Tách giả thiết thành \(x\) và chứng minh \(h_x\) dùng
+được với mọi \(y\). Khi nhận \(y\), ta dùng
+\(\langle x,h_x(y)\rangle\). Phần tử \(x\) được lấy
+ngay từ giả thiết, trước khi biết \(y\), nên dùng chung
+cho mọi \(y\).
+\LeanCode{ch07-old-3-solution}
+
 \begin{exercise}[Phủ định một mệnh đề tồn tại]
+\label{ex:ch07-old-4}
 Chứng minh \(\bigl(\neg\exists x:A,\ P(x)\bigr)
 \leftrightarrow\bigl(\forall x:A,\ \neg P(x)\bigr)\).
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch07-old-4}.}
+    Giả sử không tồn tại \(x\) thỏa \(P(x)\). Với \(x\)
+bất kỳ, một chứng minh của \(P(x)\) sẽ dựng được mệnh đề
+tồn tại, dẫn đến mâu thuẫn. Theo chiều ngược, nếu có
+\(\neg P(x)\) với mọi \(x\), tách một chứng minh tồn tại
+thành \(x\) và chứng minh \(P(x)\). Áp dụng phủ định
+tại chính \(x\) ấy cho \(\mathrm{False}\).
+\LeanCode{ch07-old-4-solution}
+
 \begin{exercise}[Giữ lại phần tử làm chứng]
+\label{ex:ch07-old-5}
 Chứng minh \(\bigl(\forall x:A,\ P(x)\to Q(x)\bigr)\to
 \bigl(\exists x:A,\ \neg Q(x)\bigr)\to
 \bigl(\exists x:A,\ \neg P(x)\bigr)\).
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch07-old-5}.}
+    Lấy phần tử làm chứng \(x\) và giả thiết \(\neg Q(x)\)
+từ phép tồn tại. Nếu có \(P(x)\), phép kéo theo tại \(x\)
+cho \(Q(x)\), mâu thuẫn với giả thiết vừa lấy. Như vậy
+cùng \(x\) làm chứng cho \(\exists x:A,\ \neg P(x)\).
+\LeanCode{ch07-old-5-solution}
+
 \begin{exercise}[Biên của một nửa mặt phẳng]
+\label{ex:ch07-old-6}
 Cho \(U=\{(x,y)\in X:y>0\}\). Tính phần trong của phần bù
 của \(U\), rồi tính tập của \(\neg\neg p\) khi \(p\) được
 gán \(U\). Xác định vì sao các điểm trên đường \(y=0\) bị
 bỏ sót khi lấy hợp của \(U\) với \((U^c)^\circ\).
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch07-old-6}.}
+    Phần bù của \(U\) là nửa mặt phẳng \(y\leq0\). Mỗi
+điểm có \(y<0\) nằm trong một đĩa mở hoàn toàn ở nửa
+mặt phẳng ấy. Mỗi đĩa quanh điểm có \(y=0\) chứa điểm
+với \(y>0\). Do đó
+\[
+  (U^c)^\circ=\{(x,y):y<0\},\qquad
+  \bigl(((U^c)^\circ)^c\bigr)^\circ=\{(x,y):y>0\}=U.
+\]
+Đẳng thức thứ hai dùng cùng lập luận cho nửa mặt phẳng
+\(y\geq0\). Hợp \(U\cup(U^c)^\circ\) chỉ chứa các
+điểm có \(y\neq0\), nên bỏ sót cả đường \(y=0\).
+Đoạn Lean dùng Mathlib để kiểm tra ba kết luận trên
+\(\mathbb R\times\mathbb R\). Bổ đề \texttt{interior\_prod\_eq}
+đưa phép tính về phần trong của khoảng trên trục tung.
+\LeanCode{ch07-old-6-solution}
 
 \begin{exercise}[Một biến, nhiều công thức trực giác]
 \label{ex:ch07-investigation}
@@ -236,41 +299,98 @@ Mục (h) của đề gốc hỏi thêm về \(X_9\vdash X_7\). Hai phép gán t
 cho \(X_9=X_7\), nên cần tìm một phép gán khác.
 \end{exercise}
 
-\subsection{Lời giải Investigation C đến \(X_8\)}
+\paragraph{Lời giải bài~\ref{ex:ch07-investigation}.}
 
-Với \(i=3\), vế phải phép kéo theo chứa \(\neg p\lor p\).
+Với \(i=3\), vế phải phép kéo theo là \(\neg p\lor p\).
 Với \(i=4\), nó là \(\neg\neg p\lor\neg p\), cũng đúng theo
-logic cổ điển. Với \(i\ge5\), một vế tuyển đã đúng theo quy nạp.
-Theo logic trực giác, trường hợp \(i=0\) là \(p\to\neg\neg p\).
-Nếu \(i\ge1\), một chứng minh \(X_i\) cho ngay
-\(X_i\lor X_{i-1}\) trong kết luận của \(X_{i+2}\).
+nguyên lý bài trung áp dụng cho \(\neg p\). Với \(i\ge5\),
+giả thiết quy nạp đã cho \(X_{i-2}\), nên ta luôn dựng được
+vế trái của phép tuyển. Mỗi \(X_i\) đã chứng minh được
+thì tương đương với \(\mathrm{True}\).
 
+Mệnh đề \(X_i\to X_{i+2}\) chỉ cần logic trực giác.
+Với \(i=0\), từ \(p\) và \(\neg p\) suy ra mâu thuẫn,
+nên có \(p\to\neg\neg p\). Với \(i\ge1\), đã có \(X_i\)
+thì chọn ngay vế trái của \(X_i\lor X_{i-1}\), là kết quả
+cần trả về trong \(X_{i+2}\).
+\LeanCode{ch07-old-7-solution}
+
+Để tính các tập mở, với \(i\ge3\) ta lấy phần trong
+của \(X_{i-1}^c\cup X_{i-2}\cup X_{i-3}\).
 Với phép gán \(A\), đặt \(U=\{y>0\}\), \(L=\{y<0\}\),
 \(V=\{x\ne0\}\), \(O=\{(0,0)\}\). Với phép gán \(B\), đặt
-\(I=\{\lVert z\rVert<1\}\), \(C=\{\lVert z\rVert\in D\}\).
-Ở mỗi vòng tròn trong \(C\), các lân cận đủ nhỏ chỉ gặp vòng
-tròn đó và miền \(B\). Trên vòng tròn bán kính \(1\), mỗi lân cận
-gặp cả \(I\), \(B\) và \(C\).
+\(I=\{\lVert z\rVert<1\}\), \(C=\{\lVert z\rVert\in D\}\)
+và \(E=\{\lVert z\rVert>1\}=B\cup C\).
 \[
 \begin{array}{c|c|c}
 i & p=A & p=B\\\hline
 0&A&B\\
 1&L&I\\
-2&U&B\cup C\\
+2&U&E\\
 3&L\cup V&I\cup B\\
 4&L\cup U&X\\
-5&X&I\cup B\cup C\\
+5&X&I\cup E\\
 6&X\setminus O&X\\
 7&X&X\\
 8&X&X
 \end{array}
 \]
-Ở bước \(i=3\) cho \(A\), lấy phần trong của \(U^c\cup L\cup A\).
-Mọi điểm ngoài trục đứng và mọi điểm có \(y<0\) đều là điểm trong.
-Mỗi lân cận của các điểm còn lại chứa điểm trên nửa trục đứng dương,
-trong \(U\) và ngoài \(L\cup A\). Phép gán \(A\) bác bỏ chiều ngược
-ở \(i=2,3,4,5,6,8\). Với \(i=7\), dùng phép gán \(B\) và một
-điểm trên đường tròn bán kính \(1\).
+
+Với \(A\), tập \(\overline A\) là nửa mặt phẳng \(y\ge0\).
+Do đó \(X_1=L\) và \(X_2=U\). Để tính \(X_3\), tập
+\(U^c\cup L\cup A\) có phần trong \(L\cup V\). Các điểm trên
+trục đứng với \(y\ge0\) không nằm trong phần trong vì mọi lân cận
+của chúng gặp nửa trục đứng dương. Đến \(X_4\), hợp cần lấy
+phần trong là \(L\cup U\cup O\), nên bỏ \(O\) và còn \(L\cup U\).
+Ở \(X_5\), bổ sung đường ngang \(y=0\) từ \(X_4^c\)
+được cả \(X\). Vì vậy \(X_6=X_4\cup X_3=X\setminus O\).
+Trong \(X_7\) và \(X_8\), vế tuyển đều chứa \(X_5=X\).
+
+Với \(B\), mọi điểm trên những vòng tròn trong \(C\)
+và trên vòng tròn bán kính \(1\) đều là điểm biên của \(B\).
+Vì thế
+\(\overline B=\{z:\lVert z\rVert\ge1\}\), \(X_1=I\) và
+\(X_2=E\). Khi tính \(X_3\), phần trong của \(E^c\cup I\cup B\)
+bỏ vòng tròn bán kính \(1\) vì mọi đĩa quanh vòng đó gặp \(C\).
+Kết quả là \(I\cup B\). Đến \(X_4\), hợp \(X_3^c\cup E\cup I\)
+phủ cả mặt phẳng. Sau đó \(X_5=X_3\cup X_2=I\cup E\).
+Vế tuyển trong \(X_6\) và \(X_7\) chứa \(X_4=X\).
+Vế tuyển trong \(X_8\) chứa \(X_6=X\).
+
+Ở cột \(A\), hãy xét lần lượt các chỉ số \(i=2,3,4,5,6,8\).
+Với mỗi chỉ số, một điểm thuộc \(X_i\setminus X_{i-2}\) là
+\((0,1)\), \((1,1)\), \((0,-1)\), \((0,1)\), \((1,0)\) và \(O\)
+theo thứ tự đó.
+Ở cột \(B\), dùng \((1,0)\) cho \(i=7\).
+
+\paragraph{Mục (h) của đề gốc.}
+Ta dựng một không gian tô pô hữu hạn để bác bỏ
+\(X_9\vdash X_7\). Các điểm là \(0,\ldots,9\). Với mỗi
+điểm \(i\), đặt
+\[
+  N(i)=\{i\}\cup\{j:0\le j,\ j+2\le i\}.
+\]
+Một tập là mở nếu nó chứa \(N(i)\) mỗi khi chứa \(i\).
+Điều kiện này được giữ khi lấy hợp và giao, nên các quy tắc
+suy diễn của mô hình tập mở vẫn áp dụng. Hơn nữa,
+nếu \(j\in N(i)\) thì \(N(j)\subseteq N(i)\), nên \(N(i)\)
+là lân cận mở nhỏ nhất của \(i\). Do đó \(i\) nằm trong
+phần trong của \(S\) đúng khi \(N(i)\subseteq S\).
+
+Gán \(\{0\}\) cho \(p\). Lân cận \(N(i)\) chứa \(0\)
+khi \(i=0\) hoặc \(i\ge2\), nên \(X_1=\{1\}\). Nó chứa
+\(1\) khi \(i=1\) hoặc \(i\ge3\), nên \(X_2=\{0,2\}\).
+Với \(3\le k\le9\), quy nạp cho
+\[
+  X_k=\{0,\ldots,k-2\}\cup\{k\}.
+\]
+Thật vậy, \(X_{k-2}\cup X_{k-3}=\{0,\ldots,k-2\}\).
+Trong \(X_{k-1}\), chỉ điểm \(k-1\) nằm ngoài hợp này.
+Vì thế \(i\in X_k\) đúng khi \(N(i)\) không chứa \(k-1\).
+Mô tả của \(N(i)\) loại \(i=k-1\) và các \(i\ge k+1\),
+cho đúng tập cần tìm. Điểm \(6\) thuộc \(X_9\) và nằm
+ngoài \(X_7\). Đoạn Lean kiểm tra hai kết quả tại điểm đó.
+\LeanCode{ch07-old-7-finite}
 
 \chapterreferences
 Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.pdf}{Lecture 7, tr.~1–4},

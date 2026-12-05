@@ -2,6 +2,7 @@
 
 namespace Solutions.Ch04
 
+-- BEGIN: ch04-old-1-solution
 section
 variable {α : Type}
 
@@ -10,19 +11,25 @@ end
 
 -- Lean thêm đối số kiểu ẩn {α : Type} vào chữ ký.
 #check pushFront
+-- END: ch04-old-1-solution
 
 -- Kiểu đầu ở Type. Kiểu thứ hai lượng hóa qua cả Type nên ở Type 1.
+-- BEGIN: ch04-old-2-solution
 #check (Nat → Nat)
 #check ((A : Type) → A → A)
 
 universe u
 
 def idAt {A : Type u} (x : A) : A := x
+#check @idAt
+-- END: ch04-old-2-solution
 
+-- BEGIN: ch04-old-3-solution
 example (p q : Prop) (h : p → q) (hp : p) : q := h hp
 
 example (p q r : Prop) : (p → q) → (q → r) → p → r :=
   fun hpq hqr hp => hqr (hpq hp)
+-- END: ch04-old-3-solution
 
 -- Homework 1, 2.3/6.7–6.8. Nghịch lý Burali–Forti xét tập mọi
 -- số thứ tự. Lượng hóa qua Type làm các kiểu hàm dưới lên Type 1.

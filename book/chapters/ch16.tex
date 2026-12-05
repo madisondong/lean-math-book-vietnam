@@ -108,43 +108,140 @@ câu 6.2 và 15, câu 11.1–11.8, câu 18, câu 20.1–20.4,
 câu 22–23, và câu 13.
 
 \begin{exercise}[Rút gọn và khai triển]
+\label{ex:ch16-old-1}
 Với \(x\in\mathbb R\), chứng minh \((x-1)(x^2+x+1)=x^3-1\).
 Với \(f:\mathbb N\to\mathbb N\), chứng minh \(\operatorname{id}\circ f=f\).
 Giải thích vì sao hai đẳng thức dùng hai lệnh khác nhau.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch16-old-1}.}
+
+Đẳng thức đầu là một đẳng thức đa thức. Lệnh \texttt{ring}
+khai triển và so sánh hai dạng chuẩn. Ở đẳng thức sau,
+\(\operatorname{id}(f(n))\) rút gọn thành \(f(n)\) theo định
+nghĩa, nên \texttt{rfl} kiểm tra được ngay.
+
+\LeanCode{ch16-old-1-solution}
+
 \begin{exercise}[Viết lại giả thiết]
+\label{ex:ch16-old-2}
 Cho \(y\ne0\), \(x/y=3\) và \(x+y=8\) trên \(\mathbb R\).
 Chứng minh \(y=2\) bằng cách biến đổi giả thiết có mẫu số.
 Chứng minh \(x\ne1\) từ \(x^2\ne1\) bằng cách giả sử \(x=1\).
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch16-old-2}.}
+
+Vì \(y\ne0\), từ \(x/y=3\) suy ra \(x=3y\). Thế vào
+\(x+y=8\) cho \(4y=8\). Trong Lean, \Verb|field_simp [hy] at hxy|
+khử mẫu ngay trong giả thiết, rồi \texttt{linarith} dùng đẳng thức
+thu được. Ở ý sau, giả sử \(x=1\). Khi thay vào \(x^2\ne1\), ta
+thu được mâu thuẫn với \(1^2=1\).
+
+\LeanCode{ch16-old-2-solution}
+
 \begin{exercise}[Đoán tên]
+\label{ex:ch16-old-3}
 Đoán tên bổ đề rồi kiểm tra bằng \Verb|#check| cho tám kiểu ở
 \Verb|Exercises/Ch16.lean|. Ghi lại phần tên chỉ phép toán,
 điều kiện hoặc kết luận.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch16-old-3}.}
+
+Theo thứ tự tám mục tiêu, \texttt{add\_le\_add} cộng hai
+bất đẳng thức và \texttt{sub\_nonneg} nhận ra một hiệu không âm.
+\texttt{le\_of\_lt} đọc là suy \(\leq\) từ \(<\), còn
+\texttt{abs\_of\_nonneg} bỏ trị tuyệt đối của số không âm.
+\texttt{mul\_comm} cho tính giao hoán của phép nhân.
+\texttt{ne\_of\_gt} suy khác nhau từ \(>\).
+\texttt{min\_le\_left} so giá trị nhỏ nhất với đối số trái.
+\texttt{mul\_pos} nói tích của hai số dương là dương.
+
+\LeanCode{ch16-old-3-solution}
+
 \begin{exercise}[Bổ sung một bất đẳng thức]
+\label{ex:ch16-old-4}
 Cho \(a,b>0\) và \(ab=1\). Dùng một phát biểu bình phương không âm
 để chứng minh \(a+b\geq2\).
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch16-old-4}.}
+
+Từ \((a-b)^2\geq0\) và \(ab=1\), suy ra
+\((a+b)^2=(a-b)^2+4ab\geq4\). Nếu \(a+b<2\), do
+\(a+b>0\), cả \(2-(a+b)\) lẫn \(2+(a+b)\) đều dương.
+Tích của chúng bằng \(4-(a+b)^2\). Tích dương này mâu thuẫn
+với \((a+b)^2\geq4\).
+
+\LeanCode{ch16-old-4-solution}
+
 \begin{exercise}[Khi lệnh không giải được mục tiêu]
+\label{ex:ch16-old-5}
 Trong tệp bài tập, giải thích vì sao \Verb|linarith|, \Verb|decide|,
 \Verb|omega| và \Verb|ring| không phải lựa chọn thích hợp ở bốn bài
 được chỉ định. Chứng minh từng mệnh đề bằng một lệnh hoặc bổ đề phù hợp.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch16-old-5}.}
+
+Ở ý (a), bất đẳng thức bình phương dùng trực tiếp
+\texttt{sq\_nonneg}. Lệnh \texttt{linarith} cần các quan hệ
+tuyến tính có sẵn. Ở (b), \texttt{decide} mắc ở
+\texttt{Classical.choice} khi rút gọn thể hiện quyết định đẳng
+thức trên \(\mathbb R\). Dùng \texttt{norm\_num} để dựng
+chứng minh số học. Ở (c), \texttt{omega} xử lý số
+học tuyến tính trên \(\mathbb N\) và \(\mathbb Z\). Với giả thiết
+trên \(\mathbb R\), dùng \texttt{linarith}. Ở (d), \texttt{ring}
+chuẩn hóa đa thức, còn kết luận về thứ tự cần dùng \(x\leq y\).
+
+\LeanCode{ch16-old-5-solution}
+
 \begin{exercise}[Kết hợp nhiều lệnh]
+\label{ex:ch16-old-6}
 Với \(x>0\), chứng minh \(x+1/x\geq2\) bằng cách viết hiệu vế trái với
 \(2\) thành \((x-1)^2/x\). Với \(a,b,c\in\mathbb R\), chứng minh
 \(a^2+b^2+c^2\geq ab+bc+ca\) bằng ba bình phương không âm.
 So sánh cách xử lý mẫu chứa \(x\) ở phần đầu với cách dùng
 điều kiện \(ab=1\) trong bài 16.4.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch16-old-6}.}
+
+Ở ý đầu, \(x>0\) cho \(x\ne0\). Dùng \texttt{field\_simp}
+rồi \texttt{ring} để kiểm tra
+\(x+1/x-2=(x-1)^2/x\). Vế phải không âm do tử là bình phương
+và mẫu dương. Khác với bài 16.4, ta cần xử lý mẫu số chứa biến
+trước khi chuẩn hóa đa thức. Ở ý sau, cộng ba bình phương
+\((a-b)^2\), \((b-c)^2\) và \((c-a)^2\). Tổng của chúng bằng
+\(2(a^2+b^2+c^2-ab-bc-ca)\), nên hiệu trong bất đẳng thức không âm.
+
+\LeanCode{ch16-old-6-solution}
+
 \begin{exercise}[Tính nguyên tố]
+\label{ex:ch16-old-7}
 \raggedright
 Thử \Verb|decide| với mục tiêu \Verb|Nat.Prime 104729|.
 Nhập \Verb|Mathlib.Tactic.NormNum.Prime| rồi thử \Verb|norm_num|.
 So sánh phép rút gọn thể hiện \Verb|Decidable| với cách dựng chứng
 minh bằng bổ đề số học. Nếu gặp giới hạn tài nguyên, ghi thông báo Lean.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch16-old-7}.}
+
+Với cấu hình mặc định của sách, \texttt{decide} vượt độ sâu đệ quy
+khi rút gọn thủ tục quyết định tính nguyên tố của \(104729\).
+Lean in thông báo sau.
+
+\begin{Verbatim}[fontsize=\small]
+maximum recursion depth has been reached
+\end{Verbatim}
+
+Ở đây, \texttt{norm\_num} dùng phần mở rộng dành cho số nguyên tố
+để dựng chứng minh bằng các bổ đề về ước nguyên tố nhỏ nhất.
+
+\LeanCode{ch16-old-7-solution}
+
 
 \begin{exercise}[Nghịch đảo trên khoảng \texorpdfstring{\((0,1)\)}{(0, 1)}]
 \label{ex:ch16-reciprocal}

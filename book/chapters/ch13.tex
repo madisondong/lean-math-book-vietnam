@@ -67,12 +67,23 @@ Chương~\ref{ch:dang-thuc-kieu-quy-nap}.
 \section{Bài tập}
 
 \begin{exercise}[Chọn một nhánh của phép tuyển]
+\label{ex:ch13-old-1}
 Chứng minh \((p\land q)\to(q\lor r)\land p\) bằng các lệnh
 chứng minh. Sau khi tách giả thiết, dùng \texttt{constructor}
 và ghi lại mục tiêu của từng nhánh.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch13-old-1}.}
+Sau \texttt{intro}, tách chứng minh của \(p\land q\) thành
+\texttt{hp : p} và \texttt{hq : q}. Lệnh \texttt{constructor}
+tạo hai mục tiêu theo thứ tự \(q\lor r\) rồi \(p\). Ở nhánh
+đầu, \texttt{left} chọn \(q\), nên dùng \texttt{hq}. Ở nhánh
+sau, dùng \texttt{hp}.
+
+\LeanCode{ch13-old-1-solution}
+
 \begin{exercise}[Chọn đúng vị trí viết lại]
+\label{ex:ch13-old-2}
 Với \(f:\mathbb{N}\to\mathbb{N}\) và
 \(h:f(a+(b+c))=10\), chứng minh \(f(a+(c+b))=10\).
 Hãy viết lại giả thiết \texttt{h}. Trước tiên, thử
@@ -81,11 +92,29 @@ chỗ \(a\) với \(b+c\). Sau đó truyền đối số \(b,c\) để đổi đ
 Bài này theo Homework 7, câu 6.1.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch13-old-2}.}
+Nếu không ghi đối số, \texttt{rw [Nat.add\_comm] at h} chọn
+phép cộng ngoài cùng và đổi \texttt{h} thành chứng minh của
+\(f((b+c)+a)=10\). Với \texttt{Nat.add\_comm b c}, mẫu cần
+viết lại chính xác là \(b+c\). Tổng bên ngoài giữ nguyên và
+\texttt{h} sau khi viết lại khớp mục tiêu.
+
+\LeanCode{ch13-old-2-solution}
+
 \begin{exercise}[Các luật cho phép hội]
+\label{ex:ch13-old-3}
 Dùng các lệnh chứng minh để viết lại ba khai báo \texttt{and\_intro},
 \texttt{and\_elim\_left} và \texttt{and\_elim\_right} trong Homework 2,
 câu 3.2. Hai quy tắc tách lần lượt cho \(A\) và \(B\) từ \(A\land B\).
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch13-old-3}.}
+Để dựng phép hội, \texttt{intro} nhận hai chứng minh rồi
+\texttt{exact} trả cặp gồm cả hai. Để tách phép hội, nhận
+chứng minh của \(A\land B\) và dùng \texttt{obtain} để đặt tên
+cho thành phần cần lấy. Mẫu \texttt{\_} bỏ qua thành phần còn lại.
+
+\LeanCode{ch13-old-3-solution}
 
 Viết mã trong \texttt{Exercises/Ch13.lean} và đối chiếu với
 \texttt{Solutions/Ch13.lean}.

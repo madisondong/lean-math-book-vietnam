@@ -173,8 +173,6 @@ trước khi trừ. Nếu muốn giữ toàn bộ phép toán trên \(\mathbb N\
 một đẳng thức đúng là
 \((m-n)^2+2mn=m^2+n^2\) với giả thiết thêm \(n\le m\).
 
-\LeanCode{ch21-hw8-nat}
-
 \subsection{Đạo hàm ở điểm không khả vi}
 
 Mathlib quy ước \Verb|deriv f x = 0| tại điểm mà \(f\) không khả
@@ -184,13 +182,11 @@ hàm bằng \(0\). Tại \(0\), hàm gián đoạn và \Verb|deriv| vẫn trả
 \(0\) theo quy ước. Vậy đẳng thức \Verb|deriv f x = 0| với mọi
 \(x\) chưa đủ để kết luận hàm hằng.
 
-Mã bên dưới dùng một bổ đề áp dụng được ở cả hai trường hợp.
+Mã trong lời giải dùng một bổ đề áp dụng được ở cả hai trường hợp.
 Nếu có một giá trị \(c\) sao cho trong mỗi lân cận của \(x\)
 đều có \(y\ne x\) với \(f(y)=c\), bổ đề cho
 \Verb|deriv f x = 0|. Khi sửa đề, thêm giả thiết
 \Verb|Differentiable ℝ f|.
-
-\LeanCode{ch21-hw8-deriv}
 
 \subsection{Khi chuỗi số không hội tụ}
 
@@ -201,18 +197,32 @@ Với chuỗi hội tụ có các số hạng không âm, mỗi số hạng nằ
 \(0\) và tổng của chuỗi. Nếu tổng bằng \(0\), mọi số hạng đều
 phải bằng \(0\).
 
-\LeanCode{ch21-hw8-tsum}
+Bài~\ref{ex:ch21-old-5} có mã Lean cho cả ba trường hợp.
 
 \section{Bài tập}
 
 \begin{exercise}[Hai chiều của một mệnh đề]
+\label{ex:ch21-old-1}
 Phát biểu rằng một tự đồng cấu tuyến tính của không gian hữu hạn
 chiều là đơn ánh khi và chỉ khi toàn ánh, rồi chứng minh cả hai chiều.
 Giải thích vì sao đổi \(\Leftrightarrow\) thành \(\Rightarrow\) làm
 yếu kết luận. Bài phát triển từ Homework 8, câu 2a.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch21-old-1}.}
+Vì nguồn và đích đều là \(V\), công thức hạng và số chiều cho
+\(\dim(\operatorname{im} f)=\dim V\) đúng khi và chỉ khi
+\(\dim(\ker f)=0\). Điều kiện thứ nhất tương đương với
+\(\operatorname{im} f=V\), tức toàn ánh. Điều kiện thứ hai tương
+đương với \(\ker f=\{0\}\), tức đơn ánh.
+Viết \(\mathrm{Injective}\,f\Rightarrow\mathrm{Surjective}\,f\)
+chỉ cho chiều từ đơn ánh đến toàn ánh. Bổ đề
+\Verb|LinearMap.injective_iff_surjective| cho cả hai chiều.
+
+\LeanCode{ch21-old-1-solution}
+
 \begin{exercise}[Nghịch đảo modulo]
+\label{ex:ch21-old-2}
 Cho \(k\in\mathbb Z\), \(n\in\mathbb N\), \(n\geq1\) và
 \(k,n\) nguyên tố cùng nhau. Chứng minh có \(\ell\in\mathbb Z\)
 với \(k\ell\equiv1\pmod n\).
@@ -220,27 +230,106 @@ Dùng đẳng thức Bézout và kiểm tra cả \(n=1\).
 Bài phát triển từ Homework 8, câu 2c.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch21-old-2}.}
+Tính nguyên tố cùng nhau cho hai số \(\ell,m\in\mathbb Z\)
+sao cho \(\ell k+mn=1\). Chuyển vế và dùng tính giao hoán của
+phép nhân, ta có \(1-k\ell=nm\). Lấy \(m\) làm chứng cho
+\(n\mid(1-k\ell)\), rồi dùng \Verb|Int.modEq_iff_dvd| để đưa
+về đồng dư. Khi \(n=1\), số \(1\) chia mọi hiệu hai số nguyên,
+nên có thể chọn \(\ell=0\).
+
+\LeanCode{ch21-old-2-solution}
+
 \begin{exercise}[Hai bài toán Dirichlet]
+\label{ex:ch21-old-3}
 Chứng minh mọi hàm \Verb|Fin (n + 1) → Fin n| đều không đơn ánh.
 Với \(n>0\) và \(n+1\) số nguyên có chỉ số \(i=0,\ldots,n\),
 chứng minh có hai chỉ số khác nhau cùng phần dư modulo \(n\).
 Hai bài dựa trên phần cuối của Lecture 21.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch21-old-3}.}
+Hai kiểu \Verb|Fin (n + 1)| và \Verb|Fin n| có lần lượt
+\(n+1\) và \(n\) phần tử. Một hàm đơn ánh từ kiểu thứ nhất
+sang kiểu thứ hai sẽ cho \(n+1\le n\). Bổ đề về số phần tử
+này còn dùng được khi \(n=0\).
+
+Ở phần sau, \Verb|NeZero n| cho phép đếm đúng \(n\) lớp
+trong \Verb|ZMod n|. Đưa từng số nguyên về lớp dư của nó.
+Nguyên lý Dirichlet cho hai chỉ số khác nhau có cùng lớp.
+
+Dùng \Verb|ZMod.intCast_eq_intCast_iff'| để suy ra hai phần
+dư nguyên bằng nhau.
+
+\LeanCode{ch21-old-3-solution}
+
 \begin{exercise}[Ảnh của tập compact]
+\label{ex:ch21-old-4}
 Câu 2b của Homework 8 cho một hàm liên tục \(f:X\to Y\) và một
 tập compact \(K\subseteq X\). Đối chiếu giả thiết với mã đề bài,
 rồi chứng minh \Verb|IsCompact (f '' K)| bằng \Verb|IsCompact.image|.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch21-old-4}.}
+Trong câu 2b, \Verb|[TopologicalSpace X]| và
+\Verb|[TopologicalSpace Y]| trang bị tô pô cho miền nguồn và
+miền đích. Giả thiết \Verb|hf : Continuous f| áp dụng trên
+toàn miền \(X\). Với \Verb|K : Set X| và \Verb|hK : IsCompact K|,
+ảnh \Verb|f '' K| là tập con của \(Y\). Bổ đề
+\Verb|IsCompact.image| lấy đúng hai giả thiết \Verb|hK| và
+\Verb|hf|, nên áp dụng được nguyên dạng câu 2b.
+
+\LeanCode{ch21-old-4-solution}
+
 \begin{exercise}[Ba phản ví dụ và ba phát biểu sửa lại]
+\label{ex:ch21-old-5}
 Với mỗi câu 2e, 2g, 2h của Homework 8, dựng một phản ví dụ,
 phát biểu lại với đúng kiểu hoặc giả thiết rồi chứng minh.
 Đọc danh sách tiên đề của các khai báo và ghi giả thiết nào
 đã ngăn phản ví dụ.
 \end{exercise}
 
+\paragraph{Lời giải bài~\ref{ex:ch21-old-5}.}
+\textbf{Câu 2e.} Ở \(m=1,n=2\), phép trừ trên \(\mathbb N\)
+cho \((1-2)^2=0\) và \(1-4+4=4\). Để khai triển hiệu bằng
+luật vành, ép sang \(\mathbb Z\) trước khi thực hiện phép
+trừ. Nếu giữ kiểu \(\mathbb N\), đưa \(2mn\) sang vế trái và
+giả sử \(n\le m\), để hiệu \(m-n\) có giá trị đúng khi ép
+sang số nguyên.
+
+\LeanCode{ch21-hw8-nat}
+
+\textbf{Câu 2g.} Lấy \(f(0)=1\) và \(f(x)=0\) ở mọi điểm
+khác \(0\). Hàm hằng trong một lân cận đủ nhỏ của mọi
+điểm \(x\ne0\) và bằng \(0\) trên mọi lân cận thủng của \(0\).
+Do đó, với bất kỳ \(x\), mỗi lân cận thủng của \(x\) đều có
+điểm mà tại đó hàm bằng \(0\). Bổ đề
+\Verb|deriv_zero_of_frequently_const| cho \Verb|deriv f x = 0|.
+Tại \(0\), hàm gián đoạn nên \Verb|deriv| trả \(0\) theo quy
+ước của Mathlib. Vì \(f(0)\ne f(1)\), cần thêm giả thiết khả vi
+để áp dụng \Verb|is_const_of_deriv_eq_zero|.
+
+\LeanCode{ch21-hw8-deriv}
+
+\textbf{Câu 2h.} Với \(a_n=1\), chuỗi phân kỳ và
+\Verb|tsum| nhận giá trị \(0\) theo quy ước, dù chẳng số hạng
+nào bằng \(0\). Thêm điều kiện \Verb|Summable a|. Khi các số
+hạng không âm, mỗi \(a_n\) nằm giữa \(0\) và tổng của chuỗi
+theo \Verb|Summable.le_tsum|. Khi tổng bằng \(0\), hai cận
+đều bằng \(0\), nên \(a_n=0\).
+
+\LeanCode{ch21-hw8-tsum}
+
+Kiểm tra các định lý đã sửa bằng \Verb|#print axioms|. Danh
+sách này cho biết những tiên đề mà Lean dùng để dựng chứng
+minh. Các điều kiện tránh phản ví dụ nằm trong chữ ký của
+định lý hoặc trong kiểu của biểu thức.
+
+\LeanCode{ch21-old-5-audit}
+\LeanOutput{ch21-old-5-audit}
+
 \begin{exercise}[Giá trị lớn nhất trên đoạn đóng]
+\label{ex:ch21-old-6}
 Làm câu 3b của Homework 8. Phát biểu rằng nếu \(a\le b\) thì
 mọi hàm liên tục trên \([a,b]\) đạt giá trị lớn nhất ở một điểm
 của đoạn. Dùng kiểu con \Verb|Set.Icc a b| làm miền xác định,
@@ -248,6 +337,18 @@ kiểm tra đoạn một điểm \(a=b\) và giải thích tại sao cần
 \(a\le b\). Trong lời giải, \Verb|CompactSpace| trang bị tính
 compact cho chính kiểu con, còn \(a\) làm chứng đoạn không rỗng.
 \end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch21-old-6}.}
+Kiểu con \Verb|Set.Icc a b| compact. Giả thiết \(a\le b\)
+cung cấp điểm \(a\) trong kiểu con, nên nó có phần tử.
+\Verb|exists_isMaxOn| áp dụng cho tập toàn thể của kiểu này
+và trả về một điểm \(x\) sao cho \(f(y)\le f(x)\) với mọi \(y\).
+
+Nếu \(a=b\), mỗi \(y\in[a,a]\) thỏa \(a\le y\le a\), nên
+chính là \(a\). Điểm duy nhất ấy đạt giá trị lớn nhất.
+Nếu \(b<a\), mọi phần tử của \([a,b]\) sẽ cho \(a\le b\),
+mâu thuẫn. Tập rỗng vẫn compact, nhưng không có điểm làm chứng
+cho kết luận tồn tại.
 
 \LeanCode{ch21-hw8-maximum}
 
