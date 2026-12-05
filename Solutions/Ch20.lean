@@ -1,6 +1,7 @@
 import LeanBook.Ch20
 import LeanBook.CompactPrime
 import Mathlib.GroupTheory.PGroup
+import Mathlib.SetTheory.Cardinal.Order
 import Mathlib.Tactic.Group
 
 set_option autoImplicit false
@@ -14,9 +15,23 @@ example {G : Type*} [Group G] (H : Subgroup G) :
   rw [Nat.card_congr (LeanBook.Ch20.cosetCoordinates H), Nat.card_prod]
 
 example {G : Type*} [Group G] [Finite G] (H : Subgroup G) :
-    Nat.card H ≤ Nat.card G :=
-  Nat.le_of_dvd Nat.card_pos (LeanBook.Ch20.lagrange H)
+    Nat.card H ≤ Nat.card G := by
+  have hdvd : Nat.card H ∣ Nat.card G := by
+    rw [Nat.card_congr (LeanBook.Ch20.cosetCoordinates H), Nat.card_prod]
+    exact dvd_mul_left _ _
+  exact Nat.le_of_dvd Nat.card_pos hdvd
 -- END: ch20-old-1-solution
+
+-- BEGIN: ch20-old-1-infinite
+example : ¬ (Nat.card (⊥ : Subgroup (Multiplicative ℤ)) ≤
+    Nat.card (Multiplicative ℤ)) := by
+  rw [Subgroup.card_bot, Nat.card_eq_zero_of_infinite]
+  exact Nat.not_succ_le_zero 0
+
+example {G : Type*} [Group G] (H : Subgroup G) :
+    Cardinal.mk H ≤ Cardinal.mk G :=
+  Cardinal.mk_le_of_injective (Subtype.val_injective : Function.Injective ((↑) : H → G))
+-- END: ch20-old-1-infinite
 
 -- 20.2. Thương theo tâm là cyclic; đẳng thức cấp đã loại trường hợp vô hạn.
 -- BEGIN: ch20-old-2-solution

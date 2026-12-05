@@ -130,10 +130,11 @@ Dùng \texttt{And.left}, \texttt{And.right} và \texttt{And.intro}
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch05-old-1}.}
-Từ \(h:(p\land q)\land r\), lấy \(p\) ở
-\texttt{h.left.left}, \(q\) ở \texttt{h.left.right}
-và \(r\) ở \texttt{h.right}. Dùng \texttt{And.intro}
-ghép \(q,r\) trước, rồi ghép \(p\) với kết quả.
+Từ \(h:(p\land q)\land r\), \texttt{And.left h} cho
+chứng minh \texttt{hpq} của \(p\land q\), còn
+\texttt{And.right h} cho \(r\). Tách \texttt{hpq}
+để lấy \(p\) và \(q\). Dùng \texttt{And.intro} ghép
+\(q,r\) trước, rồi ghép \(p\) với kết quả.
 \LeanCode{ch05-old-1-solution}
 
 \begin{exercise}[Ba khả năng]
@@ -143,12 +144,13 @@ Sau đó chứng minh \((p\lor q)\to(p\to r)\to(q\to r)\to r\).
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch05-old-2}.}
-Xét hai vế của \((p\lor q)\lor r\). Vế trái lại
-tách thành hai trường hợp. Chứng minh \(p\) đi vào vế trái ngoài,
-chứng minh \(q\) đi vào vế phải ngoài rồi vế trái trong.
-Từ chứng minh \(r\), chọn vế phải ở cả hai lớp.
-Với kết luận \(r\) ở phần sau, \texttt{Or.elim} áp dụng
-\(p\to r\) hay \(q\to r\) theo vế có chứng minh.
+Xét hai vế của \((p\lor q)\lor r\). Nếu vế \(p\lor q\)
+cho \(p\), đưa thẳng chứng minh ấy vào vế trái của kết luận.
+Nếu có \(q\), dùng \texttt{Or.inl} để dựng \(q\lor r\).
+Nếu có \(r\), dùng \texttt{Or.inr} để dựng \(q\lor r\).
+Trong hai trường hợp sau, \(q\lor r\) vào vế phải của kết
+luận. Ở phần thứ hai, \texttt{Or.elim} áp dụng \(p\to r\)
+hay \(q\to r\) theo chứng minh mà giả thiết \(p\lor q\) cung cấp.
 \LeanCode{ch05-old-2-solution}
 
 \begin{exercise}[Chiều còn lại của phép phân phối]

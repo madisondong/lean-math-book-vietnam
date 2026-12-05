@@ -120,9 +120,10 @@ chỉ mở không gian tên ngoài cùng.
 \paragraph{Lời giải bài~\ref{ex:ch02-old-1}.}
 Hai tiền tố \texttt{Board} và \texttt{Score} nối với tên
 \texttt{number}. Sau khi đóng hai khối, gọi
-\texttt{Board.Score.number} cho \(7\). Trong khối
-\texttt{section} có \texttt{open Board}, có thể bỏ tiền tố
-\texttt{Board} và viết \texttt{Score.number}.
+\texttt{Board.Score.number} cho \(7\). Tệp lời giải đặt đoạn
+mã trong \texttt{Solutions.Ch02}, nên tên tính từ gốc là
+\texttt{Solutions.Ch02.Board.Score.number}. Trong khối có
+\texttt{open Board}, viết \texttt{Score.number}.
 \LeanCode{ch02-old-1-solution}
 \LeanOutput{ch02-old-1-solution}
 
@@ -138,7 +139,7 @@ Viết \texttt{swap : Bool × Nat → Nat × Bool} và thử với
 Thành phần đầu có kiểu \texttt{Bool}, thành phần sau
 là cặp kiểu \texttt{Nat × Bool}. Vì vậy cả biểu thức có
 kiểu \texttt{Bool × (Nat × Bool)}. Lean in \texttt{Bool × Nat × Bool}
-vì dấu tích kết hợp về bên phải. Tích \texttt{Bool × Bool}
+vì ký hiệu \texttt{×} nhóm toán hạng về bên phải. Tích \texttt{Bool × Bool}
 có bốn cặp \texttt{(false, false)}, \texttt{(false, true)},
 \texttt{(true, false)} và \texttt{(true, true)}.
 Hàm \texttt{swap} đặt \texttt{p.2} trước \texttt{p.1},

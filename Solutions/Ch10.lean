@@ -21,10 +21,16 @@ example : Collatz 5 :=
 -- END: ch10-old-3-solution
 
 -- BEGIN: ch10-old-4-solution
--- Homework 5, câu 1.1–1.3. Định nghĩa ở chương đã cho các chứng minh.
-example {p q : Prop} : Logic.And p q → p := Logic.And.left
-example {p q : Prop} : Logic.And p q → q := Logic.And.right
-example {p q r : Prop} : Logic.Or p q → (p → r) → (q → r) → r := Logic.Or.elim
+-- Homework 5, câu 1.1–1.3.
+example {p q : Prop} : Logic.And p q → p
+  | .intro hp _ => hp
+
+example {p q : Prop} : Logic.And p q → q
+  | .intro _ hq => hq
+
+example {p q r : Prop} : Logic.Or p q → (p → r) → (q → r) → r
+  | .inl hp, left, _ => left hp
+  | .inr hq, _, right => right hq
 -- END: ch10-old-4-solution
 
 -- BEGIN: ch10-old-4-odd

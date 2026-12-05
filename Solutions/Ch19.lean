@@ -9,14 +9,21 @@ namespace Solutions.Ch19
 
 -- 19.1.
 -- BEGIN: ch19-old-1-solution
-example {G : Type*} [Group G] (a b : G) : a⁻¹ * (a * b) = b :=
-  inv_mul_cancel_left a b
+example {G : Type*} [Group G] (a b : G) : a⁻¹ * (a * b) = b := by
+  rw [← mul_assoc, inv_mul_cancel, one_mul]
 
-example {G : Type*} [Group G] (a b c : G) (h : a * b = a * c) : b = c :=
-  mul_left_cancel h
+example {G : Type*} [Group G] (a b c : G) (h : a * b = a * c) : b = c := by
+  calc
+    b = a⁻¹ * (a * b) := (inv_mul_cancel_left a b).symm
+    _ = a⁻¹ * (a * c) := congrArg (fun x ↦ a⁻¹ * x) h
+    _ = c := inv_mul_cancel_left a c
 
-example {G : Type*} [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹ :=
-  mul_inv_rev a b
+example {G : Type*} [Group G] (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹ := by
+  have h : (b⁻¹ * a⁻¹) * (a * b) = 1 := calc
+    _ = b⁻¹ * (a⁻¹ * (a * b)) := mul_assoc _ _ _
+    _ = b⁻¹ * b := by rw [inv_mul_cancel_left]
+    _ = 1 := inv_mul_cancel _
+  exact inv_eq_of_mul_eq_one_left h
 
 #synth AddCommGroup ℤ
 -- END: ch19-old-1-solution
@@ -163,8 +170,11 @@ theorem group_of_solutions {S : Type*} [Semigroup S] [Nonempty S]
     rw [← mul_assoc, he]
   exact group_of_left_axioms e hunit (fun a ↦ hr a e)
 
-example {S : Type*} [Semigroup S] [IsEmpty S] : ¬ IsGroup S :=
-  fun ⟨e, _⟩ ↦ isEmptyElim e
+example {S : Type*} [Semigroup S] [IsEmpty S] :
+    (∀ a b : S, ∃ x, a * x = b) ∧ (∀ a b : S, ∃ y, y * a = b) ∧ ¬ IsGroup S := by
+  refine ⟨fun a _ ↦ isEmptyElim a, fun a _ ↦ isEmptyElim a, ?_⟩
+  rintro ⟨e, _⟩
+  exact isEmptyElim e
 -- END: ch19-old-4-solvability
 
 -- Mô hình Mathlib để đối chiếu với hai biểu diễn bên dưới.
@@ -174,6 +184,7 @@ abbrev reflectX : D4 := .sr 0
 
 theorem rotation_four : rot90 ^ 4 = 1 := DihedralGroup.r_one_pow_n
 theorem reflection_square : reflectX * reflectX = 1 := DihedralGroup.sr_mul_self 0
+theorem reflection_conjugates_rotation : reflectX * rot90 * reflectX = rot90⁻¹ := by decide
 theorem not_commutative : rot90 * reflectX ≠ reflectX * rot90 := by decide
 
 namespace Square
@@ -246,6 +257,11 @@ theorem rotation_four : rotationD4 ^ 4 = 1 := by
   exact Equiv.ext fun v ↦ by cases v <;> rfl
 
 theorem reflection_square : reflectionD4 * reflectionD4 = 1 := by
+  apply Subtype.ext
+  exact Equiv.ext fun v ↦ by cases v <;> rfl
+
+theorem reflection_conjugates_rotation :
+    reflectionD4 * rotationD4 * reflectionD4 = rotationD4⁻¹ := by
   apply Subtype.ext
   exact Equiv.ext fun v ↦ by cases v <;> rfl
 
@@ -343,6 +359,11 @@ theorem rotation_four : rotationD4 ^ 4 = 1 := by
 theorem reflection_square : reflectionD4 * reflectionD4 = 1 := by
   simpa only [reflectionD4, map_mul, map_one] using congrArg symmetryEquiv Square.reflection_square
 
+theorem reflection_conjugates_rotation :
+    reflectionD4 * rotationD4 * reflectionD4 = rotationD4⁻¹ := by
+  simpa only [reflectionD4, rotationD4, map_mul, map_inv] using
+    congrArg symmetryEquiv Square.reflection_conjugates_rotation
+
 theorem not_commutative : rotationD4 * reflectionD4 ≠ reflectionD4 * rotationD4 := by
   intro h
   apply Square.not_commutative
@@ -357,6 +378,7 @@ example : rot90 (reflectX (fromInductive .v1)) ≠
 
 #check Solutions.Ch19.Homework6.rotation_four
 #check Solutions.Ch19.Homework6.reflection_square
+#check Solutions.Ch19.Homework6.reflection_conjugates_rotation
 #check Solutions.Ch19.Homework6.not_commutative
 -- END: ch19-old-5-solution
 

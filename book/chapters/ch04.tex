@@ -201,8 +201,8 @@ Cho \texttt{h : p → q} và \texttt{hp : p}. Viết hạng có kiểu
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch04-old-3}.}
-Áp dụng \texttt{h} cho \texttt{hp} cho chứng minh
-\texttt{h hp : q}. Với hai phép kéo theo liên tiếp,
+Hàm \texttt{h} nhận chứng minh của \(p\), nên
+\texttt{h hp} có kiểu \(q\). Với hai phép kéo theo liên tiếp,
 trước hết dùng \texttt{hpq hp} để chứng minh \(q\),
 rồi đưa kết quả đó vào \texttt{hqr} để chứng minh \(r\).
 \LeanCode{ch04-old-3-solution}

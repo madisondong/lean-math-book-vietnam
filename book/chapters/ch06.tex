@@ -151,8 +151,9 @@ dưới dạng hàm có đích \texttt{False} để tìm đối số cần đưa
 \((N\to\mathrm{False})\to\mathrm{False}\).
 Giả sử \(h:\neg\neg\neg p\).
 Để chứng minh \(p\to\mathrm{False}\), nhận \(h_p:p\).
-Hàm gửi \(h_{\neg p}\) đến \(h_{\neg p}(h_p)\) là chứng minh
-của \(\neg\neg p\), nên đưa được vào \(h\).
+Hàm nhận \(h_{\neg p}:\neg p\) rồi trả về \(h_{\neg p}(h_p)\)
+chứng minh \(\neg\neg p\). Áp dụng \(h\) cho hàm đó để được
+\(\mathrm{False}\).
 Theo chiều ngược, nếu có \(h_{\neg p}:\neg p\) và
 \(h_{\neg\neg p}:\neg\neg p\), áp dụng
 \(h_{\neg\neg p}\) cho \(h_{\neg p}\) sẽ cho \(\mathrm{False}\).
@@ -185,8 +186,9 @@ các phụ thuộc của kết quả.
 Xét \(q\lor\neg q\). Nếu có \(q\) thì một chứng minh
 của \(p\) sẽ cho \(p\land q\), mâu thuẫn với giả thiết.
 Vì vậy ta dựng được \(\neg p\). Nếu đã có \(\neg q\),
-chọn ngay vế phải. \texttt{\#print axioms} liệt kê
-các phụ thuộc của chứng minh dùng \texttt{Classical.em}.
+chọn ngay vế phải. \texttt{\#print axioms} cho thấy
+chứng minh dùng \texttt{propext}, \texttt{Classical.choice}
+và \texttt{Quot.sound} qua định lý \texttt{Classical.em}.
 \LeanCode{ch06-old-4-solution}
 \LeanOutput{ch06-old-4-solution}
 

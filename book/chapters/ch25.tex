@@ -1,0 +1,325 @@
+\chapter{Phân tích một dự án Lean}
+\label{ch:phan-tich-du-an}
+
+Một định lý có thể nằm trong tệp ta vừa mở, hoặc được đưa vào
+qua nhiều lần \texttt{import}. Để người khác kiểm tra lại định
+lý đó, ta còn cần biết Lake chọn tệp nào và dùng phiên bản nào
+của Lean cùng các thư viện. Chương này lần theo những thông tin
+ấy trong dự án \texttt{quadern} của Joaquim Puig, rồi đọc các tệp
+tương ứng trong kho mã của cuốn sách.
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể tìm tệp chứa một định lý, chọn đúng mô-đun
+để dựng và đọc các tệp ghi phiên bản của dự án.
+\end{chaptergoals}
+
+\section{Đọc cây thư mục của dự án}
+\label{sec:ch25-project-tree}
+
+Dự án \texttt{quadern} của Joaquim Puig cho thấy cách chia
+mã Lean thành nhiều tệp và dùng chúng cùng nhau.
+
+Từ thư mục sẽ chứa dự án, chạy lệnh dưới đây để Lake tạo
+gói \texttt{quadern} theo mẫu \texttt{math}. Mẫu này khai báo
+gói phụ thuộc (\emph{dependency}) \texttt{mathlib}, nơi
+cung cấp thư viện \texttt{Mathlib}.
+
+\begin{Verbatim}[fontsize=\small]
+lake new quadern math
+cd quadern
+\end{Verbatim}
+
+Sau khi Lake đã giải các phụ thuộc, ta có cây thư mục sau.
+
+\begin{Verbatim}[fontsize=\small]
+quadern/
+  Quadern.lean
+  Quadern/
+    Basic.lean
+  lakefile.toml
+  lean-toolchain
+  lake-manifest.json
+  README.md
+  .lake/
+  .gitignore
+  .git/
+  .github/
+\end{Verbatim}
+
+Mã nguồn nằm trong \texttt{Quadern/}. Lake đọc cấu hình
+từ \texttt{lakefile.toml}, ghi các bản phụ thuộc đã chốt
+vào \texttt{lake-manifest.json}, rồi lưu mã các gói phụ thuộc
+và kết quả dựng trong \texttt{.lake/}. Tệp
+\texttt{lean-toolchain} ghi phiên bản Lean của dự án.
+
+\section{Gói, thư viện, mô-đun và không gian tên}
+\label{sec:ch25-package-module}
+
+\begin{itemize}
+  \item \texttt{quadern} là một gói (\emph{package}).
+    Cấu hình của gói cho Lake biết tên dự án, các gói
+    phụ thuộc và các đích cần dựng.
+  \item \texttt{Quadern} là tên một thư viện Lean
+    (\emph{Lean library}) trong gói đó. Thư viện gom các
+    mô-đun để Lake có thể dựng chúng cùng nhau.
+  \item \texttt{Quadern.Basic} là một mô-đun (\emph{module}).
+    Từ thư mục mã nguồn, dấu chấm trong tên mô-đun tương
+    ứng với dấu gạch chéo trong đường dẫn. Lệnh
+    \texttt{import Quadern.Basic} trỏ tới
+    \texttt{Quadern/Basic.lean}.
+\end{itemize}
+
+Không gian tên (\emph{namespace}) đặt tiền tố cho tên
+những khai báo trong khối của nó, như ở Chương~1.
+Chẳng hạn, nếu viết \texttt{def hola := "món"} ngoài khối
+\texttt{namespace} trong \texttt{Quadern/Basic.lean}, tên
+khai báo vẫn là \texttt{hola}. Một tệp khác nhập mô-đun
+\texttt{Quadern.Basic} rồi có thể viết \texttt{\#check hola}.
+
+Tệp \texttt{Quadern.lean} là mô-đun tập hợp
+(\emph{umbrella module}). Ban đầu nó nhập
+\texttt{Quadern.Basic}. Bài viết thêm hai tệp
+\texttt{Quadern/Nota1.lean} và \texttt{Quadern/Nota2.lean}.
+\texttt{Nota1} dùng \texttt{\#check} để đọc kiểu của
+\texttt{Nat} và vài biểu thức cơ bản. \texttt{Nota2} nhập
+các lệnh chứng minh từ Mathlib để viết một định lý.
+Sau khi thêm các tệp ấy, mô-đun tập hợp có ba dòng nhập.
+
+\begin{Verbatim}[fontsize=\small]
+import Quadern.Basic
+import Quadern.Nota1
+import Quadern.Nota2
+\end{Verbatim}
+
+Giờ đây một tệp khác có thể nhập \texttt{Quadern} để dùng
+các khai báo công khai mà ba mô-đun cung cấp.
+
+\section{Chọn phần cần dựng}
+\label{sec:ch25-build-targets}
+
+Thư viện là một đích dựng (\emph{build target}) của Lake.
+Với cấu hình do mẫu \texttt{math} tạo, \texttt{lake build}
+chọn thư viện \texttt{Quadern}. Lake bắt đầu từ
+\texttt{Quadern.lean} và lần theo cả các lệnh nhập gián tiếp.
+Một tệp mới đặt dưới \texttt{Quadern/} sẽ được dựng trong
+lần này khi nó nằm trên một trong những đường nhập đó.
+
+Trong kho sách, thư viện \texttt{LeanBook} dùng
+\texttt{globs = ["LeanBook.+"]} để chọn mọi mô-đun con
+có tên bắt đầu bằng \texttt{LeanBook.}. Cấu hình này dựng
+thư viện mà không cần tệp tập hợp \texttt{LeanBook.lean}.
+Để dùng ví dụ của chương này, nhập \texttt{LeanBook.Ch25}.
+Tệp \texttt{LeanBook/Ch25.lean} nhập
+\texttt{LeanBook.Ch25.Nota2} từ \texttt{LeanBook/Ch25/Nota2.lean}.
+Dòng nhập đưa các khai báo công khai của \texttt{Nota2}
+vào môi trường Lean của tệp chương. Mẫu \texttt{globs}
+quyết định những mô-đun Lake chọn khi dựng cả thư viện.
+
+\texttt{lake build +LeanBook.Ch25} dùng dấu \texttt{+}
+để chọn một mô-đun. Lake dựng mô-đun đó cùng các tệp nó
+nhập trực tiếp hoặc gián tiếp. \texttt{lake build LeanBook}
+chọn cả thư viện và lần theo các tệp nhập từ mỗi mô-đun
+đã chọn.
+
+Khi sửa và lưu một tệp mà tệp hiện tại đang nhập, nếu
+InfoView còn hiển thị thông tin cũ, hãy chọn
+\texttt{Server: Restart File} trong VS Code. Tiện ích Lean
+cập nhật các phụ thuộc đã đổi rồi kiểm tra lại tệp hiện
+tại.\footnote{Xem
+\href{https://github.com/leanprover/vscode-lean4/blob/master/vscode-lean4/manual/manual.md\#file-restarting}{hướng dẫn khởi động lại tệp của tiện ích Lean 4}.}
+
+\section{Lần theo một định lý qua hai tệp}
+
+Trong \texttt{Nota2}, định lý \Verb|propietat_arquimediana|
+nói rằng mỗi số tự nhiên \(n\) có một số tự nhiên lớn hơn.
+Ta chọn ngay \(m=n+1\) và dùng \Verb|Nat.lt_succ_self n|.
+Định lý này chỉ cần các định nghĩa và bổ đề có sẵn của Lean.
+Phần khai báo \texttt{namespace} quyết định tên đầy đủ của
+định lý. Tên mô-đun chứa nó còn có thành phần \texttt{Nota2}
+vì đó là tên tệp.
+
+\LeanCode{ch25-nota2}
+
+Tệp \texttt{LeanBook/Ch25.lean} đưa định lý vào phạm vi sử dụng
+bằng một dòng \texttt{import}. Sau đó \texttt{\#check} đọc
+chữ ký, còn \texttt{\#print axioms} đọc các tiên đề mà chứng
+minh dùng. Chạy \Verb|lake build +LeanBook.Ch25| để kiểm tra
+cả hai tệp. Kết quả dưới đây được lấy từ bản Lean của sách.
+
+\LeanCode{ch25-entry}
+\LeanOutput{ch25-entry}
+
+\section{Bộ công cụ và phiên bản các gói phụ thuộc}
+\label{sec:project-versions}
+
+Khi mở lại một dự án Lean, ta cần biết phiên bản trình biên dịch,
+gói nào được khai báo và mã nguồn của từng gói được lấy ở phiên bản
+nào. Ba tệp trong thư mục gốc của sách cho ba câu trả lời.
+
+\begin{description}
+  \item[\texttt{lean-toolchain}] Chọn bộ công cụ (\emph{toolchain}).
+    Với một cài đặt dùng elan, trình quản lý này đọc
+    \Verb|leanprover/lean4:v4.33.0| để chọn bản phát hành chứa Lean,
+    thư viện chuẩn và Lake. Các bộ công cụ elan đã cài thường nằm
+    trong \texttt{\string~/.elan/toolchains/}.
+  \item[\texttt{lakefile.toml}] Khai báo cấu hình gói
+    (\emph{package configuration}). Mục \Verb|[[require]]| của sách
+    yêu cầu \texttt{mathlib} từ một kho Git và chỉ rõ mã commit.
+    Trường \texttt{version} ở đầu tệp khai báo phiên bản của gói
+    \texttt{LeanBook}.
+  \item[\texttt{lake-manifest.json}] Ghi kết quả chọn phiên bản
+    cho toàn bộ các gói phụ thuộc. Tệp này có vai trò của một tệp
+    khóa (\emph{lockfile}). Trường \texttt{version} ở đầu tệp là
+    phiên bản định dạng của manifest.
+\end{description}
+
+Trong cấu hình của sách, \texttt{mathlib} là phụ thuộc trực tiếp
+(\emph{direct dependency}) duy nhất. Mathlib yêu cầu
+\texttt{importGraph}, rồi \texttt{importGraph} yêu cầu \texttt{Cli}.
+Từ góc nhìn của \texttt{LeanBook}, hai gói này đều là phụ thuộc bắc cầu
+(\emph{transitive dependencies}). Để biết gói nào khai báo gói nào,
+đọc các mục \Verb|require| ở cấu hình từng gói.
+
+\input{figures/ch25-project-dependencies}
+
+Xem bốn trường trong mục của \texttt{aesop} trong manifest của sách.
+
+\begin{Verbatim}[fontsize=\small]
+{
+  "name": "aesop",
+  "inputRev": "master",
+  "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+  "inherited": true
+}
+\end{Verbatim}
+
+\texttt{inputRev} là tham chiếu Git ban đầu. Ở đây nó là tên một
+nhánh có thể dịch chuyển. \texttt{rev} là commit cụ thể đã được chọn.
+\texttt{inherited: true} cho biết mục này được đưa vào qua một gói
+phụ thuộc. Riêng mục \texttt{mathlib} có \texttt{inherited: false},
+và hai trường phiên bản của nó đều ghi commit bắt đầu bằng
+\texttt{db584cd}. Khi dựng từ manifest đã chốt, Lake dùng các commit
+ghi ở \texttt{rev}.
+
+\section{Các tệp Lake tạo khi dựng dự án}
+\label{sec:project-build-cache}
+
+Lake đặt mã nguồn của các gói Git đã tải trong
+\texttt{.lake/packages/}. Kết quả biên dịch của sách nằm trong
+\texttt{.lake/build/}. Một gói phụ thuộc, chẳng hạn Mathlib, có
+thư mục dựng riêng bên trong thư mục của gói đó. Tệp \texttt{.olean}
+là kết quả biên dịch mà các mô-đun khác nạp khi \texttt{import}.
+Lake có thể tái sử dụng các tệp còn phù hợp khi dựng lại.
+
+Khi làm việc với phiên bản đã chốt của sách, dùng
+\Verb|lake exe cache get| để lấy các tệp biên dịch sẵn trong bộ đệm
+(\emph{cache}) của Mathlib. Lệnh này chạy chương trình \texttt{cache} do Mathlib
+cung cấp. \Verb|make check| gọi Lake để dựng các mô-đun của sách
+và bản trình diễn. Khi sửa một tệp \texttt{.lean}, ta dựng lại các
+phần cần thiết. Khi chủ ý đổi phụ thuộc, dùng \Verb|lake update| để
+Lake chọn lại phiên bản theo cấu hình và ghi manifest. Lệnh cập nhật cũng có
+thể đổi tệp toolchain và chạy tác vụ tải cache của Mathlib.
+
+\section{Kiểm tra một bản sao của dự án}
+\label{sec:project-build-diagnosis}
+
+Từ thư mục gốc, ba lệnh sau đọc bộ công cụ được khai báo,
+commit Mathlib đang có trên máy và các thay đổi so với commit hiện tại
+trong cấu hình phiên bản.
+
+\begin{Verbatim}[fontsize=\small]
+cat lean-toolchain
+git -C .lake/packages/mathlib rev-parse HEAD
+git diff HEAD -- lean-toolchain lakefile.toml lake-manifest.json
+\end{Verbatim}
+
+Khi thư mục Mathlib đã có, so commit in ở dòng thứ hai với
+\texttt{rev} của \texttt{mathlib} trong manifest. Nếu thư mục chưa
+được tạo trong bản sao hiện tại, quay về các bước cài và dựng
+trong \texttt{README.md}. Khi elan đã có bộ công cụ cần dùng,
+\Verb|lean --version| cho biết phiên bản trình biên dịch thực tế.
+Nếu commit và phiên bản Lean khớp nhưng lệnh \texttt{import} vẫn
+báo thiếu tệp \texttt{.olean}, kiểm tra bước lấy bộ đệm và dựng
+dự án trong \texttt{README.md}.
+
+Git theo dõi mã nguồn, ba tệp về phiên bản và hướng dẫn trong
+\texttt{README.md}. \texttt{.gitignore} bỏ qua \texttt{.lake/},
+\texttt{book/generated/} và \texttt{build/}, các thư mục Lake và
+quy trình dựng PDF có thể tạo lại. Một quy trình tích hợp liên tục
+(\emph{continuous integration}, CI) có thể kiểm tra một bản sao mới
+bằng cùng bộ công cụ và các lệnh trong README. Chẳng hạn, nếu dùng
+GitHub Actions, các bước ấy được khai báo trong
+\texttt{.github/workflows/}.
+
+\section{Bài tập}
+
+\begin{exercise}[Dùng định lý từ mô-đun đã nhập]
+\label{ex:ch25-larger-both}
+Nhập \texttt{LeanBook.Ch25}. Cho \(a,b\in\mathbb N\).
+Dùng \Verb|propietat_arquimediana| để chứng minh có số tự
+nhiên \(m\) lớn hơn cả \(a\) và \(b\). Kiểm tra các tiên đề
+phụ thuộc của lời giải.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch25-larger-both}.}
+Áp dụng định lý cho \(\max(a,b)\) để có \(m\) và chứng minh
+\(\max(a,b)<m\). Vì \(a\le\max(a,b)\), tính bắc cầu cho
+\(a<m\). Tương tự, từ \(b\le\max(a,b)\) ta có \(b<m\).
+Kết quả \texttt{\#print axioms} liệt kê \texttt{propext}.
+Trong lời giải này, phụ thuộc đó đến từ hai bổ đề so sánh
+\(a,b\) với \(\max(a,b)\).
+
+\LeanCode{ch25-ex-1-solution}
+\LeanOutput{ch25-ex-1-solution}
+
+\begin{exercise}[Định lý đã dựng và tệp chưa nhập mô-đun]
+\label{ex:ch25-missing-import}
+Sau khi dựng mô-đun \texttt{LeanBook.Ch25}, tạo một tệp thử mới.
+Chỉ viết \texttt{\#check} với tên đầy đủ của
+\Verb|propietat_arquimediana| rồi dùng \Verb|lake env lean|
+để kiểm tra tệp. Thử lại sau khi thêm dòng nhập mô-đun và
+giải thích sự khác nhau giữa hai kết quả.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch25-missing-import}.}
+Lần đầu, Lean báo \texttt{Unknown identifier}. Việc dựng
+\texttt{LeanBook.Ch25} đã tạo các tệp biên dịch, nhưng tệp thử
+chỉ có những khai báo trong môi trường ban đầu của Lean.
+Thêm dòng \texttt{import} để nạp các khai báo cần dùng,
+rồi chạy lại lệnh trên tệp ấy.
+
+\begin{Verbatim}[fontsize=\small]
+import LeanBook.Ch25
+
+#check LeanBook.Ch25.propietat_arquimediana
+\end{Verbatim}
+
+Lần này \texttt{\#check} in tên và kiểu của định lý. Lỗi
+thiếu \texttt{.olean} xảy ra ngay ở dòng \texttt{import},
+trước khi Lean tra tên định lý. Khi gặp lỗi đó, kiểm tra mô-đun
+đã được dựng trong đúng dự án hay chưa.
+
+\begin{exercise}[Tìm nguồn gốc của một gói phụ thuộc]
+\label{ex:ch25-trace-cli}
+Tìm các mục \texttt{mathlib}, \texttt{importGraph} và
+\texttt{Cli} trong \texttt{lake-manifest.json}. Đọc trường
+\texttt{inherited} và chỉ ra gói nào yêu cầu \texttt{Cli}.
+Giải thích phải giữ tệp nào để lần dựng sau chọn lại cùng
+commit của \texttt{Cli}.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch25-trace-cli}.}
+Mục \texttt{mathlib} có \texttt{inherited: false}. Hai mục
+còn lại có \texttt{inherited: true}. Đọc cấu hình từng gói
+cho ta đường đi ở Hình~\ref{fig:ch25-project-dependencies}.
+Mathlib yêu cầu \texttt{importGraph}, gói này lại yêu cầu
+\texttt{Cli}. Manifest chốt \texttt{Cli} ở commit bắt đầu bằng
+\texttt{6130a478}. Giữ manifest cùng cấu hình và toolchain
+của dự án để Lake dùng lại bản đã chốt.
+
+\chapterreferences
+Joaquim Puig,
+\href{https://web.mat.upc.edu/joaquim.puig/posts/anatomia_dun_projecte_en_lean/}{\emph{Anatomia d’un projecte en Lean}},
+27 tháng 11 năm 2026.
+\href{https://github.com/leanprover/lean4/blob/v4.33.0/src/lake/README.md}{Tài liệu Lake 4.33.0}
+và \href{https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Managing-Toolchains-with-Elan/}{hướng dẫn Elan}.

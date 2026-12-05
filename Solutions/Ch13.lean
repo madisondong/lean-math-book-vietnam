@@ -37,6 +37,8 @@ theorem and_elim_right (A B : Prop) : A ∧ B → B := by
   intro h
   obtain ⟨_, hB⟩ := h
   exact hB
+
+#check and_intro
 -- END: ch13-old-3-solution
 
 end Solutions.Ch13

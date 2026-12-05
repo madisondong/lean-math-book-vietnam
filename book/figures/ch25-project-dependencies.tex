@@ -1,0 +1,23 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  package/.style={draw=BookTeal, fill=BookTint, rounded corners=2pt,
+    minimum width=25mm, minimum height=7mm, font=\small\ttfamily},
+  requirement/.style={->, semithick, draw=BookTeal}]
+\node[package] (book) at (0,3.25) {LeanBook};
+\node[package] (mathlib) at (0,2.15) {mathlib};
+\node[package] (batteries) at (-3.6,1.05) {batteries};
+\node[package] (aesop) at (0,1.05) {aesop};
+\node[package] (graph) at (3.6,1.05) {importGraph};
+\node[package] (cli) at (3.6,-0.05) {Cli};
+\draw[requirement] (book) -- (mathlib);
+\draw[requirement] (mathlib) -- (batteries);
+\draw[requirement] (mathlib) -- (aesop);
+\draw[requirement] (mathlib) -- (graph);
+\draw[requirement] (aesop) -- (batteries);
+\draw[requirement] (graph) -- (cli);
+\end{tikzpicture}
+\caption{Một phần các phụ thuộc của gói sách. Mũi tên đi từ gói cần dùng
+đến gói mà nó khai báo là phụ thuộc.}
+\label{fig:ch25-project-dependencies}
+\end{figure}

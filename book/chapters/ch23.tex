@@ -159,11 +159,13 @@ Dãy bắt đầu từ \(13\) như sau.
 \[
 13\to40\to20\to10\to5\to16\to8\to4\to2\to1.
 \]
-Có chín bước chuyển. Phải chừa thêm một lượt để
-\Verb|reaches| kiểm tra giá trị \(1\) ở cuối, nên chọn
-\Verb|fuel = 10|. Lean rút gọn phép thử bằng \Verb|decide|.
-\Verb|reaches_sound| dùng kết quả \Verb|true| để suy ra
-\Verb|Collatz 13|.
+Có chín mũi tên, mỗi mũi tên ứng với một lần gọi \Verb|step|.
+Sau chín bước, đối số đã là \(1\) nhưng nếu khởi đầu với
+chín lượt thì không còn lượt để kiểm tra nó. Chọn mười lượt
+để lần gọi cuối nhận ra \(1\) và trả \Verb|true|. Lean dùng
+\Verb|decide| để kiểm tra hai mốc \(9\) và \(10\).
+Từ phép tính thành công ở mốc \(10\), \Verb|reaches_sound|
+suy ra \Verb|Collatz 13|.
 
 \LeanCode{ch23-old-2-solution}
 \begin{exercise}[Từ Boolean đến định lý]
@@ -175,9 +177,13 @@ Chứng minh \texttt{CollatzUpTo 8} với \texttt{checkNaive\_sound}. Kiểm tra
 \Verb|CollatzUpTo 8| nói rằng mọi \(n\) thỏa \(0<n\le 8\)
 đều có tính chất Collatz. Đặt \(N=8\) trong
 \Verb|checkNaive_sound| và chọn \(20\) lượt cho mỗi số.
-Lệnh \Verb|decide +kernel| kiểm tra phép tính Boolean với
-đúng cận đó. Trong định lý kết quả, cận \(8\) vẫn xuất
-hiện trong điều kiện \(n\le 8\).
+Lệnh \Verb|decide +kernel| kiểm tra \Verb|checkNaive 20 8 = true|.
+Theo định nghĩa của \Verb|checkNaive|, phép tính thử từng số
+từ \(8\) xuống \(1\). \Verb|checkNaive_sound| dùng kết quả
+ấy để chứng minh \Verb|Collatz n| với từng \(0<n\le8\).
+Kết quả \Verb|#print axioms| liệt kê \Verb|propext|,
+\Verb|Classical.choice| và \Verb|Quot.sound|. Đây là ba
+tiên đề chuẩn, nên phép tính không cần tiên đề riêng từ mã biên dịch.
 
 \LeanCode{ch23-old-3-solution}
 \LeanOutput{ch23-old-3-solution}

@@ -165,23 +165,32 @@ nhưng \texttt{Odd} không có hàm dựng nào cho chỉ số \(0\).
 
 \LeanCode{ch10-old-4-odd}
 
-Để chuyển tính chẵn lẻ khi tăng thêm một, quy nạp trên chứng
-minh đã có. Ở bước hai đơn vị, áp dụng giả thiết quy nạp rồi thêm
-lại hai đơn vị. Cộng hai số lẻ bằng quy nạp trên chứng minh số
-thứ hai lẻ. Trường hợp cơ sở chỉ cộng \(1\). Sau đó dùng dạng
-\(2k+1\) và định lý về số chẵn \(2k\) để nối \texttt{Odd} với
-\texttt{Udd}. Khi rút \texttt{Udd.intro}, ta có ngay một số chẵn
-ngay trước số đang xét.
+Để chứng minh tăng thêm một làm đổi tính chẵn lẻ, quy nạp trên
+chứng minh chẵn hoặc lẻ của số ban đầu. Trong nhánh
+\texttt{step}, áp dụng giả thiết quy nạp cho chứng minh bên
+trong, rồi dùng \texttt{step} để cộng lại \(2\). Để cộng hai
+số lẻ, quy nạp trên chứng minh số thứ hai lẻ. Nhánh cơ sở chỉ
+cộng \(1\) vào số lẻ thứ nhất. Sau đó dùng dạng \(2k+1\) và
+tính chẵn của \(2k\) để dựng \texttt{Udd.intro} từ
+\texttt{Odd}. Theo chiều ngược, tách \texttt{Udd.intro} để lấy
+chứng minh chẵn rồi áp dụng \texttt{even\_to\_odd}.
 
 \LeanCode{ch10-old-4-parity}
 
 Để chứng minh mọi số chẵn hoặc lẻ, quy nạp trên số và dùng hai
-quy tắc vừa chứng minh khi chuyển sang số kế tiếp. Để loại trường
-hợp một số vừa chẵn vừa lẻ, quy nạp trên chứng minh chẵn, mỗi
-bước bỏ \(2\) cả ở chứng minh lẻ. Nhánh cơ sở đòi \(0\) lẻ, điều
-không thể có. Câu 3.7 dùng \texttt{even\_is\_2k} và
-\texttt{k2\_is\_even} đã chứng minh trong phần lý thuyết. Câu 3.8
-dùng hai chiều của \texttt{odd\_iff\_double} ở đoạn trên.
+quy tắc vừa chứng minh khi chuyển sang số kế tiếp. Để loại
+trường hợp một số vừa chẵn vừa lẻ, quy nạp trên chứng minh chẵn.
+Trong nhánh \texttt{step}, dùng \texttt{remove\_two} để giảm
+chỉ số của chứng minh lẻ trước khi gọi giả thiết quy nạp. Nhánh
+cơ sở đòi \(0\) lẻ, điều không thể có.
+
+Ở 3.7, \texttt{even\_is\_2k} chọn \(k=0\) ở cơ sở và thay
+\(k\) bằng \(k+1\) mỗi khi tăng số chẵn thêm \(2\). Ở chiều
+ngược, quy nạp trên \(k\) để chứng minh \(2k\) chẵn rồi dùng
+đẳng thức \(n=2k\) để chuyển chứng minh sang \(n\). Với 3.8,
+chứng minh \(n=2k+1\) theo cách tương tự, bắt đầu ở \(n=1\).
+Chiều ngược dùng \texttt{even\_to\_odd} với \(2k\) rồi thay
+theo \(n=2k+1\).
 
 \LeanCode{ch10-old-4-exhaustive}
 
@@ -220,11 +229,19 @@ ba lần \texttt{step} lần lượt nối các bước \(0\to 1\to 2\to 3\).
 
 \LeanCode{ch10-old-5-relations}
 
-Để đổi chứng minh \texttt{Le} sang \texttt{Le'}, ta cần hai quy
-tắc mô phỏng \texttt{refl} và tăng vế phải. Đổi theo chiều kia
-cần chứng minh \(0\leq m\) và quy tắc tăng đồng thời hai vế
-cho \texttt{Le}. Chứng minh bốn bổ đề này trước, rồi dùng quy
-nạp theo các hàm dựng của quan hệ ở mỗi chiều.
+Để đổi từ \texttt{Le} sang \texttt{Le'}, hãy dựng trước chứng
+minh \texttt{Le' n n} bằng cách tăng hai vế cùng lúc, bắt đầu
+từ \texttt{Le' 0 0}. Muốn tăng riêng vế phải của \texttt{Le'},
+quy nạp theo chứng minh. Nhánh \texttt{zero} vẫn dùng
+\texttt{zero}; nhánh \texttt{succ} dùng lại hàm dựng này sau
+giả thiết quy nạp.
+
+Để đổi chiều kia, dựng \texttt{Le 0 m} bằng cách tăng dần vế
+phải từ \texttt{Le 0 0}. Với luật tăng cả hai vế của
+\texttt{Le}, nhánh \texttt{refl} vẫn dùng phản xạ và nhánh
+\texttt{step} tăng vế phải sau giả thiết quy nạp. Khi đã có
+bốn bổ đề, mỗi phép đổi thay từng hàm dựng bằng quy tắc tương
+ứng của quan hệ đích.
 
 \LeanCode{ch10-old-5-equivalence}
 

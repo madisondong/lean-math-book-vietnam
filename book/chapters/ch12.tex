@@ -139,12 +139,15 @@ với \texttt{Nat.succ\_ne\_zero}.
 
 \LeanCode{ch12-old-3-solution}
 
-Ở câu 15, khi cộng một số tự nhiên với một số dương, kết quả
-vẫn dương. Chứng minh này cho phép định nghĩa phép cộng trên
-\texttt{PosNat}. Phép cộng kết hợp vì giá trị tự nhiên kết hợp,
-còn trường chứng minh tính dương không ảnh hưởng đến đẳng thức.
-Nếu tồn tại đơn vị trái \(e\), lấy \(e+1=1\) và giản ước \(1\)
-ở bên phải để được \(e=0\), mâu thuẫn với điều kiện dương của \(e\).
+Ở câu 15, để chứng minh \(n+m\) dương, quy nạp trên chứng minh
+\(m\) dương. Khi \(m=1\), tổng là số kế tiếp của \(n\). Trong
+nhánh tăng \(m\), tổng cũng tăng một đơn vị. Nhờ vậy hai số
+trong \texttt{PosNat} cộng lại vẫn thuộc kiểu đó. Để chứng
+minh kết hợp, dùng \texttt{PosNat.ext} đưa đẳng thức về trường
+giá trị tự nhiên, rồi áp dụng \texttt{Nat.add\_assoc}. Nếu có
+đơn vị trái \(e\), áp dụng luật đơn vị cho \(1\) cho
+\(e+1=1=0+1\). Giản ước \(1\) ở bên phải cho \(e=0\), mâu
+thuẫn với điều kiện dương của \(e\).
 
 \LeanCode{ch12-old-3-positive}
 

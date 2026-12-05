@@ -109,13 +109,18 @@ Phát biểu bằng lời kết luận của \texttt{checkFrom\_sound} khi \text
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch24-old-2}.}
-Giả thiết bất biến ở \(n=4\) cho biết các số \(1,2,3\) đã
-thỏa tính chất Collatz. Nếu \Verb|checkFrom fuel 3 4| trả
-\Verb|true|, ba lượt kiểm tra thêm lần lượt cho kết quả ở
-\(4,5,6\). Vì thế \Verb|checkFrom_sound| cho mọi số \(j\)
-dương nhỏ hơn \(4+3=7\). Để kiểm tra đến \(10\), ta dùng
-\Verb|checkFast_sound| với \(30\) lượt cho mỗi số và chứng
-minh phép thử trả \Verb|true| bằng \Verb|decide +kernel|.
+Giả thiết ở \(n=4\) cho biết các số \(1,2,3\) đã thỏa tính
+chất Collatz. Nếu \Verb|checkFrom fuel 3 4| trả \Verb|true|,
+ba số mới được kiểm tra là \(4,5,6\). Khi xét đến \(4\),
+\Verb|below_sound| chỉ cần nó đi đến một số dương nhỏ hơn
+\(4\). Sau bước ấy đã biết thêm trường hợp \(4\), nên có
+thể dùng nó khi xét \(5\). Lập luận tương tự cho \(6\).
+Do đó \Verb|checkFrom_sound| cho mọi \(0<j<4+3=7\).
+
+Để kiểm tra đến \(10\), ta dùng \Verb|checkFast_sound| với
+\(30\) lượt cho mỗi số. \Verb|decide +kernel| chứng minh
+\Verb|checkFast 30 10 = true|. Khi in tiên đề của \Verb|uptoTen|,
+Lean chỉ liệt kê hai tiên đề chuẩn \Verb|propext| và \Verb|Quot.sound|.
 
 \LeanCode{ch24-old-2-solution}
 \LeanOutput{ch24-old-2-solution}
@@ -134,8 +139,9 @@ lake build collatz_bench
 
 Cả hai phép thử nằm trong một bản thực thi và dùng chung
 \(N=10\,000\) và \(\texttt{fuel}=1000\).
-\Verb|timeit| đo phần tính toán của mỗi phép thử. Cả hai cùng trả
-\Verb|true| trong ba lần chạy minh họa.
+\Verb|IO.lazyPure| hoãn phép tính cho đến khi \Verb|timeit|
+bắt đầu đo. Cả hai phép thử cùng trả \Verb|true| trong ba
+lần chạy minh họa.
 
 \begin{center}
 \begin{tabular}{c rr}
@@ -147,10 +153,11 @@ Cả hai phép thử nằm trong một bản thực thi và dùng chung
 \end{tabular}
 \end{center}
 
-Thời gian thay đổi giữa các lần chạy. Khi chứng minh từ
-giá trị \Verb|true|, các bổ đề tính đúng kết luận cho đúng
-những \(n\) thỏa \(0<n\le N\). Muốn kiểm tra một số lớn hơn,
-cần tăng cận và xác nhận phép tính tương ứng.
+Thời gian thay đổi giữa các lần chạy. Kết quả \Verb|true|
+là giả thiết của \Verb|checkNaive_sound| hoặc \Verb|checkFast_sound|.
+Cả hai bổ đề chỉ kết luận \Verb|CollatzUpTo N|, tức tính chất
+Collatz cho mọi \(0<n\le N\). Muốn dùng cùng cách để chứng minh
+cho một số lớn hơn, phải tăng cận và kiểm tra lại phép tính.
 
 \LeanCode{ch24-old-3-solution}
 

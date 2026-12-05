@@ -107,6 +107,11 @@ example (xs : List Nat) : xs ++ [] = xs := List.append_nil xs
 -- Homework 4, câu 8.3–8.4. Với Bool phải xét hai hàm dựng.
 example (f : Nat → Nat → Nat) : (fun x y => f x y) = f := rfl
 example (p : Nat × Nat) : (match p with | (x, y) => (x, y)) = p := rfl
+
+/-- error: Type mismatch -/
+#guard_msgs (error, substring := true) in
+example (b : Bool) : (match b with | true => true | false => false) = b := rfl
+
 example : ∀ b : Bool, (match b with | true => true | false => false) = b
   | true => rfl
   | false => rfl
@@ -116,6 +121,10 @@ def triple : Nat → Nat
   | n + 1 => triple n + 3
 
 example (n : Nat) : triple (n + 1) = triple n + 3 := rfl
+
+/-- error: Type mismatch -/
+#guard_msgs (error, substring := true) in
+example (n : Nat) : triple n = n * 3 := rfl
 
 theorem triple_eq : ∀ n : Nat, triple n = n * 3
   | 0 => rfl

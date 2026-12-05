@@ -15,6 +15,14 @@ example (S : Finset (Cell 0)) : ¬ IsWinningConnection S := by
 example : (7 : ℚ) ^ 2 / 2 - 7 / 4 + 1 / 4 = 23 := by norm_num
 
 example : (9 : ℚ) ^ 2 / 2 - 9 / 4 - 1 / 4 = 38 := by norm_num
+
+example : ∃ (a : Cell 1) (w : (board 1).Walk a a),
+    w.length = 0 ∧ w.support = [a] ∧ IsWinningConnection {a} := by
+  let a : Cell 1 := (0, 0)
+  let w : (board 1).Walk a a := .nil
+  refine ⟨a, w, rfl, rfl, a, a, w, rfl, rfl, ?_⟩
+  intro x hx
+  simpa [w] using hx
 -- END: ch22-old-2-solution
 
 -- README gốc ghi Hex.main phụ thuộc propext, Classical.choice, Quot.sound.
@@ -33,6 +41,7 @@ example : (9 : ℚ) ^ 2 / 2 - 9 / 4 - 1 / 4 = 38 := by norm_num
 
 -- BEGIN: ch22-old-4-solution
 example : (board 4).Adj (0, 1) (1, 1) ∧
+    (0, 0) ∉ ({(0, 1), (1, 1)} : Finset (Cell 4)) ∧
     (0, 2) ∉ ({(0, 1), (1, 1)} : Finset (Cell 4)) := by
   simp only [board, SimpleGraph.fromRel_adj, NextTo]
   decide

@@ -209,8 +209,9 @@ Nếu kết quả khác dự đoán, hãy viết lại quy tắc đặt tên.
 \paragraph{Lời giải bài~\ref{ex:ch01-tien-to}.}
 Bên trong khối \texttt{namespace Foo}, Lean thêm tiền tố
 \texttt{Foo.} vào tên được viết sau \texttt{def}. Vì tên
-viết sẵn là \texttt{Foo.baz}, tên đầy đủ là \texttt{Foo.Foo.baz}.
-Lệnh dưới đây kiểm tra tên ấy sau khi đóng khối.
+đã viết là \texttt{Foo.baz}, ta dự đoán tên đầy đủ là
+\texttt{Foo.Foo.baz}. Ghi dự đoán trong chú thích rồi dùng
+\texttt{\#check} sau khi đóng khối.
 \LeanCode{ch01-old-3-solution}
 \LeanOutput{ch01-old-3-solution}
 
@@ -227,8 +228,9 @@ Lệnh \texttt{\#check} in biểu thức với kiểu \texttt{Nat},
 còn \texttt{\#eval} tính ra \(3\). Khai báo thứ hai mang
 tên \texttt{Diagnostic.n} bị từ chối vì tên đã có. Đổi tên
 nó thành \texttt{next} thì \texttt{n} và \texttt{next} lần lượt
-cho \(3\) và \(4\). \texttt{\#guard\_msgs} giữ thông báo lỗi
-trong tệp để Lean vẫn kiểm tra được các dòng bên dưới.
+cho \(3\) và \(4\). \texttt{\#guard\_msgs} kiểm tra rằng
+lần khai báo trùng tên cho đúng lỗi ghi trong chú thích.
+Lean vẫn kiểm tra được các dòng sau đó.
 \LeanCode{ch01-old-4-solution}
 \LeanOutput{ch01-old-4-solution}
 

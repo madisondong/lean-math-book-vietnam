@@ -217,11 +217,13 @@ vị từ chỉ đúng tại \texttt{true}, vị từ kia chỉ đúng tại \te
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch11-old-4}.}
-Câu 1.4 dùng \texttt{False.elim}, vì kiểu mệnh đề tự định nghĩa
-\texttt{Logic.False} không có hàm dựng. Câu 1.5 chọn \(2\) và
-\texttt{rfl} cho \(2+2=4\). Ở 1.6, \texttt{Exists.elim} đưa
-phần tử làm chứng và chứng minh của nó vào hàm \texttt{k} để
-thu được kết luận \texttt{q}.
+Câu 1.4 xử lý giả thiết \texttt{Logic.False} bằng
+\texttt{nomatch}, vì kiểu này không có hàm dựng. Câu 1.5 chọn
+\(2\) và dùng \texttt{rfl} cho \(2+2=4\). Ở 1.6, tách chứng
+minh tồn tại bằng mẫu \texttt{.intro x hx}, rồi truyền cả
+\texttt{x} và \texttt{hx} cho \texttt{k} để được kết luận
+\texttt{q}. Đoạn mã đặt ký hiệu \(\land\) cho phép hội tự
+khai báo ở Chương~10, theo cách viết của đề gốc.
 
 Ở 1.7, từ một \(x\) thỏa \(P(x)\land Q(x)\), dùng cùng \(x\)
 để dựng một chứng minh tồn tại cho mỗi vị từ. Chiều ngược lại
@@ -253,10 +255,14 @@ theo luật đơn vị phải vừa bằng \(M.\mathrm{one}\) theo giả thiết
 
 \LeanCode{ch11-old-5-solution}
 
-Câu 6.1 là Bài~\ref{ex:ch11-old-3}. Với 6.2, nhân hai vế ở
-bên trái với nghịch đảo rồi dùng kết hợp. Cùng thao tác này
-chứng minh được đơn vị phải, rồi nghịch đảo phải, như trong mục
-về nhóm đóng gói. Đoạn mã dưới gọi lại ba chứng minh đó.
+Câu 6.1 là Bài~\ref{ex:ch11-old-3}. Với 6.2, từ \(ab=ac\),
+nhân bên trái với \(a^{-1}\). Nhờ kết hợp và luật nghịch đảo
+trái, hai vế rút gọn lần lượt thành \(1b=b\) và \(1c=c\).
+Để chứng minh đơn vị phải ở 6.3, đặt \(d=a^{-1}\). Ta có
+\(d(a1)=(da)1=1=da\), nên giản ước \(d\) cho \(a1=a\).
+Tiếp theo \(d(ad)=(da)d=d=d1\); giản ước \(d\) một lần nữa
+cho \(ad=1\). Đoạn mã dưới gọi các định lý đã chứng minh ở
+mục về nhóm đóng gói.
 
 \LeanCode{ch11-old-5-bundled-group}
 
@@ -284,9 +290,11 @@ theo dùng lại các hình này để suy ra thể hiện \texttt{HasArea}.
 lấy lại chiều rộng \(5\) của \texttt{wide} và đặt chiều cao
 của \texttt{tall} thành \(7\). Hàm \texttt{Rect.area} dùng mẫu
 theo tên trường để lấy hai kích thước, nên diện tích \texttt{tall}
-là \(5\cdot7=35\).
+là \(5\cdot7=35\). Lệnh \texttt{\#eval tall} kiểm tra riêng
+hai kích thước của hình này.
 
 \LeanCode{ch11-old-6-solution}
+\LeanOutput{ch11-old-6-solution}
 
 \begin{exercise}[Hai cách lưu một danh sách có độ dài cho trước]
 \label{ex:ch11-compact-sized-list}

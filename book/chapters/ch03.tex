@@ -132,8 +132,9 @@ phần thứ hai của \texttt{(5, true)}.
 Cả hai phiên bản đều dùng \texttt{pair.2} để lấy giá trị
 có kiểu \(B\). Khi gọi \texttt{mySnd}, ta ghi hai kiểu
 \texttt{Nat} và \texttt{Bool}. Với \texttt{mySndI}, Lean
-suy hai kiểu ấy từ cặp \texttt{(5, true)}. Cả hai lần gọi
-đều cho \texttt{true}.
+suy hai kiểu ấy từ \texttt{(5, true)}. Trong ví dụ này
+\texttt{5} có kiểu mặc định là \texttt{Nat}.
+Cả hai lần gọi đều cho \texttt{true}.
 \LeanCode{ch03-old-1-solution}
 \LeanOutput{ch03-old-1-solution}
 
@@ -162,11 +163,11 @@ trường hợp tương ứng.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch03-old-3}.}
-Mẫu \texttt{true} làm kiểu kết quả rút gọn thành
-\texttt{Nat}, nên trả về \(0\). Ở mẫu \texttt{false},
-kiểu kết quả là \texttt{Bool} và giá trị cần trả là
-\texttt{false}. Hai đẳng thức cuối dùng \texttt{rfl}
-vì Lean tính được kết quả cho từng mẫu.
+Ở nhánh \texttt{true}, kiểu kết quả rút gọn thành
+\texttt{Nat}. Ta chọn \(0\) theo đề bài. Ở nhánh
+\texttt{false}, kiểu kết quả là \texttt{Bool} và ta
+trả về \texttt{false}. Hai đẳng thức cuối dùng \texttt{rfl}
+vì Lean rút gọn được lời gọi ở từng nhánh.
 \LeanCode{ch03-old-3-solution}
 
 \begin{exercise}[Danh sách số \(0\) có độ dài cho trước]

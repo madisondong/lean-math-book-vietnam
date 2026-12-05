@@ -210,14 +210,20 @@ yếu kết luận. Bài phát triển từ Homework 8, câu 2a.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch21-old-1}.}
-Vì nguồn và đích đều là \(V\), công thức hạng và số chiều cho
-\(\dim(\operatorname{im} f)=\dim V\) đúng khi và chỉ khi
-\(\dim(\ker f)=0\). Điều kiện thứ nhất tương đương với
-\(\operatorname{im} f=V\), tức toàn ánh. Điều kiện thứ hai tương
-đương với \(\ker f=\{0\}\), tức đơn ánh.
-Viết \(\mathrm{Injective}\,f\Rightarrow\mathrm{Surjective}\,f\)
-chỉ cho chiều từ đơn ánh đến toàn ánh. Bổ đề
-\Verb|LinearMap.injective_iff_surjective| cho cả hai chiều.
+Vì nguồn và đích đều là \(V\), ta dùng công thức
+\[
+  \dim(\operatorname{im} f)+\dim(\ker f)=\dim V.
+\]
+Nếu \(f\) đơn ánh thì \(\ker f=\{0\}\). Công thức cho
+\(\dim(\operatorname{im} f)=\dim V\). Một không gian con của
+\(V\) có cùng số chiều hữu hạn với \(V\) phải bằng \(V\).
+Vậy \(\operatorname{im} f=V\) và \(f\) toàn ánh.
+
+Ngược lại, nếu \(f\) toàn ánh, thay \(\operatorname{im} f=V\)
+vào công thức rồi giản ước \(\dim V\), ta được \(\dim(\ker f)=0\).
+Vậy \(\ker f=\{0\}\), nên \(f\) đơn ánh. Câu 2a của Homework 8
+viết mũi tên một chiều trong Lean, nên chỉ yêu cầu lập luận đầu tiên.
+Lời giải dưới đây chứng minh riêng từng chiều.
 
 \LeanCode{ch21-old-1-solution}
 
@@ -238,6 +244,11 @@ phép nhân, ta có \(1-k\ell=nm\). Lấy \(m\) làm chứng cho
 về đồng dư. Khi \(n=1\), số \(1\) chia mọi hiệu hai số nguyên,
 nên có thể chọn \(\ell=0\).
 
+Câu 2c của Homework 8 đưa thêm hai điều kiện \(n\ge2\) và
+\(n\) nguyên tố. Đẳng thức Bézout dùng được với mọi \(n\ge1\)
+nguyên tố cùng nhau với \(k\). Chẳng hạn, \(5\) nguyên tố cùng nhau
+với \(6\) và \(5\cdot5-1=24\) chia hết cho \(6\).
+
 \LeanCode{ch21-old-2-solution}
 
 \begin{exercise}[Hai bài toán Dirichlet]
@@ -250,13 +261,16 @@ Hai bài dựa trên phần cuối của Lecture 21.
 
 \paragraph{Lời giải bài~\ref{ex:ch21-old-3}.}
 Hai kiểu \Verb|Fin (n + 1)| và \Verb|Fin n| có lần lượt
-\(n+1\) và \(n\) phần tử. Một hàm đơn ánh từ kiểu thứ nhất
-sang kiểu thứ hai sẽ cho \(n+1\le n\). Bổ đề về số phần tử
-này còn dùng được khi \(n=0\).
+\(n+1\) và \(n\) phần tử. Nếu hàm đơn ánh thì \(n+1\) phần tử
+nguồn phải có \(n+1\) ảnh khác nhau trong đích, dẫn tới
+\(n+1\le n\). Lập luận vẫn đúng khi \(n=0\), lúc đó đích rỗng
+và nguồn có một phần tử.
 
-Ở phần sau, \Verb|NeZero n| cho phép đếm đúng \(n\) lớp
-trong \Verb|ZMod n|. Đưa từng số nguyên về lớp dư của nó.
-Nguyên lý Dirichlet cho hai chỉ số khác nhau có cùng lớp.
+Ở phần sau, giả thiết \(n>0\) cho thể hiện \Verb|NeZero n|.
+Nhờ đó Lean đếm được \(n\) phần tử trong \Verb|ZMod n|.
+Hàm \(g\) gửi mỗi chỉ số \(i\) sang lớp dư của \(f(i)\).
+Vì miền của \(g\) có \(n+1\) phần tử, nguyên lý Dirichlet
+cho hai chỉ số \(i\ne j\) với \(g(i)=g(j)\).
 
 Dùng \Verb|ZMod.intCast_eq_intCast_iff'| để suy ra hai phần
 dư nguyên bằng nhau.
@@ -275,9 +289,10 @@ Trong câu 2b, \Verb|[TopologicalSpace X]| và
 \Verb|[TopologicalSpace Y]| trang bị tô pô cho miền nguồn và
 miền đích. Giả thiết \Verb|hf : Continuous f| áp dụng trên
 toàn miền \(X\). Với \Verb|K : Set X| và \Verb|hK : IsCompact K|,
-ảnh \Verb|f '' K| là tập con của \(Y\). Bổ đề
-\Verb|IsCompact.image| lấy đúng hai giả thiết \Verb|hK| và
-\Verb|hf|, nên áp dụng được nguyên dạng câu 2b.
+ảnh \Verb|f '' K| gồm các điểm \(f(x)\) với \(x\in K\), nên
+là một tập con của \(Y\). Bổ đề \Verb|IsCompact.image| dùng
+\Verb|hK| và \Verb|hf| để suy ra ảnh ấy compact. Vì thế phát biểu
+Lean trong câu 2b đã khớp với đề toán.
 
 \LeanCode{ch21-old-4-solution}
 
@@ -290,12 +305,16 @@ phát biểu lại với đúng kiểu hoặc giả thiết rồi chứng minh.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch21-old-5}.}
-\textbf{Câu 2e.} Ở \(m=1,n=2\), phép trừ trên \(\mathbb N\)
-cho \((1-2)^2=0\) và \(1-4+4=4\). Để khai triển hiệu bằng
-luật vành, ép sang \(\mathbb Z\) trước khi thực hiện phép
-trừ. Nếu giữ kiểu \(\mathbb N\), đưa \(2mn\) sang vế trái và
-giả sử \(n\le m\), để hiệu \(m-n\) có giá trị đúng khi ép
-sang số nguyên.
+\textbf{Câu 2e.} Phép trừ trong \(\mathbb N\) trả về \(0\) khi
+số bị trừ nhỏ hơn số trừ. Với \(m=1,n=2\), vế trái là
+\((1-2)^2=0\), còn vế phải là \((1-4)+4=4\).
+Ngay cả khi \(n\le m\), phép trừ ở vế phải vẫn có thể bị cắt
+về \(0\). Chẳng hạn, với \(m=3,n=2\), hai vế là \(1\) và \(4\).
+Muốn dùng công thức khai triển bình phương, chuyển sang
+\(\mathbb Z\) trước khi trừ. Muốn giữ \(\mathbb N\), đặt \(2mn\)
+ở vế trái để vế phải chỉ còn phép cộng. Giả thiết \(n\le m\)
+khi đó cho phép \Verb|zify| chuyển hiệu \(m-n\) sang hiệu trên
+số nguyên mà vẫn giữ nguyên giá trị.
 
 \LeanCode{ch21-hw8-nat}
 
@@ -306,24 +325,33 @@ Do đó, với bất kỳ \(x\), mỗi lân cận thủng của \(x\) đều có
 điểm mà tại đó hàm bằng \(0\). Bổ đề
 \Verb|deriv_zero_of_frequently_const| cho \Verb|deriv f x = 0|.
 Tại \(0\), hàm gián đoạn nên \Verb|deriv| trả \(0\) theo quy
-ước của Mathlib. Vì \(f(0)\ne f(1)\), cần thêm giả thiết khả vi
-để áp dụng \Verb|is_const_of_deriv_eq_zero|.
+ước của Mathlib. Hai giá trị \(f(0)=1\) và \(f(1)=0\) bác bỏ
+kết luận hàm hằng. Khi có thêm giả thiết khả vi, định lý giá trị
+trung bình cho mỗi đoạn \([x,y]\) với \(x<y\) một điểm \(c\)
+sao cho \(f(y)-f(x)=(y-x)f'(c)=0\). Nếu \(y<x\), đổi chỗ
+hai điểm. Khi \(x=y\), đẳng thức hiển nhiên. Lean dùng bổ đề
+\Verb|is_const_of_deriv_eq_zero| cho lập luận này.
 
 \LeanCode{ch21-hw8-deriv}
 
-\textbf{Câu 2h.} Với \(a_n=1\), chuỗi phân kỳ và
-\Verb|tsum| nhận giá trị \(0\) theo quy ước, dù chẳng số hạng
-nào bằng \(0\). Thêm điều kiện \Verb|Summable a|. Khi các số
-hạng không âm, mỗi \(a_n\) nằm giữa \(0\) và tổng của chuỗi
-theo \Verb|Summable.le_tsum|. Khi tổng bằng \(0\), hai cận
-đều bằng \(0\), nên \(a_n=0\).
+\textbf{Câu 2h.} Lấy \(a_n=1\) cho mọi \(n\). Tổng \(N\) số hạng
+đầu bằng \(N\), nên chuỗi phân kỳ. Theo quy ước của Mathlib,
+\Verb|tsum| trả về \(0\) trong trường hợp này. Mọi số hạng
+đều không âm và \(a_0=1\), nên đây là một phản ví dụ.
+
+Thêm giả thiết \Verb|Summable a| để tổng trong Lean là tổng
+của một chuỗi hội tụ. Giữ lại riêng số hạng thứ \(n\) rồi bỏ
+các số hạng không âm khác cho \(a_n\le\sum_i a_i\). Bước này
+là \Verb|Summable.le_tsum| trong mã. Vì tổng bằng \(0\), ta
+có \(0\le a_n\le0\), do đó \(a_n=0\).
 
 \LeanCode{ch21-hw8-tsum}
 
-Kiểm tra các định lý đã sửa bằng \Verb|#print axioms|. Danh
-sách này cho biết những tiên đề mà Lean dùng để dựng chứng
-minh. Các điều kiện tránh phản ví dụ nằm trong chữ ký của
-định lý hoặc trong kiểu của biểu thức.
+Lệnh \Verb|#print axioms| cho biết mỗi chứng minh phụ thuộc vào
+những tiên đề nào. Cả ba kết quả chỉ liệt kê tiên đề chuẩn.
+Đọc kiểu của biểu thức ở câu 2e để thấy phép trừ được thực hiện
+trên \(\mathbb Z\). Ở hai câu còn lại, tìm giả thiết khả vi và
+khả tổng ngay trong phát biểu.
 
 \LeanCode{ch21-old-5-audit}
 \LeanOutput{ch21-old-5-audit}
@@ -339,10 +367,14 @@ compact cho chính kiểu con, còn \(a\) làm chứng đoạn không rỗng.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch21-old-6}.}
-Kiểu con \Verb|Set.Icc a b| compact. Giả thiết \(a\le b\)
-cung cấp điểm \(a\) trong kiểu con, nên nó có phần tử.
-\Verb|exists_isMaxOn| áp dụng cho tập toàn thể của kiểu này
-và trả về một điểm \(x\) sao cho \(f(y)\le f(x)\) với mọi \(y\).
+Tập \([a,b]\subseteq\mathbb R\) compact vì là một đoạn đóng
+và bị chặn. Lean dùng \Verb|isCompact_iff_compactSpace| để suy ra
+kiểu con \Verb|Set.Icc a b| là một không gian compact. Tập
+\Verb|Set.univ| của kiểu con này có phần tử \(a\) vì
+\(a\le a\le b\). Áp dụng \Verb|exists_isMaxOn| cho tập ấy
+và tính liên tục của \(f\), ta được một điểm \(x\) trong đoạn.
+Mỗi \(y\) thuộc kiểu con đều thuộc \Verb|Set.univ|, nên
+bất đẳng thức nhận được là \(f(y)\le f(x)\) trên cả đoạn.
 
 Nếu \(a=b\), mỗi \(y\in[a,a]\) thỏa \(a\le y\le a\), nên
 chính là \(a\). Điểm duy nhất ấy đạt giá trị lớn nhất.

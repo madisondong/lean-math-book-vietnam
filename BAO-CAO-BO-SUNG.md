@@ -52,15 +52,15 @@ Các bài dưới đây có đề trong `Exercises/` và lời giải trong `Sol
 
 | Vị trí trong sách | Nguồn | Nội dung luyện tập |
 | --- | --- | --- |
-| [Bài 3.4](book/chapters/ch03.tex#L172) | Lean Compact Course, Buổi 3, tr. 15 | Viết `zero-tuple` bằng `List.replicate` và chứng minh danh sách có đúng độ dài của đối số. |
-| [Bài 5.4](book/chapters/ch05.tex#L169) | Lean Compact Course, Buổi 1, `LeanSyntax.lean`, bài 3–4 về kiểu tổng | Viết hàm nhận ra vế trái và thử cả hai hàm đọc nhãn trên cùng một giá trị vế phải. |
-| [Bài 11.7](book/chapters/ch11.tex#L291) | Lean Compact Course, Buổi 3, tr. 18 | Chuyển qua lại giữa kiểu con của danh sách và `Vec` của Chương 10, rồi chứng minh hai phép chuyển là nghịch đảo của nhau. |
-| [Bài 11.8](book/chapters/ch11.tex#L332) | Lean Compact Course, Buổi 4, `AlgebraicStructures.lean`, bài 4 | Dựng lại nửa nhóm từ các trường của monoid và kiểm tra bằng `rfl` với phép chiếu Lean sinh ra. |
-| [Bài 16.8](book/chapters/ch16.tex#L246) | From Paper to Proof, Buổi 2, `Exercises2.lean`, câu 3.4 | Bác bỏ phát biểu sai về `1/x` trên khoảng mở `(0,1)`, đổi thứ tự lượng từ và dựng giá trị làm chứng cho phát biểu đúng. |
-| [Bài 17.5](book/chapters/ch17.tex#L199) | From Paper to Proof, Buổi 3, `Exercises3.lean`, câu 2.7 | Phát hiện hai giả thiết mâu thuẫn trong `a2_7`, chứng minh lại theo đề toán và đọc kết quả `#print axioms`. |
-| [Bài 20.4](book/chapters/ch20.tex#L301) | Lean Compact Course, Buổi 5, tr. 14 | Dùng `GCDMonoid` của Mathlib để chứng minh chiều từ bất khả quy đến nguyên tố, bằng cách xét ước chung lớn nhất. |
-| [Bài 21.7](book/chapters/ch21.tex#L355) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 3.13 và mở rộng từ câu 3.9 | Chọn số mũ làm chứng cho tính lũy linh, rồi tính số mũ của tổng trong trường hợp hai bình phương bằng 0 và hai phần tử giao hoán. |
-| [Bài 22.5](book/chapters/ch22.tex#L283) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 1.7 và phần mở rộng | Kiểm tra cạnh khép vòng trên `Fin 4`, dựng hành trình qua đỉnh 3, rồi kiểm tra số cạnh và danh sách đỉnh. |
+| [Bài 3.4](book/chapters/ch03.tex#L173) | Lean Compact Course, Buổi 3, tr. 15 | Viết `zero-tuple` bằng `List.replicate` và chứng minh danh sách có đúng độ dài của đối số. |
+| [Bài 5.4](book/chapters/ch05.tex#L171) | Lean Compact Course, Buổi 1, `LeanSyntax.lean`, bài 3–4 về kiểu tổng | Viết hàm nhận ra vế trái và thử cả hai hàm đọc nhãn trên cùng một giá trị vế phải. |
+| [Bài 11.7](book/chapters/ch11.tex#L299) | Lean Compact Course, Buổi 3, tr. 18 | Chuyển qua lại giữa kiểu con của danh sách và `Vec` của Chương 10, rồi chứng minh hai phép chuyển là nghịch đảo của nhau. |
+| [Bài 11.8](book/chapters/ch11.tex#L340) | Lean Compact Course, Buổi 4, `AlgebraicStructures.lean`, bài 4 | Dựng lại nửa nhóm từ các trường của monoid và kiểm tra bằng `rfl` với phép chiếu Lean sinh ra. |
+| [Bài 16.8](book/chapters/ch16.tex#L248) | From Paper to Proof, Buổi 2, `Exercises2.lean`, câu 3.4 | Bác bỏ phát biểu sai về `1/x` trên khoảng mở `(0,1)`, đổi thứ tự lượng từ và dựng giá trị làm chứng cho phát biểu đúng. |
+| [Bài 17.5](book/chapters/ch17.tex#L201) | From Paper to Proof, Buổi 3, `Exercises3.lean`, câu 2.7 | Phát hiện hai giả thiết mâu thuẫn trong `a2_7`, chứng minh lại theo đề toán và đọc kết quả `#print axioms`. |
+| [Bài 20.4](book/chapters/ch20.tex#L322) | Lean Compact Course, Buổi 5, tr. 14 | Dùng `GCDMonoid` của Mathlib để chứng minh chiều từ bất khả quy đến nguyên tố, bằng cách xét ước chung lớn nhất. |
+| [Bài 21.7](book/chapters/ch21.tex#L387) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 3.13 và mở rộng từ câu 3.9 | Chọn số mũ làm chứng cho tính lũy linh, rồi tính số mũ của tổng trong trường hợp hai bình phương bằng 0 và hai phần tử giao hoán. |
+| [Bài 22.5](book/chapters/ch22.tex#L290) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 1.7 và phần mở rộng | Kiểm tra cạnh khép vòng trên `Fin 4`, dựng hành trình qua đỉnh 3, rồi kiểm tra số cạnh và danh sách đỉnh. |
 | [Bài A.1](book/appendices/projects.tex#L112) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 4.11 | Dựng ảnh của một đẳng cấu bằng hai cấu xạ và chứng minh hai luật nghịch đảo. |
 | [Bài A.2](book/appendices/projects.tex#L226) | From Paper to Proof, Buổi 4, `MyTheorem.lean`, mục Tests | Thử định lý điểm bất động với hàm hằng bằng 0 và kiểm tra điều gì xảy ra khi loại hai đầu mút. |
 
@@ -70,9 +70,21 @@ Các bài dưới đây có đề trong `Exercises/` và lời giải trong `Sol
 - Ở các bài 16.8 và 17.5, giữ phát biểu từ From Paper to Proof để người đọc tự nhận ra thứ tự lượng từ sai và các giả thiết không thể cùng đúng. Lời giải nêu phát biểu đã sửa, giải thích từng điều kiện cần dùng và đối chiếu kết quả `#print axioms` với chữ ký định lý.
 - Bổ sung các bước suy luận trong hai chiều chuyển đổi của Bài 11.7, hai trường hợp chia hết của Bài 20.4, phép khai triển ở Bài 21.7 và phép tính các cạnh ở Bài 22.5. Ở Phụ lục A, viết ra cả hai hợp thành của đẳng cấu và chỉ rõ mâu thuẫn khi tìm điểm bất động của hàm hằng bằng 0 trong khoảng mở.
 
+## Rà lời giải của 108 bài cũ trong bản 230 trang
+
+- Bài 7.7 có thêm cách dựng tập mở trong mặt phẳng cho câu (h) của Homework 3. Mã Lean kiểm tra phản ví dụ hữu hạn, còn phần dựng tập mở từ các khoảng bị bỏ trong tập Cantor có chứng minh trong sách.
+- Ở bài 11.4, mã dùng phép hội tự khai báo theo Homework 5. Lời giải bài 11.5 ghi rõ hai phép giản ước dùng để suy ra đơn vị phải và nghịch đảo phải.
+- Bài 20.1 đối chiếu câu 2f của Homework 8 bằng phản ví dụ trên nhóm số nguyên. Bài 21.1 chứng minh riêng hai chiều bằng công thức hạng và số chiều. Ở bài 21.5, phản ví dụ với phép trừ trên `Nat` cho thấy điều kiện `n ≤ m` vẫn chưa đủ cho công thức cũ.
+
+## Lời mở đầu và hai chương mới
+
+- [Lời mở đầu](book/frontmatter/preface.tex) giải thích cách Lean kiểm tra một chứng minh và hướng dẫn đọc sách cùng các tệp thực hành. [Hướng dẫn alphaXiv](https://www.alphaxiv.org/guides/lean) · [Bài Nature của Kaia Glickman](https://www.nature.com/articles/d41586-026-03876-5)
+- [Chương 25](book/chapters/ch25.tex) đối chiếu dự án `quadern` với kho mã của sách, rồi dùng một định lý trong `Nota2.lean` để thử việc nhập mô-đun và đọc kết quả dựng. [Bài viết của Joaquim Puig](https://web.mat.upc.edu/joaquim.puig/posts/anatomia_dun_projecte_en_lean/)
+- [Chương 26](book/chapters/ch26.tex) dùng công thức ảnh của giao để minh họa vì sao một phát biểu Lean đã có chứng minh vẫn cần được đối chiếu với đề toán. Phần tiếp theo áp dụng cách làm này vào việc chuẩn bị, hình thức hóa và kiểm tra một bài báo. [Hướng dẫn của Liehr, Muñoz-Lahoz và Taylor](https://functionalanalysismadrid.com/lean_guide.pdf)
+
 ## Kiểm tra bản dựng
 
 Các hình là mã TikZ nằm trong `book/figures/`. Mã minh họa trong `LeanBook/` và mã lời giải trong `Solutions/` đều được trích trực tiếp vào PDF. Hai thư mục tài liệu nguồn dùng để đối chiếu, nên quá trình dựng sách chỉ cần các tệp của dự án sách.
 
-- `make pdf` đã chạy kiểm tra toàn bộ Lean, gồm 2.613 tác vụ thành công với tùy chọn coi cảnh báo là lỗi. Các đoạn mã trong PDF được trích từ tệp Lean đã kiểm tra.
-- Bản PDF LuaLaTeX sau lần rà này có 230 trang, đủ 24 chương và 119 bài tập. Cả 108 bài cũ và 11 bài bổ sung đều có lời giải ngay sau đề. [Đọc cả cuốn](output/pdf/lean-math-vi.pdf). [Đọc riêng Chương 1](output/pdf/chuong-01.pdf).
+- `make check` hoàn tất 2.620 tác vụ với tùy chọn coi cảnh báo là lỗi. Mã và kết quả Lean in trong PDF được trích từ các tệp của dự án.
+- Bản PDF LuaLaTeX có 250 trang, gồm lời mở đầu, 26 chương và 124 bài tập. Số thứ tự của 108 bài cũ và 11 bài bổ sung được giữ nguyên. Hai chương mới có thêm năm bài. [Đọc cả cuốn](output/pdf/lean-math-vi.pdf). [Đọc riêng Chương 1](output/pdf/chuong-01.pdf).

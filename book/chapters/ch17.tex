@@ -134,9 +134,11 @@ dùng \Verb|#check| trước khi áp dụng. Nguồn bài là Homework 7, câu 2
 
 \paragraph{Lời giải bài~\ref{ex:ch17-old-1}.}
 
-Với phép giao và hợp, có thể tra theo dạng \(A\sqcap(A\sqcup B)=A\)
-trong Loogle rồi dùng \texttt{\#check} với \texttt{inf\_sup\_self}.
-Ở bài trị tuyệt đối, tra \texttt{abs\_sub\_abs\_le\_abs\_add}.
+Đổi mục tiêu về \(A\sqcap(A\sqcup B)=A\) bằng \texttt{change}.
+Ở dạng này, \texttt{exact?} gợi ý \texttt{exact inf\_sup\_self}.
+Với bài trị tuyệt đối, \texttt{exact?} tìm được
+\texttt{abs\_sub\_abs\_le\_abs\_add}. Dùng \texttt{\#check}
+để đọc kiểu hai bổ đề rồi áp dụng chúng trực tiếp.
 Để tự kiểm tra bất đẳng thức thứ hai, áp dụng bất đẳng thức tam
 giác cho \(a+b\) và \(-b\). Khi rút gọn, ta có
 \(|a|\leq |a+b|+|b|\). Trừ \(|b|\) ở hai vế.

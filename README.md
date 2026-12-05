@@ -1,6 +1,6 @@
 # Hình thức hóa toán học với Lean 4
 
-Giáo trình tiếng Việt gồm 24 chương theo tiến trình của khóa [Lean for Mathematics tại Dalhousie](https://www.mathstat.dal.ca/~selinger/4680/). Mỗi chương có ví dụ viết bằng Lean, bài tập và lời giải đi kèm. [Đọc bản PDF toàn sách](output/pdf/lean-math-vi.pdf).
+Giáo trình tiếng Việt gồm 26 chương. Hai mươi bốn chương đầu theo tiến trình của khóa Lean for Mathematics tại Dalhousie. Hai chương cuối hướng dẫn đọc một dự án Lean và tự động hình thức hóa. Mỗi chương có ví dụ, bài tập và lời giải đi kèm. [Khóa học tại Dalhousie](https://www.mathstat.dal.ca/~selinger/4680/) · [Đọc bản PDF toàn sách](output/pdf/lean-math-vi.pdf).
 
 ## Đọc và kiểm tra mã
 

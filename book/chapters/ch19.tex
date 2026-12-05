@@ -122,12 +122,11 @@ Sau đó kiểm tra \((\mathbb Z,+)\) là nhóm abel bằng cấu trúc
 Dùng tính kết hợp để viết \(a^{-1}(ab)=(a^{-1}a)b=1b=b\).
 Từ \(ab=ac\), nhân trái hai vế với \(a^{-1}\) rồi áp dụng
 đẳng thức vừa có, được \(b=c\).
-Để tính nghịch đảo của tích, ta có
-\((b^{-1}a^{-1})(ab)=b^{-1}(a^{-1}a)b=1\), nên tính duy nhất
-của nghịch đảo cho \((ab)^{-1}=b^{-1}a^{-1}\).
-Ba bổ đề dưới đây đóng gói các phép biến đổi đó. Với
-\((\mathbb Z,+)\), \texttt{\#synth} tìm thể hiện nhóm giao hoán viết
-theo phép cộng.
+Để tính nghịch đảo của tích, đặt \(c=b^{-1}a^{-1}\). Ta có
+\(c(ab)=b^{-1}(a^{-1}a)b=1\). Nhân bên phải với \((ab)^{-1}\)
+cho \(c=(ab)^{-1}\). Dòng cuối của chứng minh Lean dùng bổ đề
+về nghịch đảo trái trong nhóm. Với \((\mathbb Z,+)\), lệnh
+\texttt{\#synth} tìm thể hiện nhóm giao hoán viết theo phép cộng.
 
 \LeanCode{ch19-old-1-solution}
 
@@ -151,9 +150,8 @@ chia mọi số mũ đưa nó về đơn vị, nên \(\operatorname{ord}(f(x))\m
 Lean dùng cấp \(0\) cho phần tử có cấp vô hạn. Khi đó kết luận
 là cấp của \(f(x)\) chia \(0\).
 Trong nhóm hữu hạn, \(n\mid |G|\), do đó tính bắc cầu của chia
-hết cho kết luận yếu hơn. Ví dụ, nếu \(n=2\) và \(|G|=4\),
-điều kiện chỉ nhìn vế phải \(|G|\) vẫn cho phép một ước bằng
-\(4\), trong khi \(4\) không chia \(n=2\).
+hết cho kết luận yếu hơn. Xét riêng quan hệ chia hết, \(4\)
+là một ước của \(|G|=4\) nhưng không phải là ước của \(n=2\).
 Khai báo thứ hai giữ \texttt{Finite G} như trong Homework 8.
 
 \LeanCode{ch19-old-2-solution}
@@ -223,8 +221,10 @@ nhờ các công thức trên. Theo chiều ngược, chọn \(t\in S\),
 giải \(et=t\) rồi viết một phần tử bất kỳ \(a\) thành \(tx\).
 Ta có \(ea=(et)x=a\), nên \(e\) là đơn vị trái. Giải tiếp \(ba=e\)
 để lấy nghịch đảo trái và áp dụng câu 10. Bước chọn \(t\)
-dùng \texttt{Nonempty S}. Khi \(S\) rỗng, hai họ phương trình
-không có đầu vào nhưng cũng không thể chọn đơn vị.
+dùng \texttt{Nonempty S}. Khi \(S\) rỗng, cả hai mệnh đề về nghiệm
+đều đúng vì không có \(a\) để xét. Bất kỳ đơn vị nào cũng phải là
+một phần tử của \(S\), nên \texttt{IsGroup S} sai. Đoạn mã dùng
+\texttt{isEmptyElim} cho cả hai bước.
 
 \LeanCode{ch19-old-4-solvability}
 
@@ -257,9 +257,10 @@ diện, \(u\circ f\circ u^{-1}\) cũng bảo toàn đỉnh đối diện vì
 nhóm \texttt{Symmetry}, giữ đơn vị và hợp thành.
 Tại \(v_1\), hai thứ tự hợp thành cho
 \(r(s(0,1))=(1,0)\) và \(s(r(0,1))=(0,1)\).
-Đối chiếu \texttt{DihedralGroup 4}, các phép sinh tương ứng
-cùng thỏa quay bốn lần và phản xạ hai lần đều cho đơn vị,
-và thứ tự nhân hai phép sinh làm đổi kết quả.
+Trong cả mô hình tọa độ lẫn \texttt{DihedralGroup 4}, quay bốn
+lần hoặc phản xạ hai lần đều cho đơn vị. Ta còn có
+\(srs=r^{-1}\). Trên tọa độ, \(s(r(s(x,y)))=(y,1-x)\), đúng
+là phép quay một phần tư vòng theo chiều kim đồng hồ.
 
 \LeanCode{ch19-old-5-coordinates}
 \LeanCode{ch19-old-5-transport}

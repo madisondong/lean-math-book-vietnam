@@ -224,18 +224,32 @@ Câu cuối tiếp nối Homework 8, câu 2f.
 
 \paragraph{Lời giải bài~\ref{ex:ch20-old-1}.}
 Song ánh \Verb|cosetCoordinates H| có kiểu
-\(G\simeq(G\mathbin{\big/}H)\times H\). Nó đưa mỗi phần tử
-sang một cặp và có hàm ngược. Đẳng thức về số phần tử là một
-mệnh đề suy ra từ dữ liệu ấy. Dùng \Verb|Nat.card_congr| cho
-song ánh rồi dùng \Verb|Nat.card_prod| để đếm kiểu tích.
+\(G\simeq(G\mathbin{\big/}H)\times H\). Kiểu này chứa hai hàm
+ngược nhau và các chứng minh cho tính chất đó.
+\Verb|Nat.card_congr| áp dụng cho song ánh để cho một đẳng thức
+trong \Verb|Prop|. Sau đó \Verb|Nat.card_prod| viết số phần tử
+của kiểu tích thành tích hai số.
 
-Theo đẳng thức vừa có, \(\operatorname{Nat.card}(H)\) chia
-\(\operatorname{Nat.card}(G)\). Đó cũng là nội dung của bổ đề
-\Verb|lagrange H|. Khi \(G\) hữu hạn, \(G\) có phần tử đơn vị
-nên \(\operatorname{Nat.card}(G)>0\). Một ước tự nhiên của
-số dương không vượt quá số ấy, theo \Verb|Nat.le_of_dvd|.
+Đẳng thức vừa thu được cho biết \(\operatorname{Nat.card}(H)\)
+chia \(\operatorname{Nat.card}(G)\), với thừa số còn lại là số lớp ghép
+\(\operatorname{Nat.card}(G/H)\). Khi \(G\) hữu hạn, phần tử đơn vị
+bảo đảm \(\operatorname{Nat.card}(G)>0\). Dùng \Verb|Nat.le_of_dvd|
+vì mỗi ước tự nhiên của một số dương đều không vượt quá số đó.
 
 \LeanCode{ch20-old-1-solution}
+
+Điều kiện hữu hạn còn chỉ ra chỗ sai trong câu 2f của Homework 8.
+Xét nhóm cộng \(\mathbb Z\) và nhóm con tầm thường \(\{0\}\).
+Trong Lean, \Verb|Multiplicative ℤ| dùng phép cộng của số nguyên
+làm phép toán nhóm viết theo lối nhân, nên \Verb|⊥| có đúng một phần tử.
+Vì nhóm lớn vô hạn nên \Verb|Nat.card| trả về \(0\).
+Bất đẳng thức của đề gốc khi đó thành \(1\le 0\).
+Dùng \Verb|Cardinal.mk| để lấy lực lượng (\emph{cardinality}).
+Phép đưa mỗi phần tử của nhóm con vào \(G\) là đơn ánh, nên
+lực lượng của \(H\) không vượt quá lực lượng của \(G\) kể cả
+khi \(G\) vô hạn.
+
+\LeanCode{ch20-old-1-infinite}
 
 \begin{exercise}[Nhóm cấp bình phương của số nguyên tố]
 \label{ex:ch20-old-2}
@@ -245,15 +259,16 @@ kết quả ở chương trước. Bài phát triển từ Homework 8, câu 3a.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch20-old-2}.}
-Ta ghi tính nguyên tố của \(p\) thành thể hiện \Verb|Fact p.Prime|
-để dùng bổ đề về nhóm thương theo tâm. Vì \(p\) nguyên tố,
-\(p^2>0\). Điều kiện cấp vì thế cũng loại trường hợp \(G\) vô
-hạn, khi \Verb|Nat.card G| bằng \(0\).
+Ta đưa chứng minh \(p\) nguyên tố vào thể hiện \Verb|Fact p.Prime|
+để Lean truyền nó cho bổ đề về nhóm thương theo tâm.
+Vì \(p^2>0\), đẳng thức cấp của đề cho \Verb|Nat.card G| dương.
+Theo quy ước của \Verb|Nat.card|, điều này buộc \(G\) hữu hạn.
 
 \Verb|IsPGroup.cyclic_center_quotient_of_card_eq_prime_sq|
-cho biết \(G/Z(G)\) có một phần tử sinh. Áp dụng kết quả ở
-Chương~\ref{ch:nhom-con} cho nhóm thương này, ta có \(ab=ba\)
-với mọi \(a,b\in G\).
+áp dụng với đẳng thức cấp \(p^2\) và cho biết \(G/Z(G)\) có một phần
+tử sinh. Chương~\ref{ch:nhom-con} đã chứng minh rằng một nhóm giao hoán
+khi thương theo tâm của nó có một phần tử sinh. Áp dụng kết quả ấy
+cho \(G\) để được \(ab=ba\) với mọi \(a,b\in G\).
 
 \LeanCode{ch20-old-2-solution}
 
@@ -278,15 +293,21 @@ thiết giao hoán nằm trong những bổ đề về \Verb|Commute|.
 \[
 t=x^2(vx^{-1}v^{-1})^2=(uyu^{-1})^3(y^{-1})^3.
 \]
-Dạng thứ nhất cho thấy \(t\) giao hoán với mọi bình phương.
-Dạng thứ hai cho thấy \(t\) giao hoán với mọi lập phương.
-Vì \(g=g^3(g^{-1})^2\), \(t\) giao hoán với mọi \(g\).
+Trong tích thứ nhất, cả hai thừa số đều giao hoán với mỗi bình phương.
+Vì thế tích của chúng cũng giao hoán với mỗi bình phương. Tương tự,
+tích thứ hai giao hoán với mỗi lập phương. Mọi phần tử \(g\) viết được
+thành \(g^3(g^{-1})^2\), nên \(t\) giao hoán với mọi \(g\).
 
-Từ \(tv=uvu^{-1}\), bình phương hai vế cho
-\(t^2v^2=uv^2u^{-1}=v^2\), do \(u=x^2\) giao hoán với \(v^2\).
-Từ \(t^{-1}u=vuv^{-1}\), lập phương hai vế cho
-\((t^{-1})^3u^3=vu^3v^{-1}=u^3\), do \(v=y^3\) giao hoán với \(u^3\).
-Giản ước ở vế phải, ta có \(t^2=(t^{-1})^3=1\), nên
+Nhân \(t=uvu^{-1}v^{-1}\) với \(v\) bên phải cho \(tv=uvu^{-1}\).
+Lấy nghịch đảo của \(t\) rồi nhân với \(u\) bên phải cho
+\(t^{-1}u=vuv^{-1}\). Do \(t\) nằm trong tâm, ta có
+\((tv)^2=t^2v^2\) và \((t^{-1}u)^3=(t^{-1})^3u^3\).
+Từ \(tv=uvu^{-1}\) suy ra
+\((tv)^2=uv^2u^{-1}=v^2\). Đẳng thức cuối dùng việc \(u=x^2\)
+và \(v^2\) đều là bình phương. Từ \(t^{-1}u=vuv^{-1}\), ta cũng có
+\((t^{-1}u)^3=vu^3v^{-1}=u^3\) vì \(v=y^3\) và \(u^3\) đều
+là lập phương. Giản ước \(v^2\) và \(u^3\) ở bên phải cho
+\(t^2=(t^{-1})^3=1\), nên
 \(t^{-1}=(t^{-1})^3t^2=1\). Thay \(t=1\) vào \(tv=uvu^{-1}\)
 rồi nhân thêm \(u\) bên phải, ta được \(uv=vu\).
 

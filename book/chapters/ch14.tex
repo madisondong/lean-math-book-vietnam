@@ -134,11 +134,16 @@ Trả lời hai ý của Homework 7, câu 25.3.
 
 \paragraph{Lời giải bài~\ref{ex:ch14-old-3}.}
 
-Trên \(\mathbb N\), sáu trường hợp chỉ xét được sáu đầu vào.
-Ta quy nạp theo \(n\). Ở \(n=0\), dùng \texttt{Div3.zero}. Khi
+Thể hiện \texttt{Decidable (Div3 n)} cho ta kiểm tra từng \(n\).
+Cách liệt kê của \texttt{Fin 6} sẽ không kết thúc trên \(\mathbb N\).
+Để chứng minh với mọi số tự nhiên, ta quy nạp theo \(n\).
+Ở \(n=0\), dùng \texttt{Div3.zero}. Khi
 tăng \(n\) lên \(n+1\), đẳng thức \(3(n+1)=3n+3\) cho phép áp dụng
 \texttt{Div3.step} vào giả thiết quy nạp.
 
+Trong Buổi 14, \texttt{is\_evil 0} trả về \texttt{false} dù
+\texttt{EvenX.zero\_evenX} chứng minh \(0\) chẵn. Thể hiện
+\texttt{DecidableX} của lần thử ấy chỉ lưu giá trị Boolean.
 Một giá trị \texttt{Decidable (Div3 n)} mang theo chứng minh.
 Nhánh \texttt{isTrue} cần một hạng kiểu \texttt{Div3 n}. Nhánh
 \texttt{isFalse} cần một hàm từ \texttt{Div3 n} đến \texttt{False}.

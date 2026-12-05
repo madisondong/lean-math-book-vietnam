@@ -26,6 +26,7 @@ end Foo
 
 #check Foo.bar
 -- BEGIN: ch01-old-3-solution
+-- Dự đoán tên đầy đủ là Foo.Foo.baz.
 #check Foo.Foo.baz
 -- END: ch01-old-3-solution
 

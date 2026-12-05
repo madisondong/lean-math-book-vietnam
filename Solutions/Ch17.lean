@@ -15,7 +15,9 @@ namespace Solutions.Ch17
 #check inf_sup_self
 #check abs_sub_abs_le_abs_add
 
-example (A B : Set ℕ) : A ∩ (A ∪ B) = A := inf_sup_self
+example (A B : Set ℕ) : A ∩ (A ∪ B) = A := by
+  change A ⊓ (A ⊔ B) = A
+  exact inf_sup_self
 
 example (a b : ℝ) : |a| - |b| ≤ |a + b| := abs_sub_abs_le_abs_add a b
 

@@ -12,6 +12,8 @@ example : reaches 0 1 = false ∧ Collatz 1 := ⟨rfl, Collatz.one⟩
 -- 13 → 40 → 20 → 10 → 5 → 16 → 8 → 4 → 2 → 1.
 -- Chín bước chuyển và một lượt nhận ra 1 cần mười lượt.
 -- BEGIN: ch23-old-2-solution
+example : reaches 9 13 = false := by decide
+
 example : Collatz 13 := reaches_sound 10 13 (by decide)
 -- END: ch23-old-2-solution
 

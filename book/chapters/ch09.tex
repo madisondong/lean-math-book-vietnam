@@ -179,8 +179,9 @@ về nó cần định lý thay vì chỉ dùng phản xạ.
 
 \paragraph{Lời giải bài~\ref{ex:ch09-old-5}.}
 Trong 8.1, \texttt{rfl} giải được \((n+1)+1=n+2\),
-\((n+1)-1=n\), hai đẳng thức về hàm và tích, và \texttt{[] ++ xs = xs}.
-Các đẳng thức còn lại cần bổ đề như trong mã.
+\((n+1)-1=n\), \texttt{(fun x => f x) = f},
+\texttt{(p.1, p.2) = p} và \texttt{[] ++ xs = xs}.
+Sáu đẳng thức còn lại cần bổ đề như trong mã.
 
 \LeanCode{ch09-old-5-solution}
 
@@ -197,10 +198,13 @@ của Lean, ta cần một lập luận khác.
 
 \LeanCode{ch09-old-5-reduce}
 
-Ở 8.3, hai hàm lồng và cặp \texttt{Prod} thỏa quy tắc eta.
-Trường hợp \texttt{Bool} phải biết biến là \texttt{true} hay
-\texttt{false} mới chọn được nhánh. Xét hai trường hợp thì mỗi
-nhánh đóng bằng \texttt{rfl}.
+Ở 8.3, quy tắc eta nhận ra hàm hai đối số
+\texttt{fun x y => f x y} là \texttt{f} và cặp vừa dựng lại là
+cặp ban đầu. Với \texttt{Bool}, Lean phải biết biến là
+\texttt{true} hay \texttt{false} mới chọn được nhánh. Khối
+\texttt{\#guard\_msgs} giữ lại lần thử \texttt{rfl} không thành
+công. Lời giải ngay sau đó xét hai hàm dựng rồi dùng
+\texttt{rfl} trong mỗi trường hợp.
 
 Ở 8.4, phương trình \texttt{triple (n + 1) = triple n + 3}
 chính là nhánh kế tiếp trong định nghĩa. Khi chỉ có \texttt{triple n},

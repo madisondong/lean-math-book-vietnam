@@ -190,10 +190,9 @@ Chứng minh \((\forall x:A,\ P(x))\land(\forall x:A,\ Q(x))
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch07-old-1}.}
-    Gọi \(x\) là phần tử bất kỳ của \(A\). Hai thành phần
-của giả thiết cho \(P(x)\) và \(Q(x)\) khi áp dụng
-vào cùng \(x\). Ghép hai chứng minh đó rồi trả kết quả
-cho mỗi \(x\).
+Với \(x:A\) bất kỳ, áp dụng mỗi thành phần của giả thiết
+vào \(x\) để được chứng minh của \(P(x)\) và \(Q(x)\).
+Ghép chúng thành một chứng minh của \(P(x)\land Q(x)\).
 \LeanCode{ch07-old-1-solution}
 
 \begin{exercise}[Chọn một vế tuyển dùng chung]
@@ -204,10 +203,10 @@ Từ \((\forall x:A,\ P(x))\lor(\forall x:A,\ Q(x))\), suy ra
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch07-old-2}.}
-    Trước hết nhận một \(x\) bất kỳ. Nếu đã có \(P\) tại
-mọi điểm, áp dụng giả thiết vào \(x\) rồi dùng
-\texttt{Or.inl}. Nếu đã có \(Q\) tại mọi điểm, áp dụng
-giả thiết còn lại và dùng \texttt{Or.inr}.
+Với \(x:A\) bất kỳ, xét hai trường hợp của phép tuyển
+trong giả thiết. Vế \(\forall x:A,\ P(x)\) cho \(P(x)\),
+nên dùng \texttt{Or.inl}. Vế \(\forall x:A,\ Q(x)\) cho
+\(Q(x)\), nên dùng \texttt{Or.inr}.
 \LeanCode{ch07-old-2-solution}
 
 \begin{exercise}[Đổi thứ tự hai lượng từ]
@@ -218,7 +217,7 @@ cùng một phần tử làm chứng.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch07-old-3}.}
-    Tách giả thiết thành \(x\) và chứng minh \(h_x\) dùng
+Tách giả thiết thành \(x\) và chứng minh \(h_x\) dùng
 được với mọi \(y\). Khi nhận \(y\), ta dùng
 \(\langle x,h_x(y)\rangle\). Phần tử \(x\) được lấy
 ngay từ giả thiết, trước khi biết \(y\), nên dùng chung
@@ -232,7 +231,7 @@ Chứng minh \(\bigl(\neg\exists x:A,\ P(x)\bigr)
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch07-old-4}.}
-    Giả sử không tồn tại \(x\) thỏa \(P(x)\). Với \(x\)
+Giả sử không tồn tại \(x\) thỏa \(P(x)\). Với \(x\)
 bất kỳ, một chứng minh của \(P(x)\) sẽ dựng được mệnh đề
 tồn tại, dẫn đến mâu thuẫn. Theo chiều ngược, nếu có
 \(\neg P(x)\) với mọi \(x\), tách một chứng minh tồn tại
@@ -248,7 +247,7 @@ Chứng minh \(\bigl(\forall x:A,\ P(x)\to Q(x)\bigr)\to
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch07-old-5}.}
-    Lấy phần tử làm chứng \(x\) và giả thiết \(\neg Q(x)\)
+Lấy phần tử làm chứng \(x\) và giả thiết \(\neg Q(x)\)
 từ phép tồn tại. Nếu có \(P(x)\), phép kéo theo tại \(x\)
 cho \(Q(x)\), mâu thuẫn với giả thiết vừa lấy. Như vậy
 cùng \(x\) làm chứng cho \(\exists x:A,\ \neg P(x)\).
@@ -263,7 +262,7 @@ bỏ sót khi lấy hợp của \(U\) với \((U^c)^\circ\).
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch07-old-6}.}
-    Phần bù của \(U\) là nửa mặt phẳng \(y\leq0\). Mỗi
+Phần bù của \(U\) là nửa mặt phẳng \(y\leq0\). Mỗi
 điểm có \(y<0\) nằm trong một đĩa mở hoàn toàn ở nửa
 mặt phẳng ấy. Mỗi đĩa quanh điểm có \(y=0\) chứa điểm
 với \(y>0\). Do đó
@@ -346,9 +345,11 @@ phần trong là \(L\cup U\cup O\), nên bỏ \(O\) và còn \(L\cup U\).
 được cả \(X\). Vì vậy \(X_6=X_4\cup X_3=X\setminus O\).
 Trong \(X_7\) và \(X_8\), vế tuyển đều chứa \(X_5=X\).
 
-Với \(B\), mọi điểm trên những vòng tròn trong \(C\)
-và trên vòng tròn bán kính \(1\) đều là điểm biên của \(B\).
-Vì thế
+Với \(B\), quanh mỗi bán kính trong \(D\) có những bán kính
+ngoài \(D\) gần tùy ý. Các khoảng giữa hai bán kính liên tiếp
+trong \(D\) cũng tiến về \(1\). Vì vậy mọi điểm trên
+những vòng tròn trong \(C\) và trên vòng tròn bán kính \(1\)
+đều là điểm biên của \(B\). Ta có
 \(\overline B=\{z:\lVert z\rVert\ge1\}\), \(X_1=I\) và
 \(X_2=E\). Khi tính \(X_3\), phần trong của \(E^c\cup I\cup B\)
 bỏ vòng tròn bán kính \(1\) vì mọi đĩa quanh vòng đó gặp \(C\).
@@ -359,9 +360,11 @@ Vế tuyển trong \(X_8\) chứa \(X_6=X\).
 
 Ở cột \(A\), hãy xét lần lượt các chỉ số \(i=2,3,4,5,6,8\).
 Với mỗi chỉ số, một điểm thuộc \(X_i\setminus X_{i-2}\) là
-\((0,1)\), \((1,1)\), \((0,-1)\), \((0,1)\), \((1,0)\) và \(O\)
+\((0,1)\), \((1,1)\), \((0,-1)\), \((0,1)\), \((1,0)\) và \((0,0)\)
 theo thứ tự đó.
 Ở cột \(B\), dùng \((1,0)\) cho \(i=7\).
+Trong cả hai cột \(X_7=X\), nên \(X_9\) cũng bằng \(X\)
+vì vế tuyển của nó chứa \(X_7\).
 
 \paragraph{Mục (h) của đề gốc.}
 Ta dựng một không gian tô pô hữu hạn để bác bỏ
@@ -391,6 +394,61 @@ Mô tả của \(N(i)\) loại \(i=k-1\) và các \(i\ge k+1\),
 cho đúng tập cần tìm. Điểm \(6\) thuộc \(X_9\) và nằm
 ngoài \(X_7\). Đoạn Lean kiểm tra hai kết quả tại điểm đó.
 \LeanCode{ch07-old-7-finite}
+
+\paragraph{Phản ví dụ trong mặt phẳng.}
+Ta đưa mô hình trên về \(\mathbb R^2\) bằng một ánh xạ
+liên tục và mở. Qua một ánh xạ mở, ảnh của mọi tập mở
+đều là tập mở. Với một ánh xạ \(f\) vừa liên tục vừa mở
+và một tập \(S\) ở đích, ta có
+\[
+  f^{-1}(S^\circ)=(f^{-1}(S))^\circ .
+\]
+Tính liên tục cho bao hàm từ trái sang phải. Theo chiều
+còn lại, nếu \(x\) có một lân cận mở \(V\) nằm trong
+\(f^{-1}(S)\), thì \(f(V)\) là một tập mở chứa \(f(x)\)
+và nằm trong \(S\).
+
+Đặt \(J=(0,1)\). Ta dựng các toàn ánh liên tục và mở
+\(f_i:J\to N(i)\) theo thứ tự \(i=0,\ldots,6\), với tô pô
+cảm sinh trên \(N(i)\). Với \(i=0,1\), \(N(i)\) chỉ có
+một điểm, nên dùng ánh xạ hằng. Với \(i\ge2\), dựng tập
+Cantor trên \([0,1]\) bằng cách bỏ một phần ba ở giữa
+mỗi đoạn còn lại tại mỗi bước. Gọi \(K\) là phần của tập
+Cantor nằm trong \(J\). Đặt \(f_i(x)=i\) khi \(x\in K\).
+Một khoảng bị bỏ ở bước \(m\) có nhãn \(j\) là số dư của
+\(m\) khi chia cho \(i-1\). Trên khoảng đó, đổi tọa độ
+tuyến tính về \(J\) rồi dùng \(f_j\). Điều này dùng được
+vì \(0\le j\le i-2\) và \(N(j)\subseteq N(i)\).
+
+Mỗi lân cận của \(x\in K\) chứa trọn một đoạn còn lại
+ở một bước đủ muộn, vì các đoạn chứa \(x\) ngắn dần về \(0\).
+Trong đoạn ấy có những khoảng bị bỏ ở mọi bước về sau.
+Do đó lân cận chứa trọn ít nhất một khoảng mang mỗi nhãn
+\(j\). Ảnh của một tập mở gặp \(K\) vì thế là cả \(N(i)\).
+Với tập mở không gặp \(K\), ảnh là hợp các tập mở trong
+những \(N(j)\), vốn là các tập mở trong \(N(i)\). Điều này
+chứng minh tính mở và cũng cho tính toàn ánh.
+Để kiểm tra tính liên tục, xét một tập mở trong \(N(i)\).
+Nếu nó chứa \(i\), nó là cả \(N(i)\). Nếu không, nghịch
+ảnh nằm trong các khoảng đã bỏ và mở trong từng khoảng
+nhờ tính liên tục của \(f_j\). Vậy nghịch ảnh mở trong \(J\).
+
+Phép chiếu \((x,y)\mapsto x\) và phép đổi tọa độ
+\(t(x)=\tfrac12+\tfrac{1}{\pi}\arctan x\) từ \(\mathbb R\)
+lên \(J\) đều liên tục, mở và toàn ánh. Do đó
+\(F(x,y)=f_6(t(x))\) là một toàn ánh liên tục và mở
+từ \(\mathbb R^2\) lên \(N(6)\). Tập \(W=F^{-1}(\{0\})\)
+là tập mở cần tìm. Với mỗi \(j\in N(6)\), lân cận mở
+nhỏ nhất \(N(j)\) đã nằm trọn trong \(N(6)\). Vì vậy khi
+thu hẹp mô hình về \(N(6)\), phép lấy phần trong tại
+những điểm này vẫn cho cùng kết quả. Khi gán \(W\) cho \(p\), các tập \(X_k\)
+trên mặt phẳng là nghịch ảnh của các tập tương ứng trên
+\(N(6)\), do nghịch ảnh giữ hợp, phần bù và phần trong.
+Chẳng hạn, với \(z=(-1/\sqrt{3},0)\) ta có \(t(z_1)=1/3\in K\)
+và \(F(z)=6\). Vậy \(z\in X_9\) và \(z\notin X_7\) trong
+mô hình trên mặt phẳng. Mã Lean ở trên kiểm tra giá trị
+tại \(6\) trong mô hình hữu hạn, còn phép dựng \(W\)
+dùng lập luận trên giấy.
 
 \chapterreferences
 Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.pdf}{Lecture 7, tr.~1–4},

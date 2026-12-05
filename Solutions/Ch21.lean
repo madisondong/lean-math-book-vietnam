@@ -5,6 +5,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.NormNum
 import Mathlib.Data.Fintype.Pigeonhole
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Zify
@@ -20,8 +21,17 @@ open scoped Topology
 -- BEGIN: ch21-old-1-solution
 example {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] (f : V →ₗ[K] V) :
-    Function.Injective f ↔ Function.Surjective f :=
-  LinearMap.injective_iff_surjective
+    Function.Injective f ↔ Function.Surjective f := by
+  have hdim := f.finrank_range_add_finrank_ker
+  rw [← LinearMap.ker_eq_bot, ← LinearMap.range_eq_top]
+  constructor
+  · intro hker
+    rw [hker, finrank_bot, add_zero] at hdim
+    exact Submodule.eq_top_of_finrank_eq hdim
+  · intro hrange
+    rw [hrange, finrank_top] at hdim
+    have hzero : Module.finrank K (LinearMap.ker f) = 0 := by omega
+    exact Submodule.finrank_eq_zero.mp hzero
 -- END: ch21-old-1-solution
 
 -- 21.2. Bézout cho l*k + m*n = 1. Điều kiện 0 < n xác định miền
@@ -37,6 +47,8 @@ theorem modular_inverse (k : ℤ) (n : ℕ) (_hn : 0 < n)
 
 example (k : ℤ) : k * 0 ≡ 1 [ZMOD (1 : ℤ)] :=
   Int.modEq_iff_dvd.mpr (one_dvd _)
+
+example : (5 : ℤ) * 5 ≡ 1 [ZMOD (6 : ℤ)] := by decide
 -- END: ch21-old-2-solution
 
 -- 21.3. Đếm toàn bộ hai kiểu Fin để có một cặp trùng ảnh.
@@ -65,6 +77,8 @@ theorem compact_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 -- BEGIN: ch21-hw8-nat
 theorem diagnostic_subtraction :
     ((1 : ℕ) - 2) ^ 2 ≠ 1 ^ 2 - 2 * 1 * 2 + 2 ^ 2 := by decide
+
+example : ((3 : ℕ) - 2) ^ 2 ≠ 3 ^ 2 - 2 * 3 * 2 + 2 ^ 2 := by decide
 
 theorem square_sub_int (m n : ℕ) :
     ((m : ℤ) - n) ^ 2 = (m : ℤ) ^ 2 - 2 * m * n + (n : ℤ) ^ 2 := by
@@ -107,8 +121,9 @@ theorem not_summable_ones : ¬ Summable (fun _ : ℕ ↦ (1 : ℝ)) := by
   have : Finite ℕ := Finite.of_summable_const (by norm_num : 0 < (1 : ℝ)) h
   exact not_finite ℕ
 
-example : (∑' _ : ℕ, (1 : ℝ)) = 0 :=
-  tsum_eq_zero_of_not_summable not_summable_ones
+example : ∃ a : ℕ → ℝ, (∀ n, 0 ≤ a n) ∧ (∑' n, a n) = 0 ∧ a 0 ≠ 0 :=
+  ⟨fun _ => 1, fun _ => zero_le_one,
+    tsum_eq_zero_of_not_summable not_summable_ones, one_ne_zero⟩
 
 theorem all_zero_of_tsum_eq_zero (a : ℕ → ℝ) (hs : Summable a)
     (ha : ∀ n, 0 ≤ a n) (h : ∑' n, a n = 0) (n : ℕ) : a n = 0 := by

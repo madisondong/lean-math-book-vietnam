@@ -74,13 +74,18 @@ def trivialGroup : Bundled.Group where
 
 -- BEGIN: ch11-old-4-solution
 -- Homework 5, câu 1.4–1.8.
-example {q : Prop} : LeanBook.Ch11.Logic.False → q := LeanBook.Ch11.Logic.False.elim
+section
+
+local infixr:35 (priority := high) " ∧ " => LeanBook.Ch10.Logic.And
+
+example {q : Prop} (h : LeanBook.Ch11.Logic.False) : q := nomatch h
 
 example : LeanBook.Ch11.Logic.Exists (fun n : Nat => n + n = 4) := .intro 2 rfl
 
 example {A : Type} {P : A → Prop} {q : Prop} (h : LeanBook.Ch11.Logic.Exists P)
     (k : ∀ x, P x → q) : q :=
-  LeanBook.Ch11.Logic.Exists.elim h k
+  match h with
+  | .intro x hx => k x hx
 
 theorem exists_and {A : Type} {P Q : A → Prop}
     (h : LeanBook.Ch11.Logic.Exists (fun x => P x ∧ Q x)) :
@@ -98,6 +103,8 @@ theorem not_exists_and :
   fun h =>
     match h with
     | .intro _ ⟨ht, hf⟩ => Bool.noConfusion (ht.symm.trans hf)
+
+end
 -- END: ch11-old-4-solution
 
 -- BEGIN: ch11-old-5-solution
@@ -218,6 +225,7 @@ def Rect.area : Rect → Nat
   | { width := w, height := h } => w * h
 
 example : Rect.area tall = 35 := rfl
+#eval tall
 -- END: ch11-old-6-solution
 
 namespace CompactStructures

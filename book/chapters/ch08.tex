@@ -155,11 +155,13 @@ hoán cho chiều ngược lại.
 
 \LeanCode{ch08-old-2-solution}
 
-Câu 2.1 được giải ở Bài~\ref{ex:ch08-old-5}. Ở câu 2.2, dùng
-vị từ \(t+1=n+1\), vốn đúng tại \(t=n\). Câu 2.3 thay đối số
-đầu của \(R\) và giữ lượng từ trên đối số còn lại. Ở câu 2.4,
-viết lại chứng minh theo đẳng thức \(x=a\) ở chiều thuận. Ở chiều
-ngược, chọn \(x=a\) và ghép \texttt{rfl} với chứng minh của \(P(a)\).
+Câu 2.1 được giải ở Bài~\ref{ex:ch08-old-5}. Ở câu 2.2, mệnh
+đề \(t+1=n+1\) đúng tại \(t=n\). Thay theo \(n=m\) cho kết
+luận tại \(t=m\). Câu 2.3 thay đối số đầu của \(R\), giữ nguyên
+lượng từ trên đối số kia. Ở chiều thuận của 2.4, lấy chứng minh
+\(P(x)\) từ giả thiết tồn tại rồi dùng \(x=a\) để được \(P(a)\).
+Ở chiều ngược, chọn \(x=a\) và ghép \texttt{rfl} với chứng minh
+của \(P(a)\).
 
 \LeanCode{ch08-old-2-substitution}
 
@@ -193,9 +195,10 @@ cộng bên phải với \(c\).
 
 Với tín hiệu cụ thể \texttt{red}, Lean tính hết chu kỳ, nên
 \texttt{rfl} là đủ. Với tín hiệu \texttt{s} bất kỳ, xét ba hàm dựng.
-Ở mỗi chiều của mệnh đề tồn tại, giữ nguyên \texttt{s} và chỉ đổi
-chứng minh của \texttt{P} bằng \texttt{three\_steps s} hoặc đẳng
-thức ngược của nó.
+Giữ nguyên phần tử làm chứng \texttt{s} ở cả hai chiều.
+Chiều thuận dùng \texttt{three\_steps s} để chuyển chứng minh
+từ tín hiệu sau ba bước về \texttt{s}. Chiều ngược dùng đẳng
+thức đối xứng để chuyển theo hướng kia.
 
 \LeanCode{ch08-old-3-signals}
 
@@ -213,7 +216,9 @@ từ phép thay thế và phản xạ. Phần 8 về rút gọn thuộc Chương
 Các câu 7.1–7.2 đổi cách truyền đối số giữa một cặp và hai đối số
 riêng. Chẳng hạn, \texttt{uncurry (curry f) p} rút gọn về
 \texttt{f (p.1, p.2)}, rồi quy tắc eta cho tích trả lại \texttt{f p}.
-Dùng \texttt{funext} ở 7.3 để chuyển từ đẳng thức tại từng đối số
+Phép đi ngược \texttt{curry (uncurry g) x y} chiếu cặp \texttt{(x, y)}
+để trả lại \texttt{g x y}. Dùng \texttt{funext} ở 7.3 để chuyển từ
+đẳng thức tại từng đối số
 sang đẳng thức hai hàm. Ở 7.4, viết \texttt{@curry A B C} và
 \texttt{@uncurry A B C} để chỉ rõ kiểu trước khi hợp thành.
 

@@ -1,0 +1,49 @@
+\chapter*{Lời mở đầu}
+\addcontentsline{toc}{chapter}{Lời mở đầu}
+\chaptermark{Lời mở đầu}
+
+Khi đọc một chứng minh trên giấy, ta thường tự điền được vài
+bước mà người viết đã lược đi. Khi viết cho Lean kiểm tra, ta
+còn phải nói rõ mỗi đối tượng thuộc kiểu nào, có những giả
+thiết gì và cần đi đến kết luận nào. Chẳng hạn, Lean tính
+\(1-2\) bằng \(0\) trên số tự nhiên, còn trên số nguyên thì
+kết quả là \(-1\). Đọc kỹ kiểu của biểu thức là một phần của
+việc đọc phát biểu toán học.
+
+Lean 4 là một ngôn ngữ lập trình và một công cụ trợ giúp
+chứng minh (\emph{proof assistant}) dựa trên lý thuyết kiểu
+phụ thuộc (\emph{dependent type theory}). Trong Lean, một
+mệnh đề có thể được đọc như kiểu của các chứng minh cho
+mệnh đề ấy. Khi ta viết các lệnh chứng minh (\emph{tactic}),
+bộ diễn giải (\emph{elaborator}) dùng chúng để dựng một hạng
+chứng minh (\emph{proof term}). Nhân Lean (\emph{kernel})
+kiểm tra hạng đó có đúng kiểu của mệnh đề đã phát biểu hay không.
+Thư viện Mathlib do cộng đồng phát triển cung cấp các định
+nghĩa và định lý để ta dùng lại trong những chứng minh mới.
+
+Một chứng minh do công cụ AI gợi ý cũng được kiểm tra theo
+cách ấy. Người viết vẫn phải đối chiếu phát biểu trong Lean
+với đề toán, đọc các tiên đề (\emph{axiom}) mà chứng minh
+dựa vào và giải thích vì sao lập luận đi tới kết luận. Có
+khi ta chạy được mã trước khi hiểu bước nào làm nên lời
+giải. Vì vậy, các ví dụ trong sách đặt phần giải thích
+bằng lời bên cạnh đoạn Lean để người đọc theo dõi cả hai.
+
+Cuốn sách dành cho sinh viên và người tự học đã quen đọc
+chứng minh toán học, kể cả khi mới bắt đầu với Lean. Trong
+26 chương, ta đi từ kiểu, hàm và logic đến quy nạp, cách
+tra bổ đề trong Mathlib và các bài toán về hội tụ, nhóm,
+đường thắng trong trò Hex và kiểm tra Collatz trên một
+miền hữu hạn. Hai chương cuối phân tích một dự án Lean
+và thực hành tự động hình thức hóa. Hãy mở tệp ví dụ cùng với chương đang đọc,
+thử bài trong \texttt{Exercises/} rồi đối chiếu lời giải
+trong sách và mã ở \texttt{Solutions/}. Phụ lục~\ref{app:reference}
+hướng dẫn cài đặt và chỉ cách tìm các tệp theo số chương.
+
+\smallskip
+\textbf{Đọc thêm.}
+\href{https://www.alphaxiv.org/guides/lean}{Saanvi Skanda Subramanian,
+\emph{A Guide to Lean and Verifiable Mathematics}, alphaXiv}.
+\href{https://www.nature.com/articles/d41586-026-03876-5}{Kaia Glickman,
+\emph{What is Lean? A guide to the software verifying AI maths breakthroughs},
+Nature}.

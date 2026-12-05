@@ -208,16 +208,20 @@ Tính cận của Định lý 4 ở \(n=7\) và \(n=9\). Viết một biểu th�
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch22-old-2}.}
-Vì \(7\) dư \(7\) khi chia cho \(8\), cận là
-\(49/2-7/4+1/4=23\). Với \(9\), số dư khi chia cho \(4\)
-là \(1\), nên cận là \(81/2-9/4-1/4=38\). Cả hai phép tính
+Vì \(7\equiv7\pmod 8\), nhánh tương ứng của Định lý 4
+cho cận \(49/2-7/4+1/4=23\). Vì \(9\equiv1\pmod 4\),
+ta dùng nhánh cho cận \(81/2-9/4-1/4=38\). Cả hai phép tính
 trong Lean dùng kiểu \(\mathbb Q\) để giữ nguyên các phân số.
+Riêng với bàn \(9\times9\), kết quả ở bài kế tiếp cho biết
+độ dài lớn nhất thực tế là \(37\) ô.
 
 Trên bàn \(1\times 1\), ô duy nhất thuộc cả hàng trên lẫn
 hàng dưới. Hành trình \Verb|.nil| bắt đầu và kết thúc ở ô
-đó. Nó có \(0\) cạnh và danh sách đỉnh gồm đúng một ô. Cận
-của định lý đếm ô của tập, còn \Verb|w.length| đếm cạnh
-của hành trình.
+đó. Nó có \(0\) cạnh và danh sách đỉnh gồm đúng một ô.
+Đặt \(S\) là tập chỉ có ô này. Hai đầu hành trình nằm trên
+hai biên cần nối, đồng thời mọi đỉnh của hành trình thuộc
+\(S\), nên \(S\) thỏa \Verb|IsWinningConnection|. Cận của
+định lý đếm ô trong \(S\), còn \Verb|w.length| đếm cạnh.
 
 \LeanCode{ch22-old-2-solution}
 \begin{exercise}[Bản ghi kiểm tra của một định lý]
@@ -256,8 +260,9 @@ và \texttt{equation2\_eq} trong \texttt{RegionA.lean}, rồi ghi
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch22-old-4}.}
-Lấy \(n=4\) và đi dọc theo hai cạnh của vùng A quanh góc.
-Dấu \(\bullet\) chỉ ô có quân, dấu \(\circ\) chỉ ô trống.
+Lấy \(n=4\). Hàng trên của vùng A kết thúc ở ô \((0,2)\).
+Đi tiếp dọc cạnh phải thì đến ô \((1,1)\). Dấu \(\bullet\)
+chỉ ô có quân, dấu \(\circ\) chỉ ô trống.
 \[
  \boxed{(0,1)\ \bullet}\ \longrightarrow\
  \boxed{(0,2)\ \circ}\ \longrightarrow\
@@ -273,10 +278,12 @@ và \((0,2)\), đều trống.
 
 \Verb|equation2_eq| dùng tập quân \(B\) thỏa
 \Verb|LocalPath n B| và \(1\le n\). Đẳng thức cho vùng A là
-\(n-1=b+t_{\downarrow}-t_{\uparrow}\), với \(b\) là số
-đoạn có quân dọc biên, còn hai số \(t\) đếm tam giác trống.
-Sơ đồ chỉ dùng để kiểm tra cách đếm \(b\). Để áp dụng đẳng
-thức còn phải kiểm tra điều kiện \Verb|LocalPath|.
+\(n-1=b+t_{\downarrow}-t_{\uparrow}\), với \(b\) là số đoạn
+có quân dọc biên, còn hai số \(t\) đếm tam giác trống theo hai
+hướng. Giả thiết \Verb|LocalPath| đòi có đúng một quân ở
+mỗi hàng trên và hàng dưới, cùng các điều kiện về quân kề.
+Tập hai quân trong hình không gặp hàng dưới của bàn
+\(4\times4\), nên hình chỉ minh họa cách đếm \(b\).
 
 \LeanCode{ch22-old-4-solution}
 

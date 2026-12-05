@@ -6,7 +6,9 @@ namespace Solutions.Ch05
 
 -- BEGIN: ch05-old-1-solution
 example (p q r : Prop) : (p ∧ q) ∧ r → p ∧ (q ∧ r) :=
-  fun h => And.intro h.left.left (And.intro h.left.right h.right)
+  fun h =>
+    let hpq := And.left h
+    And.intro (And.left hpq) (And.intro (And.right hpq) (And.right h))
 -- END: ch05-old-1-solution
 
 -- BEGIN: ch05-old-2-solution
