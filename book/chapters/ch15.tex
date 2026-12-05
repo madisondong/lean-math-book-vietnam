@@ -1,0 +1,134 @@
+\chapter{Tổ chức chứng minh và dùng tactic tự động}
+\label{ch:organizing-proofs}
+
+\begin{chaptergoals}
+Dùng bộ đơn giản hóa, tổ chức một chứng minh nhiều bước, và chọn
+tactic tự động dựa trên dạng toán của mục tiêu.
+\end{chaptergoals}
+
+\section{Đơn giản hóa rồi đọc các bổ đề đã dùng}
+
+\texttt{simp} gọi bộ đơn giản hóa (\emph{simplifier}), dùng quy tắc
+viết lại để đưa biểu thức hoặc mệnh đề về dạng đơn giản hơn.
+Chẳng hạn, nó có thể bỏ các số hạng bằng
+\(0\) trong \texttt{a + 0 + 0}. \texttt{simp?} thử đơn giản hóa rồi
+gợi ý một danh sách bổ đề. Khi muốn làm rõ quy tắc của một bước,
+có thể giới hạn danh sách bằng \texttt{simp only}.
+\LeanCode{ch15-simp}
+
+\texttt{simp only [Nat.zero\_add]} diễn đạt trực tiếp thao tác bỏ
+số \(0\) ở vế trái phép cộng tự nhiên. \texttt{simp} có ích khi
+muốn dùng cả tập quy tắc chuẩn, còn \texttt{simp [h]} thêm một
+giả thiết hoặc một bổ đề cụ thể vào lần chạy hiện tại. Hãy kiểm
+tra mục tiêu sau khi đơn giản hóa để xem bước toán học nào còn thiếu.
+
+\section{Quy nạp và xét trường hợp}
+
+Để chứng minh \(0+n=n\), điểm mấu chốt là
+\(0+\operatorname{succ}(n)=\operatorname{succ}(0+n)\) theo
+định nghĩa phép cộng. Từ giả thiết quy nạp \(0+n=n\), suy ra
+\(\operatorname{succ}(0+n)=\operatorname{succ}(n)\) bằng
+\texttt{congrArg}. So với chứng minh bằng biểu thức ở
+Chương~\ref{ch:recursion}, tactic \texttt{induction} mở các nhánh
+và đưa giả thiết quy nạp vào nhánh kế tiếp.
+\LeanCode{ch15-induction}
+
+\texttt{cases} cũng tách các hàm dựng, nhưng không đưa giả thiết
+quy nạp vào nhánh. Ví dụ \(n=0\lor\exists k,\ n=k+1\) chỉ cần biết
+\(n\) có hàm dựng nào, nên \texttt{cases} là đủ.
+
+\section{Đặt tên cho bước trung gian}
+
+\texttt{have} đặt tên cho một mệnh đề trung gian rồi yêu cầu
+chứng minh mệnh đề đó. \texttt{show} trình bày lại mục tiêu dưới
+dạng tương đương theo phép rút gọn của Lean. Một chuỗi \texttt{calc}
+cho phép ghi rõ lý do của từng bước. Ví dụ, từ \(a\leq 2b\) và
+\(b\leq 3\), ta nhân bất đẳng thức thứ hai với \(2>0\), rồi nối
+\(a\leq 2b\leq 2\cdot 3=6\). Phép tính trung gian chuẩn bị đủ thông
+tin cho kết luận cuối.
+\LeanCode{ch15-structure}
+
+Tactic tổ hợp (\emph{tactic combinator}) điều khiển cách áp dụng
+các tactic khác. \texttt{constructor <;> assumption} chạy
+\texttt{assumption} trên từng mục tiêu do \texttt{constructor}
+sinh ra. \texttt{first | t₁ | t₂} thử các lựa chọn theo thứ tự.
+\texttt{try t} bỏ qua một lần chạy thất bại. \texttt{repeat t} lặp
+khi còn áp dụng được, còn \texttt{all\_goals t} chạy trên mọi mục
+tiêu hiện có. Khi mỗi nhánh cần lập luận khác, viết riêng từng
+nhánh giúp người đọc thấy chính xác bước nào được dùng.
+
+\texttt{rintro} đưa giả thiết vào rồi phân tích theo mẫu ngay.
+\texttt{refine} dùng một phần hạng chứng minh và để các lỗ làm mục
+tiêu mới. \texttt{specialize h 5} thay giả thiết tổng quát \(h\)
+bằng trường hợp tại \(5\) trong nhánh hiện hành. Nếu cần giữ
+nhiều trường hợp của cùng một giả thiết, viết
+\texttt{have h3 := h 3} và \texttt{have h5 := h 5}.
+
+\section{Chia trường hợp và phản chứng}
+
+Với một mệnh đề tổng quát \(p\), dùng \texttt{classical} để có
+nguyên tắc bài trung sẵn dùng. \texttt{by\_cases hp : p} cho
+hai nhánh lần lượt có \(p\) và \(\neg p\). Trong ví dụ
+\(\neg p\to q\), nhánh đầu đã đủ cho \(p\lor q\), còn nhánh sau
+dùng giả thiết suy ra \(q\). \texttt{by\_contra hp} mở một chứng minh
+bằng phản chứng (\emph{proof by contradiction}). \texttt{push Not}
+đưa phủ định qua các liên kết và lượng từ theo những tương đương
+thích hợp. Qua lượng từ phổ quát, ví dụ dưới đây dùng tương đương
+cổ điển \(\neg(\forall n,\,P(n))\iff\exists n,\,\neg P(n)\).
+\LeanCode{ch15-classical}
+
+\section{Chọn công cụ theo dạng mục tiêu}
+
+Tệp chương này nhập các mô-đun Mathlib cho số thực và cho các tactic
+\texttt{norm\_num}, \texttt{linarith} và \texttt{push Not}.
+\texttt{omega} xử lý nhiều bài toán số học tuyến tính trên
+\texttt{Nat} và \texttt{Int}. \texttt{decide} tính với thể hiện
+\texttt{Decidable}. \texttt{norm\_num} chuẩn hóa các biểu thức số
+cụ thể. \texttt{linarith} kết hợp các quan hệ tuyến tính trong giả
+thiết để chứng minh kết luận hoặc tìm mâu thuẫn. \texttt{nlinarith}
+còn xử lý được nhiều bài có đa thức bậc cao hơn.
+\LeanCode{ch15-automation}
+
+Trong bài \(x+y<5\), cộng \(x<2\) với \(y<3\) là đủ. Trong bài
+\(1<x^2\) với \(x>1\), một lý do toán học là
+\(x^2-1=(x-1)(x+1)>0\). Hai thừa số đều dương theo giả thiết.
+Khi tactic tự động không kết thúc, một bước hữu ích là ghi ra
+chính xác đẳng thức hoặc dấu của biểu thức còn thiếu.
+
+\section{Bài tập}
+
+\begin{exercise}[Chuyên biệt hóa giả thiết]
+Với \(f:\mathbb{N}\to\mathbb{N}\) và \(f(n)\leq n\) với mọi \(n\),
+chứng minh \(f(3)+f(5)\leq 8\). Lấy riêng hai trường hợp của giả
+thiết rồi dùng số học tuyến tính.
+\end{exercise}
+
+\begin{exercise}[Phép tuyển trong một phép hội]
+Chứng minh \((p\lor q)\land r\iff(p\land r)\lor(q\land r)\).
+Dùng \texttt{constructor} để tách hai chiều và dùng mẫu trong
+\texttt{rintro} để mở chứng cứ theo từng trường hợp.
+\end{exercise}
+
+\begin{exercise}[Ba mục tiêu con]
+Với \(x:\mathbb{R}\) và \(x>0\), chứng minh đồng thời
+\(0<x\), \(x\leq x+1\) và \(0\leq x^2+1\).
+Viết một lời giải dùng tactic tổ hợp và một lời giải ghi riêng từng
+nhánh.
+\end{exercise}
+
+Thực hành trong \texttt{Exercises/Ch15.lean}, rồi xem
+\texttt{Solutions/Ch15.lean}.
+
+\begin{chaptersummary}
+\texttt{simp} viết lại, \texttt{induction} cung cấp giả thiết quy nạp,
+và \texttt{have} hoặc \texttt{calc} lưu lại các bước quan trọng.
+Chọn tactic tự động theo kiểu dữ liệu, dạng phép toán và các giả
+thiết đang có.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture15.lean}{ghi chép và mã buổi 15}, ngày 27 tháng 10 năm 2026.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 3, 8–10, 12, 14 và 16–17.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/tactics.html}{chương 5}.
+\end{itemize}

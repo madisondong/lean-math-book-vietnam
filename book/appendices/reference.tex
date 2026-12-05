@@ -1,0 +1,84 @@
+\chapter{Cài đặt và tra cứu}
+\label{app:reference}
+
+\section{Mở và dựng dự án}
+
+Cài Lean bằng \href{https://lean-lang.org/install/}{hướng dẫn chính thức}, rồi mở thư mục dự án bằng VS Code với tiện ích Lean 4. Tệp \texttt{lean-toolchain} chốt Lean 4.33.0. Tệp \texttt{lake-manifest.json} chốt các phiên bản phụ thuộc. Từ thư mục dự án, tải bộ nhớ đệm Mathlib và kiểm tra mã.
+
+\begin{Verbatim}[fontsize=\small]
+lake exe cache get
+make check
+\end{Verbatim}
+
+Với \texttt{NN} là số chương có hai chữ số, mở các tệp sau.
+\begin{itemize}
+  \item \texttt{LeanBook/ChNN.lean} chứa ví dụ.
+  \item \texttt{Exercises/ChNN.lean} chứa đề bài.
+  \item \texttt{Solutions/ChNN.lean} chứa lời giải.
+\end{itemize}
+Dùng \texttt{lake build +LeanBook.Ch18} để chỉ dựng mô-đun ví dụ chương 18. Trong Lean InfoView, đặt con trỏ sau một tactic để đọc mục tiêu ở bước đó.
+
+Lệnh \texttt{make pdf} chạy Lean, lấy đoạn mã đã đánh dấu và dựng LaTeX bằng LuaLaTeX và \texttt{latexmk}. Bản PDF đặt tại \texttt{output/pdf/lean-math-vi.pdf}. Các gói và phông chữ TeX cần thiết được liệt kê trong README.
+
+\section{Ký hiệu Lean và cách đọc}
+
+\begin{description}
+  \item[\(t:A\)] Hạng \(t\) có kiểu \(A\). Viết \texttt{(3 : Int)} để ghi rõ kiểu của số.
+  \item[\(\Gamma\vdash P\)] Mục tiêu \(P\) cần được chứng minh từ ngữ cảnh giả thiết \(\Gamma\).
+  \item[\(A\to B\)] Kiểu hàm từ \(A\) sang \(B\). Khi \(A,B\) là mệnh đề, đây là phép kéo theo.
+  \item[\(\forall x,\ P(x)\)] Mọi \(x\) trong miền đã chọn đều thỏa \(P\).
+  \item[\(\exists x,\ P(x)\)] Có \(x\) thỏa \(P\). Một chứng minh gồm đối tượng và bằng chứng cho \(P(x)\).
+  \item[\(A\land B,\ A\lor B\)] Phép hội và phép tuyển.
+  \item[\(\neg A,\ A\leftrightarrow B\)] Phủ định và tương đương. Phủ định là \(A\to\texttt{False}\).
+  \item[\(\langle a,b\rangle\)] Cú pháp constructor ẩn danh. Lean xác định constructor từ kiểu đích.
+  \item[\(\mathbb N,\mathbb Z,\mathbb Q,\mathbb R\)] Số tự nhiên có \(0\), số nguyên, số hữu tỉ và số thực. Kiểm tra kiểu trước khi biến đổi, nhất là với hiệu trên \(\mathbb N\).
+  \item[\(\uparrow x\)] Ép kiểu của \(x\). Viết \texttt{(n : ℝ)} để dùng \(n\) kiểu số tự nhiên trong một biểu thức số thực.
+  \item[\(x\in S,\ S\subseteq T\)] Quan hệ thuộc tập và bao hàm. \texttt{Set} mô tả tập theo điều kiện thuộc. \texttt{Finset} mang dữ liệu hữu hạn và có số phần tử.
+  \item[\(a\mid b\)] Quan hệ chia hết. Kiểu của \(a,b\) xác định phép toán đang dùng.
+\end{description}
+
+\section{Tra tactic theo dạng mục tiêu}
+
+\begin{description}
+  \item[\texttt{intro}] Mục tiêu là phép kéo theo hoặc lượng từ phổ dụng. Đưa giả thiết hoặc biến mới vào ngữ cảnh.
+  \item[\texttt{exact}, \texttt{apply}] Dùng một hạng đã biết. \texttt{exact} cần đúng kiểu đích. \texttt{apply} có thể để lại những giả thiết phải chứng minh.
+  \item[\texttt{constructor}, \texttt{rcases}] Dựng chứng minh có nhiều thành phần hoặc tách giả thiết theo trường hợp.
+  \item[\texttt{use}, \texttt{refine}] Nêu đối tượng làm chứng hoặc điền phần đã biết của hạng chứng minh.
+  \item[\texttt{rfl}, \texttt{rw}] Kiểm tra đẳng thức theo định nghĩa hoặc viết lại bằng đẳng thức đã có.
+  \item[\texttt{simp}, \texttt{simpa}] Rút gọn theo bộ bổ đề rồi đọc phần còn phải chứng minh.
+  \item[\texttt{cases}, \texttt{induction}] Tách theo constructor. Dùng quy nạp khi cần giả thiết cho đối tượng nhỏ hơn.
+  \item[\texttt{have}, \texttt{calc}] Đặt tên kết quả trung gian hoặc trình bày chuỗi đẳng thức và bất đẳng thức.
+  \item[\texttt{omega}, \texttt{linarith}] Xử lý phần số học tuyến tính sau khi đưa đủ giả thiết về đúng kiểu.
+  \item[\texttt{ring}, \texttt{field\_simp}] Biến đổi biểu thức trong vành hoặc khử mẫu dưới các điều kiện phù hợp.
+  \item[\texttt{exact?}, \texttt{apply?}, \texttt{rw?}] Tìm bổ đề, rồi đọc chữ ký và điều kiện sử dụng.
+  \item[\texttt{decide}] Tính trên mệnh đề có thủ tục quyết định. Với \texttt{+native}, đọc thêm \texttt{\#print axioms}.
+\end{description}
+
+\section{Thuật ngữ Việt–Anh}
+
+\begin{description}
+  \item[Kiểu, hạng] type, term
+  \item[Phán đoán kiểu] typing judgment
+  \item[Không gian tên] namespace
+  \item[Đối số ẩn, phép ép kiểu] implicit argument, coercion
+  \item[Mệnh đề, hạng chứng minh] proposition, proof term
+  \item[Tham số, chỉ số] parameter, index
+  \item[Kiểu quy nạp, vị từ quy nạp] inductive type, inductive predicate
+  \item[Lớp kiểu, thể hiện] type class, instance
+  \item[Giả thiết, mục tiêu] hypothesis, goal
+  \item[Đẳng thức theo định nghĩa] definitional equality
+  \item[Phần tử làm chứng] witness
+  \item[Nhân Lean, bộ phân giải biểu thức] kernel, elaborator
+  \item[Thủ tục quyết định] decision procedure
+  \item[Bộ kiểm tra, tính đúng] checker, soundness
+  \item[Bất biến] invariant
+\end{description}
+
+\section{Nguồn đọc tiếp}
+
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/}{Lean for Mathematics, Dalhousie University}. Trang khóa học tập hợp ghi chép, mã Lean, tám bộ bài tập và ba dự án.
+  \item Jeremy Avigad và cộng sự, \href{https://lean-lang.org/theorem_proving_in_lean4/}{Theorem Proving in Lean 4}. Xem các chương về lý thuyết kiểu phụ thuộc, logic, tactic, kiểu quy nạp, cấu trúc và lớp kiểu.
+  \item Jeremy Avigad và Patrick Massot, \href{https://leanprover-community.github.io/mathematics_in_lean/}{Mathematics in Lean}. Xem các ví dụ về tập hợp, giải tích, nhóm và vành, đại số tuyến tính, tô pô.
+  \item \href{https://lean-lang.org/doc/reference/latest/}{Lean Language Reference} và \href{https://leanprover-community.github.io/mathlib4_docs/}{tài liệu Mathlib}. Đối chiếu chữ ký trên mạng với phiên bản cố định của dự án sách.
+\end{itemize}

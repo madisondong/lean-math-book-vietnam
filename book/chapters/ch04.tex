@@ -1,0 +1,203 @@
+\chapter{Vũ trụ kiểu và phán đoán logic}
+\label{ch:vu-tru-kieu-phan-doan}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể
+\begin{itemize}
+  \item dùng \texttt{section} và \texttt{variable} để khai báo tham số chung,
+  \item đọc kiểu của \texttt{Type} và của một hàm lượng hóa qua các kiểu,
+  \item nhận ra giả thiết và mục tiêu trong một phán đoán,
+  \item dựng cây suy diễn cho tính giao hoán của phép hội.
+\end{itemize}
+\end{chaptergoals}
+
+\section{Biến dùng chung trong một đoạn mã}
+
+Khi nhiều khai báo liên tiếp dùng cùng hai kiểu \(\alpha,\beta\), ta
+có thể khai báo chúng một lần bằng \texttt{variable}. Một
+\emph{phạm vi} (\emph{scope}) từ \texttt{section} đến \texttt{end}
+giới hạn hiệu lực của dòng \texttt{variable}.
+
+\LeanCode{ch04-variables}
+\LeanOutput{ch04-variables}
+
+Chữ ký của \texttt{first} giữ cả hai đối số kiểu, vì kiểu của
+\texttt{p} là \(\alpha\times\beta\). Chữ ký của \texttt{identity}
+chỉ cần \(\alpha\). Cả hai khai báo vẫn tồn tại sau \texttt{end},
+và chữ ký của chúng chứa những đối số kiểu cần dùng. Ta gọi
+\texttt{first (makepair true 4)} ở ngoài \texttt{section}. Từ giá trị
+hai thành phần, Lean suy ra \(\alpha=\texttt{Bool}\) và
+\(\beta=\texttt{Nat}\).
+
+\section{Vũ trụ và tham số mức}
+
+\begin{definition}[Vũ trụ kiểu]
+Một \emph{vũ trụ kiểu} (\emph{type universe}) là một kiểu mà các
+phần tử của nó cũng là kiểu. \texttt{Type} viết gọn cho
+\texttt{Type 0}. Lean có các mức \texttt{Type 0},
+\texttt{Type 1}, \texttt{Type 2}, \(\ldots\), với
+\(\texttt{Type}\,u:\texttt{Type}\,(u+1)\).
+\end{definition}
+
+\LeanCode{ch04-universes}
+\LeanOutput{ch04-universes}
+
+\texttt{Nat → Nat} nằm trong \texttt{Type} vì đầu vào và đầu ra
+đều là số tự nhiên. Trong \texttt{(α : Type) → α → α}, đối số
+đầu tiên là một kiểu nhỏ. Kiểu của đối số này là
+\texttt{Type}, vốn nằm trong \texttt{Type 1}. Do đó,
+cả kiểu hàm nằm trong \texttt{Type 1}. Mức \(u\) trong
+\texttt{identityU} là tham số vũ trụ. Khi dùng hàm, Lean có thể
+chọn mức phù hợp với kiểu của đối số.
+
+Gộp các mức thành một vũ trụ tự chứa sẽ làm mất tính nhất quán
+trong hệ kiểu phụ thuộc đang xét. Bài đọc của khóa học liên hệ
+việc này với nghịch lý Girard. Chương~5 dùng riêng vũ trụ
+\texttt{Prop}, nơi chứa các mệnh đề.
+
+\section{Phán đoán, ngữ cảnh và cây suy diễn}
+
+Trong logic mệnh đề, \(p,q,r\) biểu thị các mệnh đề. Các liên từ
+tạo mệnh đề mới, chẳng hạn \(p\land q\) đọc là “\(p\) và \(q\)”,
+\(p\lor q\) đọc là “\(p\) hoặc \(q\)”, \(\neg p\) là phủ định
+của \(p\), và \(p\to q\) đọc là “nếu \(p\) thì \(q\)”.
+
+\begin{definition}[Phán đoán]
+Ký hiệu \(\Gamma\vdash B\) biểu diễn một \emph{phán đoán}
+(\emph{judgement}). \(\Gamma\) là \emph{ngữ cảnh}
+(\emph{context}) gồm các giả thiết đang dùng, còn \(B\) là
+kết luận cần suy ra. Dấu \(\vdash\) phân tách hai phần của
+phán đoán. Một cách dẫn xuất của phán đoán ghi lại các quy tắc
+suy diễn đã dùng.
+\end{definition}
+
+Trong cách trình bày của buổi 4, mỗi quy tắc có các phán đoán
+đã biết ở trên vạch ngang và phán đoán thu được ở dưới. Nhãn
+\(\land I\) là đưa phép hội vào kết luận. Các nhãn
+\(\land E_1,\land E_2\) là lấy một vế ra khỏi phép hội.
+Hai nhãn \(\to I,\to E\) lần lượt là đưa vào và khử phép kéo theo.
+Ở quy tắc giả thiết (GT), \(A_i\) đã nằm trong \(\Gamma\).
+\[
+\begin{array}{ccc}
+\dfrac{}{\Gamma\vdash A_i}\;(\mathrm{GT}) &
+\dfrac{\Gamma\vdash A\quad\Gamma\vdash B}{\Gamma\vdash A\land B}
+  \;(\land I) &
+\dfrac{\Gamma\vdash A\land B}{\Gamma\vdash A}\;(\land E_1) \\[1.5em]
+\dfrac{\Gamma\vdash A\land B}{\Gamma\vdash B}\;(\land E_2) &
+\dfrac{\Gamma,A\vdash B}{\Gamma\vdash A\to B}\;(\to I) &
+\dfrac{\Gamma\vdash A\to B\quad\Gamma\vdash A}{\Gamma\vdash B}\;(\to E)
+\end{array}
+\]
+
+Trong cây dưới đây, viết \(\Delta\) cho ngữ cảnh chỉ có giả thiết
+\(p\land q\). Ta đọc từ trên xuống. Hai nhánh cùng lấy giả thiết
+này, rồi lần lượt lấy \(q\) và \(p\). Quy tắc \(\land I\) ghép chúng
+theo thứ tự đó. Quy tắc cuối chuyển giả thiết \(p\land q\) vào vế
+trái của dấu kéo theo.
+\[
+\dfrac{
+  \dfrac{
+    \dfrac{\dfrac{}{\Delta\vdash p\land q}}{\Delta\vdash q}\;(\land E_2)
+    \qquad
+    \dfrac{\dfrac{}{\Delta\vdash p\land q}}{\Delta\vdash p}\;(\land E_1)
+  }{\Delta\vdash q\land p}\;(\land I)
+}{\vdash p\land q\to q\land p}\;(\to I)
+\]
+
+Lean có thể hiển thị phán đoán \(\Delta\vdash q\land p\) như
+một \emph{trạng thái mục tiêu} (\emph{goal state}). Trong đoạn
+mã sau, \texttt{intro h} đặt tên \texttt{h} cho giả thiết
+\(p\land q\), còn \texttt{trace\_state} in trạng thái tại đó.
+Lệnh cuối đưa hạng chứng minh cho mục tiêu. Chương~13 sẽ giải
+thích cú pháp \texttt{by} và các lệnh này.
+
+\LeanCode{ch04-goal}
+\LeanOutput{ch04-goal}
+
+Phần trên của kết quả in là ngữ cảnh. Trong ngữ cảnh này,
+\(p,q\) là hai biến kiểu \texttt{Prop}, còn \texttt{h} mang
+chứng minh của phép hội. Phần sau dấu \texttt{⊢} là mục tiêu.
+
+\section{Biểu diễn các luật trong Lean}
+
+Bài giảng minh họa cây suy diễn bằng cách đặt tên cho kiểu chứng minh
+của mỗi mệnh đề. Trong mô hình dưới đây, \texttt{Proof p} là tên
+kiểu ấy. Một \emph{tiên đề} (\emph{axiom}) cấp cho Lean một hằng
+với kiểu đã nêu. Ví dụ \texttt{imp\_intro} giả định rằng ta có thể
+đóng gói hàm biến chứng minh của \(p\) thành chứng minh của \(q\)
+để thu được chứng minh cho \(p\to q\).
+
+\LeanCode{ch04-axiom-model}
+
+Hạng \texttt{my\_theorem} đi theo cây từng bước. Trong hàm
+\texttt{fun h => ...}, ta lấy \texttt{and\_elim\_right h} và
+\texttt{and\_elim\_left h}, ghép bằng \texttt{and\_intro}, rồi dùng
+\texttt{imp\_intro} ở ngoài cùng. Vì các quy tắc minh họa được
+giả định, định nghĩa nằm trong \texttt{LogicModel} và được đánh dấu
+\texttt{noncomputable}. Lệnh \texttt{\#print axioms} cho biết
+chính xác nó dựa vào các hằng giả định nào.
+
+\LeanCode{ch04-native}
+\LeanOutput{ch04-native}
+
+Trong \texttt{and\_swap}, Lean dùng các quy tắc sẵn có của
+\texttt{And}. Lệnh kiểm tra cho biết chứng minh này không phụ thuộc
+vào tiên đề nào. Chương~5 giải thích vì sao hạng
+\texttt{fun h => ...} tự nó đã là chứng minh của phép kéo theo.
+
+\begin{remark}[Đa hình và phạm vi của một bài tập]
+Homework 1, câu 6.8 gợi ý tìm một hàm kiểu
+\texttt{\{α : Type\} → α → α} khác hàm đồng nhất. Khi cho phép
+suy luận cổ điển, Lean có thể xét mệnh đề \(\alpha=\texttt{Bool}\)
+và chuyển kiểu theo chứng minh của đẳng thức này. Nhánh đầu đảo
+giá trị Boolean, nhánh còn lại trả về đối số. Vì vậy, phát biểu
+“chỉ có hàm đồng nhất” cần thêm điều kiện về những phép được dùng.
+Đoạn mã sau dùng \texttt{classical} để chọn nhánh trên mệnh đề
+đẳng thức kiểu và \texttt{simp} để kiểm tra một đầu vào cụ thể.
+Đây là phần đọc thêm. Các bài tập dùng những quy tắc vừa trình bày.
+\end{remark}
+
+\Needspace{10\baselineskip}
+\LeanCode{ch04-classical-family}
+
+\section{Bài tập}
+Viết lời giải trong \texttt{Exercises/Ch04.lean} và chạy từng
+lệnh trước khi đối chiếu với \texttt{Solutions/Ch04.lean}.
+
+\begin{exercise}[Tham số của một khai báo]
+Trong một \texttt{section} với \texttt{variable \{α : Type\}},
+định nghĩa \texttt{pushFront} nhận \texttt{x : α} và
+\texttt{xs : List α}, trả về \texttt{x :: xs}. Sau \texttt{end},
+dùng \texttt{\#check} để xem đối số nào đã được thêm vào chữ ký.
+\end{exercise}
+
+\begin{exercise}[Hai mức vũ trụ]
+Dự đoán kiểu của \texttt{Nat → Nat} và
+\texttt{(A : Type) → A → A}. Dùng \texttt{\#check} để kiểm tra.
+Viết một hàm đồng nhất nhận kiểu \texttt{A : Type u} ở mức \(u\)
+bất kỳ.
+\end{exercise}
+
+\begin{exercise}[Dùng phép kéo theo hai lần]
+Cho \texttt{h : p → q} và \texttt{hp : p}. Viết hạng có kiểu
+\texttt{q}. Dùng cùng quy tắc để chứng minh
+\(\bigl(p\to q\bigr)\to\bigl(q\to r\bigr)\to p\to r\).
+\end{exercise}
+
+\begin{chaptersummary}
+\texttt{variable} đưa tham số chung vào các khai báo cần dùng chúng.
+Vũ trụ phân mức các kiểu. Một cây suy diễn ghi lại cách đi từ giả
+thiết tới kết luận. Các hạng Lean thực hiện từng bước của cây.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \emph{Lean for Mathematics}, buổi 4, ngày
+    17 tháng 9 năm 2026. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture4.pdf}{Lecture 4, tr.~1–3},
+    bản chép \texttt{Lecture4.md}, và
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture4.lean}{mã Lean của buổi học}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework1.lean}{Homework 1},
+    câu 2.3, 6.7–6.8 và
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework2.lean}{Homework 2},
+    câu 1.1–1.5, 2.1–2.7 và khảo sát A.
+\end{itemize}

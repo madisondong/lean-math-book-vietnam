@@ -1,0 +1,28 @@
+-- Bài tập Chương 16. Thử viết từng chứng minh trong một tệp có import Mathlib.
+--
+-- 16.1. Với x : ℝ, chứng minh (x - 2) * (x^2 + 2*x + 4) = x^3 - 8.
+-- Với f : ℕ → ℕ, chứng minh id ∘ f = f. Giải thích sự khác nhau.
+--
+-- 16.2. Trên ℝ, cho y ≠ 0, x / y = 2 và x + y = 9, chứng minh y = 3.
+-- Tiếp đó, từ u^2 ≠ 4, chứng minh u ≠ 2 bằng cách giả sử u = 2.
+--
+-- 16.3. Đoán tên tám bổ đề rồi kiểm tra bằng #check.
+-- (a) a ≤ b → c ≤ d → a + c ≤ b + d
+-- (b) 0 ≤ a - b ↔ b ≤ a
+-- (c) a < b → a ≤ b
+-- (d) 0 ≤ a → |a| = a
+-- (e) a * b = b * a
+-- (f) b < a → a ≠ b
+-- (g) min a b ≤ a
+-- (h) 0 < a → 0 < b → 0 < a * b
+--
+-- 16.4. Cho a, b : ℝ dương và a*b = 1. Chứng minh 2 ≤ a + b.
+--
+-- 16.5. Tại sao các cách sau không phù hợp? Sau đó chứng minh các mệnh đề.
+-- (a) 0 ≤ (x + y)^2 trên ℝ bằng linarith.
+-- (b) (2 : ℝ) + 2 = 4 bằng decide.
+-- (c) x = 3 trên ℝ từ 2*x = 6 bằng omega.
+-- (d) x + 1 ≤ y + 1 trên ℝ từ x ≤ y bằng ring.
+--
+-- 16.6. Từ x > 0, chứng minh x + 1/x ≥ 2 bằng cách viết lại hiệu x + 1/x - 2.
+-- Chứng minh a^2 + b^2 + c^2 ≥ a*b + b*c + c*a trên ℝ.

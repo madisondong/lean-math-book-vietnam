@@ -1,0 +1,55 @@
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Ring
+
+set_option autoImplicit false
+
+open scoped BigOperators
+
+namespace LeanBook.Ch17
+
+-- BEGIN: ch17-search
+example (m n : ℕ) (h : m < n) : m + 1 ≤ n := by exact?
+example (x : ℝ) (hx : 0 < x) : x ≠ 0 := by apply?
+example (n : ℕ) : n + 0 = n := by rw?
+example (n : ℕ) : n + 0 + 0 = n := by simp?
+
+example (m n : ℕ) (h : m < n) : m + 1 ≤ n :=
+  Nat.succ_le_of_lt h
+
+example (x : ℝ) (hx : 0 < x) : x ≠ 0 :=
+  ne_of_gt hx
+-- END: ch17-search
+
+-- BEGIN: ch17-signature
+#check @sub_nonpos
+#check @abs_add_le
+
+example (x y : ℝ) (h : x ≤ y) : x - y ≤ 0 :=
+  sub_nonpos.mpr h
+-- END: ch17-signature
+
+-- BEGIN: ch17-squares
+theorem commute_of_square_eq_one {G : Type*} [Group G]
+    (hsq : ∀ x : G, x * x = 1) (a b : G) : a * b = b * a := by
+  have inv_eq_self (x : G) : x⁻¹ = x := by
+    calc
+      x⁻¹ = x⁻¹ * (x * x) := by rw [hsq, mul_one]
+      _ = x := inv_mul_cancel_left x x
+  calc
+    a * b = (a * b)⁻¹ := (inv_eq_self (a * b)).symm
+    _ = b⁻¹ * a⁻¹ := mul_inv_rev a b
+    _ = b * a := by rw [inv_eq_self b, inv_eq_self a]
+-- END: ch17-squares
+
+-- BEGIN: ch17-odd-sum
+theorem sum_first_odds (n : ℕ) :
+    (∑ i ∈ Finset.range n, (2 * i + 1)) = n ^ 2 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [Finset.sum_range_succ, ih]
+      ring
+-- END: ch17-odd-sum
+
+end LeanBook.Ch17

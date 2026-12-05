@@ -1,0 +1,166 @@
+\chapter{Không gian tên, kiểu tích và hàm}
+\label{ch:khong-gian-ten-kieu-tich}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể
+\begin{itemize}
+  \item xác định tên đầy đủ của một khai báo và dùng \texttt{open} để gọi tên ngắn,
+  \item tạo cặp, đọc kiểu tích và lấy từng thành phần,
+  \item viết hàm vô danh, gọi hàm với một phần các đối số và đọc kiểu của kết quả,
+  \item chuyển giữa hàm nhận một cặp và hàm nhận lần lượt hai đối số.
+\end{itemize}
+\end{chaptergoals}
+
+\section{Đặt tên và tìm tên}
+
+Ở chương trước, \texttt{x} và \texttt{Example1.x} chỉ hai hằng khác nhau.
+\emph{Không gian tên} (\emph{namespace}) cho phép dùng lại một tên ngắn
+trong các nhóm khai báo khác nhau. Khi gặp \texttt{namespace Example},
+Lean đưa tên tương đối của mỗi khai báo mới trong khối xuống dưới tiền tố
+\texttt{Example.}. Ta cũng có thể viết trực tiếp tên có dấu chấm, như
+\texttt{Example.v}, ở ngoài khối đó.
+
+\LeanCode{ch02-names}
+\LeanOutput{ch02-names}
+
+Sau \texttt{end Example}, hai hằng vẫn có thể được gọi bằng
+\texttt{Example.x} và \texttt{Example.y}. Lệnh \texttt{open Example} cho
+phép Lean xét các tên trong \texttt{Example} khi phân giải một tên ngắn.
+Trong ví dụ này, lệnh được đặt trong một \emph{phạm vi cục bộ}
+(\emph{local scope}) từ \texttt{section} đến \texttt{end}. Nó giúp ta viết
+\texttt{x + y} trong phạm vi đó. Tên đầy đủ của hai hằng giữ nguyên.
+Tệp đi kèm đặt cả ví dụ trong \texttt{LeanBook.Ch02}. Vì thế, tên đầy đủ
+tính từ gốc của \texttt{Example.x} là \texttt{LeanBook.Ch02.Example.x}.
+
+\begin{remark}[Chọn đúng khai báo]
+Nếu hai không gian tên đều có hằng \texttt{count}, mở cả hai có thể làm
+\texttt{count} trở thành tên mơ hồ. Khi ngữ cảnh chưa đủ để chọn, hãy
+chỉ rõ tiền tố, chẳng hạn \texttt{North.count}. Lean phân biệt chữ hoa
+và chữ thường. Tiền tố \texttt{\_root\_.} chỉ rõ rằng ta bắt đầu tìm tên
+từ không gian tên gốc, kể cả khi mã đang nằm trong một khối \texttt{namespace}.
+\end{remark}
+
+\section{Kiểu tích và phép chiếu}
+
+\texttt{Nat}, \texttt{Bool} và \texttt{String} lần lượt là kiểu số tự nhiên,
+kiểu Boolean và kiểu chuỗi ký tự. Bản thân mỗi kiểu này cũng là một biểu
+thức có kiểu \texttt{Type}. Từ hai kiểu đã có, ta dựng được một kiểu mới
+để lưu hai phần dữ liệu cùng nhau.
+
+\begin{definition}[Kiểu tích]
+Cho hai kiểu \(A\) và \(B\). \emph{Kiểu tích} (\emph{product type})
+\(A\times B\) gồm các cặp \((a,b)\) với \(a:A\) và \(b:B\).
+Hai \emph{phép chiếu} (\emph{projection}) trả lại từng thành phần.
+Với \texttt{p : A × B}, Lean viết \texttt{p.1} hoặc \texttt{p.fst}
+cho thành phần thứ nhất và \texttt{p.2} hoặc \texttt{p.snd}
+cho thành phần thứ hai.
+\end{definition}
+
+\LeanCode{ch02-products}
+\LeanOutput{ch02-products}
+
+Các dấu tích lồng về bên phải. Kiểu của \texttt{t} là tích của
+\texttt{String} với \texttt{String × String}. Biểu thức \texttt{t.2}
+lấy cặp \texttt{("y", "z")}, rồi \texttt{t.2.1} lấy chuỗi
+\texttt{"y"}. Thứ tự thành phần quan trọng. Cặp \texttt{(true, "hello")}
+có kiểu \texttt{Bool × String}, còn cặp đảo thứ tự có kiểu
+\texttt{String × Bool}.
+
+Trong VS Code với tiện ích Lean, có thể gõ \verb|\x| để nhập
+\texttt{×}, \verb|\r| để nhập \texttt{→} và \verb|\mapsto| để nhập
+\texttt{↦}. Các mã này giúp nhập ký hiệu trong trình soạn thảo. Tệp Lean
+lưu các ký hiệu Unicode đã hiện ra.
+
+\section{Viết và gọi hàm}
+
+\begin{definition}[Kiểu hàm]
+Một hàm kiểu \(A\to B\) nhận một đối số kiểu \(A\) và trả về một kết quả
+kiểu \(B\). Cú pháp \texttt{fun x => e} tạo một \emph{hàm vô danh}
+(\emph{lambda expression}). Tên \(x\) đại diện cho đối số trong thân
+hàm \(e\). Biểu thức \texttt{f a} gọi hàm \texttt{f} với đối số
+\texttt{a}.
+\end{definition}
+
+\LeanCode{ch02-functions}
+\LeanOutput{ch02-functions}
+
+Kiểu ghi sau tên \texttt{f} cho Lean biết tham số \texttt{x} là một số tự
+nhiên. Do đó, \texttt{f 3} tính \(3+5\). Trong \texttt{mystery},
+\texttt{\&\&} kết hợp hai giá trị Boolean, nên \texttt{mystery true}
+tính \texttt{true \&\& false} và cho \texttt{false}.
+
+Một phép so sánh như \texttt{n > 0} biểu diễn một mệnh đề kiểu
+\texttt{Prop}. Khi cần kết quả Boolean để tính toán, \texttt{decide}
+chạy thủ tục quyết định của phép so sánh đó. Vì \(0>0\) sai nên
+\texttt{positive 0} trả về \texttt{false}. Chương~14 sẽ giải thích Lean
+tìm thủ tục quyết định này như thế nào.
+
+\section{Hàm nhận lần lượt hai đối số}
+
+Dấu \texttt{→} cũng kết hợp về bên phải. Ta đọc
+\(\texttt{Nat}\to\texttt{Nat}\to\texttt{Nat}\) là
+\(\texttt{Nat}\to(\texttt{Nat}\to\texttt{Nat})\). Vì vậy,
+\texttt{mult 3} đã là một biểu thức hoàn chỉnh. Nó là hàm
+nhân đối số còn lại với \(3\). Gọi hàm với một phần số đối số như vậy
+được gọi là \emph{áp dụng một phần} (\emph{partial application}).
+
+\LeanCode{ch02-currying}
+\LeanOutput{ch02-currying}
+
+Hàm \texttt{mult'} nhận một cặp. Mẫu \texttt{fun (x, y) => ...}
+đặt tên cho hai thành phần trước khi gọi \texttt{mult}. Chiều
+ngược lại cũng làm được. Nếu
+\(g:A\times B\to C\), hàm \((a,b)\mapsto g(a,b)\) có dạng nhận lần lượt
+hai đối số khi viết \texttt{fun a b => g (a, b)}. Hai cách tổ chức đối số
+liên hệ qua \emph{currying}. Một biểu thức như \texttt{mult 3 4} được
+đọc là \texttt{(mult 3) 4}, còn \texttt{mult' (3, 4)} chỉ áp dụng hàm
+một lần.
+
+Ký hiệu \texttt{∘} chỉ \emph{hợp hàm} (\emph{function composition}).
+\texttt{triple ∘ sixMore} thực hiện \texttt{sixMore} trước, rồi
+\texttt{triple}. Tại \(4\), hai bước đó cho \(4+6=10\) và \(3\cdot 10=30\).
+
+\section{Bài tập}
+
+Viết lời giải trong \texttt{Exercises/Ch02.lean}, rồi đối chiếu với
+\texttt{Solutions/Ch02.lean}.
+
+\begin{exercise}[Tên lồng nhau]
+Tạo hai không gian tên lồng nhau bằng hai lệnh \texttt{namespace}. Trong
+khối trong cùng, khai báo \texttt{number : Nat := 7}. Sau khi đóng cả hai
+khối, dùng \texttt{\#eval} với tên đầy đủ. Nêu tên nào có thể dùng khi
+chỉ mở không gian tên ngoài cùng.
+\end{exercise}
+
+\begin{exercise}[Dự đoán kiểu và hoán đổi thành phần]
+Dự đoán kiểu của \texttt{(true, (3, false))} trước khi chạy
+\texttt{\#check}. Liệt kê các phần tử của \texttt{Bool × Bool}.
+Viết \texttt{swap : Bool × Nat → Nat × Bool} và thử với
+\texttt{(true, 3)}.
+\end{exercise}
+
+\begin{exercise}[Hai kiểu của một phép tính]
+Viết một hàm tính \(2n+k\) khi nhận \(n\) và \(k\) lần lượt, rồi viết
+phiên bản nhận một cặp. Cố định \(n=4\) trong hàm đầu và tính kết quả
+khi \(k=9\).
+\end{exercise}
+
+\Needspace{7\baselineskip}
+\begin{chaptersummary}
+\texttt{namespace} quy định tiền tố của khai báo mới. \texttt{open} hỗ trợ
+phân giải tên đã có. Kiểu tích gom hai thành phần trong một đối số.
+Kiểu hàm lồng \(A\to(B\to C)\) cho phép cố định đối số đầu để nhận một
+hàm của đối số còn lại.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \emph{Lean for Mathematics}, buổi 2, ngày
+    10 tháng 9 năm 2026. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture2.lean}{Mã và ghi chép Lecture 2}
+    về tên, kiểu tích, Unicode và hàm.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework1.lean}{Homework 1},
+    các câu 1.4–1.6, 2.1–2.2, 3.1–3.3, 4.1–4.3 và 5.1–5.4 cung cấp
+    bài luyện để đối chiếu.
+  \item \href{https://lean-lang.org/theorem_proving_in_lean4/}{Theorem Proving in Lean 4},
+    chương 1–2 là bài đọc của buổi học.
+\end{itemize}

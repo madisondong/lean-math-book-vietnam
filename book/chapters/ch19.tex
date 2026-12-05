@@ -1,0 +1,105 @@
+\chapter{Nhóm con, đồng cấu và nhóm thương}
+\label{ch:nhom-con}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể đọc kiểu của nhóm con, đồng cấu và nhóm
+thương trong Mathlib. Bạn sẽ chứng minh hạt nhân chuẩn tắc và theo
+dõi một chứng minh dùng tâm của nhóm.
+\end{chaptergoals}
+
+\section{Nhóm con và ba cách dùng một phần tử}
+
+Với \Verb|[Group G]|, kiểu \(G\) mang các phép toán và luật nhóm.
+Một \Verb|H : Subgroup G| chứa tập nền \(H\subseteq G\) và chứng cứ
+rằng tập nền chứa đơn vị, đóng với phép nhân và phép nghịch đảo.
+Ta có thể viết \(x\in H\) với \(x:G\), hoặc lấy một phần tử
+\Verb|x : H|. Trong cách viết thứ hai, Lean dùng ép kiểu (coercion)
+để hiểu \(H\) là kiểu các phần tử của \(G\) kèm chứng cứ thuộc \(H\).
+Dùng \Verb|(x : G)| để lấy giá trị trong nhóm lớn và
+\Verb|x.property| để lấy chứng cứ thuộc nhóm con.
+
+\LeanCode{ch19-subgroups}
+
+Giao của hai nhóm con là \Verb|H ⊓ K|. Cận trên bé nhất
+\Verb|H ⊔ K| là nhóm con sinh bởi \(H\cup K\).
+Ký hiệu \Verb|⊥| chỉ nhóm con chỉ gồm đơn vị, còn \Verb|⊤| chỉ toàn
+nhóm. \Verb|Subgroup.zpowers g| gồm các lũy thừa nguyên \(g^k\).
+Tâm \(Z(G)\) gồm những phần tử giao hoán với mọi phần tử của \(G\).
+
+\section{Hạt nhân và ảnh của đồng cấu}
+
+Ký hiệu \Verb|G →* Q| là kiểu đồng cấu nhân (multiplicative homomorphism).
+Một giá trị \(f\) kiểu này chứa hàm \(G\to Q\) và chứng minh bảo toàn
+đơn vị và tích. Phép ép kiểu cho phép viết \Verb|f x|.
+Hạt nhân \Verb|f.ker| gồm các \(x\) với \(f(x)=1\), còn ảnh
+\Verb|f.range| gồm các phần tử \(f(x)\).
+
+\begin{examplebox}[Hạt nhân là nhóm con chuẩn tắc]
+Một nhóm con \(N\) chuẩn tắc (normal) nếu \(gxg^{-1}\in N\) với
+mọi \(x\in N\) và \(g\in G\). Với \(N=\ker f\), ta có
+\[
+  f(gxg^{-1})=f(g)f(x)f(g)^{-1}=f(g)1f(g)^{-1}=1.
+\]
+Trong mã, \Verb|MonoidHom.mem_ker| đưa giả thiết và mục tiêu về đẳng thức.
+\end{examplebox}
+
+\LeanCode{ch19-homomorphisms}
+
+\section{Nhóm thương và tâm}
+
+Với nhóm con chuẩn tắc \(N\), thương \(G/N\) là nhóm các lớp
+kề. Đồng cấu chính tắc gửi \(g\) đến lớp \(gN\).
+Ký hiệu \Verb|G ⧸ N| cho kiểu thương. Giả thiết \Verb|[N.Normal]|
+cho phép Lean tổng hợp cấu trúc nhóm trên kiểu đó.
+Tâm \(Z(G)\) chuẩn tắc nên ta có thể xét \(G/Z(G)\).
+
+Nếu \(G/Z(G)\) sinh bởi lớp của \(g\), mọi \(a,b\in G\) có dạng
+\(a=g^mz\), \(b=g^nw\) với \(m,n\in\mathbb Z\) và \(z,w\in Z(G)\).
+Hai lũy thừa của \(g\) giao hoán. Hai thừa số còn lại giao hoán
+với mọi phần tử, nên có thể đổi thứ tự của hai tích. Vì vậy \(ab=ba\).
+
+\LeanCode{ch19-quotient}
+
+Bản ghi buổi 19 dùng \Verb|commutative_of_cyclic_center_quotient|
+và ghi nhận cảnh báo lỗi thời (deprecated). Đọc gợi ý thay thế
+trong Mathlib trước khi sao chép mã. Ở phiên bản của sách,
+\Verb|isMulCommutative_of_isCyclic_quotient_center_self| trả về
+tính giao hoán của nhóm. Trường \Verb|.is_comm.comm| lấy đẳng thức
+cho cặp \(a,b\). Dòng \Verb|let _ := h| cung cấp thể hiện
+\Verb|IsCyclic| mà bổ đề yêu cầu.
+
+\section{Bài tập}
+
+\begin{exercise}[Ôn luật nhóm]
+Từ các tiên đề nhóm, chứng minh \(a^{-1}(ab)=b\),
+\(ab=ac\Rightarrow b=c\) và \((ab)^{-1}=b^{-1}a^{-1}\).
+Sau đó kiểm tra \((\mathbb Z,+)\) là nhóm abel bằng cấu trúc
+\Verb|AddCommGroup ℤ|. Nhóm abel là nhóm giao hoán.
+Các bài ôn dựa vào Homework 6, câu 1–12 và 16.
+\end{exercise}
+
+\begin{exercise}[Bậc của ảnh]
+Cho \(f:G\to Q\) là đồng cấu nhóm. Chứng minh cấp phần tử
+\(\operatorname{ord}(f(x))\) chia hết \(\operatorname{ord}(x)\)
+theo nghĩa \(\operatorname{ord}(f(x))\mid\operatorname{ord}(x)\).
+Giải thích vì sao thay cấp của \(x\) bằng số phần tử của \(G\)
+làm đổi phát biểu. Lấy cảm hứng từ Homework 8, câu 2d.
+\end{exercise}
+
+\begin{exercise}[Số phần tử của nhóm con]
+Với nhóm hữu hạn \(G\) và \(H\leq G\), chứng minh
+\(|H|\leq|G|\) bằng phép chèn đơn ánh. Đọc quy ước
+\Verb|Nat.card| trên kiểu vô hạn và chỉ ra vì sao phải giữ
+giả thiết hữu hạn. Lấy cảm hứng từ Homework 8, câu 2f.
+\end{exercise}
+
+\begin{chaptersummary}
+Một nhóm con có thể xuất hiện như tập nền hoặc như kiểu các phần tử.
+Đồng cấu là dữ liệu mang chứng minh và có thể dùng như hàm qua ép kiểu.
+Tính chuẩn tắc cho phép trang bị cấu trúc nhóm cho thương.
+\end{chaptersummary}
+
+\chapterreferences
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture19.lean}{Dalhousie, Lecture 19}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.

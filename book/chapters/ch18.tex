@@ -1,0 +1,119 @@
+\chapter{Phát biểu định lý và chứng minh hội tụ}
+\label{ch:hoi-tu}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể kiểm tra kiểu, tính khả thi của giả thiết
+và thứ tự lượng từ trong một định lý. Bạn sẽ chứng minh tổng của hai
+dãy hội tụ bằng định nghĩa \(\varepsilon\)–\(N\) và nối định nghĩa đó
+với \Verb|Filter.Tendsto|.
+\end{chaptergoals}
+
+\section{Phát biểu đúng trước khi chứng minh}
+
+Nếu \(m<n\), hiệu \(m-n\) bằng \(0\) trong \(\mathbb N\) do phép trừ
+bị cắt ở \(0\), còn trong \(\mathbb Z\) hiệu đó âm. Ví dụ cuối có
+giả thiết \(n<n\) và vì thế có thể suy ra bất kỳ kết luận nào.
+Lean kiểm tra lập luận từ các giả thiết đã cho. Người đọc còn
+phải kiểm tra xem giả thiết ấy có mô tả bài toán đã nêu hay không.
+
+\LeanCode{ch18-audit}
+
+Thứ tự lượng từ chỉ rõ một biến được phép phụ thuộc vào biến nào.
+Trong phát biểu \emph{với mọi \(\varepsilon>0\), có một \(N\)}, ta có
+thể chọn mốc sau khi biết \(\varepsilon\). Đưa \(\exists N\) ra trước
+\(\forall\varepsilon>0\) đòi một mốc dùng chung cho mọi sai số.
+Dãy \(1/(n+1)\) hội tụ về \(0\) vì với mỗi \(\varepsilon>0\), ta
+có thể chọn số tự nhiên \(N>1/\varepsilon\). Mỗi mốc \(N\) cho trước
+lại thất bại ở sai số \(\varepsilon=1/(2(N+1))\) ngay tại \(n=N\).
+
+\section{Định nghĩa và dãy hằng}
+
+\begin{definition}[Dãy hội tụ]
+Một dãy số thực \(s:\mathbb N\to\mathbb R\) hội tụ về \(a\in\mathbb R\)
+nếu với mỗi \(\varepsilon>0\), có \(N\in\mathbb N\) sao cho mọi
+\(n\geq N\) thỏa \(|s(n)-a|<\varepsilon\). Trong Lean, mỗi số hạng
+được viết là \Verb|s n|. Ta dùng \(\mathbb N=\{0,1,\ldots\}\).
+\end{definition}
+
+\LeanCode{ch18-definition}
+
+Chứng minh dãy hằng dùng mốc \(N=0\). Sau khi chọn \(0\), hàm
+\Verb|fun _ _ ↦ ...| nhận một chỉ số \(n\) cùng chứng cứ \(n\geq0\).
+Hai đối số này không xuất hiện ở phần còn lại vì sai số của dãy
+hằng bằng \(0\) ở mọi chỉ số.
+
+\section{Cộng hai dãy hội tụ}
+
+Giả sử \(s\) hội tụ về \(a\) và \(t\) hội tụ về \(b\).
+Với \(\varepsilon>0\), áp dụng hai giả thiết cho \(\varepsilon/2\)
+để được các mốc \(N_1,N_2\). Nếu \(n\geq\max(N_1,N_2)\) thì \(n\)
+nằm sau cả hai mốc, nên
+\[
+\left| \bigl(s(n)+t(n)\bigr)-(a+b)\right|
+ \leq |s(n)-a|+|t(n)-b|
+ <\varepsilon/2+\varepsilon/2=\varepsilon.
+\]
+Bước \Verb|rw| trong mã chuẩn hóa biểu thức bên trong trị tuyệt đối.
+Sau đó \Verb|abs_add_le| áp dụng bất đẳng thức tam giác.
+
+\LeanCode{ch18-sum}
+
+Trong ví dụ này, Lean mở định nghĩa \Verb|ConvergesTo| khi dùng
+\Verb|intro| hoặc áp dụng \Verb|hs| và \Verb|ht| cho sai số. Ta
+có thể tịnh tiến một dãy bằng cách lấy dãy thứ hai là dãy hằng.
+
+\LeanCode{ch18-translation}
+
+\section{Đối chiếu với bộ lọc}
+
+Mathlib biểu diễn giới hạn bằng \Verb|Filter.Tendsto|. Bộ lọc
+\Verb|atTop| trên \(\mathbb N\) mô tả điều kiện đúng kể từ một chỉ số.
+Ký hiệu \Verb|𝓝 a| là bộ lọc lân cận (neighborhood filter) của \(a\).
+Bổ đề \Verb|Metric.tendsto_atTop| đưa mệnh đề
+\Verb|Tendsto s atTop (𝓝 a)| về công thức dùng khoảng cách.
+Trên \(\mathbb R\), \Verb|Real.dist_eq| thay khoảng cách bằng
+trị tuyệt đối của hiệu.
+
+\LeanCode{ch18-filter}
+
+\begin{remark}[Duyệt lời giải do công cụ tạo]
+Buổi 18 trình bày một chứng minh đã viết trên lớp và hai bản
+chứng minh do công cụ đề xuất. Để so các bản, trước hết đối chiếu
+kiểu dãy, mốc \(n\geq N\) và kết luận giới hạn. Sau đó tìm trong mỗi
+chứng minh hai lần lấy \(\varepsilon/2\), mốc \(\max(N_1,N_2)\) và
+bất đẳng thức tam giác. Đổi tên và gom tactic có thể giữ nguyên
+lập luận.
+\end{remark}
+
+\section{Bài tập}
+
+\begin{exercise}[Mọi cận dương]
+Giả sử \(x\leq\varepsilon\) với mọi \(\varepsilon>0\) trên
+\(\mathbb R\). Chứng minh \(x\leq0\). Nếu \(x>0\), thử
+\(\varepsilon=x/2\). Bài phát triển từ Homework 7, câu 21.
+\end{exercise}
+
+\begin{exercise}[Đổi hữu hạn số hạng]
+Giả sử \(s\) hội tụ về \(a\) và \(s(n)=t(n)\) với mọi \(n\geq K\)
+cho một \(K\in\mathbb N\). Chứng minh \(t\) hội tụ về \(a\).
+Bài phát triển từ Homework 8, câu 1a.
+\end{exercise}
+
+\begin{exercise}[Giới hạn dương]
+Nếu \(s\) hội tụ về \(a>0\), chứng minh \(s(n)>0\) với mọi \(n\)
+kể từ một mốc. Chọn \(\varepsilon=a/2\), rồi lấy cận dưới
+cho \(s(n)-a\). Bài phát triển từ Homework 8, câu 1b.
+\end{exercise}
+
+\begin{chaptersummary}
+Kiểu, giả thiết và thứ tự lượng từ xác định nội dung định lý.
+Để cộng hai dãy hội tụ, dùng nửa sai số cho từng dãy và chọn
+một mốc thỏa cả hai ước lượng. \Verb|Metric.tendsto_atTop| cho phép
+đọc công thức \(\varepsilon\)–\(N\) từ phát biểu bằng bộ lọc.
+\end{chaptersummary}
+
+\chapterreferences
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture18.lean}{Dalhousie, Lecture 18}.
+\href{https://leanprover-community.github.io/mathematics_in_lean/C03_Logic.html\#sequences-and-convergence}{MIL, Sequences and Convergence}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.

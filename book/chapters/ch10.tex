@@ -1,0 +1,117 @@
+\chapter{Tham số, chỉ số và vị từ quy nạp}
+\label{ch:indexed-predicates}
+
+\begin{chaptergoals}
+Phân biệt tham số và chỉ số trong một họ kiểu, đọc các hàm dựng của
+vị từ quy nạp, và dùng chúng để chứng minh hoặc bác bỏ một mệnh đề cụ thể.
+\end{chaptergoals}
+
+\section{Kiểu có độ dài ghi trong chỉ số}
+
+Tham số (\emph{parameter}) được giữ nguyên khi dùng các hàm dựng
+của một khai báo quy nạp. Chỉ số (\emph{index}) có thể thay đổi giữa
+đầu vào và kết quả của hàm dựng. Với danh sách \texttt{L α} ở chương
+trước, \(\alpha\) là tham số. Với \texttt{Vec α n}, \(\alpha\) cũng là
+tham số, còn \(n\) là số phần tử ghi trong chỉ số.
+
+Danh sách rỗng có chỉ số 0. Hàm dựng \texttt{cons} nhận một giá trị
+kiểu \(\alpha\) và một đuôi có chỉ số \(n\), rồi trả về danh sách có
+chỉ số \(n+1\). Vì vậy hàm lấy phần tử đầu của
+\texttt{Vec α (n + 1)} chỉ cần nhánh \texttt{cons}. Kiểu đầu vào đã
+loại trường hợp rỗng.
+\LeanCode{ch10-parameters-indices}
+
+\section{Chẵn là một vị từ quy nạp}
+
+Vị từ quy nạp (\emph{inductive predicate}) dùng cùng cơ chế khai báo
+nhưng cho kết quả trong \texttt{Prop}. \texttt{Even} ghi chỉ số là
+số đang xét. Chứng cứ của \texttt{Even 0} được tạo bởi \texttt{base}.
+Từ chứng cứ của \texttt{Even n}, \texttt{step} tạo chứng cứ của
+\texttt{Even (n + 2)}. Bởi thế, nếu đầu vào có kiểu
+\texttt{Even (n + 2)}, đối chiếu mẫu (\emph{pattern matching}) cho
+ta chứng cứ của \texttt{Even n} trong nhánh \texttt{step}. Nếu đầu
+vào có kiểu \texttt{Even 1} thì không có hàm dựng nào phù hợp.
+Biểu thức \texttt{nomatch h} khai thác sự bất khả này.
+
+Ta cũng thường nói một số tự nhiên chẵn khi nó có dạng \(2k\).
+Hai phát biểu tương đương. Với chiều thứ nhất, quy nạp trên chứng
+cứ của \texttt{Even n}. Chọn \(k=0\) ở trường hợp cơ sở. Nếu đã có
+\(n=2k\), thì \(n+2=2(k+1)\). Chiều ngược lại bắt đầu với một số
+\(k\) và xây dựng chứng cứ của \texttt{Even (2 * k)} bằng quy nạp
+trên \(k\), rồi dùng đẳng thức \(n=2k\) để chuyển chứng cứ.
+\LeanCode{ch10-even-witness}
+
+Trong nhánh \texttt{step} của \texttt{even\_is\_2k}, Lean rút gọn
+\texttt{2 * (k + 1)} thành \texttt{2 * k + 2}. Nhờ đó
+áp dụng \texttt{congrArg} cho hàm \(n\mapsto n+2\) là đủ.
+Ký hiệu \texttt{▸} thay thế theo đẳng thức. Ở
+\texttt{k2\_is\_even}, ta dùng chiều \(2k=n\) để chuyển chứng cứ
+có kiểu \texttt{Even (2 * k)} thành chứng cứ của \texttt{Even n}.
+
+\section{Các liên kết logic dưới dạng kiểu quy nạp}
+
+Cặp có thể được tạo từ hai giá trị. Chứng cứ của phép hội được tạo
+từ hai chứng cứ. Chứng cứ của phép tuyển được tạo theo một trong hai
+cách, tùy mệnh đề nào đã có chứng cứ. Ta khai báo ba kiểu này trong
+không gian tên riêng để đọc rõ quy tắc tạo giá trị hoặc tạo chứng cứ.
+\LeanCode{ch10-logic-types}
+
+\texttt{Or.elim} diễn đạt phép phân tích trường hợp. Muốn suy ra
+\(r\) từ \(p\lor q\), ta chuẩn bị một cách suy ra \(r\) từ \(p\)
+và một cách suy ra \(r\) từ \(q\). Khi mở chứng cứ của tuyển, Lean
+chọn đúng một trong hai cách ấy. \texttt{Prod} trả về một kiểu dữ
+liệu trong \texttt{Type}. Hai ví dụ \texttt{And} và \texttt{Or}
+trả về các mệnh đề trong \texttt{Prop}.
+
+\section{Vị từ Collatz và bài toán mở}
+
+Một bước Collatz chia số chẵn cho \(2\) hoặc đưa số lẻ \(n\) thành
+\(3n+1\). Vị từ \texttt{Collatz n} diễn đạt rằng bắt đầu từ \(n\)
+có thể đến \(1\) sau hữu hạn bước. Ta tạo chứng cứ ngược từ đích.
+Từ chứng cứ cho \(n\), có thể lùi về \(2n\). Muốn lùi từ \(3n+1\)
+về \(n\), cần kèm chứng cứ rằng \(n\) lẻ.
+\LeanCode{ch10-collatz}
+
+Chứng cứ của \texttt{Collatz 4} lần lượt dùng đường đi
+\(4\to 2\to 1\), nên bắt đầu bằng \texttt{base} cho \(1\) và hai
+lần dùng \texttt{even}. Dòng \texttt{CollatzConjecture} chỉ đặt tên
+cho phát biểu tổng quát. Đây là bài toán mở. Các kiểm tra có cận ở
+Chương~23 xét một miền hữu hạn các số bắt đầu.
+
+\section{Bài tập}
+
+\begin{exercise}[Một vị từ cho số lẻ]
+Khai báo \texttt{Odd} với hai quy tắc, bắt đầu ở \(1\) và cộng \(2\)
+vào chỉ số của một số đã có chứng cứ.
+\end{exercise}
+
+\begin{exercise}[Hai kết luận về tính chẵn]
+Chứng minh đồng thời \texttt{Even 6} và \texttt{¬ Even 3}.
+Với kết luận thứ hai, giảm một chứng cứ giả định của \texttt{Even 3}
+về chứng cứ của \texttt{Even 1}.
+\end{exercise}
+
+\begin{exercise}[Một chuỗi Collatz cụ thể]
+Chứng minh \texttt{Collatz 5} bằng các hàm dựng. Viết dãy số từ \(5\)
+đến \(1\) trước rồi tìm thứ tự ghép các chứng cứ.
+\end{exercise}
+
+Dùng \texttt{Exercises/Ch10.lean} và \texttt{Solutions/Ch10.lean}.
+Hai hướng thực hành thêm là vị từ có thứ tự và vị từ hoán vị trong
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Sorting.lean}{Project Sorting}
+hoặc kiểu chứng cứ của hệ suy diễn trong
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Logic.lean}{Project Logic}.
+
+\begin{chaptersummary}
+Chỉ số giúp Lean loại các mẫu bất khả và cung cấp đúng dữ liệu
+trong những nhánh còn lại. Với vị từ quy nạp, mỗi hàm dựng cho
+một quy tắc tạo chứng cứ. Quy nạp trên chứng cứ theo đúng các
+quy tắc ấy.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture10.lean}{ghi chép và mã buổi 10}, ngày 8 tháng 10 năm 2026.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, câu 1.1–1.3 và phần 2–4, nhất là câu 3.7.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/inductive_types.html}{chương 7}.
+\end{itemize}

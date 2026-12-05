@@ -1,0 +1,100 @@
+\chapter{Tìm và kiểm tra bổ đề trong Mathlib}
+\label{ch:tim-bo-de}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể tìm bổ đề bằng tên, tactic hoặc công cụ
+tìm kiếm, rồi đối chiếu kiểu và giả thiết trong một chứng minh về nhóm
+hoặc tổng hữu hạn.
+\end{chaptergoals}
+
+\section{Tìm bổ đề rồi kiểm tra kiểu}
+
+Cho \(m,n:\mathbb N\) và \(h:m<n\). Ta muốn chứng minh \(m+1\leq n\).
+Dò theo tên, hãy bắt đầu với tiền tố \Verb|Nat.| và thử
+\Verb|succ_le_of_lt|. Dò từ mục tiêu, hãy thử \Verb|exact?|.
+Tactic này tìm biểu thức có kiểu đúng bằng mục tiêu. \Verb|apply?| tìm
+bổ đề có kết luận khớp và có thể để lại điều kiện phải chứng minh.
+\Verb|rw?| tìm quy tắc viết lại. \Verb|simp?| chạy bộ đơn giản hóa
+và gợi ý những quy tắc đã dùng.
+
+\LeanCode{ch17-search}
+
+Các dòng có dấu hỏi là thao tác tra cứu. Khi viết lời giải để dùng lại,
+hãy thay gợi ý bằng bổ đề hoặc biểu thức đã kiểm tra. Đọc cả chiều
+của mệnh đề tương đương. Nếu có \(x\leq y\) và cần \(x-y\leq0\),
+kiểu của \Verb|sub_nonpos| cho biết phải gọi \Verb|.mpr|. Bên trái
+của mệnh đề tương đương là kết luận đang cần.
+
+\LeanCode{ch17-signature}
+
+Khi tên chưa rõ, Loogle tìm theo dạng biểu thức hoặc kiểu. Thử
+tìm dạng của bất đẳng thức tam giác \(|a+b|\leq|a|+|b|\) rồi
+kiểm tra \Verb|abs_add_le|. LeanSearch nhận mô tả bằng từ khóa
+hoặc một câu ngắn. Khi tìm được ứng viên, hãy mở định nghĩa bằng
+\texttt{F12} trong VS Code và đọc các bổ đề lân cận. Chú ý miền,
+lớp kiểu và các giả thiết ẩn. Đối chiếu kết quả với phiên bản
+Mathlib của dự án.
+\href{https://loogle.lean-lang.org/}{Loogle},
+\href{https://leansearch.net/}{LeanSearch},
+\href{https://leanprover-community.github.io/mathlib4_docs/}{tài liệu Mathlib}.
+
+\section{Nhóm có mọi bình phương bằng đơn vị}
+
+\begin{examplebox}[Tìm bổ đề ở một bước của chứng minh]
+Giả sử \(G\) là nhóm và \(x^2=1\) với mọi \(x\in G\).
+Với mỗi \(x\), ta có \(x^{-1}=x^{-1}(xx)=x\).
+Áp dụng đẳng thức này lần lượt cho \(ab\), \(b\), \(a\) và dùng
+\((ab)^{-1}=b^{-1}a^{-1}\), ta được \(ab=ba\).
+Bổ đề cần tìm là \Verb|mul_inv_rev|.
+\end{examplebox}
+
+\LeanCode{ch17-squares}
+
+Giả thiết nói bậc của mỗi phần tử là một ước của \(2\).
+Phần tử đơn vị có bậc \(1\). Giả thiết \Verb|hsq| giữ nguyên
+lượng từ vì chứng minh dùng nó cả cho tích \(ab\).
+
+\section{Tổng các số lẻ đầu tiên}
+
+\Verb|Finset.range n| gồm các chỉ số \(0,\ldots,n-1\) nếu \(n>0\).
+Số hạng \(2i+1\) bắt đầu từ \(1\). Với \(n=0\), tổng rỗng bằng \(0\).
+Ở bước quy nạp, \Verb|Finset.sum_range_succ| tách số hạng có chỉ số \(n\)
+khỏi tổng đến \(n+1\) số hạng. Giả thiết quy nạp thay phần tổng cũ
+bằng \(n^2\). Bước còn lại là \(n^2+(2n+1)=(n+1)^2\).
+
+\LeanCode{ch17-odd-sum}
+
+\section{Bài tập}
+
+\begin{exercise}[Hai bổ đề cần tìm]
+Tìm một bổ đề chứng minh \(A\cap(A\cup B)=A\) cho \(A,B\subseteq\mathbb N\).
+Sau đó tìm hoặc suy ra từ bất đẳng thức tam giác
+\(|a|-|b|\leq|a+b|\) với \(a,b\in\mathbb R\).
+Ghi lại công cụ tra cứu và kiểm tra tên trước khi hoàn thành mỗi chứng minh.
+Nguồn bài là Homework 7, câu 2 và 5.
+\end{exercise}
+
+\begin{exercise}[Đọc kiểu]
+Đọc kiểu của \Verb|min_le_left|, \Verb|abs_of_nonneg| và \Verb|mul_pos|.
+Với mỗi bổ đề, viết bằng lời một ứng dụng trên \(\mathbb R\).
+Đây là bài tiếp nối Homework 7, câu 11. Homework 8, câu 2 dùng cùng
+cách đọc kiểu để đối chiếu phát biểu Lean với bản gốc.
+\end{exercise}
+
+\begin{exercise}[Tổng các số chẵn]
+Chứng minh \(\sum_{0\le i<n}2i=n(n-1)\) trong \(\mathbb N\).
+Số hạng đầu là \(0\). Sau khi đưa thừa số \(2\) ra ngoài tổng,
+dùng bổ đề \Verb|Finset.sum_range_id_mul_two|. Nguồn bài là Homework 7, câu 19.
+\end{exercise}
+
+\begin{chaptersummary}
+Một truy vấn tốt bắt đầu từ kiểu mục tiêu hoặc từ bước toán còn thiếu.
+Đối chiếu giả thiết và chiều của mệnh đề tương đương trước khi dùng bổ đề.
+Với tổng hữu hạn, kiểm tra chỉ số đầu và số hạng thêm vào ở bước quy nạp.
+\end{chaptersummary}
+
+\chapterreferences
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture17.lean}{Dalhousie, Lecture 17}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/\#reading}{Lịch đọc, MIL chương 1–3}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.

@@ -1,0 +1,106 @@
+\chapter{Cấu trúc và nhóm đóng gói}
+\label{ch:structures}
+
+\begin{chaptergoals}
+Đọc các khai báo quy nạp của sai và tồn tại, dùng trường và phép chiếu
+của cấu trúc, rồi xây dựng một nhóm kèm chứng minh cho các luật của nó.
+\end{chaptergoals}
+
+\section{Từ chứng cứ tồn tại đến dữ liệu có nhiều trường}
+
+Mệnh đề sai \texttt{False} không có hàm dựng. Nếu có giả thiết
+\texttt{h : False}, ta có thể mở nó bằng \texttt{nomatch} để chứng
+minh bất kỳ mệnh đề \(q\) nào. Với mệnh đề tồn tại \(\exists x,P(x)\),
+ta tạo chứng cứ bằng một phần tử làm chứng \(x\) và chứng cứ của
+\(P(x)\). Khi mục tiêu là một mệnh đề \(q\), ta mở chứng cứ tồn tại
+và dùng quy tắc suy ra \(q\) từ mỗi \(x\) và \(P(x)\).
+\LeanCode{ch11-false-exists}
+
+Trong khai báo này, \texttt{Exists P} có kiểu \texttt{Prop}.
+Quy tắc đang viết cho phép dùng chứng cứ tồn tại để chứng minh
+\(q\) trong \texttt{Prop}. Khi cần giữ trực tiếp một phần tử làm
+chứng để lấy ra và tính toán, ta có thể lưu nó trong một cấu trúc
+thuộc \texttt{Type}, kèm trường chứng cứ nếu bài toán cần.
+
+\section{Điểm và phép chiếu}
+
+\begin{definition}[Cấu trúc và trường]
+Khai báo \texttt{structure} tạo một kiểu có một hàm dựng.
+Mỗi thành phần được đặt tên là một trường (\emph{field}). Lean
+sinh các phép chiếu (\emph{projection}) để lấy giá trị từng trường.
+\end{definition}
+
+Một điểm trong ví dụ có hai tọa độ tự nhiên. Hai trường đều có giá
+trị mặc định \(0\), nên có thể chỉ ghi trường cần thay đổi. Ta có
+thể tạo điểm bằng hàm dựng \texttt{Point.mk}, cú pháp
+\texttt{⟨2, 3⟩}, hoặc ghi tên trường trong khối \texttt{where}.
+Để truy cập tọa độ đầu, viết \texttt{Point.x p} hoặc \texttt{p.x}.
+\LeanCode{ch11-point}
+
+Biểu thức \texttt{\{ p with y := p.y + 1 \}} tạo một điểm mới, lấy
+trường \texttt{x} từ điểm cũ và tính lại \texttt{y}. Vì phép chiếu
+\texttt{x} vào điểm mới rút gọn về \texttt{p.x}, chứng minh
+\texttt{liftY\_x} dùng được \texttt{rfl}. Khi cần cả hai tọa độ,
+\texttt{let ⟨x, y⟩ := p} tách điểm thành các thành phần đã đưa cho
+hàm dựng.
+
+\section{Nhóm cùng kiểu nền}
+
+Một nhóm đóng gói (\emph{bundled group}) chứa kiểu nền
+(\emph{carrier type}) \(G\), phép toán \(\star\), phần tử đơn vị
+\(e\), nghịch đảo \(a^{-1}\), và chứng cứ của các luật.
+Các trường sau có thể dùng tên của các trường trước. Chẳng hạn,
+trường \texttt{mul} nhận hai phần tử trong kiểu \texttt{carrier},
+còn \texttt{mul\_assoc} phát biểu luật kết hợp của chính phép toán ấy.
+\LeanCode{ch11-bundled-group}
+
+Trong nhóm cộng các số nguyên, \(\star\) là phép cộng, đơn vị là
+\(0\), nghịch đảo của \(a\) là \(-a\). Các bổ đề
+\texttt{Int.add\_assoc}, \texttt{Int.zero\_add} và
+\texttt{Int.add\_left\_neg} cung cấp đúng ba chứng cứ cần thiết.
+
+Phiên bản nhóm trong ghi chép dùng luật kết hợp, đơn vị trái và
+nghịch đảo trái. Để thấy phép khử trái, lấy đẳng thức
+\(a\star b=a\star c\) và áp dụng hàm \(u\mapsto a^{-1}\star u\) cho
+hai vế. Nhờ luật kết hợp, mỗi vế rút về một tích với đơn vị trái.
+Đoạn mã tách phép tính ấy thành bổ đề \texttt{undo\_left}.
+\LeanCode{ch11-cancel}
+
+Đặt \(c=a^{-1}\). Khi đó \(c\star(a\star e)=c\star a\), vì cả hai
+vế bằng \(e\), nên phép khử trái cho \(a\star e=a\). Tiếp theo
+\(c\star(a\star c)=e\star c=c=c\star e\), nên khử \(c\) cho
+\(a\star c=e\). Vì vậy các luật bên phải cũng suy ra được từ ba
+trường đã chọn.
+
+\section{Bài tập}
+
+\begin{exercise}[Giá trị mặc định]
+Tạo một điểm bằng cách chỉ ghi \texttt{y := 5}. Tính
+\texttt{sumFields} của điểm đó và kiểm tra kết quả bằng Lean.
+\end{exercise}
+
+\begin{exercise}[Tọa độ sau khi cập nhật]
+Với mọi điểm \(p\), chứng minh tọa độ thứ hai của
+\texttt{liftY p} bằng \texttt{p.y + 1}.
+\end{exercise}
+
+\begin{exercise}[Nhóm một phần tử]
+Dùng kiểu \texttt{Unit} làm kiểu nền của một \texttt{Bundled.Group}.
+Viết phép toán, đơn vị, nghịch đảo rồi cung cấp ba chứng minh.
+\end{exercise}
+
+Viết mã trong \texttt{Exercises/Ch11.lean} và đối chiếu với
+\texttt{Solutions/Ch11.lean}.
+
+\begin{chaptersummary}
+Cấu trúc lưu dữ liệu dưới các trường có tên. Một trường có thể
+lưu chứng cứ về những trường đã khai báo. Khi đóng gói nhóm,
+kiểu nền, phép toán và các luật cùng nằm trong một giá trị.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture11.lean}{ghi chép và mã buổi 11}, ngày 13 tháng 10 năm 2026.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, câu 1.4–1.8 và phần 5–6. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 1–5 và 13–16. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.1–24.2.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/structures_and_records.html}{chương 9}.
+\end{itemize}

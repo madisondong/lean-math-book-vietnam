@@ -1,0 +1,159 @@
+\chapter{Mệnh đề dưới dạng kiểu}
+\label{ch:menh-de-la-kieu}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể
+\begin{itemize}
+  \item đọc \(h:p\) khi \(p\) là một mệnh đề,
+  \item viết chứng minh của phép hội và phép tuyển bằng các hằng Lean,
+  \item dùng chứng minh của \(p\lor q\) bằng cách xử lý cả hai trường hợp,
+  \item kiểm tra một phát biểu về phép hội và phép tuyển bằng phản ví dụ.
+\end{itemize}
+\end{chaptergoals}
+
+\section{Từ hạng đến chứng minh}
+
+Chương~4 dùng \texttt{Proof p} để mô hình hóa kiểu của một chứng
+minh. Trong Lean, chính mệnh đề \(p:\texttt{Prop}\) là kiểu của
+các chứng minh cho \(p\). Ký hiệu \(h:p\) nói rằng hạng \(h\) có
+kiểu \(p\), tức \(h\) là một chứng minh của \(p\).
+\texttt{Prop} là \emph{vũ trụ mệnh đề} (\emph{universe of propositions}).
+Nó chứa các kiểu mà phần tử là chứng minh.
+
+\begin{definition}[Cách hiểu Brouwer–Heyting–Kolmogorov]
+Cách hiểu Brouwer–Heyting–Kolmogorov, viết tắt là BHK, mô tả dữ
+liệu cần có để dựng hoặc dùng một chứng minh trong logic kiến thiết.
+\begin{itemize}
+  \item Với \(p\to q\), cần một hàm biến chứng minh của \(p\) thành
+    chứng minh của \(q\).
+  \item Với \(p\land q\), cần hai chứng minh, một của \(p\) và một
+    của \(q\).
+  \item Với \(p\lor q\), cần chứng minh của một vế và thông tin cho
+    biết đã chọn vế nào.
+\end{itemize}
+\end{definition}
+
+Buổi học minh họa phép tuyển bằng \emph{hợp rời có nhãn}
+(\emph{disjoint union}). Với hai tập \(X,Y\), ta gắn nhãn trái cho
+từng phần tử của \(X\) và nhãn phải cho từng phần tử của \(Y\).
+Chẳng hạn, nếu \(0\) thuộc cả hai tập thì \((\mathrm{trái},0)\) và
+\((\mathrm{phải},0)\) vẫn khác nhau. Trong Lean, \texttt{Sum} thực hiện
+ý tưởng này cho kiểu dữ liệu, còn \texttt{Or} là liên từ trong
+\texttt{Prop}. Nhãn trái và phải tương ứng với các cách dựng chứng
+minh \texttt{Or.inl} và \texttt{Or.inr}. Tương tự, \texttt{Prod}
+chứa cặp dữ liệu và \texttt{And} ghép cặp chứng minh.
+
+Việc đọc mệnh đề như kiểu và chứng minh như hạng là
+\emph{tương ứng Curry–Howard} (\emph{Curry–Howard correspondence}).
+Khi \(p\) và \(q\) là mệnh đề, \(p\to q\) vừa là một mệnh đề kéo
+theo, vừa là kiểu của hàm nhận một chứng minh của \(p\) và trả về
+chứng minh của \(q\).
+
+Cách hiểu kiến thiết yêu cầu ta chỉ ra nhánh đã chọn khi dựng
+một phép tuyển. Với \(p\) tùy ý, các quy tắc kiến thiết không
+cung cấp chứng minh chung cho \(p\lor\neg p\). Chương~6 sẽ xét
+cách dùng nguyên lý này trong một chứng minh cổ điển.
+
+\section{Dựng và tách một phép hội}
+
+\LeanCode{ch05-and}
+
+Chứng minh \texttt{my\_theorem} bắt đầu bằng một đối số
+\texttt{h : p ∧ q}. Từ đó \texttt{And.right h} có kiểu \(q\), còn
+\texttt{And.left h} có kiểu \(p\). Ta ghép hai hạng theo thứ tự mới
+bằng \texttt{And.intro}. Cả hàm vì thế có kiểu
+\(p\land q\to q\land p\). Dòng \texttt{reorder} dùng cùng ý tưởng
+cho hai kiểu dữ liệu \(A,B\), với các phép chiếu \texttt{pair.2}
+và \texttt{pair.1}.
+
+Lean dùng \texttt{theorem} cho một chứng minh có tên. Ta gọi kết
+quả bằng tên khi cần một chứng minh của mệnh đề đó. Lệnh
+\texttt{def} được dùng cho các định nghĩa dữ liệu và hàm như
+\texttt{reorder}. Trong ghi chép, \texttt{sorry} tạm đánh dấu một
+hạng chưa viết. Một chứng minh chứa dấu này vẫn còn việc phải làm.
+Từ khóa \texttt{noncomputable} dùng cho định nghĩa mà Lean có thể
+bỏ qua bước sinh mã thực thi, như mô hình ở chương~4. Hạng đứng
+sau dấu \texttt{:=} vẫn phải có kiểu đã khai báo.
+
+\section{Dựng và dùng một phép tuyển}
+
+\LeanCode{ch05-or}
+
+Luật đưa vào có hai dạng. Từ \texttt{hp : p}, ta viết
+\texttt{Or.inl hp : p ∨ q}. Từ \texttt{hq : q}, ta viết
+\texttt{Or.inr hq : p ∨ q}. Để dùng \texttt{h : p ∨ q},
+ta chọn một mục tiêu chung \(r\). Nếu có một hàm \(p\to r\)
+và một hàm \(q\to r\), \texttt{Or.elim} dùng chứng minh
+\texttt{h} để thu được chứng minh của \(r\).
+
+Trong \texttt{or\_commutes}, mục tiêu chung là \(q\lor p\).
+Nếu vế đang có là \(p\), ta đưa \(p\) vào vế phải của
+\(q\lor p\). Nếu vế đang có là \(q\), ta đưa \(q\) vào
+vế trái. Ví dụ \texttt{shared\_result} giữ nguyên cấu trúc
+hai nhánh và cho mục tiêu \(r\) dưới dạng tham số.
+
+\section{Kiểm tra phát biểu trước khi chứng minh}
+
+Cuối buổi 5, mệnh đề mang tên \texttt{and\_or\_assoc} trong ghi
+chép là
+\[
+  p\lor(q\land r)\to(p\lor q)\land r.
+\]
+Lấy \(p=\mathrm{True}\), \(q=\mathrm{False}\) và \(r=\mathrm{False}\).
+Ta dựng được vế trái bằng chứng minh của \(p\). Nếu có phép kéo theo
+trên, áp dụng nó sẽ cho một cặp mà thành phần phải có kiểu
+\texttt{False}. Do đó, phép kéo theo với ba mệnh đề cụ thể ấy sai.
+
+\LeanCode{ch05-counterexample}
+
+Mệnh đề phân phối dùng mục tiêu \((p\lor q)\land(p\lor r)\).
+Nếu biết \(p\), ta đưa chứng minh ấy vào vế trái của cả hai
+phép tuyển. Nếu biết \(q\land r\), ta dùng chứng minh của \(q\)
+ở phép tuyển đầu và chứng minh của \(r\) ở phép tuyển sau.
+
+\LeanCode{ch05-distribution}
+
+Hai nhánh đều dựng cùng kiểu kết quả. Vì vậy \texttt{Or.elim}
+ghép được chúng thành một chứng minh của mệnh đề phân phối.
+Chương~6 áp dụng cùng cách phân trường hợp cho các mệnh đề có phủ
+định và chỉ rõ chỗ nào cần thêm nguyên lý cổ điển.
+
+\section{Bài tập}
+Viết lời giải trong \texttt{Exercises/Ch05.lean}. Hãy thử viết
+kiểu của từng nhánh trước khi đối chiếu \texttt{Solutions/Ch05.lean}.
+
+\begin{exercise}[Đổi thứ tự ghép phép hội]
+Dùng \texttt{And.left}, \texttt{And.right} và \texttt{And.intro}
+để chứng minh \((p\land q)\land r\to p\land(q\land r)\).
+\end{exercise}
+
+\begin{exercise}[Ba khả năng]
+Chứng minh \((p\lor q)\lor r\to p\lor(q\lor r)\).
+Sau đó chứng minh \((p\lor q)\to(p\to r)\to(q\to r)\to r\).
+\end{exercise}
+
+\begin{exercise}[Chiều còn lại của phép phân phối]
+Chứng minh \((p\lor q)\land(p\lor r)\to p\lor(q\land r)\)
+bằng \texttt{Or.elim}. Trong nhánh đã biết \(p\), hãy dựng luôn
+kết quả. Trong nhánh biết \(q\), hãy xét phép tuyển thứ hai.
+\end{exercise}
+
+\begin{chaptersummary}
+Trong Lean, chứng minh của \(p\) là một hạng kiểu \(p\).
+\texttt{And.intro} ghép hai chứng minh. \texttt{Or.inl} và
+\texttt{Or.inr} chọn một vế, còn \texttt{Or.elim} dùng chứng minh
+của một trong hai vế để đạt cùng mục tiêu.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \emph{Lean for Mathematics}, buổi 5, ngày
+    22 tháng 9 năm 2026.
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture5.pdf}{Lecture 5, tr.~1–2},
+    bản chép \texttt{Lecture5.md}, và
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture5.lean}{mã Lean của buổi học}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework2.lean}{Homework 2},
+    câu 3.1–3.7, và
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework3.lean}{Homework 3},
+    câu 1.2 về phép phân phối.
+\end{itemize}

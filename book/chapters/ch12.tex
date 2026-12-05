@@ -1,0 +1,112 @@
+\chapter{Lớp kiểu và suy ra thể hiện}
+\label{ch:type-classes}
+
+\begin{chaptergoals}
+So sánh hai cách trình bày một cấu trúc đại số, đọc khai báo kế thừa,
+và dự đoán cách Lean tìm một thể hiện trên kiểu tích.
+\end{chaptergoals}
+
+\section{Tách kiểu nền ra khỏi cấu trúc}
+
+Ở chương trước, kiểu nền thuộc giá trị \texttt{Bundled.Group}.
+Khi kiểu nền đã có sẵn, ta có thể truyền nó làm tham số cho một cấu
+trúc \texttt{GroupStr G}. Chẳng hạn, \texttt{intGS : GroupStr Int}
+gắn các phép toán và luật nhóm vào \texttt{Int}. Ta gọi cách này là
+cấu trúc không đóng gói (\emph{unbundled structure}). Cùng một kiểu
+\texttt{G} có thể đi kèm các cấu trúc khác nhau. Khi truyền
+\texttt{GroupStr G} tường minh, ta quyết định cấu trúc nào được dùng.
+\LeanCode{ch12-unbundled}
+
+\texttt{extends} cho phép một cấu trúc kế thừa (\emph{inheritance})
+các trường của cấu trúc khác. Điểm có màu \texttt{ColoredPoint} giữ
+hai tọa độ của \texttt{Point} và thêm \texttt{color}. Lean sinh phép
+chiếu \texttt{toPoint} để lấy phần điểm từ một điểm có màu. Do đó có
+thể truyền \texttt{mypoint.toPoint} cho hàm nào nhận
+\texttt{Point}.
+
+\section{Từ đối số tường minh đến lớp kiểu}
+
+Giả sử cần cách chuyển một giá trị thành chuỗi. Một cách là truyền
+cho \texttt{printWith} một bản ghi \texttt{PrintableOps α} chứa phép
+chuyển cần dùng. Cách này thuận tiện nếu cùng một đoạn mã cần chọn
+giữa hai phép chuyển khác nhau cho cùng kiểu.
+
+Khai báo lớp kiểu (\emph{type class}) bằng \texttt{class} nếu ta
+muốn Lean có thể tìm đối số ấy. Dùng \texttt{instance} để đăng ký
+một thể hiện (\emph{instance}). Đối số trong ngoặc vuông như
+\texttt{[pa : Printable α]} yêu cầu Lean tìm một thể hiện của
+\texttt{Printable α} nếu lời gọi không cung cấp nó.
+\LeanCode{ch12-printable}
+
+Với \texttt{\#synth Printable (Nat × Bool)}, thể hiện
+\texttt{printable\_Prod} phù hợp vì mục tiêu có dạng tích.
+Áp dụng thể hiện ấy tạo hai yêu cầu con. Lean tìm
+\texttt{printable\_Nat} và \texttt{printable\_Bool}, rồi dùng chúng
+để in từng thành phần của cặp.
+\LeanOutput{ch12-printable}
+
+Nếu một yêu cầu con chưa có thể hiện, suy ra thể hiện
+(\emph{instance synthesis}) có thể thất bại dù định nghĩa cho kiểu
+tích đã được khai báo. Khi đó hãy dùng \texttt{\#synth} cho từng
+thành phần để xác định yêu cầu còn thiếu.
+
+\section{Một monoid trên kiểu tích}
+
+Một monoid gồm một phép toán hai ngôi kết hợp và một phần tử đơn vị
+hai phía. Lớp kiểu \texttt{Monoid} dưới đây minh họa cách gắn cả phép
+toán lẫn luật vào kiểu nền. Ví dụ trên \texttt{Nat} lấy phép cộng
+và số \(0\). Đây là lớp kiểu của riêng chương này, dùng để đọc rõ
+cách Lean suy ra đối số. Các chương dùng Mathlib sẽ dùng lớp kiểu
+đại số của thư viện.
+\LeanCode{ch12-monoid}
+
+Với hai monoid, ta nhân từng tọa độ của cặp và lấy cặp hai đơn vị
+làm đơn vị. Để chứng minh luật kết hợp của tích, chứng minh luật ở
+tọa độ thứ nhất bằng \texttt{mα.mul\_assoc} và ở tọa độ thứ hai bằng
+\texttt{mβ.mul\_assoc}. Bổ đề \texttt{Prod.ext} ghép hai đẳng thức tọa
+độ thành đẳng thức cặp. Hai luật về phần tử đơn vị dùng cùng lập
+luận theo từng tọa độ.
+
+\texttt{\#synth Monoid (Nat × Nat)} dùng \texttt{prodMonoid}. Cả hai
+yêu cầu con đều là \texttt{Monoid Nat}, nên Lean dùng
+\texttt{natAddMonoid} cho cả hai. Phép toán trên
+\((1,2)\) và \((3,4)\) cho \((1+3,\,2+4)=(4,6)\).
+\LeanOutput{ch12-monoid}
+
+\section{Bài tập}
+
+\begin{exercise}[Diện tích của từng thành phần]
+Tạo cấu trúc \texttt{Rect} có hai trường kích thước tự nhiên và lớp
+kiểu \texttt{HasArea}. Diện tích của hình chữ nhật là tích hai
+cạnh. Định nghĩa diện tích của một cặp bằng tổng hai diện tích.
+\end{exercise}
+
+\begin{exercise}[Tìm thể hiện của kiểu tích]
+Dự đoán kết quả của \texttt{\#synth HasArea (Rect × Rect)}.
+Chỉ ra những thể hiện thành phần Lean cần tìm, rồi kiểm tra dự
+đoán và tính diện tích của một cặp hình chữ nhật.
+\end{exercise}
+
+\begin{exercise}[Monoid của danh sách]
+Cho kiểu \(\alpha\), dựng một thể hiện của lớp \texttt{Monoid} của
+chương trên \texttt{List α}. Lấy phép nối làm phép toán và danh
+sách rỗng làm đơn vị. Tra các bổ đề về tính kết hợp và hai luật
+đơn vị của phép nối trong Lean.
+\end{exercise}
+
+Tệp thực hành là \texttt{Exercises/Ch12.lean}. Lời giải nằm trong
+\texttt{Solutions/Ch12.lean}.
+
+\begin{chaptersummary}
+Lớp kiểu cho phép Lean suy ra đối số theo kiểu đang xét. Một thể
+hiện có thể yêu cầu các thể hiện khác, chẳng hạn hai thể hiện trên
+hai kiểu thành phần của một tích. Dùng \texttt{\#synth} để kiểm tra
+thể hiện được chọn.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture12.lean}{ghi chép và mã buổi 12}, ngày 15 tháng 10 năm 2026.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.3–24.4. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, phần 5. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 13–16.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/type_classes.html}{chương 10}. Lịch đọc ngày 15 tháng 10 còn giao chương 5, 8 và 9.
+\end{itemize}

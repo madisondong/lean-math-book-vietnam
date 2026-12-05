@@ -1,0 +1,11 @@
+-- Bài tập Chương 21. Dùng import Mathlib.
+--
+-- 21.1. Với [FiniteDimensional K V] và f : V →ₗ[K] V, chứng minh
+-- Function.Injective f ↔ Function.Surjective f. Giữ đủ hai chiều.
+--
+-- 21.2. Với k : ℤ và n : ℕ, cho 0 < n và IsCoprime k (n : ℤ).
+-- Tìm ℓ : ℤ sao cho k * ℓ ≡ 1 [ZMOD (n : ℤ)]. Xét cả n = 1.
+--
+-- 21.3. Với f : Fin (n + 1) → Fin n, chứng minh ¬ Function.Injective f.
+-- Với n > 0 và f : Fin (n + 1) → ℤ, chứng minh
+-- ∃ i j, i ≠ j ∧ f i % (n : ℤ) = f j % (n : ℤ).

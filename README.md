@@ -1,0 +1,33 @@
+# Hình thức hóa toán học với Lean 4
+
+Giáo trình tiếng Việt gồm 24 chương theo tiến trình của khóa [Lean for Mathematics tại Dalhousie](https://www.mathstat.dal.ca/~selinger/4680/). Mỗi chương có ví dụ viết bằng Lean, bài tập và lời giải đi kèm. [Đọc bản PDF toàn sách](output/pdf/lean-math-vi.pdf).
+
+## Đọc và kiểm tra mã
+
+Cài Lean qua [elan](https://lean-lang.org/install/), rồi mở thư mục dự án trong VS Code có tiện ích Lean 4. Dự án chốt Lean 4.33.0 và một commit Mathlib trong `lean-toolchain`, `lakefile.toml` và `lake-manifest.json`.
+
+```sh
+lake exe cache get
+make check
+```
+
+- `LeanBook/ChNN.lean` chứa ví dụ của chương.
+- `Exercises/ChNN.lean` chứa đề bài và mã để bắt đầu.
+- `Solutions/ChNN.lean` chứa lời giải Lean.
+- `Demos/` chứa phần thực hành về tính toán. `lake exe collatz_bench` chạy phép so sánh trên cùng cận và số lượt với hai bộ kiểm tra Collatz.
+
+`make check` kiểm tra các mô-đun của sách và bản demo với cảnh báo Lean được tính thành lỗi. Các mệnh đề kiểm tra Collatz đều có cận hữu hạn. Ví dụ native ghi rõ tiên đề bổ sung trong kết quả `#print axioms`.
+
+## Dựng PDF
+
+Cần Python 3 và TeX Live có LuaLaTeX, `latexmk`, `babel-vietnamese`, `fvextra`, `tcolorbox`, cùng các phông Libertinus, Noto Sans Mono, FreeMono và STIX Two Math. Có thể dùng bản TeX Live đầy đủ.
+
+```sh
+make pdf
+```
+
+Lệnh này kiểm tra Lean, trích mã theo dấu `BEGIN` và `END` rồi dựng `output/pdf/lean-math-vi.pdf`. `book/main.tex` tập hợp các chương và phụ lục. `book/leanbook.sty` giữ định kiểu dùng chung.
+
+## Nguồn
+
+Các chương dẫn đến bài giảng, ghi chép, bài tập và dự án tương ứng của Peter Selinger và Daniel Teixeira tại Dalhousie. Phần đặc tả Hex được chuyển thể từ mô-đun của Peter Selinger phát hành theo MIT. [Thông báo giấy phép](LICENSES/HexPath.txt).

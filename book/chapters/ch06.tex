@@ -1,0 +1,153 @@
+\chapter{Phủ định, tương đương và logic cổ điển}
+\label{ch:phu-dinh-co-dien}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể
+\begin{itemize}
+  \item đặt tên cho một kết quả trung gian bằng \texttt{have},
+  \item dùng \texttt{False.elim} và đọc phủ định như một kiểu hàm,
+  \item chứng minh hai chiều của một mệnh đề tương đương,
+  \item dùng nguyên lý bài trung và kiểm tra các tiên đề của chứng minh.
+\end{itemize}
+\end{chaptergoals}
+
+\section{Chia chứng minh thành các bước}
+
+Khi một chứng minh có nhiều bước, ta có thể đặt tên cho từng
+kết quả trung gian bằng \texttt{have} và ghi rõ kiểu của nó.
+\texttt{show} chỉ rõ kiểu mà phần tiếp theo phải có.
+Trong ví dụ của buổi 6, ta chứng minh từ \((p\lor q)\land r\)
+suy ra \(p\lor(q\land r)\).
+
+\LeanCode{ch06-structure}
+
+Từ \texttt{h}, ta lấy \texttt{hr : r} trước khi tách
+\texttt{h.left}. Trong nhánh có \(p\), mục tiêu
+\(p\lor(q\land r)\) nhận được ngay bằng \texttt{Or.inl}.
+Trong nhánh có \(q\), ta ghép \(q\) với \texttt{hr} bằng
+\texttt{⟨hq, hr⟩} rồi đưa cặp chứng minh vào vế phải.
+Cú pháp \texttt{⟨…, …⟩} dùng \emph{hàm dựng vô danh}
+(\emph{anonymous constructor}). Kiểu cần dựng là \(q\land r\),
+nên Lean chọn \texttt{And.intro}. Ký hiệu \texttt{h.right}
+và \texttt{h.2} đều lấy thành phần phải của một chứng minh phép hội.
+
+\section{Mệnh đề đúng, mệnh đề sai và phủ định}
+
+\texttt{True.intro} là chứng minh của \texttt{True}. Hằng
+\texttt{trivial} cũng có kiểu \texttt{True}. Ngược lại,
+\texttt{False} là một kiểu mệnh đề không có hàm dựng. Nếu ngữ cảnh
+đã có \texttt{h : False}, quy tắc loại bỏ \texttt{False.elim h}
+cho phép đạt bất kỳ mục tiêu mệnh đề nào.
+
+\begin{definition}[Phủ định]
+Lean định nghĩa \(\neg p\) là \(p\to\mathrm{False}\).
+Chứng minh \texttt{hnp : ¬p} nhận một chứng minh \texttt{hp : p}
+và trả về mâu thuẫn \texttt{hnp hp : False}.
+\end{definition}
+
+\LeanCode{ch06-negation}
+
+Trong \texttt{not\_not\_introduction}, ta biết \texttt{hp : p}.
+Để chứng minh \(\neg\neg p\), ta giả sử \texttt{hnp : ¬p} rồi
+áp dụng \texttt{hnp} cho \texttt{hp}. Trong \texttt{not\_and\_not},
+giả thiết \texttt{h} mang cả hai hạng cần dùng.
+
+Ví dụ cuối là chiều phản đảo của một phép kéo theo
+(\emph{contraposition}). Với \(h:p\to q\), giả sử \(\neg q\).
+Nếu \(p\) đúng, \(h\) cho chứng minh của \(q\), tạo mâu thuẫn với
+giả thiết. \texttt{absurd} nhận hai hạng mâu thuẫn và tạo chứng
+minh cho mục tiêu đang cần.
+
+\section{Hai chiều của một tương đương}
+
+Mệnh đề \(p\leftrightarrow q\) yêu cầu chứng minh cả \(p\to q\)
+lẫn \(q\to p\). Hàm dựng \texttt{Iff.intro} nhận hai hạng theo
+thứ tự này. Khi đã có \texttt{h : p ↔ q}, dùng \texttt{h.mp}
+cho chiều thuận và \texttt{h.mpr} cho chiều ngược.
+
+\LeanCode{ch06-iff}
+
+Ở cả hai chiều, ta đổi chỗ hai chứng minh. Kiểu đích của từng
+nhánh quyết định thành phần nào là \(p\) và thành phần nào là \(q\).
+
+\section{Khi chứng minh dùng nguyên lý cổ điển}
+
+Trong Lean, \texttt{Classical.em p} là chứng minh của
+\(p\lor\neg p\). Đây là \emph{nguyên lý bài trung}
+(\emph{law of excluded middle}). Để khử phủ định kép,
+bắt đầu với \(h:\neg\neg p\) rồi xét hai vế của nguyên lý bài
+trung. Nếu có \(p\), đó chính là kết quả. Nếu có \(\neg p\),
+áp dụng \(h\) và dùng \texttt{False.elim}.
+
+\LeanCode{ch06-dne}
+
+Hai chiều của luật De Morgan cho phép hội có cách chứng minh
+khác nhau. Với \(\neg p\lor\neg q\), mỗi trường hợp mâu thuẫn
+với một thành phần của \(p\land q\). Chứng minh này chỉ dùng các
+quy tắc kiến thiết đã học. Với \(h:\neg(p\land q)\), chứng minh
+chiều ngược xét \texttt{Classical.em p}. Nếu có \(p\), bất kỳ
+chứng minh nào của \(q\) đều cho cặp bị \(h\) loại bỏ, nên suy ra
+\(\neg q\). Nếu có \(\neg p\), chọn ngay vế trái của kết luận.
+
+\LeanCode{ch06-classical}
+\LeanOutput{ch06-classical}
+
+\texttt{\#print axioms} liệt kê các phụ thuộc của hạng chứng minh,
+kể cả các phụ thuộc qua kết quả đã dùng. Với chứng minh chiều
+ngược ở trên, Lean báo \texttt{propext}, \texttt{Classical.choice}
+và \texttt{Quot.sound}. Chương~7 cho một mô hình trong đó riêng
+chiều này thất bại.
+
+\begin{examplebox}[Một tương đương sai ngay cả trong logic cổ điển]
+Homework 3, câu 1.8 hỏi về
+\(\neg(p\land q)\leftrightarrow(\neg p\land\neg q)\). Chọn
+\(p=\mathrm{True}\) và \(q=\mathrm{False}\). Vế trái chứng
+minh được bằng cách lấy thành phần \(q\). Vế phải đòi
+\(\neg\mathrm{True}\), mâu thuẫn với \texttt{True.intro}.
+\end{examplebox}
+
+\LeanCode{ch06-counterexample}
+
+\section{Bài tập}
+
+Viết lời giải trong \texttt{Exercises/Ch06.lean}, dùng chứng
+minh dưới dạng hạng và đối chiếu với \texttt{Solutions/Ch06.lean}.
+
+\begin{exercise}[Hai chiều của luật hấp thụ]
+Chứng minh \(p\land(p\lor q)\leftrightarrow p\) bằng
+\texttt{Iff.intro}.
+\end{exercise}
+
+\begin{exercise}[Phủ định ba lần]
+Chứng minh \(\neg\neg\neg p\leftrightarrow\neg p\)
+bằng các quy tắc kiến thiết. Viết kiểu của mỗi phủ định
+dưới dạng hàm có đích \texttt{False} để tìm đối số cần đưa vào.
+\end{exercise}
+
+\begin{exercise}[Phủ định một phép tuyển]
+Chứng minh \(\neg(p\lor q)\leftrightarrow(\neg p\land\neg q)\).
+Trong chiều thuận, thử dựng từng vế cần chứng minh bằng cách
+đưa giả thiết vào phép tuyển.
+\end{exercise}
+
+\begin{exercise}[Đổi mệnh đề dùng để xét trường hợp]
+Chứng minh \(\neg(p\land q)\to\neg p\lor\neg q\) bằng
+\texttt{Classical.em q}. Dùng \texttt{\#print axioms} để đọc
+các phụ thuộc của kết quả.
+\end{exercise}
+
+\begin{chaptersummary}
+Phủ định là một hàm vào \texttt{False}. Mệnh đề tương đương
+có hai chiều. Nguyên lý bài trung cung cấp một trường hợp
+\(p\) và một trường hợp \(\neg p\) để chứng minh cùng mục tiêu.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \emph{Lean for Mathematics}, buổi 6, ngày
+    24 tháng 9 năm 2026.
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture6.lean}{Mã và ghi chép Lecture 6}
+    về \texttt{have}, \texttt{show}, phủ định, tương đương và logic cổ điển.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework3.lean}{Homework 3},
+    câu 1.1–1.10, 3.1–3.5 và 4–6. Câu 1.8 là bài tìm phản ví dụ.
+\end{itemize}

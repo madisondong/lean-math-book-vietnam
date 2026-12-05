@@ -1,0 +1,143 @@
+\chapter{Dùng Mathlib qua nhiều lĩnh vực}
+\label{ch:mathlib-linh-vuc}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể chọn cách biểu diễn cho bốn bài toán
+về iđêan, không gian vectơ, đồng dư và nguyên lý Dirichlet.
+Bạn sẽ kiểm tra các giả thiết hữu hạn hoặc nguyên tố trong từng mô hình.
+\end{chaptergoals}
+
+\section{Iđêan tối đại và trường thương}
+
+Trong một vành giao hoán có đơn vị, iđêan tối đại là iđêan thực
+sự \(M\) sao cho không có iđêan thực sự nào chứa \(M\) một cách
+thực sự. Mỗi iđêan thực sự \(I\) nằm trong một iđêan tối đại.
+Để áp dụng bổ đề Zorn, xét tập các iđêan thực sự chứa \(I\) với
+thứ tự bao hàm. Với một dây chuyền không rỗng, hợp của các
+iđêan trong dây chuyền là một iđêan. Hai phần tử trong hợp cùng
+nằm trong một iđêan của dây chuyền, nhờ tính so sánh được theo
+bao hàm. Hợp vẫn thiếu \(1\) vì từng iđêan thiếu \(1\). Ứng viên
+\(I\) cũng chặn trên dây chuyền rỗng. Zorn cho phần tử tối đại.
+Mọi iđêan thực sự chứa phần tử đó đều chứa \(I\), nên kết quả
+là iđêan tối đại trong \(R\).
+
+\LeanCode{ch21-ideals}
+
+Trong thương \(R/M\), mỗi lớp khác \(0\) có đại diện \(a\notin M\).
+Iđêan sinh bởi \(M\) và \(a\) phải là cả vành. Vì thế có
+\(m\in M\) và \(r\in R\) sao cho \(1=m+ra\). Lấy lớp theo \(M\)
+cho nghịch đảo của lớp \(a\). Tính thực sự của \(M\) bảo đảm
+\(1\ne0\) trong thương. Trong Mathlib, \Verb|IsField| là mệnh đề
+vành đã có là một trường. \Verb|Field| chứa cả dữ liệu phép toán
+và các luật của một cấu trúc trường.
+
+\section{Hạng, số chiều và giả thiết hữu hạn chiều}
+
+Với trường \(K\), không gian vectơ là một \Verb|Module K V| trên
+nhóm cộng abel \(V\). Kiểu \Verb|V →ₗ[K] W| là kiểu ánh xạ
+tuyến tính (linear map). Hạt nhân \Verb|f.ker| là không gian con
+của \(V\) và ảnh \Verb|f.range| là không gian con của \(W\).
+Khi \(V\) hữu hạn chiều, định lý hạng và số chiều cho
+\(\dim(\operatorname{im} f)+\dim(\ker f)=\dim V\).
+Cơ sở của hạt nhân có thể mở rộng thành cơ sở của \(V\).
+Ảnh của các vectơ cơ sở thêm vào là một cơ sở của ảnh.
+
+\LeanCode{ch21-rank-nullity}
+
+Với một tự đồng cấu của \(V\) hữu hạn chiều, đơn ánh tương đương
+hạt nhân bằng \(0\), lại tương đương ảnh có cùng số chiều với \(V\).
+Ảnh là không gian con của \(V\), nên khi cùng số chiều thì nó bằng \(V\).
+Nếu bỏ giả thiết hữu hạn chiều, phép dịch trái trên dãy số hữu tỉ
+\[
+  (x_0,x_1,x_2,\ldots)\longmapsto(x_1,x_2,x_3,\ldots)
+\]
+là toàn ánh vì có thể thêm một tọa độ đầu vào bất kỳ. Nó không
+đơn ánh vì gửi \((1,0,0,\ldots)\) và dãy \(0\) về cùng một dãy.
+
+\LeanCode{ch21-shift}
+
+\section{Đồng dư và vành các lớp dư}
+
+Đồng dư của hai số nguyên modulo \(n\) là một quan hệ trên \(\mathbb Z\).
+Cách viết \Verb|a ≡ b [ZMOD n]| biểu diễn quan hệ đó.
+Trong \Verb|ZMod n|, hai lớp dư bằng nhau khi hai đại diện
+đồng dư. Bổ đề \Verb|ZMod.intCast_eq_intCast_iff| chuyển
+giữa hai cách phát biểu. Tactic \Verb|push_cast| đẩy phép ép
+kiểu qua các phép toán.
+
+\LeanCode{ch21-fermat}
+
+Fermat nhỏ cần \(p\) nguyên tố và lớp của \(a\) khác \(0\).
+Trong vành \(\mathbb Z/p\mathbb Z\), các lớp khác \(0\) tạo
+một nhóm cấp \(p-1\), nên mỗi lớp như thế có lũy thừa bậc \(p-1\)
+bằng đơn vị. Trong phát biểu trên \(\mathbb Z\), điều kiện tương
+ứng là \(a\) không đồng dư với \(0\) modulo \(p\).
+Dùng \Verb|let _| để chuyển giả thiết \Verb|hp| thành thể hiện
+\Verb|Fact p.Prime| cần ở phát biểu trên \Verb|ZMod p|.
+
+Định lý Wilson nhận biết số nguyên tố qua
+\((n-1)!\equiv-1\pmod n\), với \(n\ne1\) trong phát biểu
+sau. Cần loại \(n=1\) vì trong vành một phần tử \Verb|ZMod 1|,
+hai vế tự động bằng nhau. Với \(n=0\), \Verb|ZMod 0| là \(\mathbb Z\),
+và biểu thức bên trái dấu bằng là \(0!=1\), khác \(-1\).
+Mathlib có bổ đề về tập các số nguyên
+tố vô hạn, từ đó lấy được số nguyên tố lớn hơn một cận bất kỳ.
+Mệnh đề cuối dùng cùng thư viện để biểu diễn số nguyên tố
+\(p\equiv1\pmod4\) thành tổng hai bình phương.
+
+\LeanCode{ch21-wilson}
+
+\section{Tập hữu hạn và nguyên lý Dirichlet}
+
+\Verb|Finset α| biểu diễn một tập hữu hạn gồm các phần tử kiểu
+\(\alpha\). \Verb|Fintype α| cho phép đếm toàn bộ kiểu \(\alpha\).
+Lệnh tính thứ nhất lọc \(0,\ldots,9\) để lấy \(\{0,3,6,9\}\),
+rồi trả số phần tử. Kiểu \Verb|Fin 6| gồm sáu chỉ số từ \(0\)
+đến \(5\), nên lệnh thứ hai đếm được \(6\).
+Tổng cuối cộng các chỉ số ấy và được \(15\).
+
+\LeanCode{ch21-finset}
+
+Nếu có nhiều phần tử trong miền hơn trong đối miền, một hàm
+giữa hai kiểu hữu hạn phải gửi hai đầu vào khác nhau về cùng
+một giá trị. Bổ đề \Verb|Fintype.exists_ne_map_eq_of_card_lt|
+cho hai phần tử đó. Để áp dụng cho \(n+1\) số nguyên, hãy
+đưa từng số về lớp dư trong \Verb|ZMod n| với \(n>0\).
+Đối miền có \(n\) lớp. Bằng nhau ở đối miền tương đương có
+cùng phần dư.
+
+\section{Bài tập}
+
+\begin{exercise}[Hai chiều của một mệnh đề]
+Phát biểu rằng một tự đồng cấu tuyến tính của không gian hữu hạn
+chiều là đơn ánh khi và chỉ khi toàn ánh, rồi chứng minh cả hai chiều.
+Giải thích vì sao đổi \(\Leftrightarrow\) thành \(\Rightarrow\) làm
+yếu kết luận. Bài phát triển từ Homework 8, câu 2a.
+\end{exercise}
+
+\begin{exercise}[Nghịch đảo modulo]
+Cho \(k\in\mathbb Z\), \(n\in\mathbb N\), \(n\geq1\) và
+\(k,n\) nguyên tố cùng nhau. Chứng minh có \(\ell\in\mathbb Z\)
+với \(k\ell\equiv1\pmod n\).
+Dùng đẳng thức Bézout và kiểm tra cả \(n=1\).
+Bài phát triển từ Homework 8, câu 2c.
+\end{exercise}
+
+\begin{exercise}[Hai bài toán Dirichlet]
+Chứng minh mọi hàm \Verb|Fin (n + 1) → Fin n| đều không đơn ánh.
+Với \(n>0\) và \(n+1\) số nguyên có chỉ số \(i=0,\ldots,n\),
+chứng minh có hai chỉ số khác nhau cùng phần dư modulo \(n\).
+Hai bài dựa trên phần cuối của Lecture 21.
+\end{exercise}
+
+\begin{chaptersummary}
+Kiểu và giả thiết quyết định định lý Mathlib áp dụng được.
+Hữu hạn chiều kiểm soát lập luận theo số chiều. Tính nguyên tố trong
+\Verb|Fact| cung cấp cấu trúc cần thiết trên lớp dư. Việc đưa các
+số nguyên về \(n\) lớp dư làm hiện ra đối miền hữu hạn của bài
+toán Dirichlet.
+\end{chaptersummary}
+
+\chapterreferences
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture21.lean}{Dalhousie, Lecture 21}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.

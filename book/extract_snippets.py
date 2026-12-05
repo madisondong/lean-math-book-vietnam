@@ -1,4 +1,4 @@
-"""Refresh the Chapter 1 listings and recorded Lean output for LaTeX."""
+"""Refresh the LaTeX listings from within the Lake environment."""
 
 import json
 import re
@@ -35,7 +35,7 @@ def read_snippets(source):
 
 def lean_messages(source):
     result = subprocess.run(
-        ["lake", "env", "lean", "--json", "-DwarningAsError=true", str(source)],
+        ["lean", "--json", "-DwarningAsError=true", str(source)],
         cwd=ROOT,
         text=True,
         capture_output=True,
@@ -53,14 +53,23 @@ def write_text(path, value):
 
 
 def main():
-    chapter = (BOOK / "chapters/ch01.tex").read_text(encoding="utf-8")
-    code_ids = set(re.findall(r"\\LeanCode\{([a-z0-9-]+)\}", chapter))
-    output_ids = set(re.findall(r"\\LeanOutput\{([a-z0-9-]+)\}", chapter))
+    manuscript = "\n".join(
+        path.read_text(encoding="utf-8")
+        for path in sorted(BOOK.rglob("*.tex"))
+        if "generated" not in path.relative_to(BOOK).parts
+    )
+    code_ids = set(re.findall(r"\\LeanCode\{([a-z0-9-]+)\}", manuscript))
+    output_ids = set(re.findall(r"\\LeanOutput\{([a-z0-9-]+)\}", manuscript))
     generated = {}
-    for relative in ("LeanBook/Ch01.lean", "Exercises/Ch01.lean"):
-        source = ROOT / relative
-        messages = lean_messages(source)
-        for name, (first, end, code) in read_snippets(source).items():
+    sources = (
+        source
+        for folder in ("LeanBook", "Exercises", "Solutions", "Demos")
+        for source in sorted((ROOT / folder).rglob("*.lean"))
+    )
+    for source in sources:
+        snippets = read_snippets(source)
+        messages = lean_messages(source) if output_ids.intersection(snippets) else []
+        for name, (first, end, code) in snippets.items():
             if name in generated:
                 raise SystemExit(f"{source}: repeated snippet {name}")
             output = "\n".join(
@@ -73,9 +82,9 @@ def main():
 
     for name in sorted(code_ids | output_ids):
         if name not in generated:
-            raise SystemExit(f"Chapter 1 refers to missing snippet {name}")
+            raise SystemExit(f"The manuscript refers to missing snippet {name}")
         if name in output_ids and not generated[name][1]:
-            raise SystemExit(f"Chapter 1 expects output for snippet {name}")
+            raise SystemExit(f"The manuscript expects output for snippet {name}")
 
     target = BOOK / "generated"
     target.mkdir(exist_ok=True)

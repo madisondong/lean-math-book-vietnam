@@ -1,0 +1,12 @@
+-- Bài tập Chương 19. Dùng import Mathlib.
+--
+-- 19.1. Trong một nhóm, chứng minh a⁻¹ * (a * b) = b,
+-- a * b = a * c → b = c và (a * b)⁻¹ = b⁻¹ * a⁻¹.
+-- Kiểm tra thể hiện AddCommGroup ℤ.
+--
+-- 19.2. Với f : G →* Q và x : G, chứng minh
+-- orderOf (f x) ∣ orderOf x. So sánh với kết luận đổi vế phải thành Nat.card G.
+--
+-- 19.3. Với [Finite G] và H : Subgroup G, chứng minh
+-- Nat.card H ≤ Nat.card G bằng phép chèn H → G.
+-- Nếu bỏ giả thiết hữu hạn, xét nhóm con tầm thường của một nhóm vô hạn.

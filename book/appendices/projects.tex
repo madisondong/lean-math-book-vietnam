@@ -1,0 +1,63 @@
+\chapter{Dự án hình thức hóa}
+\label{app:projects}
+
+Các đề tài dưới đây đi kèm khóa Dalhousie. Mỗi dự án nên có một mô-đun đặc tả, một mô-đun chứng minh và vài ví dụ có đầu vào nhỏ. Trong báo cáo, ghi mệnh đề toán học tương ứng với kết quả cuối, các giả thiết dùng trong chứng minh và cách chạy lại.
+
+\section{Dự án 1. Kiểu quy nạp và tính đúng}
+
+\subsection{Tính đúng của hệ suy diễn mệnh đề}
+
+Một công thức là cây cú pháp. Lá mang một biến hoặc một hằng chân trị, còn nút mang một phép nối như phủ định, hội, tuyển hay kéo theo. Gán một giá trị \texttt{Bool} cho mỗi biến và định nghĩa hàm tính chân trị bằng đệ quy trên cây. Sau đó khai báo vị từ quy nạp “\(\Gamma\) suy ra \(P\)” theo các luật suy diễn. Kiểu biểu diễn công thức và kiểu biểu diễn chứng minh của hệ suy diễn có vai trò riêng.
+
+Nếu \(\Gamma\) suy ra \(P\) và phép gán làm đúng mọi công thức của \(\Gamma\), phép gán đó phải làm đúng \(P\). Quy nạp trên chứng minh suy diễn, với phép gán vẫn là biến tổng quát. Ở luật đưa vào của phép kéo theo, khi tiền đề đúng ta mở rộng ngữ cảnh rồi áp dụng giả thiết quy nạp. Ở luật loại bỏ, dùng giả thiết quy nạp cho hai tiền đề của luật. Thử một công thức sai dưới một phép gán để kiểm tra đặc tả. \noindent\href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Logic.lean}{Đề bài Logic}.
+
+\subsection{Biểu diễn và tính toán với số nhị phân}
+
+Khai báo biểu diễn có hạng cơ sở và phép thêm chữ số \(0\) hoặc \(1\). Hàm giá trị gửi hai phép thêm chữ số thành \(n\mapsto2n\) và \(n\mapsto2n+1\). Chọn thứ tự đọc bit và dùng nhất quán cho hai chiều chuyển đổi. Chứng minh giá trị của phép tăng một trước khi chứng minh giá trị của phép cộng.
+\[
+  \operatorname{value}(\operatorname{add}(a,b))
+      =\operatorname{value}(a)+\operatorname{value}(b).
+\]
+Dùng \(111_2+1_2=1000_2\) để thử truyền số nhớ qua nhiều bit. Nếu có chữ số \(0\) thừa ở đầu, hai biểu diễn khác nhau có thể có cùng giá trị. Mệnh đề chuyển qua rồi chuyển lại đúng hạng ban đầu cần điều kiện dạng chuẩn, hoặc có thể phát biểu theo đẳng thức giá trị. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Binary.lean}{Đề bài số nhị phân}.
+
+\subsection{Sắp xếp chèn}
+
+Viết \texttt{insert} để chèn một số vào danh sách đã sắp thứ tự và \texttt{isort} bằng đệ quy. Chứng minh hai tính chất riêng. Kết quả tăng không nghiêm ngặt và là một hoán vị của đầu vào. Đẳng thức độ dài suy từ hoán vị. Riêng đẳng thức độ dài chưa bảo đảm kết quả giữ đủ phần tử.
+
+Trước hết chứng minh hai bổ đề tương ứng cho \texttt{insert}. Khi chèn sau phần tử đầu, dùng giả thiết quy nạp cho đuôi và tính bắc cầu để chứng minh bất biến thứ tự. Thử \texttt{[]} và danh sách có phần tử trùng như \texttt{[2, 1, 2]}. Đối chiếu \texttt{Sorted} và quan hệ hoán vị của đề bài với API thư viện nếu dùng lại Mathlib. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Sorting.lean}{Đề bài sắp xếp}.
+
+\section{Dự án 2. Chọn mô hình phù hợp}
+
+\subsection{Lũy thừa nhanh}
+
+So sánh nhân lặp lại với bình phương lặp lại. Với \(e=2q\), dùng \(a^e=(a^2)^q\); với \(e=2q+1\), dùng \(a^e=a(a^2)^q\). Xử lý \(e=0\) bằng đơn vị nhân. Ở hai nhánh \(e>0\), cần \(q<e\) để biện minh cho đệ quy. Tách định lý về kết quả khỏi định lý về số phép nhân.
+
+Đếm phép bình phương là một phép nhân và phép nhân thêm với \(a\) chỉ xuất hiện ở nhánh lẻ. Để chứng minh cận \(2k\) khi \(e<2^k\), quy nạp trên \(k\). Ở bước với \(e>0\), thương \(e/2\) nhỏ hơn \(2^{k-1}\) và nhánh hiện tại thêm nhiều nhất hai phép nhân. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Algorithms.lean}{Đề bài thuật toán}.
+
+\subsection{Phạm trù, đẳng cấu và hàm tử}
+
+Một phạm trù gồm các đối tượng, cấu xạ giữa từng cặp đối tượng, cấu xạ đồng nhất và phép hợp thành. Hợp thành có tính kết hợp và các cấu xạ đồng nhất là đơn vị ở hai phía. Theo dõi miền nguồn và miền đích khi phát biểu các luật này. Trong ví dụ tiền thứ tự, cấu xạ từ \(a\) đến \(b\) biểu diễn \(a\le b\); phép hợp thành dùng tính bắc cầu.
+
+Đẳng cấu có cấu xạ ngược với hai luật hợp thành cho đồng nhất. Hàm tử gửi đối tượng sang đối tượng, gửi cấu xạ sang cấu xạ với đúng hai đầu, rồi bảo toàn đồng nhất và hợp thành. Khi xét tương đương phạm trù, ghi rõ các đẳng cấu tự nhiên và kiểm tra hướng của chúng. \href{https://www.mathstat.dal.ca/~selinger/4680/files/CategoryTheory.lean}{Đề bài lý thuyết phạm trù}.
+
+\subsection{Số thực từ dãy Cauchy hữu tỉ}
+
+Bắt đầu bằng kiểu các dãy Cauchy trong \(\mathbb Q\). Hai dãy tương đương khi hiệu tiến về \(0\). Chứng minh tính phản xạ, đối xứng và bắc cầu trước khi lập kiểu thương. Với phép nhân trên thương, chứng minh thay đại diện vẫn cho cùng lớp tương đương.
+
+Dùng tính bị chặn của dãy Cauchy và đẳng thức
+\[
+  u_nv_n-u'_nv'_n=u_n(v_n-v'_n)+v'_n(u_n-u'_n).
+\]
+Hai thừa số ngoài các hiệu bị chặn, còn các hiệu tiến tới \(0\). Để dựng một phần tử có bình phương bằng \(2\), có thể chia đôi các khoảng hữu tỉ \([a_n,b_n]\), bắt đầu từ \([1,2]\) và giữ bất biến \(a_n^2\le 2\le b_n^2\). Các khoảng lồng nhau có độ dài \(2^{-n}\), nên dãy \((a_n)\) là Cauchy. Hơn nữa, \(0\le 2-a_n^2\le(b_n+a_n)(b_n-a_n)\le4\cdot2^{-n}\), nên lớp dãy bình phương bằng lớp dãy hằng \(2\). \href{https://www.mathstat.dal.ca/~selinger/4680/files/Real.lean}{Đề bài số thực}.
+
+\subsection{Tập mở và cơ sở tô pô}
+
+Xây dựng tô pô từ họ tập mở chứa tập rỗng và toàn không gian, khép kín với giao hữu hạn và hợp tùy ý. Để một họ tập làm cơ sở, kiểm tra điều kiện phủ và điều kiện địa phương. Với mỗi điểm thuộc giao của hai tập cơ sở, phải có một tập cơ sở chứa điểm đó và nằm trong giao. Khi ấy giao của hai tập mở vẫn là hợp của các tập cơ sở.
+
+Khi so sánh hai tô pô, ghi quan hệ bao hàm giữa hai họ tập mở trước khi dùng “mịn hơn” hoặc “thô hơn”. Thử hướng của quan hệ trên tô pô rời rạc và tô pô tầm thường. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Topology.lean}{Đề bài tô pô}.
+
+\section{Dự án 3. Một kết quả trong bài báo}
+
+Chọn một kết quả có thể giải thích đầy đủ trên vài trang. Viết miền xác định, giả thiết và kết luận trong phát biểu toán học, rồi đối chiếu với khai báo Lean. Tái sử dụng định nghĩa Mathlib nếu khớp. Với định nghĩa riêng, ghi những tính chất cần chứng minh để so sánh hai mô hình.
+
+Với một cận tối ưu, tách cận trên khỏi chứng cứ đạt cận như Chương~\ref{ch:hex}. Với chương trình kiểm tra, tách chứng minh tính đúng khỏi phép chạy như Chương~\ref{ch:collatz}. Cuối dự án, ghi lại phiên bản, lệnh dựng, phần của bài báo đã chứng minh và kết quả \texttt{\#print axioms}. \href{https://www.mathstat.dal.ca/~selinger/4680/Project3.html}{Đề bài hình thức hóa bài báo}.

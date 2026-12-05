@@ -1,0 +1,58 @@
+import LeanBook.Ch16
+
+set_option autoImplicit false
+
+namespace Solutions.Ch16
+
+-- 16.1. Đẳng thức đầu là đẳng thức đa thức, đẳng thức sau dùng luật hợp thành.
+example (x : ℝ) : (x - 2) * (x ^ 2 + 2 * x + 4) = x ^ 3 - 8 := by ring
+example (f : ℕ → ℕ) : id ∘ f = f := by rfl
+
+-- 16.2. Đưa giả thiết về đẳng thức tuyến tính.
+example (x y : ℝ) (hy : y ≠ 0) (hxy : x / y = 2) (hsum : x + y = 9) :
+    y = 3 := by
+  field_simp [hy] at hxy
+  linarith
+
+example (u : ℝ) (h : u ^ 2 ≠ 4) : u ≠ 2 := by
+  intro heq
+  subst u
+  exact h (by norm_num)
+
+-- 16.3.
+#check @add_le_add
+#check @sub_nonneg
+#check @le_of_lt
+#check @abs_of_nonneg
+#check @mul_comm
+#check @ne_of_gt
+#check @min_le_left
+#check @mul_pos
+
+-- 16.4. Từ (a-b)² ≥ 0, ab = 1 và a+b > 0, loại a+b < 2.
+example (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a * b = 1) :
+    2 ≤ a + b := by
+  by_contra! h
+  have hpos : 0 < a + b := add_pos ha hb
+  nlinarith [sq_nonneg (a - b), mul_pos (sub_pos.mpr h) (show 0 < 2 + (a + b) by linarith)]
+
+-- 16.5. Tương ứng: có bình phương, phép tính thực, phương trình trên ℝ,
+-- bất đẳng thức có dùng giả thiết. Mỗi dạng có một cách chứng minh trực tiếp.
+example (x y : ℝ) : 0 ≤ (x + y) ^ 2 := sq_nonneg _
+example : (2 : ℝ) + 2 = 4 := by norm_num
+example (x : ℝ) (hx : 2 * x = 6) : x = 3 := by linarith
+example (x y : ℝ) (h : x ≤ y) : x + 1 ≤ y + 1 := by linarith
+
+-- 16.6. Khử mẫu trong đẳng thức phụ trước khi dùng positivity.
+example (x : ℝ) (hx : 0 < x) : 2 ≤ x + 1 / x := by
+  apply sub_nonneg.mp
+  have heq : x + 1 / x - 2 = (x - 1) ^ 2 / x := by
+    field_simp [hx.ne']
+    ring
+  rw [heq]
+  positivity
+
+example (a b c : ℝ) : a * b + b * c + c * a ≤ a ^ 2 + b ^ 2 + c ^ 2 := by
+  nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)]
+
+end Solutions.Ch16

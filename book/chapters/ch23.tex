@@ -1,0 +1,70 @@
+\chapter{Viết và chứng minh bộ kiểm tra Collatz}
+\label{ch:collatz}
+
+\begin{chaptergoals}
+Bạn sẽ mã hóa một mệnh đề quy nạp, viết chương trình kiểm tra có giới hạn và chứng minh rằng kết quả \texttt{true} kéo theo mệnh đề cần kiểm tra.
+\end{chaptergoals}
+
+\section{Phát biểu cần chứng minh}
+
+Từ số tự nhiên dương \(n\), ta chuyển sang \(n/2\) nếu \(n\) chẵn và sang \(3n+1\) nếu \(n\) lẻ. Chẳng hạn, đường đi từ \(6\) là \(6,3,10,5,16,8,4,2,1\). Giả thuyết Collatz nói rằng đường đi từ mọi số tự nhiên dương đều tới \(1\). Đây là một bài toán mở. Mệnh đề ta sẽ chứng minh bằng chương trình có thêm một cận cụ thể \(N\).
+
+\LeanCode{ch23-spec}
+
+Các constructor đọc theo hướng từ cuối đường đi về đầu. \texttt{one} cho biết đường đi từ \(1\) đã tới đích. Từ chứng minh \texttt{Collatz n}, \texttt{double} lùi qua một bước chẵn để được \texttt{Collatz (2*n)}. Constructor \texttt{odd} cần cả điều kiện lẻ và chứng minh từ \(3n+1\).
+
+Trong logic cổ điển, \texttt{Classical.propDecidable} cho một thể hiện \texttt{Decidable} đối với mệnh đề bất kỳ, kể cả \texttt{Collatz n}. Thể hiện đó không tính được. Ở đây ta định nghĩa một bộ kiểm tra trả về \texttt{Bool} với số lượt hữu hạn. Định lý về bộ kiểm tra có một chiều: kết quả \texttt{true} bảo đảm đường đi tới \(1\). Mã dưới đây ghi hai tính chất dùng chung của một bước. Ta có thể lùi một chứng minh qua bước đó, và điểm xuất phát dương dẫn tới một số dương.
+
+\LeanCode{ch23-step}
+
+Ở nhánh chẵn, từ \(n\bmod 2=0\) ta có \(n=2\lfloor n/2\rfloor\). Sau khi thay theo đẳng thức ấy, có thể dùng \texttt{Collatz.double}. Ở nhánh còn lại, số dư modulo \(2\) phải bằng \(1\), nên dùng \texttt{Collatz.odd}. Để suy ra \(n/2>0\) trong \(\mathbb N\), dùng cả \(n>0\) và tính chẵn, bởi phép chia nguyên \(1/2\) cho kết quả \(0\).
+
+\section{Bộ kiểm tra một số}
+
+Ta dùng số lượt còn lại, gọi là \texttt{fuel}. Mỗi lượt quan sát số hiện tại. Gặp \(1\) thì trả về \texttt{true}. Nếu chưa gặp \(1\), ta đi tiếp với số lượt ít hơn một. Hết lượt thì hàm trả về \texttt{false}. Theo quy ước này, một đường đi có \(k\) bước tới \(1\) cần ít nhất \(k+1\) lượt để vừa đi vừa nhận ra đích.
+
+\LeanCode{ch23-single}
+
+Trong chứng minh, ta quy nạp trên \texttt{fuel} và để \(n\) thay đổi. Nếu \texttt{fuel} bằng \(0\), giả thiết \texttt{reaches fuel n = true} mâu thuẫn với định nghĩa. Với một lượt trở lên, trường hợp \(n=1\) dùng \texttt{Collatz.one}. Trường hợp còn lại dùng giả thiết quy nạp cho \texttt{step n} và lùi về \(n\) bằng \texttt{step\_sound}. Việc tổng quát hóa \(n\) là cần thiết vì đối số trong lời gọi đệ quy đổi từ \(n\) thành \texttt{step n}.
+
+\section{Từ một số đến cả đoạn}
+
+Để kiểm tra mọi số dương không vượt quá \(N+1\), trước hết kiểm tra \(N+1\), rồi kiểm tra các số không vượt quá \(N\). Khi \(N=0\), miền kiểm tra rỗng. Hàm trả về \texttt{true} ở trường hợp đó, phù hợp với mệnh đề lượng từ phổ dụng trên miền rỗng.
+
+\LeanCode{ch23-batch}
+
+Giả thiết \texttt{h} tách thành hai phương trình Boolean bằng \texttt{Bool.and\_eq\_true}. Với \(n=N+1\), dùng \texttt{reaches\_sound}. Với \(n\ne N+1\) và \(n\le N+1\), ta suy ra \(n\le N\), rồi dùng giả thiết quy nạp. Cấu trúc này cho phép thử thay chương trình kiểm tra mà vẫn giữ \texttt{CollatzUpTo} làm mục tiêu chung.
+
+\LeanCode{ch23-run}
+\LeanOutput{ch23-run}
+
+Hai dòng đầu in kết quả kiểm tra \(27\) với \(100\) và \(112\) lượt. Kết quả đầu cho biết bộ kiểm tra hết lượt. Kết quả sau cung cấp chứng cứ theo định lý \texttt{reaches\_sound}. Cả \texttt{naive\_upto\_10} và \texttt{naive\_upto\_12\_kernel} đều dùng một định lý nối chương trình với phát biểu toán học.
+
+\section{Bốn nơi phép tính có thể chạy}
+
+\begin{description}
+  \item[Nhân Lean.] \texttt{decide +kernel} để phép tính được kiểm tra bằng rút gọn trong nhân Lean. Đây là lựa chọn dùng cho mệnh đề có cận nhỏ trong mã sách.
+  \item[Bộ phân giải biểu thức.] Với \texttt{decide}, tactic tìm cách rút gọn thủ tục quyết định khi dựng chứng minh. Sau đó nhân vẫn kiểm tra hạng chứng minh. Giới hạn độ sâu \texttt{maxRecDepth} có thể xuất hiện trước khi phép kiểm tra lớn hoàn thành.
+  \item[Mã trung gian đã biên dịch.] \texttt{decide +native} dùng kết quả chạy chương trình thay cho việc bắt nhân rút gọn toàn bộ. Khi định nghĩa đang ở trong tệp đang soạn, phần mã trung gian có thể chạy bằng trình thông dịch. \texttt{\#print axioms} cho thấy giả định thêm về phép tính.
+  \item[Mã máy đã biên dịch.] Khi thủ tục nằm trong mô-đun đã biên dịch sẵn, tệp nhập nó có thể chạy các hàm đó bằng mã máy. Trong kho bài giảng, \texttt{precompileModules} được bật cho mô-đun bộ kiểm tra, còn các ví dụ nặng đặt ở tệp demo.
+\end{description}
+
+\texttt{\#eval} hiển thị kết quả chạy và thuận tiện để tìm mức \texttt{fuel}. Một chứng minh đòi hỏi thêm phương trình Boolean đúng và định lý về tính đúng của bộ kiểm tra. Để so sánh thời gian, giữ nguyên hàm kiểm tra, cận \(N\), số lượt và điều kiện chạy. Các cận tối đa khác nhau trong ghi chép của buổi học đo khả năng chạy tới từng quy mô, còn tỷ số thời gian chỉ nên tính từ các phép thử có cùng đầu vào.
+
+\section{Bài tập}
+
+\begin{exercise}[Hết lượt]
+Chứng minh bằng Lean rằng \texttt{reaches 0 n = false} với mọi \(n\). Kiểm tra trường hợp \(n=1\) rồi giải thích vì sao \texttt{false} ở đây không phủ định \texttt{Collatz n}.
+\end{exercise}
+\begin{exercise}[Một số cụ thể]
+Tính bằng tay dãy từ \(13\) đến \(1\). Chọn \texttt{fuel} từ số bước đã tính, rồi dùng \texttt{reaches\_sound} chứng minh \texttt{Collatz 13}.
+\end{exercise}
+\begin{exercise}[Từ Boolean đến định lý]
+Chứng minh \texttt{CollatzUpTo 8} với \texttt{checkNaive\_sound}. Kiểm tra tiên đề và giải thích ở đâu đã dùng cận \(8\).
+\end{exercise}
+
+\begin{chaptersummary}
+Ta tách đích toán học khỏi thủ tục kiểm tra. Chứng minh quy nạp cho \texttt{reaches\_sound} dùng điều kiện giảm số lượt. Chứng minh cho \texttt{checkNaive\_sound} dùng cận của đoạn. Chế độ đánh giá quyết định phần phép tính nào do nhân kiểm tra và phần nào phải được ghi nhận như một giả định.
+\end{chaptersummary}
+
+\noindent Tài liệu. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/README.txt}{Buổi 23, đọc CollatzCheck/Lecture23.lean rồi Demo/Lecture23.lean}. Homework 7, câu 4, 13 và 25 giúp ôn kiểu hữu hạn và \texttt{Decidable}.

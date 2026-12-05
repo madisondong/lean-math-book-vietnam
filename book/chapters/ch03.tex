@@ -1,0 +1,159 @@
+\chapter{Đa hình, đối số ẩn và kiểu hàm phụ thuộc}
+\label{ch:kieu-ham-phu-thuoc}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể
+\begin{itemize}
+  \item định nghĩa một hàm dùng được cho nhiều kiểu đầu vào,
+  \item phân biệt một đối số viết bằng \texttt{\_} với một đối số ẩn,
+  \item dựng danh sách với kiểu phần tử được chỉ rõ hoặc suy ra,
+  \item dùng so khớp mẫu để viết hàm có kiểu kết quả phụ thuộc đầu vào.
+\end{itemize}
+\end{chaptergoals}
+
+\section{Truyền một kiểu làm đối số}
+
+Phép chiếu thứ nhất của \texttt{Nat × Bool} và của
+\texttt{String × Nat} dùng cùng một quy tắc. Trong mỗi trường hợp ta lấy
+thành phần đầu, mặc dù kiểu của kết quả thay đổi. Một cách viết chung
+cần nhận hai kiểu \(A,B\) trước khi nhận cặp.
+
+\LeanCode{ch03-explicit}
+\LeanOutput{ch03-explicit}
+
+Hàm dùng được cho nhiều kiểu theo cách này được gọi là \emph{đa hình}
+(\emph{polymorphic}). Dòng có \texttt{first Nat Bool} chọn
+\(A=\texttt{Nat}\) và \(B=\texttt{Bool}\). Dòng sau vẫn truyền hai đối
+số kiểu. Mỗi dấu \texttt{\_} tạo một chỗ trống để bộ phân giải điền.
+Từ cặp \texttt{("Hi", 17)}, Lean chọn \texttt{String} và \texttt{Nat}.
+Trong bài giảng, hai kiểu ở đầu chữ ký của \texttt{first} làm rõ quan
+hệ giữa kiểu của cặp và kiểu của phần tử được lấy ra.
+
+\section{Đối số ẩn và thông tin để suy kiểu}
+
+\begin{definition}[Đối số tường minh và đối số ẩn]
+Ta có thể viết tham số kiểu bằng \texttt{(A : Type)} hoặc
+\texttt{\{A : Type\}}. Dấu ngoặc tròn khai báo \emph{đối số tường minh}
+(\emph{explicit argument}). Dấu ngoặc nhọn khai báo
+\emph{đối số ẩn} (\emph{implicit argument}), để khi gọi hàm, Lean có
+thể chèn đối số đó và suy ra giá trị của nó từ các đối số khác hoặc
+kiểu kết quả mà ngữ cảnh yêu cầu.
+\end{definition}
+
+\LeanCode{ch03-implicit}
+\LeanOutput{ch03-implicit}
+
+Lệnh \texttt{\#print} cho thấy chữ ký và biểu thức đã được Lean xử lý.
+Lean có thể in \texttt{pair.fst} dù mã viết \texttt{pair.1}. Hai cách
+viết cùng chỉ phép chiếu thứ nhất. Để xem chi tiết hơn, dòng
+\texttt{set\_option pp.explicit true in} đổi cách in trong đúng lệnh
+\texttt{\#check} kế tiếp. Chữ ký của \texttt{Prod.fst} cũng có hai đối
+số kiểu ẩn. Các chỉ số vũ trụ trong kết quả in sẽ được giải thích
+ở chương~4.
+
+Tiền tố \texttt{@} cho phép truyền đối số ẩn một cách tường minh.
+\texttt{@first Int Bool (1, true)} chọn kiểu \texttt{Int} cho phần tử
+đầu. Số \texttt{1} được diễn giải trong kiểu đó. Đối số ẩn không tự
+điền được trong mọi trường hợp. Bộ phân giải tạo một
+\emph{siêu biến} (\emph{metavariable}) cho chỗ còn thiếu. Khi cả đối số
+lẫn kiểu kết quả đều không cho biết kiểu cần tìm, ta phải bổ sung
+thông tin.
+
+\section{Danh sách đa hình}
+
+\texttt{List A} là kiểu các danh sách hữu hạn có mọi phần tử kiểu \(A\).
+\texttt{[]} là danh sách rỗng. \texttt{List.cons x xs}, còn viết
+\texttt{x :: xs}, thêm \texttt{x} vào đầu \texttt{xs}.
+\texttt{List.length} đếm số phần tử.
+
+\LeanCode{ch03-lists}
+\LeanOutput{ch03-lists}
+
+Ở đây, \texttt{doubleton} dựng danh sách hai phần tử cùng kiểu.
+\texttt{doubleton true false} đủ để suy ra danh sách kiểu
+\texttt{List Bool}. Riêng ký hiệu \texttt{[]} không chứa phần tử nào
+cho Lean biết kiểu. Viết \texttt{([] : List Nat)} xác định kiểu
+tường minh. Một hàm bậc cao (\emph{higher-order function}) như hàm
+áp dụng một phép biến đổi hai lần cũng có thể đa hình. Bài tập
+cuối chương yêu cầu thử cùng một hàm bậc cao với hai phép
+biến đổi ở hai kiểu cụ thể.
+
+\section{Khi kiểu kết quả phụ thuộc vào một giá trị}
+
+\begin{definition}[Kiểu hàm phụ thuộc]
+Cho một kiểu \(A\) và một họ kiểu \(B\) gán cho mỗi \(a:A\) một kiểu
+\(B(a)\). Một \emph{kiểu hàm phụ thuộc} (\emph{dependent function type})
+được viết \texttt{(a : A) → B a}. Một hàm có kiểu đó trả về một hạng
+kiểu \(B(a)\) khi được gọi với \(a\).
+\end{definition}
+
+Khi \(B(a)\) không phụ thuộc vào \(a\), ta có kiểu hàm thông thường.
+Ở ví dụ \texttt{first}, kiểu của kết quả phụ thuộc vào đối số kiểu
+\(A\). Sự phụ thuộc cũng có thể diễn ra theo một giá trị Boolean.
+
+\LeanCode{ch03-dependent}
+
+\texttt{T true} rút gọn thành \texttt{Nat}, còn \texttt{T false} rút gọn
+thành \texttt{String}. Vì vậy, \texttt{a} và \texttt{b} đều có khai báo
+hợp lệ theo hai nhánh của họ kiểu. Cách viết \texttt{if} thông thường
+trong ghi chép không đủ thông tin cho định nghĩa hàm với một biến
+\texttt{x : Bool} chưa biết.
+
+\LeanCode{ch03-if-failure}
+
+Biểu thức \texttt{if} ở đây yêu cầu cả hai nhánh có kiểu chung
+\texttt{T x}. Tại nhánh trả về \texttt{5}, Lean vẫn thấy
+\texttt{x} chưa được xác định trong kiểu đó. Với
+\emph{so khớp mẫu} (\emph{pattern matching}), mỗi nhánh thay mẫu
+\texttt{true} hoặc \texttt{false} vào kiểu đích tương ứng.
+
+\LeanCode{ch03-match}
+
+Nhánh \texttt{true} cần hạng kiểu \texttt{T true}, nên \texttt{5}
+phù hợp. Nhánh \texttt{false} cần hạng kiểu \texttt{T false}, nên
+\texttt{"Hi"} phù hợp. Hai chứng minh \texttt{rfl} ở cuối kiểm tra
+riêng cách hàm tính trên từng đầu vào.
+
+\section{Bài tập}
+
+Viết lời giải trong \texttt{Exercises/Ch03.lean}. Tệp
+\texttt{Solutions/Ch03.lean} có các lệnh thử với nhiều kiểu.
+
+\begin{exercise}[Đổi cách truyền kiểu]
+Viết \texttt{mySnd : (A B : Type) → A × B → B} và phiên bản
+\texttt{mySndI} với hai đối số kiểu ẩn. Dùng cả hai để lấy thành
+phần thứ hai của \texttt{(5, true)}.
+\end{exercise}
+
+\begin{exercise}[Áp dụng một hàm hai lần]
+Viết hàm \texttt{twice} nhận \(f:A\to A\) và trả về hàm
+\(x\mapsto f(f(x))\). Thử một lần với hàm cộng \(5\) trên
+\texttt{Nat} và một lần với \texttt{Bool.not}.
+\end{exercise}
+
+\begin{exercise}[Tự chọn một nhánh có kiểu phụ thuộc]
+Tệp bài tập định nghĩa \texttt{Result b} là \texttt{Nat} nếu
+\texttt{b} là \texttt{true}, và \texttt{Bool} nếu \texttt{b}
+là \texttt{false}. Viết \texttt{defaultFor : (b : Bool) → Result b}
+bằng hai mẫu. Hãy cho hàm trả về \(0\) và \texttt{false} ở hai
+trường hợp tương ứng.
+\end{exercise}
+
+\begin{chaptersummary}
+Các hàm đa hình trong chương nhận kiểu làm đối số. Dấu
+\texttt{\_} là vị trí cần điền, còn ngoặc nhọn cho phép Lean
+tự chèn vị trí đó khi gọi hàm.
+Trong kiểu hàm phụ thuộc, mỗi mẫu đầu vào có thể xác định một kiểu
+kết quả riêng.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \emph{Lean for Mathematics}, buổi 3, ngày
+    15 tháng 9 năm 2026. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture3.lean}{Mã và ghi chép Lecture 3}
+    về \texttt{first}, danh sách, \texttt{T} và \texttt{f\_fixed}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework1.lean}{Homework 1},
+    câu 6.1–6.6 và phần 7 về đa hình và hàm bậc cao.
+  \item \href{https://lean-lang.org/theorem_proving_in_lean4/}{Theorem Proving in Lean 4},
+    chương 3 là bài đọc chính thức cho ngày 15 tháng 9.
+\end{itemize}

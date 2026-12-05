@@ -1,0 +1,228 @@
+\chapter{Lượng từ và mô hình tô pô của logic trực giác}
+\label{ch:luong-tu-mo-hinh-to-po}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể
+\begin{itemize}
+  \item dựng và áp dụng một chứng minh có lượng từ phổ quát,
+  \item cung cấp một phần tử làm chứng và dùng giả thiết tồn tại,
+  \item phân biệt việc chọn một phần tử chung với việc chọn theo từng đầu vào,
+  \item kiểm tra một phán đoán logic bằng cách tính trên các tập mở.
+\end{itemize}
+\end{chaptergoals}
+
+\section{Với mọi}
+
+Cho \(A\) là một kiểu và \(P:A\to\texttt{Prop}\) là một
+\emph{vị từ} (\emph{predicate}). Với mỗi \(x:A\), biểu thức
+\(P(x)\) là một mệnh đề. \emph{Lượng từ phổ quát}
+(\emph{universal quantifier}) trong \(\forall x:A,\ P(x)\)
+yêu cầu một chứng minh của \(P(x)\) với mọi \(x:A\).
+Ta cho một hàm nhận \(x\) tùy ý và trả về chứng minh cần có.
+Đây là kiểu hàm phụ thuộc \texttt{(x : A) → P x}.
+
+\LeanCode{ch07-forall}
+
+Hai dòng đầu viết cùng một kiểu theo hai cách. Trong
+\texttt{forall\_and\_split}, \(Q\) là vị từ thứ hai trên \(A\).
+Giả thiết \texttt{h} nhận \(x\)
+và trả về một cặp chứng minh. Để chứng minh \(\forall x:A,\ P(x)\),
+ta lấy một \(x\), áp dụng \texttt{h x}, rồi lấy thành phần trái.
+Ta làm tương tự với thành phần phải để chứng minh
+\(\forall x:A,\ Q(x)\). Cú pháp \texttt{⟨…, …⟩} ở ngoài
+cùng ghép hai chứng minh đã lượng hóa.
+
+\section{Tồn tại}
+
+Để chứng minh mệnh đề \(\exists x:A,\ P(x)\), cần chỉ ra
+một \(a:A\) và một chứng minh của \(P(a)\). Ta gọi \(a\)
+là \emph{phần tử làm chứng} (\emph{witness}).
+\texttt{Exists.intro} nhận hai thành phần đó. Ta cũng có thể
+viết \texttt{⟨a, ha⟩} khi kiểu cần dựng là một mệnh đề tồn tại.
+
+\LeanCode{ch07-exists}
+
+Số \(2\) là phần tử làm chứng của \(\exists n:\texttt{Nat},\, n+n=4\).
+Sau khi chọn \(2\), mục tiêu là \(2+2=4\), nên dùng \texttt{rfl}.
+Để \emph{khử lượng từ tồn tại} (\emph{existential elimination})
+trong \texttt{exists\_bool}, mẫu \texttt{⟨b, hb⟩} cho ta một
+\texttt{b : Bool} và \texttt{hb : P b} trong nhánh chứng minh.
+So khớp \texttt{b} với \texttt{true} hoặc \texttt{false} làm
+thay đổi kiểu của \texttt{hb} theo nhánh. Mỗi nhánh dựng phép
+tuyển bằng thông tin tương ứng.
+
+\section{Thứ tự lượng từ}
+
+Cho hai kiểu \(A,B\) và quan hệ \(R:A\to B\to\texttt{Prop}\).
+Mệnh đề \(\exists x:A,\ \forall y:B,\ R(x,y)\) cho một
+phần tử \(x\) dùng được với mọi \(y\). Ta có thể dùng
+chính \(x\) ấy trong chứng minh của
+\(\forall y:B,\ \exists x:A,\ R(x,y)\).
+
+\LeanCode{ch07-order}
+
+Chiều ngược có phản ví dụ. Với mỗi \texttt{b : Bool}, chọn
+\texttt{a := b} thì \(a=b\). Nếu có một \(a\) chung cho mọi
+\(b\), ta sẽ có cả \(a=\texttt{false}\) lẫn \(a=\texttt{true}\).
+Đổi chiều đẳng thức thứ nhất rồi nối hai đẳng thức buộc
+\texttt{false = true}. \texttt{Bool.noConfusion} loại đẳng thức
+giữa hai hàm dựng Boolean khác nhau. Vì thế, trong ví dụ này,
+đổi thứ tự lượng từ đổi nội dung của phát biểu.
+
+\section{Mô hình tập mở cho logic trực giác}
+
+Phần này dùng các liên từ mệnh đề của những chương trước.
+Đặt \(X=\mathbb R^2\). Một \emph{tập mở} (\emph{open set}) là
+tập chứa một đĩa mở đủ nhỏ quanh mỗi điểm của nó. Với
+\(S\subseteq X\), ký hiệu \(S^\circ\) chỉ \emph{phần trong}
+(\emph{interior}), tức tập mở lớn nhất nằm trong \(S\).
+Đặt \(S^c=X\setminus S\).
+
+Trong cách đọc biểu đồ Venn cổ điển, ta có thể gán tập tùy ý
+cho mỗi mệnh đề nguyên tử và lấy phần bù để biểu diễn phủ định.
+Trong \emph{mô hình tô pô} (\emph{topological model}) của logic
+trực giác, ta gán một tập mở cho mỗi mệnh đề nguyên tử. Bảng
+dưới đây cho cách tính tập mở của mệnh đề ghép. \(U,V\) là
+hai tập mở đã gán cho \(p,q\).
+\[
+\begin{array}{c|c}
+\text{Mệnh đề} & \text{Tập mở tương ứng}\\ \hline
+p\land q & U\cap V\\
+p\lor q & U\cup V\\
+\neg p & (U^c)^\circ\\
+p\to q & (U^c\cup V)^\circ\\
+\mathrm{True},\ \mathrm{False} & X,\ \varnothing
+\end{array}
+\]
+
+Vì sao phép kéo theo dùng phần trong? Gọi \(W\) là một tập mở
+biểu diễn ngữ cảnh. Điều kiện \(W\cap U\subseteq V\) tương
+đương với \(W\subseteq U^c\cup V\). Do \(W\) mở, điều kiện
+này tương đương với \(W\subseteq (U^c\cup V)^\circ\).
+Như vậy, thêm giả thiết \(p\) vào ngữ cảnh cho cùng điều kiện
+với đưa \(p\) vào vế trái phép kéo theo. Với phép hội, \(W\)
+nằm trong cả \(U\) lẫn \(V\) đúng khi \(W\subseteq U\cap V\).
+Với phép tuyển, nếu cả hai nhánh \(W\cap U\) và \(W\cap V\)
+đều nằm trong tập đích, hợp của chúng cũng vậy. Hợp đó chính
+là \(W\cap(U\cup V)\). Phủ định là trường hợp \(V=\varnothing\)
+của phép kéo theo.
+
+Do đó, một phán đoán suy được bằng các quy tắc kiến thiết
+phải thỏa điều kiện bao hàm. Giao các tập của giả thiết
+phải nằm trong tập của kết luận. Với ngữ cảnh rỗng, giao đó
+là \(X\). Ta chỉ cần tìm một phép gán làm điều kiện thất bại
+để chỉ ra một phản mô hình (\emph{countermodel}).
+
+\subsection{Đường tròn và nguyên lý bài trung}
+
+Cho \(U=\{v\in X:\lVert v\rVert<1\}\), với \(\lVert v\rVert\)
+là độ dài Euclid. Phần bù gồm cả đường tròn và miền ngoài.
+Các điểm trên đường tròn có lân cận cắt miền trong, nên
+\((U^c)^\circ=\{v\in X:\lVert v\rVert>1\}\). Tập của
+\(p\lor\neg p\) vì thế bỏ sót đường tròn đơn vị.
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(80,29)
+  \put(29,14){\color{BookTint}\circle*{23}}
+  \put(29,26){\circle*{0.8}}
+  \put(23,24.4){\circle*{0.8}}
+  \put(18.6,20){\circle*{0.8}}
+  \put(17,14){\circle*{0.8}}
+  \put(18.6,8){\circle*{0.8}}
+  \put(23,3.6){\circle*{0.8}}
+  \put(29,2){\circle*{0.8}}
+  \put(35,3.6){\circle*{0.8}}
+  \put(39.4,8){\circle*{0.8}}
+  \put(41,14){\circle*{0.8}}
+  \put(39.4,20){\circle*{0.8}}
+  \put(35,24.4){\circle*{0.8}}
+  \put(29,14){\makebox(0,0){\(U\)}}
+  \put(52,14){\((U^c)^\circ\)}
+\end{picture}
+\par
+\emph{Đường tròn chấm nằm ngoài cả hai tập mở.}
+\end{center}
+
+Vì hợp hai tập mở thiếu các điểm trên đường biên, nó không
+bằng \(X\). Nguyên lý bài trung thất bại trong phép gán này.
+
+\subsection{Một điểm bị bỏ đi và phủ định kép}
+
+Lấy \(U=X\setminus\{0\}\), với \(0\) là gốc tọa độ. Tập bù
+\(\{0\}\) có phần trong rỗng. Phủ định lần thứ nhất cho
+\(\varnothing\), phủ định lần thứ hai cho \(X\). Gốc tọa độ
+thuộc tập của \(\neg\neg p\) và nằm ngoài tập của \(p\).
+Đó là điểm làm \(\neg\neg p\vdash p\) thất bại.
+
+\subsection{Hai nửa mặt phẳng và luật De Morgan}
+
+Lấy \(U=\{(x,y):x<0\}\) và \(V=\{(x,y):x>0\}\). Hai tập
+rời nhau, nên tập của \(\neg(p\land q)\) là toàn mặt phẳng.
+Tập của \(\neg p\) là \(\{(x,y):x>0\}\), còn tập của
+\(\neg q\) là \(\{(x,y):x<0\}\). Hợp của chúng bỏ sót đường
+\(x=0\). Mọi điểm trên đường này đều là phản ví dụ đối với
+điều kiện bao hàm của \(\neg(p\land q)\vdash\neg p\lor\neg q\).
+
+\subsection{Luật Peirce}
+
+Luật Peirce xét phán đoán \(((p\to q)\to p)\vdash p\).
+Trong logic cổ điển, ta xét \(p\lor\neg p\). Nhánh \(p\)
+cho ngay kết luận. Ở nhánh \(\neg p\), một chứng minh của
+\(p\) sẽ dẫn tới \(\mathrm{False}\), từ đó suy ra \(q\).
+Như vậy ta dựng được \(p\to q\) và dùng giả thiết để suy ra \(p\).
+
+Trong mô hình tập mở, vẫn lấy \(U=X\setminus\{0\}\) và cho
+\(V=\varnothing\).
+Mệnh đề \(p\to q\) có tập tương ứng
+\((U^c)^\circ=\varnothing\). Vì vậy \((p\to q)\to p\) có
+tập tương ứng \((X\cup U)^\circ=X\). Gốc tọa độ lại nằm
+trong tập của giả thiết và ở ngoài tập của kết luận.
+
+\section{Bài tập}
+
+Ba bài đầu dùng \texttt{Exercises/Ch07.lean}. Bài cuối tính
+trực tiếp trên mặt phẳng. Lời giải đều có trong
+\texttt{Solutions/Ch07.lean}.
+
+\begin{exercise}[Đưa phép hội vào trong lượng từ]
+Chứng minh \((\forall x:A,\ P(x))\land(\forall x:A,\ Q(x))
+\to\forall x:A,\ P(x)\land Q(x)\).
+\end{exercise}
+
+\begin{exercise}[Phủ định một mệnh đề tồn tại]
+Chứng minh \(\bigl(\neg\exists x:A,\ P(x)\bigr)
+\leftrightarrow\bigl(\forall x:A,\ \neg P(x)\bigr)\).
+\end{exercise}
+
+\begin{exercise}[Giữ lại phần tử làm chứng]
+Chứng minh \(\bigl(\forall x:A,\ P(x)\to Q(x)\bigr)\to
+\bigl(\exists x:A,\ \neg Q(x)\bigr)\to
+\bigl(\exists x:A,\ \neg P(x)\bigr)\).
+\end{exercise}
+
+\begin{exercise}[Biên của một nửa mặt phẳng]
+Cho \(U=\{(x,y)\in X:y>0\}\). Tính phần trong của phần bù
+của \(U\), rồi tính tập của \(\neg\neg p\) khi \(p\) được
+gán \(U\). Xác định vì sao các điểm trên đường \(y=0\) bị
+bỏ sót khi lấy hợp của \(U\) với \((U^c)^\circ\).
+\end{exercise}
+
+\begin{chaptersummary}
+Chứng minh phổ quát trả về chứng minh cho mỗi đầu vào. Chứng
+minh tồn tại cung cấp một phần tử làm chứng và chứng minh
+đi kèm. Khi xét các liên từ theo mô hình tập mở, điều kiện
+bao hàm cho phép kiểm tra một phán đoán bằng ví dụ cụ thể.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \emph{Lean for Mathematics}, buổi 7, ngày
+    29 tháng 9 năm 2026.
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.pdf}{Lecture 7, tr.~1–4},
+    bản chép \texttt{Lecture7.md}, và
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.lean}{mã Lean về lượng từ}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework3.lean}{Homework 3},
+    câu 2.1–2.5 về lượng từ. Khảo sát B và C mở rộng phần
+    logic cổ điển và mô hình trực giác.
+\end{itemize}

@@ -1,0 +1,159 @@
+\chapter[Lagrange, Cauchy, đẳng cấu và vành Boole]{Lagrange, Cauchy,\\ đẳng cấu và vành Boole}
+\label{ch:lagrange-cauchy}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể giải thích chứng minh Lagrange bằng
+song ánh, phát biểu Cauchy và định lý đẳng cấu thứ nhất, và đọc
+phụ thuộc tiên đề của một kết quả Mathlib.
+\end{chaptergoals}
+
+\section{Đọc tiên đề của một khai báo}
+
+Lệnh \Verb|#print axioms| liệt kê tiên đề mà một khai báo phụ thuộc.
+Phụ thuộc có thể đi qua các định nghĩa xuất hiện trong cả phát biểu
+lẫn chứng minh. Trong bài ở chương trước, phiên bản của nguồn thay thao
+tác chọn đại diện bằng quy nạp trên thương, nhưng kiểu định lý vẫn
+dùng cấu trúc nhóm thương và tâm của nhóm. Hãy xem cả các khai báo
+đó trước khi kết luận một cách viết chứng minh đã bỏ được tiên đề chọn.
+
+\LeanCode{ch20-axioms}
+
+\section{Định lý Lagrange bằng song ánh}
+
+Với \(H\leq G\), các lớp kề trái \(gH\) phân hoạch \(G\).
+Ký hiệu \(G/H\) trong mục này là tập các lớp kề trái.
+Nó có nghĩa với mọi nhóm con \(H\), kể cả khi \(H\) không chuẩn tắc.
+Chọn một đại diện \(r(q)\) cho mỗi lớp \(q\).
+Nếu \(gH=q\), thì \(r(q)^{-1}g\in H\).
+Ánh xạ
+\[
+  g\longmapsto \bigl(gH,r(gH)^{-1}g\bigr)
+\]
+có nghịch đảo \((q,h)\mapsto r(q)h\).
+Thật vậy, \(r(q)h\) thuộc \(q\) vì \(h\in H\), và
+\(r(q)^{-1}(r(q)h)=h\). Hợp thành theo chiều kia trả lại \(g\)
+do \(r(gH)(r(gH)^{-1}g)=g\).
+
+\LeanCode{ch20-lagrange}
+
+\Verb|Equiv| chứa hai hàm và hai chứng minh hợp thành bằng ánh
+xạ đồng nhất. Việc chọn đại diện bằng \Verb|q.out| làm định nghĩa
+\Verb|noncomputable| (không tính được theo chứng minh đã cho).
+Để đếm, dùng \Verb|Nat.card_congr| cho song ánh và \Verb|Nat.card_prod|
+cho tích. Với \(G\) hữu hạn, đẳng thức thu được là
+\(|G|=|G/H|\cdot|H|\), nên \(|H|\mid|G|\).
+
+\Verb|Finite G| là mệnh đề \(G\) hữu hạn. \Verb|Fintype G| mang
+dữ liệu liệt kê toàn bộ phần tử. \Verb|Nat.card G| trả số phần
+tử hữu hạn và có quy ước bằng \(0\) nếu \(G\) vô hạn.
+Chứng minh Lean của Lagrange dùng đẳng thức về \Verb|Nat.card|
+và nhận mọi nhóm \(G\). Cách đọc nó như phép đếm số phần tử
+thông thường có giả thiết \(G\) hữu hạn.
+
+\section{Nhóm cấp nguyên tố và định lý Cauchy}
+
+Nếu \(|G|=p\) nguyên tố, chọn \(g\ne1\). Theo Lagrange, nhóm
+con sinh bởi \(g\) có cấp chia \(p\). Cấp này lớn hơn \(1\)
+vì nhóm con chứa hai phần tử khác nhau là \(g\) và \(1\).
+Vậy nó có cấp \(p\) và bằng \(G\). Do đó \(G\) là nhóm cyclic,
+tức nhóm sinh bởi một phần tử.
+
+Cauchy đi theo chiều khác. Với \(G\) hữu hạn và \(p\) nguyên tố
+chia \(|G|\), tồn tại \(g\in G\) có cấp \(p\). Trong chứng minh
+của McKay, xét các bộ \(p\) phần tử có tích bằng đơn vị. Có
+\(|G|^{p-1}\) bộ vì \(p-1\) tọa độ đầu xác định tọa độ cuối.
+Phép xoay bảo toàn điều kiện tích bằng đơn vị. Mỗi quỹ đạo có
+kích thước \(1\) hoặc \(p\). Vì số bộ chia hết cho \(p\), số
+điểm bất động cũng chia hết cho \(p\). Một điểm bất động là bộ
+hằng \((g,\ldots,g)\) với \(g^p=1\). Bộ hằng đơn vị đóng góp
+một điểm, nên tồn tại thêm một bộ hằng khác. Phần tử của bộ
+đó có cấp \(p\).
+
+\LeanCode{ch20-cauchy}
+
+Mã dùng bổ đề Mathlib cho hai định lý. \Verb|let _| đưa chứng cứ
+số nguyên tố vào lớp kiểu \Verb|Fact p.Prime|. Giả thiết
+\Verb|[Finite G]| ở Cauchy có tác dụng thực sự. Với nhóm cộng
+\(\mathbb Z\), mọi số nguyên tố chia \Verb|Nat.card ℤ| vì giá trị
+này bằng \(0\). Nhóm này không có phần tử cấp \(2\).
+
+\section{Định lý đẳng cấu thứ nhất}
+
+Với đồng cấu \(f:G\to Q\), ánh xạ \(g\ker f\mapsto f(g)\)
+được xác định tốt vì hai phần tử \(g,h\) nằm cùng lớp khi
+\(g^{-1}h\) thuộc hạt nhân. Ánh xạ là đơn ánh vì
+\(f(g)=f(h)\) kéo theo \(g^{-1}h\in\ker f\).
+Nó toàn ánh lên \(\operatorname{im}f\) theo định nghĩa của ảnh.
+Phép nhân được bảo toàn vì \(f(gh)=f(g)f(h)\).
+
+\LeanCode{ch20-isomorphism}
+
+Ký hiệu \Verb|≃*| là kiểu dữ liệu của một đẳng cấu nhân
+(multiplicative equivalence). \Verb|Nonempty| biến nhận xét
+có dữ liệu thuộc kiểu đó thành một mệnh đề tồn tại. Hàm Mathlib
+trong đoạn mã cung cấp chính đẳng cấu.
+
+\section{Iđêan và vành Boole}
+
+Trong vành giao hoán \(R\), một iđêan \(I\) là nhóm con cộng
+đóng dưới phép nhân với phần tử bất kỳ của \(R\). Iđêan
+\Verb|⊤| là cả vành. Iđêan thực sự thỏa \(I\ne\top\), tương
+đương \(1\notin I\), vì từ \(1\) có thể nhân với mọi phần tử
+của \(R\). \Verb|Ideal.span| tạo iđêan sinh bởi một tập.
+
+\LeanCode{ch20-ideals}
+
+Vành Boole (Boolean ring) ở đây là một vành \(B\) thỏa
+\(x^2=x\) với mọi \(x\). Ta bắt đầu từ \Verb|[Ring B]| và sẽ
+chứng minh phép nhân giao hoán. Khai triển \((x+x)^2=x+x\)
+cho \((x+x)+(x+x)=x+x\), nên \(x+x=0\).
+Khai triển \((a+b)^2=a+b\) rồi khử \(a+b\) cho \(ab+ba=0\).
+Vì \(ba+ba=0\), cộng \(ba\) hai vế của \(ab+ba=0\) cho \(ab=ba\).
+Tactic \Verb|abel| đổi thứ tự và nhóm lại các số hạng cộng.
+Trong khai triển tích, ta giữ nguyên thứ tự của \(a\) và \(b\).
+
+\LeanCode{ch20-boolean}
+
+Trong một vị nhóm (monoid), tính lũy đẳng \(x^2=x\) chưa đủ.
+Lấy phần tử đơn vị và hai phần tử khác nhau \(r,b\).
+Khi thừa số trái là \(r\) hoặc \(b\), tích bằng thừa số trái.
+Mỗi phần tử lũy đẳng nhưng \(rb=r\ne b=br\).
+
+\LeanCode{ch20-monoid}
+
+\section{Bài tập}
+
+\begin{exercise}[Số phần tử và song ánh]
+Dùng \Verb|cosetCoordinates| để suy ra
+\(\operatorname{Nat.card}(G)=\operatorname{Nat.card}(G/H)
+  \operatorname{Nat.card}(H)\).
+So sánh kiểu của phát biểu này với kiểu của song ánh.
+Với \(G\) hữu hạn, dùng kết quả để kiểm tra \(|H|\leq|G|\).
+Câu cuối tiếp nối Homework 8, câu 2f.
+\end{exercise}
+
+\begin{exercise}[Nhóm cấp bình phương của số nguyên tố]
+Phát biểu rằng nếu \(p\) nguyên tố và \(G\) có cấp \(p^2\) thì
+\(G\) giao hoán. Tìm bổ đề nói thương theo tâm là cyclic rồi dùng
+kết quả ở chương trước. Bài phát triển từ Homework 8, câu 3a.
+\end{exercise}
+
+\begin{exercise}[Bình phương và lập phương]
+Giả sử mọi cặp bình phương giao hoán và mọi cặp lập phương giao hoán
+trong một nhóm. Chứng minh nhóm giao hoán. Với \(x,y\), đặt
+\(u=x^2\), \(v=y^3\) và \(t=uvu^{-1}v^{-1}\). Viết \(t\) lần
+lượt thành tích hai bình phương và hai lập phương. Sau đó dùng
+\(g=g^3(g^{-1})^2\) để chứng minh \(t\) nằm trong tâm.
+\end{exercise}
+
+\begin{chaptersummary}
+Lagrange xuất phát từ việc tách mỗi phần tử thành hai tọa độ theo lớp
+kề và nhóm con. Cauchy dùng giả thiết hữu hạn để diễn giải số phần tử.
+Đẳng cấu là một kiểu có dữ liệu, còn \Verb|Nonempty| phát biểu sự tồn
+tại của dữ liệu ấy. Trong vành Boole, luật cộng giúp suy ra phép nhân
+giao hoán.
+\end{chaptersummary}
+
+\chapterreferences
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture20.lean}{Dalhousie, Lecture 20}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.

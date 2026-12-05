@@ -1,0 +1,119 @@
+\chapter{Chứng minh tồn tại và thủ tục quyết định}
+\label{ch:decidability}
+
+\begin{chaptergoals}
+Chọn và sử dụng phần tử làm chứng, viết lại giả thiết, rồi xây dựng
+một thủ tục quyết định mang chứng cứ cho vị từ chẵn.
+\end{chaptergoals}
+
+\section{Tìm phần tử làm chứng}
+
+Để chứng minh \(\exists x,P(x)\), chọn \(x\) và cung cấp chứng cứ
+của \(P(x)\). Với \(\exists n:\mathbb{N},\,n+n=6\), chọn \(n=3\).
+Trong Lean cơ bản có thể viết cặp gồm phần tử làm chứng
+(\emph{witness}) và chứng cứ bằng \texttt{⟨3, rfl⟩}. Nếu đã
+nhập \texttt{Mathlib.Tactic.Use}, \texttt{use 3} chọn phần tử
+làm chứng và thử giải các mục tiêu đơn giản còn lại.
+\LeanCode{ch14-witness}
+
+Ở ví dụ cuối, giả thiết tồn tại đã cho sẵn một phần tử làm chứng.
+\texttt{obtain} tách nó thành \texttt{x} và \texttt{hx : P x}.
+Ta giữ \texttt{x}, rồi bổ sung \texttt{True.intro} để chứng minh
+\(P(x)\land\mathrm{True}\). Các dấu ngoặc góc lồng ghép hàm dựng
+của tồn tại với hàm dựng của hội.
+
+\section{Viết lại giả thiết và nhận ra mâu thuẫn}
+
+\texttt{rw [h]} thường viết lại mục tiêu. Thêm \texttt{at} và tên
+giả thiết để đổi ngay giả thiết đó. Trong ví dụ bên dưới, phép đổi
+chỗ được áp dụng cho \(b+c\) bên trong \(f\). Ghi rõ hai đối số
+\(b,c\) giúp Lean chọn đúng tổng con. Sau khi viết lại,
+\texttt{h} đã có kiểu của mục tiêu.
+\LeanCode{ch14-hypothesis}
+
+Tactic \texttt{contradiction} tìm mâu thuẫn trong ngữ cảnh. Với
+\texttt{hp : p} và \texttt{hnp : ¬ p}, ta có thể diễn đạt trực
+tiếp suy luận đó bằng \texttt{False.elim (hnp hp)}.
+
+\section{Từ kết quả Boolean tới chứng cứ đi kèm}
+
+Một hàm \(\mathbb{N}\to\texttt{Bool}\) có thể trả lời một câu hỏi
+với hai giá trị \texttt{true} và \texttt{false}. Muốn dựa vào câu
+trả lời để chứng minh một mệnh đề \(p\), ta cần biết rằng hàm trả
+lời đúng. Có thể chứng minh riêng một định lý liên hệ kết quả
+Boolean với \(p\). Cũng có thể yêu cầu mỗi nhánh của thủ tục
+trả kèm chứng cứ.
+
+\begin{definition}[Mệnh đề quyết định được]
+Giá trị kiểu \texttt{Decidable p} cung cấp một trong hai trường hợp.
+\texttt{isTrue} mang chứng cứ của \(p\), còn \texttt{isFalse}
+mang chứng cứ của \(\neg p\). Một thủ tục quyết định
+(\emph{decision procedure}) cho vị từ \(P\) xây dựng giá trị
+\texttt{Decidable (P x)} từ đầu vào \(x\).
+\end{definition}
+
+Dùng \texttt{Even} của Chương~10. Với \(0\), sinh chứng cứ dương
+từ \texttt{Even.base}. Với \(1\), dùng \texttt{one\_not\_even}.
+Với \(n+2\), gọi đệ quy để quyết định trường hợp \(n\). Nếu \(n\)
+chẵn thì \(n+2\) chẵn. Nếu \(n\) không chẵn, giả sử \(n+2\) chẵn
+sẽ mâu thuẫn với kết quả đó, bởi \texttt{n\_minus\_two\_even}
+suy ra \(n\) chẵn.
+\LeanCode{ch14-decider}
+
+\texttt{\#synth} cho biết Lean dùng thể hiện nào. \texttt{\#reduce}
+cho thấy kết quả Boolean của phép giảm biểu thức. Ở đây,
+\texttt{decide} với đầu vào \(3\) rút gọn thành \texttt{false}.
+\LeanOutput{ch14-decider}
+
+Tactic \texttt{decide} cố giải mục tiêu bằng cách tính với một thể
+hiện \texttt{Decidable} mà nó tìm được. Ví dụ, một mệnh đề với
+lượng từ trên \texttt{Fin 6} có thể được kiểm tra qua sáu giá trị.
+Lượng từ trên toàn bộ \texttt{Nat} không có cách vét cạn tương tự.
+Với một phát biểu tổng quát, ta thường cần một bổ đề, một chứng
+minh quy nạp, hoặc một thủ tục khác phù hợp với cấu trúc riêng của
+phát biểu ấy.
+
+\section{Bài tập}
+
+\begin{exercise}[Tính trên một kiểu hữu hạn]
+Dùng \texttt{decide} để chứng minh \(n.\mathrm{val}^{2}\leq 25\)
+với mọi \texttt{n : Fin 6}. Giải thích phạm vi giá trị của
+\texttt{n.val}.
+\end{exercise}
+
+\begin{exercise}[Quyết định một hình chữ nhật có vuông hay không]
+Định nghĩa hình chữ nhật có hai cạnh kiểu \texttt{Nat}. Đặt
+\texttt{IsSquare r} là mệnh đề hai cạnh bằng nhau. Dùng
+\texttt{Nat.decEq} để tạo thể hiện quyết định được, rồi chứng
+minh hai trường hợp có kết quả trái ngược.
+\end{exercise}
+
+\begin{exercise}[Phạm vi của thủ tục]
+Giải thích vì sao cách liệt kê sáu giá trị của
+\texttt{Fin 6} không trực tiếp giải một lượng từ trên
+\texttt{Nat}.
+\end{exercise}
+
+\begin{exercise}[Quyết định chia hết cho ba]
+Khai báo \texttt{Div3} bằng trường hợp cơ sở tại \(0\) và bước
+cộng \(3\). Dùng \texttt{nomatch} để loại các chỉ số \(1\) và
+\(2\), rồi viết thủ tục \texttt{div3Dec}. Kiểm tra
+\texttt{Div3 27} và \(\neg\)\texttt{Div3 100} bằng \texttt{decide}.
+\end{exercise}
+
+Viết mã trong \texttt{Exercises/Ch14.lean}. Xem lời giải ở
+\texttt{Solutions/Ch14.lean}.
+
+\begin{chaptersummary}
+Phần tử làm chứng và chứng cứ cho nó hợp thành chứng cứ tồn tại.
+\texttt{Decidable p} gắn kết quả quyết định với một chứng minh
+của \(p\) hoặc \(\neg p\). \texttt{decide} kết thúc được những
+mục tiêu có thủ tục phù hợp và tính ra chứng cứ dương.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture14.lean}{ghi chép và mã buổi 14}, ngày 22 tháng 10 năm 2026.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 4 và 25.1–25.3.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/type_classes.html}{chương 10}.
+\end{itemize}

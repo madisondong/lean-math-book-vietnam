@@ -1,0 +1,20 @@
+import LeanBook.Ch22
+import Mathlib.Tactic.NormNum
+
+namespace Solutions.Ch22
+open LeanBook.Ch22
+
+example (S : Finset (Cell 0)) : ¬ IsWinningConnection S := by
+  intro h
+  obtain ⟨a, _, _, _, _, _⟩ := h
+  exact Fin.elim0 a.1
+
+example : (7 : ℚ) ^ 2 / 2 - 7 / 4 + 1 / 4 = 23 := by norm_num
+
+example : (9 : ℚ) ^ 2 / 2 - 9 / 4 - 1 / 4 = 38 := by norm_num
+
+-- README gốc ghi Hex.main phụ thuộc propext, Classical.choice, Quot.sound.
+-- Hex.main_nine có thêm Hex.dpMax_nine._native.native_decide.ax_1_1.
+-- Kết quả này nói về bản dựng gốc của tác giả.
+
+end Solutions.Ch22

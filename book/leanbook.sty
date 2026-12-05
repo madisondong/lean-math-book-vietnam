@@ -4,6 +4,7 @@
 \RequirePackage{fontspec}
 \RequirePackage[vietnamese]{babel}
 \RequirePackage{amsmath}
+\RequirePackage{amsthm}
 \RequirePackage{unicode-math}
 \RequirePackage{microtype}
 \RequirePackage[left=30mm,right=25mm,top=27mm,bottom=25mm,headheight=16pt]{geometry}
@@ -53,7 +54,8 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt}
 \setlength{\emergencystretch}{2em}
-\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[itemize,enumerate]{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[description]{topsep=3pt,itemsep=2pt,parsep=0pt}
 
 \titleformat{\chapter}[display]
   {\sffamily\bfseries\color{BookTeal}}
@@ -111,6 +113,11 @@
 
 \newcommand{\LeanBookBoxSubtitle}[1]{\IfValueT{#1}{\enspace\mdseries #1}}
 
+\newcommand{\chapterreferences}{%
+  \par\addvspace{7pt}%
+  \noindent{\sffamily\bfseries\color{BookTeal}Tài liệu tham khảo của chương}\par\nobreak
+}
+
 \newtcolorbox{chaptergoals}[1][]{book box,title={Mục tiêu của chương},#1}
 \newtcolorbox{chaptersummary}[1][]{book box,title={Tóm tắt chương},#1}
 
@@ -130,6 +137,18 @@
   \refstepcounter{chapterstatement}%
   \begin{tcolorbox}[book box,colback=white,colbacktitle=white,
     title={Nhận xét~\thechapterstatement\LeanBookBoxSubtitle{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{theorem}{o}{%
+  \refstepcounter{chapterstatement}%
+  \begin{tcolorbox}[book box,
+    title={Định lý~\thechapterstatement\LeanBookBoxSubtitle{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{lemma}{o}{%
+  \refstepcounter{chapterstatement}%
+  \begin{tcolorbox}[book box,
+    title={Bổ đề~\thechapterstatement\LeanBookBoxSubtitle{#1}}]%
 }{\end{tcolorbox}}
 
 \NewDocumentEnvironment{exercise}{o}{%

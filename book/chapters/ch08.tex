@@ -1,0 +1,165 @@
+\chapter{Đẳng thức và bước đầu với kiểu quy nạp}
+\label{ch:dang-thuc-kieu-quy-nap}
+
+\begin{chaptergoals}
+Sau chương này, bạn có thể
+\begin{itemize}
+  \item giải thích vì sao \texttt{rfl} giải được một số đẳng thức,
+  \item vận chuyển một chứng minh bằng \texttt{Eq.subst} và ký hiệu \texttt{▸},
+  \item nối các đẳng thức trong một khối \texttt{calc},
+  \item định nghĩa một kiểu quy nạp và viết hàm đệ quy trên kiểu đó.
+\end{itemize}
+\end{chaptergoals}
+
+\section{Đẳng thức kiểm tra được bằng tính toán}
+
+Với \(a,b\) cùng kiểu, đẳng thức \(a=b\) là một mệnh đề. Lean
+dùng \texttt{Eq.refl a} để chứng minh \(a=a\). Ta còn có thể
+dùng chứng minh ấy nếu hai vế trở thành cùng một hạng theo
+các quy tắc rút gọn của Lean, như trong các ví dụ số bên dưới.
+Khi ấy hai vế
+\emph{bằng nhau theo định nghĩa} (\emph{definitionally equal}).
+
+\LeanCode{ch08-reflexivity}
+
+Ở dòng đầu, cả \(2+2\) lẫn \(3+1\) rút gọn thành \(4\),
+nên \texttt{Eq.refl 4} có kiểu mà mục tiêu yêu cầu.
+Trong ví dụ tiếp theo, mở định nghĩa \texttt{f} đưa
+\texttt{f 3} về \(3\cdot3\). Từ khóa \texttt{rfl} dùng
+quy tắc phản xạ sau những bước rút gọn đó.
+
+\begin{examplebox}[Vị trí của đối số quyết định bước rút gọn]
+Phép cộng trên \texttt{Nat} được định nghĩa bằng đệ quy trên đối
+số thứ hai. Trong \texttt{n + 0}, phương trình ứng với đối số
+thứ hai bằng \(0\) áp dụng ngay, kể cả khi chưa biết \(n\).
+Trong \texttt{0 + n}, Lean chưa thể chọn phương trình vì \(n\)
+chưa hiện thành \(0\) hoặc số kế tiếp. Mã ghi lại chẩn đoán
+của cách dùng \texttt{rfl} tại đây.
+\end{examplebox}
+
+\LeanCode{ch08-rfl-failure}
+
+Dòng chứng minh thành công dùng định lý \texttt{Nat.zero\_add n}.
+Định lý này đúng cho mọi \(n\). Chương~9 sẽ chỉ cách chứng minh
+mệnh đề cùng dạng bằng quy nạp.
+
+\section{Thay thế một hạng bằng một hạng bằng nó}
+
+\begin{definition}[Phép thay thế Leibniz]
+Cho \(a,b:A\), \(h:a=b\) và vị từ \(P:A\to\texttt{Prop}\).
+Từ \(h\) và một chứng minh của \(P(a)\), ta suy ra \(P(b)\).
+Trong Lean, \texttt{Eq.subst} thực hiện phép thay thế
+(\emph{substitution}) này. Đối số \texttt{motive} chỉ họ mệnh
+đề cho biết vị trí của hạng cần thay.
+\end{definition}
+
+\LeanCode{ch08-substitution}
+
+Trong \texttt{my\_symm}, chọn \(P(x)\) là \(x=a\). Ta có
+\(P(a)\) bằng phản xạ. Thay \(a\) bằng \(b\) ở vị trí \(x\)
+cho \(P(b)\), tức \(b=a\). Để chứng minh
+\(f(a)=f(b)\), chọn \(P(x)\) là \(f(a)=f(x)\) rồi bắt đầu
+từ \(f(a)=f(a)\). Bước thay thế lần này diễn ra trong đối số
+của hàm ở vế phải.
+
+Ký hiệu \texttt{h ▸ ha} cũng vận chuyển \texttt{ha} bằng
+đẳng thức \texttt{h}. Kiểu đích \texttt{P b} giúp Lean nhận ra
+vị từ cần dùng. Khi vị trí thay khó nhận ra, hãy viết
+\texttt{Eq.subst} với \texttt{motive} tường minh.
+
+\section{Một dãy đẳng thức}
+
+\texttt{Eq.symm} đổi chiều đẳng thức. \texttt{Eq.trans}
+ghép \(a=b\) và \(b=c\) thành \(a=c\). Khi cần vài bước
+liên tiếp, khối \texttt{calc} cho phép trình bày mỗi đẳng thức
+trên một dòng cùng chứng minh của nó.
+
+\LeanCode{ch08-calc}
+
+Đẳng thức thứ nhất dùng tính giao hoán của phép nhân để chuyển
+\(c\) sang trái. Dòng tiếp theo dùng luật phân phối, với \(c\)
+là thừa số bên trái. Dấu \texttt{\_} ở đầu dòng tiếp theo
+nhắc lại vế phải của dòng trước. Lean ghép hai chứng minh
+nhờ tính bắc cầu (\emph{transitivity}).
+
+\section{Số tự nhiên dựng từ hai hàm dựng}
+
+Một \emph{kiểu quy nạp} (\emph{inductive type}) được sinh bởi
+các \emph{hàm dựng} (\emph{constructors}) đã khai báo. Kiểu
+\texttt{N} của buổi 8 có hàm dựng \texttt{N.zero} và
+\texttt{N.succ}. Ta có thể đọc hai khai báo này như hai quy tắc.
+\[
+\dfrac{}{\mathrm{zero}:N}
+\qquad
+\dfrac{n:N}{\mathrm{succ}(n):N}
+\]
+Từ \texttt{zero} và các lần áp dụng \texttt{succ}, ta tạo được
+những hạng như \texttt{succ (succ zero)}.
+
+\LeanCode{ch08-inductive}
+
+\texttt{isZero} xem lớp ngoài cùng của đầu vào. Ở nhánh
+\texttt{succ}, dấu \texttt{\_} bỏ qua đối số vì kết quả luôn
+là \texttt{false}. Hàm \texttt{pred} cũng có hai nhánh nhưng
+giữ đối số của \texttt{succ}. Chẳng hạn, \texttt{pred (succ zero)}
+rút gọn thành \texttt{zero} ngay sau một bước so khớp.
+
+\texttt{add} minh họa \emph{đệ quy cấu trúc}
+(\emph{structural recursion}). Đối số đầu \(n\) được giữ nguyên.
+Khi đối số thứ hai là \texttt{succ m}, lời gọi \texttt{add n m}
+dùng phần nằm bên trong hàm dựng, nên nhỏ hơn theo cấu trúc.
+Bộ kiểm tra kết thúc của Lean dùng sự giảm đó để chấp nhận
+định nghĩa. Để kiểm tra ví dụ cuối, rút gọn một bước ở nhánh
+\texttt{succ} rồi một bước ở nhánh \texttt{zero}.
+\[
+\texttt{add n (succ zero)}
+\quad\longrightarrow\quad
+\texttt{succ (add n zero)}
+\quad\longrightarrow\quad
+\texttt{succ n}.
+\]
+
+\section{Bài tập}
+
+Viết lời giải trong \texttt{Exercises/Ch08.lean}. Tệp
+\texttt{Solutions/Ch08.lean} đưa một cách viết cho mỗi bài.
+
+\begin{exercise}[Một chuỗi biến đổi của phép cộng]
+Dùng \texttt{calc} chứng minh \(a+b+c=a+(c+b)\) với
+\(a,b,c:\texttt{Nat}\). Tách riêng bước kết hợp lại và bước
+đổi thứ tự hai số ở trong ngoặc.
+\end{exercise}
+
+\begin{exercise}[Tính bắc cầu qua phép thay thế]
+Cho \texttt{hab : a = b} và \texttt{hbc : b = c}.
+Chứng minh \texttt{a = c} bằng \texttt{Eq.subst} với
+\texttt{motive} tường minh. Hãy viết vị từ \(P\) sao cho
+\texttt{hab} là chứng minh của \(P(b)\).
+\end{exercise}
+
+\begin{exercise}[Đổi hướng hai lần]
+Kiểu \texttt{Heading} trong tệp bài tập có bốn hàm dựng
+\texttt{north}, \texttt{east}, \texttt{south}, \texttt{west}.
+Định nghĩa \texttt{halfTurn} đổi bắc với nam, đông với tây.
+Chứng minh bằng \texttt{rfl} rằng đổi hướng đông hai lần
+thu lại hướng đông.
+\end{exercise}
+
+\begin{chaptersummary}
+\texttt{rfl} dùng phản xạ khi hai hạng bằng nhau theo định nghĩa.
+\texttt{Eq.subst} dùng một chứng minh đẳng thức để thay thế trong
+một vị từ. Kiểu quy nạp cung cấp các hàm dựng và cho phép định
+nghĩa hàm bằng cách phân tích các hàm dựng đó.
+\end{chaptersummary}
+
+\chapterreferences
+\begin{itemize}
+  \item Peter Selinger, \emph{Lean for Mathematics}, buổi 8, ngày
+    1 tháng 10 năm 2026.
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture8.lean}{Mã và ghi chép Lecture 8}
+    về đẳng thức, phép thay thế, \texttt{calc} và kiểu \texttt{N}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4},
+    câu 1.1–1.10, 2.1–2.4, 3.1–3.2 và biến thể từ câu 6.1–6.2.
+  \item \href{https://lean-lang.org/theorem_proving_in_lean4/}{Theorem Proving in Lean 4},
+    chương 4 và 7 là bài đọc của ngày 1 tháng 10.
+\end{itemize}
