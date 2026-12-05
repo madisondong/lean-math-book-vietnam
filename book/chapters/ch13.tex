@@ -1,83 +1,75 @@
-\chapter{Bắt đầu chứng minh bằng tactic}
+\chapter{Chứng minh từng bước bằng các lệnh Lean}
 \label{ch:basic-tactics}
 
 \begin{chaptergoals}
-Đọc trạng thái mục tiêu trong InfoView, viết chứng minh tactic cho
-các liên kết logic, và viết lại một đẳng thức theo chiều phù hợp.
+Bạn sẽ theo dõi một chứng minh trong InfoView, rồi dùng các
+lệnh cơ bản để xét từng trường hợp và thay thế theo đẳng thức.
 \end{chaptergoals}
 
-\section{Đọc trạng thái của chứng minh}
+\section{Xem mục tiêu sau từng lệnh}
 
-Biểu thức đứng sau \texttt{:=} có thể là một hạng chứng minh hoàn
-chỉnh. Sau \texttt{by}, ta chỉ dẫn Lean dựng hạng chứng minh bằng
-các bước gọi là tactic. Mỗi mục tiêu (\emph{goal}) là một bài toán
-đang chờ giải. InfoView ghi các tên và giả thiết đang dùng được ở
-trên, rồi ghi mệnh đề cần chứng minh sau dấu \(\vdash\).
-
-Xét \(p\land q\to q\land p\). Về mặt toán học, giả thiết \(p\land q\)
-cho hai chứng cứ, và ta ghép lại theo thứ tự ngược. Trong
-\texttt{and\_swap1}, hai phép chiếu thực hiện việc lấy chứng cứ.
-Trong \texttt{and\_swap2}, mỗi bước thay đổi trạng thái hiện hành.
+Từ \(p\land q\), ta lấy được chứng minh của \(p\) và của \(q\).
+Ghép hai chứng minh theo thứ tự ngược, ta được \(q\land p\).
+\texttt{and\_swap1} viết thẳng chứng minh đó bằng \texttt{h.2} và
+\texttt{h.1}. Trong \texttt{and\_swap2}, ta viết \texttt{by} rồi
+dùng từng lệnh chứng minh (\emph{tactic}) để Lean dựng chứng minh.
+InfoView cho biết biến và giả thiết đang có, rồi ghi mục tiêu
+(\emph{goal}) sau dấu \(\vdash\).
 \LeanCode{ch13-and-swap}
 
-Sau \texttt{intro h}, tiền đề nằm trong danh sách giả thiết và
-mục tiêu là \(q\land p\). \texttt{obtain} tách \texttt{h} thành
-\texttt{hp : p} và \texttt{hq : q}. \texttt{constructor} chia
-mục tiêu hội thành hai mục tiêu. Dòng có dấu \texttt{·} đầu tiên xử
-lý mục tiêu \(q\). Các lệnh \texttt{trace\_state} in trạng thái tại
-điểm chúng xuất hiện.
+\texttt{intro h} đưa tiền đề \(p\land q\) vào phần giả thiết với
+tên \(h\), để lại mục tiêu \(q\land p\). Lệnh \texttt{obtain} tách \(h\) thành
+\texttt{hp : p} và \texttt{hq : q}. Sau \texttt{constructor},
+ta cần chứng minh \(q\) và \(p\) ở hai nhánh riêng. Dấu
+\texttt{·} đầu tiên mở nhánh \(q\), nơi \texttt{exact hq}
+cho Lean chứng minh cần dùng. Lệnh \texttt{trace\_state} in
+giả thiết và mục tiêu tại điểm đó.
 \LeanOutput{ch13-and-swap}
 
-Ở cuối chứng minh, Lean kiểm tra hạng do tactic dựng ra. Khi
-\texttt{exact hq} đóng nhánh đầu, điều được kiểm tra là
-\texttt{hq} có đúng kiểu \(q\) của mục tiêu đang xét.
-Để xem chính hạng đó, dùng \texttt{\#print}. Tùy chọn
-\texttt{pp.proofs} làm hiện các chứng minh trong phần in.
+Lean kiểm tra hạng chứng minh do các lệnh dựng ra. Để xem
+hạng đó, dùng \texttt{\#print} với tùy chọn \texttt{pp.proofs}.
 \LeanCode{ch13-proof-term}
 \LeanOutput{ch13-proof-term}
 
-\section{Đưa giả thiết vào và áp dụng một suy luận}
+\section{Dùng giả thiết và bổ đề}
 
-\texttt{intro} đưa một tiền đề vào ngữ cảnh. \texttt{intros}
-có thể đưa vào nhiều tiền đề liên tiếp. Nếu mục tiêu đã có trong
-ngữ cảnh, \texttt{assumption} có thể tìm chứng cứ ấy.
-\texttt{exact} dùng trực tiếp hạng được chỉ rõ.
+\texttt{intros} đưa vào nhiều giả thiết liên tiếp.
+\texttt{assumption} tìm một giả thiết có đúng kiểu của mục tiêu.
+Nếu đã biết cần dùng chứng minh nào, ta nêu nó bằng \texttt{exact}.
 
-Với các giả thiết \(p\to q\), \(q\to r\) và \(p\), để chứng minh
-\(r\), áp dụng \(q\to r\) trước. Tactic \texttt{apply hqr} đổi
-mục tiêu thành \(q\). Khi đó \texttt{hpq hp} là chứng cứ đủ để
-kết thúc.
+Với các giả thiết \(p\to q\), \(q\to r\) và \(p\), hãy bắt đầu
+từ mục tiêu \(r\). \texttt{apply hqr} dùng \(q\to r\) và để
+lại mục tiêu \(q\). Ta có chứng minh của \(q\) là
+\texttt{hpq hp}.
 \LeanCode{ch13-basic-tactics}
 
-\texttt{apply?} thử tìm bổ đề phù hợp trong môi trường đang có. Ở
-ví dụ phép cộng, nó tìm được \texttt{Nat.add\_comm}.
+\texttt{apply?} tìm bổ đề trong những khai báo Lean đang biết.
+Với đẳng thức giao hoán của phép cộng, Lean gợi ý
+\texttt{Nat.add\_comm}.
 \LeanOutput{ch13-basic-tactics}
-Khi dùng một gợi ý như vậy, hãy đọc kiểu của bổ đề để hiểu cách nó
-khớp mục tiêu. Trong mã dùng lại, có thể ghi tên bổ đề đã tìm ra.
+Hãy đọc kiểu của bổ đề trước khi chép lời giải gợi ý vào mã.
 
 \section{Xét trường hợp và viết lại}
 
-Để dùng một giả thiết tuyển, \texttt{rcases h with hp | hq} mở hai
-nhánh với chứng cứ tương ứng. Để chứng minh một tuyển, chọn vế
-trái bằng \texttt{left} hoặc vế phải bằng \texttt{right}. Hai thao
-tác có hướng khác nhau. \texttt{rcases} tách một chứng cứ đã có,
-còn \texttt{left} và \texttt{right} tạo mục tiêu con từ tuyển
-đang cần chứng minh.
+Giả sử \texttt{h : p ∨ q} và ta cần chứng minh \(q\lor p\).
+\texttt{rcases h with hp | hq} chia thành hai trường hợp.
+Khi có \(p\), dùng \texttt{right} để chọn vế phải của mục tiêu.
+Khi có \(q\), dùng \texttt{left} để chọn vế trái.
 \LeanCode{ch13-or-and-rewrite}
 
-\texttt{rw [h]} viết lại từ vế trái sang vế phải của đẳng thức
-\texttt{h}. Dùng \texttt{rw [← h]} để đổi chiều. Trong ví dụ
-\(a=c\), viết lại \(a\) thành \(b\) rồi viết lại \(c\) thành \(b\).
-Mục tiêu \(b=b\) được đóng bằng tính phản xạ. Tactic \texttt{rfl}
-cũng dùng được khi hai vế có cùng dạng sau khi Lean rút gọn,
-như ví dụ \(2+2=4\).
+\texttt{rw [h]} thay vế trái của đẳng thức \texttt{h} bằng vế
+phải. Viết \texttt{rw [← h]} để thay theo chiều ngược lại.
+Trong ví dụ \(a=c\), đổi \(a\) thành \(b\) rồi đổi \(c\) thành
+\(b\). Mục tiêu còn lại là \(b=b\), nên tính phản xạ đủ để kết
+thúc. Ví dụ \(2+2=4\) dùng lại \texttt{rfl} ở
+Chương~\ref{ch:dang-thuc-kieu-quy-nap}.
 
 \section{Bài tập}
 
 \begin{exercise}[Chọn một nhánh của phép tuyển]
-Chứng minh \((p\land q)\to(q\lor r)\land p\) bằng tactic.
-Sau khi tách giả thiết hội, ghi lại mục tiêu của từng nhánh
-\texttt{constructor}.
+Chứng minh \((p\land q)\to(q\lor r)\land p\) bằng các lệnh
+chứng minh. Sau khi tách giả thiết, dùng \texttt{constructor}
+và ghi lại mục tiêu của từng nhánh.
 \end{exercise}
 
 \begin{exercise}[Chọn đúng vị trí viết lại]
@@ -90,7 +82,7 @@ Bài này theo Homework 7, câu 6.1.
 \end{exercise}
 
 \begin{exercise}[Các luật cho phép hội]
-Dùng tactic để viết lại ba khai báo \texttt{and\_intro},
+Dùng các lệnh chứng minh để viết lại ba khai báo \texttt{and\_intro},
 \texttt{and\_elim\_left} và \texttt{and\_elim\_right} trong Homework 2,
 câu 3.2. Hai quy tắc tách lần lượt cho \(A\) và \(B\) từ \(A\land B\).
 \end{exercise}
@@ -99,9 +91,9 @@ Viết mã trong \texttt{Exercises/Ch13.lean} và đối chiếu với
 \texttt{Solutions/Ch13.lean}.
 
 \begin{chaptersummary}
-Đọc giả thiết và mục tiêu trước khi chọn tactic. Khi tactic chia
-nhánh, mỗi nhánh có mục tiêu và giả thiết riêng. Với phép viết lại,
-xác định trước biểu thức cần đổi và chiều của đẳng thức.
+Nếu bị vướng, hãy đặt con trỏ ngay sau lệnh vừa viết và đọc
+mục tiêu mới trong InfoView. Với \texttt{rw}, kiểm tra xem Lean
+đã đổi đúng chỗ và đúng chiều chưa.
 \end{chaptersummary}
 
 \chapterreferences

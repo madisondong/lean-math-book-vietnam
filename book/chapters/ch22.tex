@@ -1,126 +1,167 @@
 \chapter{Hình thức hóa một bài báo qua ví dụ Hex}
 \label{ch:hex}
 
-\begin{chaptergoals}
-Bạn sẽ đối chiếu một phát biểu trong bài báo với khai báo Lean, tách đặc tả khỏi chứng minh và đọc danh sách tiên đề (axioms) của định lý đã kiểm tra.
-\end{chaptergoals}
+\section{Thế nào là một đường thắng?}
 
-\section{Chọn đối tượng cần hình thức hóa}
+Trong bài báo của Peter Selinger, bàn Hex có \(n\) hàng và \(n\)
+cột. Ta xét bên chơi cần nối hàng trên cùng với hàng dưới cùng.
+Một tập ô \(S\) nối hai biên nếu có một dãy ô kề nhau đi từ biên
+trên đến biên dưới, và mỗi ô trong dãy đều thuộc \(S\).
 
-Trong bài báo của Peter Selinger, bàn Hex có \(n\) hàng và \(n\) cột. Ta xét phía cần nối hàng trên cùng với hàng dưới cùng. Một tập ô \(S\) là tập nối hai biên nếu có một dãy ô kề nhau đi từ biên này tới biên kia, với mọi ô trong dãy đều thuộc \(S\). Tập \(S\) là đường thắng nếu nó tối tiểu theo quan hệ bao hàm trong số các tập nối hai biên. Tức là lấy bất kỳ tập con thực sự nào của \(S\) thì sẽ mất tính nối hai biên. Độ dài là số ô trong \(S\).
-
-Hai điều kiện cần đọc riêng. “Tối tiểu” kiểm tra xem có thể bỏ bớt ô trong một tập cụ thể hay không. “Dài nhất” so sánh số ô giữa các tập tối tiểu. Chẳng hạn, trên bàn \(1\times1\), ô duy nhất chạm cả hai biên. Dãy gồm đúng ô đó có \(0\) cạnh, còn độ dài theo quy ước của bài báo là \(1\).
+Ta gọi \(S\) là \emph{đường thắng} nếu nó nối hai biên và bỏ bất
+kỳ ô nào cũng làm mất kết nối ấy. Đó là nghĩa của tính tối tiểu
+trong bài báo. Trong số các đường thắng, bài báo tìm đường có
+nhiều ô nhất. Số cạnh trên dãy có thể khác số ô. Trên bàn
+\(1\times1\), ô duy nhất chạm cả hai biên, nên dãy có \(0\)
+cạnh và đường thắng có độ dài \(1\).
 
 \LeanCode{ch22-model}
 
-Mỗi tọa độ có kiểu \texttt{Fin n}. Quan hệ \texttt{NextTo} chỉ liệt kê ba hướng từ một ô là sang phải, xuống dưới và xuống trái. \texttt{SimpleGraph.fromRel} tạo đồ thị vô hướng từ quan hệ đó, nên còn có ba hướng đảo. Một hành trình (\emph{walk}) có kiểu \texttt{(board n).Walk a b}. Điều kiện trên \texttt{w.support} yêu cầu các ô mà hành trình đi qua đều nằm trong \(S\). Biểu diễn \(S\) bằng \texttt{Finset} giúp dùng trực tiếp quan hệ tập con và \texttt{S.card}. Chứng minh về đường đi cảm sinh (\emph{induced path}) là một phần riêng của dự án. Đặc tả trên chọn khái niệm tối tiểu làm định nghĩa.
+Một ô có hai tọa độ kiểu \texttt{Fin n}. Từ một ô,
+\texttt{NextTo} ghi ba hướng sang phải, xuống và xuống trái.
+\texttt{SimpleGraph.fromRel} tạo đồ thị vô hướng nên các
+chiều ngược lại cũng là cạnh. Kiểu \texttt{(board n).Walk a b}
+lưu một hành trình (\emph{walk}) từ \(a\) đến \(b\).
+Danh sách \texttt{w.support} ghi các ô hành trình đi qua.
+Điều kiện cuối của \texttt{IsWinningConnection} buộc cả
+danh sách ấy nằm trong \(S\). Ta dùng \texttt{Finset} để
+viết quan hệ tập con và đếm số ô bằng \texttt{S.card}.
 
-\section{Đọc lượng từ, điều kiện và đơn vị đếm}
+\section{Từ cận trên đến độ dài lớn nhất}
 
-Định lý 4 của bài báo cho cận trên của độ dài theo lớp dư của \(n\). Đặt \(B(n)=n^2/2-n/4\). Cận lần lượt là \(B(n)\), \(B(n)-1/4\), \(B(n)-1/2\) khi \(n\) có dư \(0,1,2\) modulo \(4\). Với dư \(3\) modulo \(4\), ta tách tiếp thành dư \(3\) hoặc \(7\) modulo \(8\), cho cận \(B(n)-3/4\) và \(B(n)+1/4\).
+Định lý 4 cho cận trên của độ dài trên bàn \(n\times n\), với
+\(n\ge6\). Đặt \(B(n)=n^2/2-n/4\). Với số dư \(0,1,2\)
+modulo \(4\), cận lần lượt là \(B(n)\), \(B(n)-1/4\)
+và \(B(n)-1/2\). Với số dư \(3\), xét tiếp modulo \(8\).
+Cận là \(B(n)-3/4\) nếu dư \(3\), và \(B(n)+1/4\) nếu dư \(7\).
 
 \LeanCode{ch22-upper}
 
-Ta ép \texttt{S.card} sang \(\mathbb Q\) và dùng phép chia trên số hữu tỉ ở vế phải. Các phép lấy số dư vẫn ở \(\mathbb N\). Thứ tự lượng từ yêu cầu cận đúng với mọi tập \(S\) là đường thắng trên bàn có \(n\ge6\). Định lý 5 cho sự đạt cận với mỗi \(n\ge6\) và \(n\ne9\). Ở phát biểu này, lượng từ tồn tại đặt trước một tập \(S\), còn bất đẳng thức được thay bằng đẳng thức ở lớp dư tương ứng.
-
-Với \(n=9\), Định lý 4 cho \(81/2-9/4-1/4=38\). Kết quả chính xác là \(37\). Phát biểu \texttt{OptimalLength} ghép một chứng cứ tồn tại và một cận trên đúng cho mọi đường thắng. Hai vế đều cần thiết để kết luận một giá trị tối ưu.
-
-\LeanCode{ch22-optimal}
+\texttt{S.card} là một số tự nhiên. Ta đổi nó sang \(\mathbb Q\)
+để so với vế phải có các phân số. Các phép lấy số dư tại điều kiện
+vẫn thực hiện trên số tự nhiên. Cận phải đúng với mọi đường
+thắng \(S\). Trong Định lý 5, với mỗi \(n\ge6\) và \(n\ne9\),
+ta cần tìm một \(S\) đạt đúng cận đó. Vì vậy, mã đổi từ
+\texttt{∀ S} sang \texttt{∃ S} và dùng đẳng thức ở mỗi trường hợp.
 
 \LeanCode{ch22-sharpness}
 
-\section{Kiểm chứng trên hai kích thước nhỏ}
+Với \(n=9\), Định lý 4 cho cận \(38\), nhưng độ dài lớn
+nhất là \(37\). Muốn chứng minh điều đó, phải dựng được một
+đường dài \(37\) ô và chứng minh mọi đường đều có nhiều nhất
+\(37\) ô. \texttt{OptimalLength} ghi hai yêu cầu ấy. Dự án gốc
+cũng dùng cùng cách phát biểu cho các bàn từ \(1\) đến \(5\).
 
-Gọi \texttt{corner} là ô \((0,0)\). Chọn hành trình \texttt{SimpleGraph.Walk.nil} từ ô đó đến chính nó. Tập chỉ gồm \texttt{corner} chứa toàn bộ hành trình và nối được hai biên. Nếu một tập khác cũng nối được hai biên, đầu mút của hành trình thuộc tập đó. Vì kiểu ô trên bàn \(1\times1\) chỉ có một phần tử, đầu mút chính là \texttt{corner}. Do đó mọi tập nối hai biên đều chứa \texttt{corner}. Cuối cùng, mọi tập ô đều nằm trong tập một phần tử này, nên \texttt{Finset.card\_le\_card} cho cận trên \(1\).
+\LeanCode{ch22-optimal}
+
+\section{Bàn một ô và bàn bốn ô}
+
+Trên bàn \(1\times1\), hành trình chỉ gồm ô \texttt{corner}
+đã nối cả hai biên. Tập \(\{\texttt{corner}\}\) là đường thắng
+vì bỏ ô đó thì tập rỗng không còn nối được hai biên. Mọi tập ô
+đều là tập con của tập một phần tử này, nên số ô không vượt quá \(1\).
+Trong Lean, \texttt{Subsingleton.elim} cho biết hai ô bất kỳ trên
+bàn này thực ra là cùng một ô.
 
 \LeanCode{ch22-one}
 
-Hai nhánh tương ứng với chứng cứ đạt độ dài \(1\) và cận trên \(1\). \texttt{by simp} chứng minh ô đầu nằm trong giá đỡ (support) của hành trình. \texttt{Subsingleton.elim} đồng nhất hai ô trên bàn \(1\times1\). Ta kiểm tra thêm những giả định mà chứng minh sử dụng.
-
 Trên bàn \(2\times2\), một hành trình từ hàng \(0\) đến hàng
-\(1\) phải có một bước đi từ hàng \(0\) sang hàng \(1\). Quy nạp
-trên hành trình. Nếu bước đầu chưa sang hàng \(1\), áp dụng giả
-thiết quy nạp cho phần còn lại. Hai đầu của bước chuyển hàng
-đã tự nối hai biên, nên tính tối tiểu buộc đường thắng chỉ gồm
-hai ô ấy. Để đạt cận \(2\), lấy hai ô \((0,0),(1,0)\).
-Mỗi ô nằm trên đúng một biên, nên phải giữ cả hai.
+\(1\) phải có một bước chuyển hàng. Nhìn bước đầu. Nếu đã chuyển
+hàng thì ta thấy ngay một cạnh cần tìm. Nếu bước đầu vẫn ở hàng
+\(0\), áp dụng giả thiết quy nạp cho phần còn lại. Hai đầu của
+cạnh chuyển hàng đã là một tập nối hai biên, nên đường thắng tối
+tiểu chỉ gồm hai ô đó. Cặp \((0,0),(1,0)\) là một ví dụ đạt cận.
+Không thể bỏ một trong hai ô vì mỗi ô chỉ nằm trên một biên.
 
 \LeanCode{ch22-crossing}
 
-Lời giải \texttt{optimal\_two} dùng \texttt{Finset.card\_le\_card}
-cho cận trên. Hai phép kiểm tra tiên đề sau áp dụng cho hai
-kích thước được chứng minh trong mã của sách.
+Trong \texttt{optimal\_two}, bổ đề \texttt{Finset.card\_le\_card}
+cho cận trên sau khi đã chứng minh quan hệ tập con. Hai dòng dưới
+đây liệt kê tiên đề của các chứng minh cho hai kích thước nhỏ.
 
 \LeanCode{ch22-axioms}
 \LeanOutput{ch22-axioms}
 
-\section{Từ bản thảo đến mô-đun chứng minh}
+\section{Đọc chứng minh trong dự án gốc}
 
-Trong dự án Hex, \texttt{Statement.lean} chỉ khai báo mô hình và mệnh đề. Duyệt tệp đó trước khi triển khai các chứng minh trong \texttt{Proof/}. Tệp \texttt{Main.lean} ghép các kết quả đã kiểm tra thành bốn định lý công bố. Khi sửa mô hình hoặc phạm vi phát biểu, ghi lý do sửa rồi duyệt lại cả phát biểu bằng lời và mọi định lý dùng định nghĩa vừa sửa.
+Bắt đầu ở \texttt{Statement.lean}. Ở đó có mô hình bàn chơi
+và các phát biểu để đối chiếu với bài báo. Các chứng minh nằm
+trong \texttt{Proof/}. Tệp \texttt{Main.lean} tập hợp bốn định
+lý cuối cùng. Nếu sửa một định nghĩa trong mô hình, hãy kiểm tra
+lại cả phát biểu lẫn các định lý dùng định nghĩa ấy.
 
 \begin{description}
-  \item[\texttt{Paths}] Dãy của đường đi ngắn nhất chỉ có một ô
-  ở mỗi biên đích. Hai ô không liên tiếp trong dãy không thể kề nhau
-  vì khi đó có thể đi tắt. \texttt{IsWinningPath.localPath} chuyển
-  các tính chất ấy thành điều kiện về số láng giềng và vị trí trên
-  biên của tập ô trong tọa độ nguyên. Ở chiều dùng chứng cứ,
-  \texttt{pathCheck\_sound} xác nhận một dãy ô được bộ kiểm tra
-  chấp nhận cho một đường thắng có đúng số ô đã ghi.
+  \item[\texttt{Paths}] Trong một đường thắng \(S\), chọn hành
+  trình ngắn nhất nối hai biên và chỉ đi qua các ô thuộc \(S\).
+  Hành trình này gặp mỗi biên đúng một lần. Nếu hai ô không liên
+  tiếp trong dãy mà lại kề nhau thì có thể đi tắt. Đây là lý do
+  hành trình cho một đường đi cảm sinh (\emph{induced path}).
+  \texttt{IsWinningPath.localPath} chuyển lập luận sang các điều
+  kiện về số láng giềng và vị trí của từng ô. Theo chiều dựng
+  ví dụ, \texttt{pathCheck\_sound} xác nhận rằng một dãy đã qua bộ
+  kiểm tra cho một đường thắng và giữ nguyên số ô.
   \item[\texttt{UpperBound}] Đếm tam giác đơn vị để thu được
-  \(4(k-1)+t=2(n+1)(n-1)\) cho \(n\ge2\) và một tập ô thỏa
-  \texttt{LocalPath}. Số \(t\) đếm các tam giác đơn vị của lưới
-  không có quân nào ở ba đỉnh. Phân tích góc và
-  dùng đối xứng để tăng cận dưới cho \(t\), từ đó hạ cận trên
-  của \(k\). Đọc \texttt{Equation1.lean}, rồi \texttt{RegionA.lean},
+  \(4(k-1)+t=2(n+1)(n-1)\) với \(n\ge2\) và tập ô thỏa
+  \texttt{LocalPath}. Ở đây \(k\) là số ô của đường và \(t\)
+  đếm tam giác có cả ba đỉnh trống. Chứng minh thêm rằng đủ nhiều
+  tam giác phải trống, rồi dùng công thức để chặn \(k\). Xem
+  \texttt{Equation1.lean}, \texttt{RegionA.lean} và ba tệp
   \texttt{Lemma1.lean} đến \texttt{Lemma3.lean}.
-  \item[\texttt{Sharpness}] \texttt{Witnesses.lean} cung cấp các
-  dãy mẫu đã kiểm tra. \texttt{Step.lean} dịch phần đường cũ
-  theo vectơ \((4,4)\) và kẹp nó giữa hai đoạn mới, tăng kích
-  thước từ \(n\) lên \(n+8\). Các mô-đun theo từng dạng đường
-  kiểm tra hai chỗ nối, loại tiếp xúc ngoài ý muốn và đếm số ô mới.
-  \item[\texttt{Search}] Với \(n=2,3,4,5\), bản cuối dùng các
-  cây tìm kiếm có cắt nhánh, do chương trình sinh và nhân Lean
-  kiểm tra. Với \(n=9\), quy hoạch động (\emph{dynamic programming})
-  mã hóa mỗi hàng bằng một mặt nạ bit. Chỉ cần nhớ hai hàng gần
-  nhất để kiểm tra điều kiện số láng giềng khi thêm hàng mới.
-  Mục trong bảng chứa số quân tốt nhất cộng \(1\), với \(0\)
-  biểu thị chưa đạt được. \texttt{dpMax\_ge} chứng minh cận trên
-  cho mọi tập ô thỏa điều kiện cục bộ. Khi áp dụng cho đường thắng,
-  ghép cận đó với chứng cứ đạt \(37\) ô.
+  \item[\texttt{Sharpness}] \texttt{Witnesses.lean} chứa các dãy đã
+  kiểm tra. Để tăng kích thước bàn từ \(n\) lên \(n+8\),
+  \texttt{Step.lean} dịch đường cũ theo vectơ \((4,4)\) và
+  ghép thêm một đoạn ở mỗi đầu. Các tệp theo từng dạng đường
+  kiểm tra chỗ ghép, loại các cặp ô kề nhau ngoài dự kiến và
+  đếm số ô thêm vào.
+  \item[\texttt{Search}] Với \(n=2,3,4,5\), chương trình tạo
+  các cây tìm kiếm có cắt nhánh để nhân Lean kiểm tra. Với \(n=9\),
+  quy hoạch động (\emph{dynamic programming}) lưu mỗi hàng dưới
+  dạng một dãy bit. Mỗi lần thêm hàng, chỉ cần nhớ hai hàng gần
+  nhất để kiểm tra số láng giềng. Một ô trong bảng lưu số quân
+  lớn nhất cộng \(1\). Số \(0\) đánh dấu trường hợp chưa đạt
+  được. \texttt{dpMax\_ge} cho cận trên với mọi tập ô thỏa các
+  điều kiện cục bộ. Còn một đường cụ thể cho thấy cận \(37\) đạt được.
 \end{description}
 
-README của dự án báo rằng \texttt{Hex.main}, \texttt{Hex.main\_sharpness} và \texttt{Hex.main\_small} chỉ dùng các tiên đề chuẩn của Lean. Kết quả \texttt{Hex.main\_nine} dùng thêm tiên đề sinh từ \texttt{native\_decide} cho phép tính quy hoạch động. Tính đúng của cận do chương trình tính có chứng minh riêng. Bảng số lượng đường đạt tối ưu trong Hình 7 nằm ngoài phạm vi hình thức hóa được công bố.
+Ba định lý \texttt{Hex.main}, \texttt{Hex.main\_sharpness} và
+\texttt{Hex.main\_small} chỉ dùng các tiên đề chuẩn của Lean,
+theo README của dự án. Định lý \texttt{Hex.main\_nine} dùng thêm
+tiên đề do \texttt{native\_decide} sinh ra khi chạy phép tính
+quy hoạch động. Dự án chứng minh riêng rằng phép tính cho cận
+đúng. Cột đếm số đường đạt độ dài lớn nhất trong Hình 7 chưa
+được hình thức hóa.
 
-\subsection{Đọc định nghĩa trước khi chấp nhận phản ví dụ}
+\subsection{Hai ô kề nhau có cùng một đoạn biên không?}
 
-Lượt 32–35 trong bản ghi cho thấy vì sao phải đối chiếu định nghĩa
-với hình. Một thành phần biên là một dãy quân liên tiếp \emph{dọc theo
-đường biên của vùng}. Hai quân liền nhau theo đường thắng vẫn có thể
-bị ngăn bởi một ô trống khi đi theo biên. Tác giả chỉ ra ô trống
-này và trợ lý rút lại phản ví dụ đối với đẳng thức (2).
-\texttt{bcompA} đếm quân đầu mỗi dãy dọc theo biên vùng A.
-\texttt{equation2\_eq} chứng minh \(e=b+t_{\downarrow}-t_{\uparrow}\)
-cho vùng A với \(n\ge1\) và giả thiết \texttt{LocalPath}. Ở đây
-\(e=n-1\) là hiệu số tam giác hướng xuống và hướng lên của vùng A,
-còn \(t_{\downarrow},t_{\uparrow}\) đếm những tam giác không có
-quân theo từng hướng. Chứng minh cận trên dùng chiều bất đẳng thức.
+Trong lượt 32–35 của bản ghi, trợ lý cho rằng hai quân kề nhau
+là một đoạn quân trên biên. Tác giả chỉ ra một ô trống nằm giữa
+hai quân khi đi dọc theo biên của vùng A. Hai quân ấy thuộc hai
+đoạn khác nhau, và trợ lý rút lại phản ví dụ đối với đẳng thức (2).
 
-\subsection{Kiểm tra bản phát hành của dự án}
+\texttt{bcompA} đếm số đoạn có quân bằng cách lấy quân đầu của
+mỗi đoạn. Với \(n\ge1\) và giả thiết \texttt{LocalPath},
+\texttt{equation2\_eq} chứng minh cho vùng A rằng
+\(e=b+t_{\downarrow}-t_{\uparrow}\). Ở đây \(b\) đếm các
+đoạn vừa nói, còn \(t_{\downarrow},t_{\uparrow}\) đếm tam giác
+trống theo hai hướng. Hiệu giữa số tam giác hướng xuống và số
+tam giác hướng lên của cả vùng là \(e=n-1\).
+Chứng minh cận trên chỉ cần chiều bất đẳng thức.
 
-Từ thư mục dự án Hex gốc, chạy \texttt{lake exe cache get}, rồi
-\texttt{lake build}. Dùng bộ phiên bản trong README gốc, gồm
-Lean 4.37.0-rc1 và commit Mathlib đã chốt. Các tệp
-\texttt{lean-toolchain}, \texttt{lakefile.toml} và
-\texttt{lake-manifest.json} xác định môi trường dựng.
-Mở \texttt{Main.lean} để đọc chữ ký bốn định lý và các tiên đề.
-Có thể dùng trình kiểm tra nhân độc lập khi cần thêm một lớp
-đối chiếu. Nếu dự án dựa vào một kết quả bên ngoài chưa được hình
-thức hóa, hãy đưa nó vào giả thiết có tên để chữ ký nêu rõ
-mệnh đề nào đã được chứng minh.
+\subsection{Chạy lại dự án Hex}
 
-Trên bộ phiên bản của sách, mã đi kèm kiểm tra đặc tả và chứng minh
-cho bàn \(1\times1\) và \(2\times2\). Các chứng minh tổng quát
-và phép tính lớn hơn được trình bày theo mã của dự án gốc.
+Trong thư mục của dự án gốc, chạy \texttt{lake exe cache get} rồi
+\texttt{lake build}. Dùng Lean 4.37.0-rc1 và phiên bản Mathlib
+đã ghi trong README. Các tệp \texttt{lean-toolchain},
+\texttt{lakefile.toml} và \texttt{lake-manifest.json} lưu các
+phiên bản đó. Để xem chữ ký và danh sách tiên đề, mở
+\texttt{Main.lean}. Bạn còn có thể dùng một trình kiểm tra nhân
+độc lập nếu cần đối chiếu thêm. Với kết quả của bài báo đã dùng
+nhưng chưa hình thức hóa, đưa nó vào một giả thiết có tên để
+người đọc biết chính xác định lý dựa vào đâu.
+
+Mã của sách dùng Lean 4.33.0 để kiểm tra đặc tả và hai chứng minh
+cho bàn nhỏ ở trên. Các chứng minh tổng quát và phép tính lớn
+nằm trong dự án gốc.
 
 \section{Bài tập}
 
@@ -142,8 +183,4 @@ và \texttt{equation2\_eq} trong \texttt{RegionA.lean}, rồi ghi
 đúng miền áp dụng của đẳng thức.
 \end{exercise}
 
-\begin{chaptersummary}
-Trong một dự án lớn, kiểm tra phát biểu có đúng với bài báo là một bước riêng. \texttt{Minimal} mô tả điều kiện không bỏ được ô, còn \texttt{OptimalLength} ghép chứng cứ đạt cận và cận trên. Đọc tiên đề của định lý cuối giúp nhận ra vị trí dự án dựa vào kết quả tính toán ngoài nhân.
-\end{chaptersummary}
-
-\noindent Tài liệu. Peter Selinger, \href{https://arxiv.org/abs/2408.05601}{Longest winning paths in Hex}. Xem \href{https://www.mathstat.dal.ca/~selinger/4680/Lecture22.html}{Buổi 22 và bản ghi} cùng \href{https://www.mathstat.dal.ca/~selinger/4680/files/hex-path-lean-README.html}{README, phạm vi, giấy phép và mã gốc}.
+\chapterreferences Peter Selinger, \href{https://arxiv.org/abs/2408.05601}{Longest winning paths in Hex}. Xem \href{https://www.mathstat.dal.ca/~selinger/4680/Lecture22.html}{Buổi 22 và bản ghi} cùng \href{https://www.mathstat.dal.ca/~selinger/4680/files/hex-path-lean-README.html}{README, phạm vi, giấy phép và mã gốc}.

@@ -1,93 +1,83 @@
-\chapter{Chọn tactic và đọc tên bổ đề}
+\chapter{Chọn lệnh chứng minh và đọc tên bổ đề}
 \label{ch:chon-tactic}
 
-\begin{chaptergoals}
-Sau chương này, bạn có thể đọc kiểu và dạng mục tiêu để chọn tactic,
-xác định mẫu số trước khi khử phép chia, và kiểm tra tên bổ đề bằng \Verb|#check|.
-\end{chaptergoals}
+\section{Cùng ký hiệu, khác kiểu}
 
-\section{Kiểu quyết định phép tính}
-
-Lean dùng cùng ký hiệu \Verb|*| cho phép nhân trên nhiều kiểu. Phép nhân
-trên \Verb|Nat| giảm được theo định nghĩa, nên \Verb|rfl| chứng minh được
-\(6\cdot7=42\). Mệnh đề thứ hai lượng hóa trên \Verb|Fin 4|. Kiểu này có
-bốn phần tử với giá trị \(0,1,2,3\), nên Lean tổng hợp được một thủ tục
-quyết định mệnh đề. Với đẳng thức trên \(\mathbb{R}\), ta chọn
-\Verb|norm_num| để chuẩn hóa các số và phép toán.
+Lean dùng \Verb|*| cho phép nhân trên nhiều kiểu. Trên \Verb|Nat|,
+Lean tính được \(6\cdot7\) theo định nghĩa phép nhân, nên \Verb|rfl|
+đủ để chứng minh \(6\cdot7=42\). Với cùng phép tính trên
+\(\mathbb{R}\), ta dùng \Verb|norm_num| để chứng minh kết quả
+bằng các bổ đề số học.
+Ở ví dụ hữu hạn, \Verb|decide| kiểm tra bất đẳng thức ở cả
+bốn phần tử của \Verb|Fin 4|. Khi gặp một phép tính mới, hãy xem
+kiểu của các số trong InfoView trước khi chọn lệnh.
 
 \LeanCode{ch16-computation}
 
-\Verb|rfl| dùng tính bằng nhau theo định nghĩa (definitional equality).
-\Verb|decide| đánh giá một thể hiện \Verb|Decidable| của mệnh đề.
-\Verb|norm_num| chứng minh các bước chuẩn hóa bằng các bổ đề số học.
-Trong bài mới, hãy đọc mục tiêu trong InfoView để biết ký hiệu thuộc kiểu nào.
-
 \section{Đẳng thức đại số và bất đẳng thức}
 
-Hai mục tiêu đầu có cùng dạng in trên giấy. \Verb|omega| xử lý số học
-tuyến tính trên số nguyên và số tự nhiên. \Verb|linarith| tìm tổ hợp
-tuyến tính của các đẳng thức hoặc bất đẳng thức phù hợp, ở đây trên số
-thực. Bất đẳng thức \(3x+2\leq3y\) buộc \(x<y\) trong cả hai kiểu.
+Bất đẳng thức \(3x+2\leq3y\) cho \(x<y\) trên cả \(\mathbb Z\)
+lẫn \(\mathbb R\). Dùng \Verb|omega| ở bài số nguyên và
+\Verb|linarith| ở bài số thực. \Verb|linarith| tìm cách kết hợp các
+đẳng thức và bất đẳng thức tuyến tính đã có, như ở
+Chương~\ref{ch:organizing-proofs}.
+
+Để kiểm tra một đẳng thức đa thức trên vành hoặc nửa vành giao
+hoán, \Verb|ring| đưa hai vế về dạng chuẩn. Để chứng minh
+\(2xy\leq x^2+y^2\), ta đưa thêm \((x-y)^2\geq0\) cho
+\Verb|nlinarith| bằng bổ đề \Verb|sq_nonneg (x - y)|.
 
 \LeanCode{ch16-fragments}
 
-Tactic \Verb|ring| chuẩn hóa hai vế của một đẳng thức đa thức trên vành
-giao hoán hoặc nửa vành giao hoán. Để chứng minh \(2xy\leq x^2+y^2\),
-ta cần biết \((x-y)^2\geq0\). \Verb|nlinarith| nhận chứng cứ đó dưới dạng
-\Verb|sq_nonneg (x - y)| rồi xử lý quan hệ đa thức. Trong một hệ
-phi tuyến, tìm bất đẳng thức phụ vẫn là một phần của chứng minh.
+\Verb|omega| còn xử lý được phép chia lấy phần nguyên khi số chia
+là một hằng số như \(3\). \Verb|norm_num| xử lý phép tính với các
+phân số cụ thể trên \(\mathbb R\). Ở ví dụ thứ ba,
+\Verb|contrapose! h| chuyển bài toán ``từ \(x^2\ne1\) suy ra
+\(x\ne1\)'' thành ``từ \(x=1\) suy ra \(x^2=1\)''. Thay \(x=1\)
+rồi tính.
 
 \LeanCode{ch16-arithmetic-border}
 
-Trong đoạn này, \Verb|omega| xử lý thương nguyên với số chia cố định,
-còn \Verb|norm_num| kiểm tra đẳng thức của các hằng số hữu tỉ trong
-\(\mathbb R\). Với giả thiết \(x^2\ne1\) và mục tiêu \(x\ne1\),
-\Verb|contrapose! h| chuyển bài toán thành \(x^2=1\) dưới giả thiết \(x=1\).
-Sau khi thay \(x\), bài toán chỉ còn phép tính với số \(1\).
-
-\begin{remark}[Khi đã có bổ đề]
-Dùng \Verb|simp only| khi các quy tắc rút gọn đã rõ. Nếu mục tiêu khớp
-một bổ đề đã biết, hãy dùng trực tiếp bổ đề đó. Trong đoạn dưới,
-\Verb|.mpr| lấy chiều từ phải sang trái của \Verb|sub_nonpos|
-và \Verb|Real.exp_le_exp|. Khi tên chưa rõ, thử tìm bằng \Verb|exact?|
-rồi đối chiếu kiểu như ở chương kế tiếp.
-\end{remark}
+Nếu đã biết quy tắc rút gọn nào cần dùng, liệt kê chúng trong
+\Verb|simp only|. Nếu có bổ đề khớp với mục tiêu, áp dụng thẳng bổ
+đề đó. Ở hai ví dụ dưới đây, ta dùng chiều \Verb|.mpr| của
+\Verb|sub_nonpos| và \Verb|Real.exp_le_exp|. Nếu chưa tìm được
+tên, thử \Verb|exact?| như ở Chương~\ref{ch:tim-bo-de}.
 
 \LeanCode{ch16-simplify}
 
 \section{Khử mẫu và kiểm tra dấu}
 
-Phân thức \((x^2-4)/(x-2)\) rút gọn thành \(x+2\) với điều kiện \(x\ne2\).
-Hãy viết chứng cứ \Verb|hden| trước. Tactic \Verb|field_simp| xử lý mẫu số,
-còn \Verb|ring| xử lý đa thức còn lại. Trong dòng có
-\Verb|field_simp [hy] at h|, đối tượng được biến đổi là giả thiết \Verb|h|.
-Sau đó \Verb|linarith| dùng đẳng thức tuyến tính thu được.
+Để rút gọn \((x^2-4)/(x-2)\), trước hết dùng \(x\ne2\) để chứng
+minh \Verb|hden : x - 2 ≠ 0|. Lệnh \Verb|field_simp| khử mẫu,
+rồi \Verb|ring| kiểm tra đẳng thức đa thức còn lại. Trong ví dụ
+thứ hai, \Verb|field_simp [hy] at h| khử mẫu ngay trong giả thiết
+\Verb|h|, sau đó \Verb|linarith| dùng đẳng thức thu được.
 
 \LeanCode{ch16-denominators}
 
-Tactic \Verb|positivity| lần theo cấu trúc biểu thức để kiểm tra dấu.
-Trong phép chia cuối, \(x^2\) không âm nên \(x^2+1\) dương, và giả
-thiết cho tử số dương. Với số thực trong Lean, phép chia cho \(0\)
-có giá trị được quy ước. Cần chứng minh mẫu khác \(0\) khi nhân hai
-vế để khôi phục một đẳng thức phép chia.
+Ở ví dụ cuối, \Verb|positivity| dùng \(x^2\geq0\) để thấy mẫu
+\(x^2+1\) dương. Tử số dương theo giả thiết. Phép chia cho \(0\)
+có giá trị quy ước trong Lean. Vì vậy, khi khử mẫu bằng cách nhân
+hai vế với mẫu số, ta phải kiểm tra điều kiện mẫu khác \(0\).
 
-\section{Đọc tên Mathlib}
+\section{Đọc tên bổ đề trong Mathlib}
 
-Mathlib là thư viện toán học của cộng đồng Lean. Trong tên bổ đề,
-\Verb|add|, \Verb|sub|, \Verb|mul|, \Verb|le|, \Verb|lt| lần lượt
-chỉ cộng, trừ, nhân, quan hệ \(\leq\) và quan hệ \(<\).
-\Verb|_comm| thường chỉ giao hoán và \Verb|_assoc| chỉ kết hợp.
-Các phần \Verb|_left|, \Verb|_right| và \Verb|_self| giúp phân biệt
-vị trí hoặc sự lặp lại của đối số. \Verb|_iff_| gợi ý hai chiều
-của một mệnh đề tương đương, còn \Verb|not_| gợi ý phép phủ định.
-Với tên có \Verb|_of_|, đọc kết luận trước, rồi đọc điều kiện.
-Chẳng hạn \Verb|lt_of_le_of_lt| cho \(a<c\) từ \(a\leq b\) và \(b<c\).
+Trong tên bổ đề, \Verb|add|, \Verb|sub| và \Verb|mul| chỉ phép
+cộng, trừ và nhân. \Verb|le| và \Verb|lt| lần lượt chỉ \(\leq\)
+và \(<\). Đuôi \Verb|_comm| thường chỉ tính giao hoán,
+\Verb|_assoc| chỉ tính kết hợp. \Verb|_left| và \Verb|_right|
+gợi ý vị trí của đối số, còn \Verb|_self| gợi ý có hai đối số
+bằng nhau. \Verb|_iff_| báo hiệu một tương đương và \Verb|not_|
+báo hiệu phép phủ định. Với tên có \Verb|_of_|, phần đứng trước
+thường nêu kết luận, phần đứng sau nêu giả thiết. Chẳng hạn,
+\Verb|lt_of_le_of_lt| cho \(a<c\) từ \(a\leq b\) và \(b<c\).
 
 \LeanCode{ch16-names}
 
-Dấu \Verb|@| làm hiện các đối số ẩn (implicit arguments) khi
-\Verb|#check| in kiểu. Hãy so giả thiết, kết luận và lớp kiểu
-(type class) với mục tiêu trước khi dùng bổ đề.
+Dùng \Verb|#check @| trước tên bổ đề để xem đầy đủ các đối số
+ẩn (\emph{implicit arguments}). So các điều kiện trong chữ ký,
+kể cả lớp kiểu (\emph{type class}), với các giả thiết đang có.
 
 \section{Bài tập}
 
@@ -98,9 +88,9 @@ câu 22–23, và câu 13.
 \begin{exercise}[Rút gọn và khai triển]
 Với \(x\in\mathbb R\), chứng minh \((x-1)(x^2+x+1)=x^3-1\).
 Với \(f:\mathbb N\to\mathbb N\), chứng minh \(\operatorname{id}\circ f=f\).
-Giải thích vì sao hai đẳng thức dùng hai tactic khác nhau.
+Giải thích vì sao hai đẳng thức dùng hai lệnh khác nhau.
 \end{exercise}
-\begin{exercise}[Sửa giả thiết]
+\begin{exercise}[Viết lại giả thiết]
 Cho \(y\ne0\), \(x/y=3\) và \(x+y=8\) trên \(\mathbb R\).
 Chứng minh \(y=2\) bằng cách biến đổi giả thiết có mẫu số.
 Chứng minh \(x\ne1\) từ \(x^2\ne1\) bằng cách giả sử \(x=1\).
@@ -114,17 +104,17 @@ Chứng minh \(x\ne1\) từ \(x^2\ne1\) bằng cách giả sử \(x=1\).
 Cho \(a,b>0\) và \(ab=1\). Dùng một phát biểu bình phương không âm
 để chứng minh \(a+b\geq2\).
 \end{exercise}
-\begin{exercise}[Chẩn đoán thất bại]
+\begin{exercise}[Khi lệnh không giải được mục tiêu]
 Trong tệp bài tập, giải thích vì sao \Verb|linarith|, \Verb|decide|,
 \Verb|omega| và \Verb|ring| không phải lựa chọn thích hợp ở bốn bài
-được chỉ định. Chứng minh từng mệnh đề bằng một tactic hoặc bổ đề phù hợp.
+được chỉ định. Chứng minh từng mệnh đề bằng một lệnh hoặc bổ đề phù hợp.
 \end{exercise}
-\begin{exercise}[Kết hợp tactic]
+\begin{exercise}[Kết hợp nhiều lệnh]
 Với \(x>0\), chứng minh \(x+1/x\geq2\) bằng cách viết hiệu vế trái với
 \(2\) thành \((x-1)^2/x\). Với \(a,b,c\in\mathbb R\), chứng minh
 \(a^2+b^2+c^2\geq ab+bc+ca\) bằng ba bình phương không âm.
-Giải thích mẫu số biến ở phần đầu khác gì so với điều kiện \(ab=1\)
-của bài 16.4.
+So sánh cách xử lý mẫu chứa \(x\) ở phần đầu với cách dùng
+điều kiện \(ab=1\) trong bài 16.4.
 \end{exercise}
 \begin{exercise}[Tính nguyên tố]
 \raggedright
@@ -134,16 +124,9 @@ So sánh phép rút gọn thể hiện \Verb|Decidable| với cách dựng chứ
 minh bằng bổ đề số học. Nếu gặp giới hạn tài nguyên, ghi thông báo Lean.
 \end{exercise}
 
-Dự án 1 của khóa học có ba lựa chọn. Người đọc có thể chứng minh
-tính đúng đắn của logic mệnh đề, kiểm tra biểu diễn nhị phân,
-hoặc chứng minh tính đúng đắn của một thuật toán sắp xếp.
+Dự án 1 của khóa học có ba đề tài về hệ suy diễn mệnh đề, cách
+biểu diễn số nhị phân và thuật toán sắp xếp.
 \href{https://www.mathstat.dal.ca/~selinger/4680/\#projects}{Lịch dự án Dalhousie}.
-
-\begin{chaptersummary}
-Chọn tactic bằng kiểu và dạng mục tiêu. Khi khử mẫu, nêu điều kiện
-khác \(0\) và chỉ rõ giả thiết hay kết luận được biến đổi. Tách tên
-bổ đề thành các thành phần có nghĩa rồi kiểm tra kiểu của cả khai báo.
-\end{chaptersummary}
 
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture16.lean}{Dalhousie, Lecture 16}.

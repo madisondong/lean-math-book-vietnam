@@ -2,103 +2,96 @@
 \label{ch:recursion}
 
 \begin{chaptergoals}
-Viết hàm đệ quy cấu trúc, đọc kiểu của bộ khử do Lean sinh ra,
-và dùng giả thiết quy nạp để chứng minh công thức độ dài của danh sách.
+Bạn sẽ đọc kiểu của \texttt{N.rec}, rồi dùng quy nạp để tính độ
+dài của danh sách sau khi nối.
 \end{chaptergoals}
 
 \section{Cấu trúc của lời gọi đệ quy}
 
-Kiểu số tự nhiên \texttt{N} tự dựng có hai hàm dựng
-(\emph{constructor}), \texttt{zero} và \texttt{succ}. Để tính
-\texttt{add n m}, ta giữ \(n\) cố định và xét \(m\). Nếu \(m\) là
-\texttt{zero} thì kết quả là \(n\). Nếu \(m\) là \texttt{succ k} thì
-ta tính tổng với \(k\) trước rồi lấy số kế tiếp. Đối số của lời gọi
-đệ quy là một phần trực tiếp của đối số đang xét. Đây là đệ quy
-cấu trúc (\emph{structural recursion}).
+Trong Chương~\ref{ch:dang-thuc-kieu-quy-nap}, khi tính
+\texttt{add n m}, ta giữ nguyên \(n\) và xét \(m\).
+Ở nhánh \texttt{zero}, kết quả là \(n\). Ở nhánh \texttt{succ k},
+ta tính \texttt{add n k} rồi lấy số kế tiếp. Lean cũng sinh
+cho kiểu \texttt{N} một nguyên lý đệ quy (\emph{recursor}),
+\texttt{N.rec}, để diễn đạt hai bước này.
 \LeanCode{ch09-recursion}
 
-Trong kiểu của \texttt{N.rec}, đối số \texttt{motive} là họ kiểu kết
-quả (\emph{motive}). Đối số kế tiếp cấp kết quả tại \texttt{N.zero}.
-Nhánh kế tiếp nhận \(k\) và kết quả đã có tại \(k\) để tạo kết quả tại
-\texttt{N.succ k}. Cuối cùng ta truyền số cần xét. Với \texttt{add'},
-họ kết quả là kiểu cố định \texttt{N}. Chương này khai báo
-\texttt{add'} bằng \texttt{noncomputable} vì bộ sinh mã của phiên bản Lean
-đang dùng không biên dịch trực tiếp bộ khử này. Dùng
-\texttt{add} để chạy phép tính.
+Đối số \texttt{motive} cho biết kết quả tại mỗi \(k\) có kiểu gì.
+Ta truyền kết quả tại \texttt{zero}, rồi truyền một hàm nhận \(k\)
+và kết quả tại \(k\) để tính kết quả tại \texttt{succ k}. Đối số
+cuối cùng là số cần xét. Trong \texttt{add'}, kiểu kết quả luôn là
+\texttt{N}. Ví dụ dùng \texttt{noncomputable} vì phiên bản Lean
+đang dùng chưa biên dịch trực tiếp \texttt{N.rec}. Dùng \texttt{add}
+khi cần chạy phép tính.
 \LeanOutput{ch09-recursion}
 
-Nếu họ kết quả gồm các mệnh đề \(P(k)\), nhánh kế tiếp nhận một chứng
-minh của \(P(k)\) và phải tạo một chứng minh của
-\(P(\operatorname{succ}(k))\). Đối số chứng minh ấy là giả thiết quy nạp
-(\emph{induction hypothesis}). Nguyên tắc kiểm tra giảm đối số vẫn
-giống như trong định nghĩa hàm.
+Khi kết quả tại \(k\) là một chứng minh của \(P(k)\), bước đệ quy
+trở thành bước quy nạp. Bước đó nhận chứng minh của \(P(k)\) làm
+giả thiết quy nạp (\emph{induction hypothesis}) để chứng minh
+\(P(\operatorname{succ}(k))\).
 \LeanCode{ch09-one-add}
 
-Ở nhánh \texttt{zero}, cả hai vế rút gọn thành số kế tiếp của
-\texttt{zero}. Ở nhánh \texttt{succ m}, vế trái rút gọn thành
-\(\operatorname{succ}(\operatorname{add}(1,m))\). Lời gọi
-\texttt{one\_add m} cho \(\operatorname{add}(1,m)=\operatorname{succ}(m)\).
-Bổ đề \texttt{congrArg} áp dụng \texttt{N.succ} lên hai vế của đẳng
-thức ấy. Nó có thể áp dụng với mọi hàm \(f\), miễn hai vế của đẳng thức
-nằm trong miền xác định của \(f\).
+Ở nhánh \texttt{zero}, hai vế cùng rút gọn thành \texttt{succ zero}.
+Ở nhánh \texttt{succ m}, lời gọi \texttt{one\_add m} cho
+\(\operatorname{add}(1,m)=\operatorname{succ}(m)\). Dùng
+\texttt{congrArg N.succ} để lấy số kế tiếp ở cả hai vế. Đẳng thức
+thu được đúng là điều cần chứng minh sau khi mở \texttt{add}.
 
 \section{Danh sách và công thức độ dài}
 
-Khai báo \texttt{L} có một tham số \(\alpha\). Cả danh sách rỗng lẫn
-danh sách gồm phần tử đầu và đuôi đều thuộc cùng kiểu \texttt{L α}.
-Phép nối (\emph{append}) duyệt danh sách thứ nhất. Với danh sách rỗng
-nó trả về danh sách thứ hai. Với danh sách có phần tử đầu, nó giữ
-phần tử đó rồi nối phần đuôi với danh sách thứ hai.
+Kiểu \texttt{L α} gồm các danh sách có phần tử kiểu \(\alpha\).
+Để nối (\emph{append}) hai danh sách, \texttt{append} xét danh
+sách thứ nhất. Nếu nó rỗng, trả về danh sách thứ hai. Nếu có phần
+tử đầu, giữ phần tử đó rồi nối phần đuôi với danh sách thứ hai.
 \LeanCode{ch09-lists}
 
-Ta muốn đếm đúng số phần tử sau khi nối. Trong mã, công thức được
-viết \(\ell(xs\mathbin{+\!\!+}ys)=\ell(ys)+\ell(xs)\). Ở trường hợp
-\(xs\) rỗng, vế phải rút gọn do \(\ell(ys)+0\) tính được ngay.
-Ở trường hợp \(xs\) có đuôi \(\mathit{tail}\), giả thiết quy nạp
-cho ta đẳng thức về \(\ell(\mathit{tail}\mathbin{+\!\!+}ys)\).
-Áp dụng hàm \(n\mapsto n+1\) cho cả hai vế để tính thêm phần tử đầu.
-Thứ tự số hạng trong định lý khớp với cách \texttt{Nat.add} rút gọn
-theo đối số thứ hai. Có thể đổi thứ tự bằng \texttt{Nat.add\_comm}.
+Gọi \(\ell(xs)\) là độ dài của \(xs\). Ta chứng minh
+\(\ell(xs\mathbin{+\!\!+}ys)=\ell(ys)+\ell(xs)\) bằng quy nạp trên
+\(xs\). Nếu \(xs\) rỗng, hai vế cùng rút gọn thành \(\ell(ys)\).
+Nếu \(xs\) có phần tử đầu, áp dụng giả thiết quy nạp cho phần
+đuôi rồi cộng \(1\) vào hai vế để tính thêm phần tử đó.
+Thứ tự hai số hạng giúp Lean rút gọn ngay \(\ell(ys)+0\) ở
+nhánh đầu. Bổ đề \texttt{Nat.add\_comm} cho công thức với thứ tự
+hai số hạng ngược lại.
 
 \subsection{Đối số ẩn và phép rút gọn}
 
-Trong \texttt{length}, tham số kiểu \(\alpha\) nằm trước dấu hai
-chấm và giữ nguyên trong các nhánh. Trong \texttt{length\_fixed},
-đối số ẩn \(\alpha\) nằm trong chữ ký hàm sau dấu hai chấm. Cú pháp
-định nghĩa bằng phương trình ghi một mẫu cho đối số này, dù
-người gọi thường để Lean suy ra nó. Dấu \texttt{\_} đầu mỗi
-nhánh giữ vị trí của tham số đó.
+Trong \texttt{length}, ta viết đối số ẩn \(\alpha\) ngay sau tên
+hàm. Trong \texttt{length\_fixed}, đối số ấy nằm trong kiểu của
+hàm, sau dấu hai chấm. Vì thế mỗi nhánh của \texttt{length\_fixed}
+có thêm một vị trí để khớp \(\alpha\). Dấu \texttt{\_} ở vị trí đó
+cho biết nhánh không cần biết \(\alpha\) là kiểu nào.
 \LeanCode{ch09-binders}
 
-\texttt{\#reduce} rút gọn cả dưới dấu \texttt{fun}. Phép tính
-\texttt{n + 0} rút về \texttt{n}. Phép tính \texttt{0 + n} cần
-biết cấu trúc của \texttt{n} để chọn nhánh. Lean còn có quy tắc
-eta (\emph{eta rule}) cho hàm và cấu trúc. Hai đẳng thức cuối
-dùng quy tắc này. Khi phân tích một \texttt{Bool} chưa biết,
-hai nhánh \texttt{true} và \texttt{false} vẫn phải được xét.
+Lệnh \texttt{\#reduce} rút gọn cả phần thân sau \texttt{fun}.
+Hai dòng đầu cho thấy phép cộng dừng ở đâu khi \(n\) còn là biến.
+Hai đẳng thức sau dùng quy tắc eta (\emph{eta rule}). Lean xem
+\texttt{fun x => f x} là chính hàm \texttt{f}, và xem cặp
+\texttt{(p.1, p.2)} là chính cặp \texttt{p}. Với biểu thức
+\texttt{match} trên một \texttt{Bool} chưa biết, phép rút gọn
+chưa thể chọn \texttt{true} hay \texttt{false}.
 
-Hai ví dụ đệ quy hỏng trong ghi chép gọi lại trên chính đối số
-cũ hoặc trên số kế tiếp. Đệ quy cấu trúc yêu cầu một phần nhỏ
-hơn theo hàm dựng. Với đệ quy tổng quát hơn, Lean có thể dùng
-một chứng minh giảm theo độ đo.
+Trong hai ví dụ bị Lean từ chối ở bài giảng, lời gọi đệ quy dùng
+lại đối số cũ hoặc dùng số kế tiếp của nó. Với một hàm đệ quy tổng
+quát hơn, ta có thể chọn một độ đo và chứng minh nó giảm ở mỗi lời gọi.
 
 \section{Ký hiệu và độ ưu tiên}
 
 \texttt{infixr} khai báo ký hiệu trung tố kết hợp về bên phải.
 Vì vậy \texttt{1 ::: 2 ::: ⟦⟧} được đọc là
 \texttt{1 ::: (2 ::: ⟦⟧)}. Độ ưu tiên (\emph{precedence}) giúp Lean
-xác định phạm vi toán hạng khi các ký hiệu đứng cạnh nhau.
+xác định phép toán nào được ghép trước khi có nhiều ký hiệu.
 \texttt{infixl} kết hợp về bên trái, còn \texttt{infix} khai báo
 ký hiệu trung tố không kết hợp. \texttt{prefix} và \texttt{postfix}
 đặt ký hiệu trước hoặc sau toán hạng. Một \texttt{notation} có thể
 xen các từ và dấu vào nhiều vị trí của biểu thức.
 \LeanCode{ch09-notation}
 
-Ký hiệu đồng dư ở đây so sánh hai số dư. Khi mô hình hóa phép đồng dư
-trên \texttt{Nat}, phép trừ bị chặn tại 0 nên cần chú ý đến miền kiểu.
-Ví dụ, \(2-5=0\) trong \texttt{Nat}, và \(4\) chia hết \(0\), trong khi
-\(2\) và \(5\) có số dư lần lượt là \(2\) và \(1\) khi chia cho \(4\).
-Đẳng thức hai số dư diễn đạt đúng quan hệ cần dùng trong ví dụ.
+Ký hiệu đồng dư ở đây so sánh hai số dư. Phép trừ trên
+\texttt{Nat} có thể làm sai cách kiểm tra bằng hiệu.
+Chẳng hạn, \(2-5=0\), và \(0\) chia hết cho \(4\). Tuy vậy,
+khi chia \(2\) và \(5\) cho \(4\), ta được hai số dư khác nhau
+là \(2\) và \(1\).
 
 \section{Bài tập}
 
@@ -142,10 +135,9 @@ hoặc biểu diễn và phép cộng trong
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Binary.lean}{Project Binary}.
 
 \begin{chaptersummary}
-Hàm đệ quy cấu trúc gọi lại trên một đối số nhỏ hơn theo cấu trúc
-của kiểu. Khi kiểu kết quả là một mệnh đề, kết quả của lời gọi
-đệ quy là giả thiết quy nạp. Hướng đệ quy của phép tính cho biết
-đẳng thức nào Lean có thể kiểm tra bằng rút gọn.
+Khi viết chứng minh quy nạp, hãy chỉ rõ đối số nhỏ hơn và phần
+đẳng thức mà giả thiết quy nạp cho bạn. Nếu \texttt{rfl} thất bại,
+dùng \texttt{\#reduce} để xem phép tính còn vướng ở đối số nào.
 \end{chaptersummary}
 
 \chapterreferences

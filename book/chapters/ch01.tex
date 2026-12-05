@@ -1,86 +1,63 @@
 \chapter{Làm quen với Lean}
 \label{ch:lam-quen}
 
-\begin{chaptergoals}
-Sau chương này, bạn có thể
-\begin{itemize}
-  \item đọc kết quả của \texttt{\#eval} và \texttt{\#check} trong Lean InfoView,
-  \item viết một khai báo (\emph{declaration}) cho một hằng (\emph{constant}) có kiểu (\emph{type}) \texttt{Nat} hoặc \texttt{Bool},
-  \item đọc phán đoán kiểu (\emph{typing judgment}) \(t : A\) và nhận ra vai trò của kiểu khi viết số trong Lean,
-  \item giải thích vì sao hai khai báo trong các không gian tên (\emph{namespace}) khác nhau có thể có cùng tên ngắn (\emph{unqualified name}),
-  \item viết một chứng minh (\emph{proof}) đẳng thức đơn giản bằng \texttt{rfl}.
-\end{itemize}
-\end{chaptergoals}
+Hãy bắt đầu bằng phép tính \(2+1\). Ta sẽ nhờ Lean tính kết quả,
+hỏi kiểu của biểu thức, rồi viết một chứng minh ngắn. Qua ba việc
+này, bạn sẽ thấy thông tin nào do mình viết và thông tin nào Lean
+có thể tự tìm.
 
 \section{Tính giá trị của một biểu thức}
 
-Mở thư mục dự án đi kèm sách trong VS Code. Khi đã cài tiện ích Lean 4,
-mở tệp \texttt{LeanBook/Ch01.lean}. Đặt con trỏ vào dòng có lệnh
-(\emph{command}) \texttt{\#eval}. Kết quả của dòng đó hiện trong bảng
-\emph{Lean InfoView}.
-Bản Lean dùng cho chương này là 4.33.0. Để mở lại bảng, tìm
-\texttt{Toggle InfoView} trong bảng lệnh của VS Code.
+Mở tệp \texttt{LeanBook/Ch01.lean} trong VS Code có cài tiện ích
+Lean 4. Nếu mới cài đặt, xem Phụ lục~\ref{app:reference}.
+Đặt con trỏ vào từng dòng \texttt{\#eval}. Lean tính biểu thức sau lệnh
+và hiện kết quả trong bảng \emph{Lean InfoView}.
 
-\begin{examplebox}[Hai phép tính đầu tiên]
-Lệnh \texttt{\#eval} yêu cầu Lean tính giá trị của biểu thức theo sau.
 \LeanCode{evaluate}
-\end{examplebox}
+\LeanOutput{evaluate}
 
-Thử đặt con trỏ lần lượt vào từng dòng. Bạn cũng có thể chạy cả tệp
-từ thư mục dự án bằng lệnh dưới đây.
+Nếu bảng đang đóng, tìm \texttt{Toggle InfoView} trong bảng lệnh
+của VS Code. Bạn cũng có thể chạy cả tệp từ thư mục dự án.
+
 \begin{Verbatim}[fontsize=\small]
 lake env lean LeanBook/Ch01.lean
 \end{Verbatim}
-Hai dòng đầu là kết quả của hai phép tính trên.
-\LeanOutput{evaluate}
 
-Hai dấu gạch ngang \texttt{-{}-} mở đầu một chú thích (\emph{comment})
-kéo dài tới cuối dòng. Lean bỏ qua phần chú thích, nên bạn có thể
-ghi dự đoán sau hai dấu này.
+Hai dấu gạch ngang \texttt{-{}-} bắt đầu một chú thích
+(\emph{comment}). Lean bỏ qua phần từ đó đến cuối dòng. Hãy dùng
+chỗ này để ghi kết quả bạn dự đoán trước khi xem InfoView.
 
 \section{Đặt tên cho một giá trị}
 
-Khi cần dùng lại một biểu thức, ta có thể đặt tên cho nó bằng
-\texttt{def}.
-
-\begin{definition}[Khai báo bằng \texttt{def}]
-Dòng \texttt{def x := 1 + 2} là một định nghĩa (\emph{definition})
-của hằng \texttt{x}. Dấu \texttt{:=} phân cách tên đang được định
-nghĩa với biểu thức dùng để định nghĩa tên ấy.
-\end{definition}
+Dòng đầu là một khai báo (\emph{declaration}). Từ khóa
+\texttt{def} đặt tên \texttt{x} cho một hằng (\emph{constant}).
+Sau dấu \texttt{:=} là biểu thức \texttt{1 + 2} dùng để tính
+\texttt{x}. Dòng \texttt{\#eval x} cho kết quả \(3\).
 
 \LeanCode{define}
-
-Dòng đầu lược phần ghi kiểu. Trong trường hợp này, Lean suy ra
-\texttt{x} có kiểu \texttt{Nat}, tức kiểu của các số tự nhiên
-\(0,1,2,\ldots\). Ta cũng có thể viết kiểu tường minh bằng
-\texttt{def x : Nat := 1 + 2}. Chuyển con trỏ xuống dòng
-\texttt{\#eval x} để xem giá trị của hằng vừa khai báo.
 \LeanOutput{define}
 
-Ghi chép trên bảng còn nêu hai cách khai báo khác. Bộ phân giải biểu
-thức (\emph{elaborator}) mở định nghĩa \texttt{abbrev} dễ hơn
-\texttt{def}. Khi kiểm tra kiểu (\emph{type checking}), nhân Lean
-(\emph{kernel}) giữ thân của khai báo \texttt{opaque} ẩn trong phép
-rút gọn (\emph{reduction}).
+Dòng đầu chưa ghi kiểu (\emph{type}). Lean hiểu tổng \texttt{1 + 2}
+ở đây là tổng hai số tự nhiên, nên suy ra \texttt{x} có kiểu
+\texttt{Nat}. Nếu muốn ghi rõ, viết \texttt{def x : Nat := 1 + 2}.
 
 \section[Lý thuyết kiểu]{Lý thuyết kiểu (type theory)}
 \label{sec:ch01-ly-thuyet-kieu}
 
-Lean dùng lý thuyết kiểu làm nền tảng.\footnote{Xem mục
+Khi viết một biểu thức trong Lean, ta cần biết kiểu của nó để
+biết có thể dùng ở đâu.\footnote{Xem mục
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture1.pdf\#page=6}{\emph{Type theory}, trang 6 của ghi chép Buổi 1}.}
-Khi đọc mã, Lean diễn giải biểu thức ta viết thành một \emph{hạng}
-(\emph{term}) trong hệ kiểu (\emph{type system}) của nó. Ta viết
-\(t : A\) để nói rằng hạng
-\(t\) có kiểu \(A\). Chẳng hạn, \texttt{x : Nat} cho biết \texttt{x}
-có kiểu \texttt{Nat}, còn \texttt{true} và \texttt{false} đều có kiểu
-\texttt{Bool}. Kiểu cho ta biết một hạng có thể được dùng ở đâu.
-Chẳng hạn, ta có thể truyền \texttt{x} cho một hàm nhận số tự nhiên.
+Ký hiệu \(t : A\) nói rằng \(t\) có kiểu \(A\).
+Trong lý thuyết kiểu, \(t\) được gọi là một hạng (\emph{term}) và
+câu \(t : A\) là một phán đoán kiểu (\emph{typing judgment}).
+Chẳng hạn, \texttt{x : Nat} cho biết ta có thể dùng \texttt{x}
+làm đầu vào cho một hàm nhận số tự nhiên.
 
-\subsection{Đọc kiểu của một biểu thức}
+\subsection{Đọc kiểu với \texorpdfstring{\texttt{\#check}}{\#check}}
 
-Ta có thể hỏi Lean về kiểu của một phép tính, một tên đã khai báo
-hoặc một giá trị như \texttt{true}.
+\texttt{\#check} cho biết kiểu của biểu thức sau lệnh. Ở dòng đầu,
+nó hiện \texttt{1 + 2 : Nat}. Nếu đổi sang \texttt{\#eval}, ta
+nhận được kết quả phép cộng là \(3\).
 
 \noindent
 \begin{minipage}[t]{0.48\linewidth}
@@ -90,158 +67,135 @@ hoặc một giá trị như \texttt{true}.
   \LeanOutput{types}
 \end{minipage}
 
-Kết quả của lệnh đầu giữ nguyên biểu thức \texttt{1 + 2} và ghi kiểu
-\texttt{Nat} sau dấu hai chấm. Với \texttt{\#eval}, Lean tính tổng ấy
-ra \(3\).
 \texttt{Bool.true} và \texttt{Bool.false} là tên đầy đủ
-(\emph{fully qualified name}) của hai giá trị.
-
-Ghi chép của buổi học kiểm tra thêm một số tự nhiên viết bằng nhiều
-chữ số. Hai biểu thức dưới đây đều có kiểu \texttt{Nat}. Các giá trị
-của kiểu này không bị giới hạn bởi số chữ số của một từ máy.
+(\emph{fully qualified names}) của hai giá trị kiểu \texttt{Bool}.
+Thử thêm phép kiểm tra sau. Dù viết bao nhiêu chữ số, số tự nhiên
+vẫn có kiểu \texttt{Nat}.
 
 \LeanCode{ch01-large-nat}
 
-\subsection{Kiểu cũng có kiểu}
+\subsection{Kiểu của một kiểu}
 
-Ta có thể dùng \texttt{\#check} với chính một kiểu như \texttt{Nat}
-hay \texttt{Bool}. Hai lệnh cuối ghi kiểu tường minh
-(\emph{type ascription}) cho số đang xét. Khi viết
-\texttt{(3 : Int)}, ta yêu cầu Lean diễn giải số \(3\) theo kiểu số
-nguyên \texttt{Int}.
+Hỏi Lean về chính \texttt{Nat} hoặc \texttt{Bool} cũng được.
+Hai dòng đầu cho biết cả hai thuộc \texttt{Type}. Hai dòng cuối
+cho thấy cùng một chữ số \(3\) có thể chỉ số tự nhiên hoặc số
+nguyên. Viết \texttt{(3 : Int)} để ghi rõ kiểu cần dùng
+(\emph{type ascription}).
+
 \LeanCode{type-theory}
 \LeanOutput{type-theory}
 
-Hai dòng đầu cho biết \texttt{Nat} và \texttt{Bool} đều có kiểu
-\texttt{Type}. Ở hai dòng sau, cùng ký hiệu \(3\) được Lean diễn giải
-thành một hạng kiểu \texttt{Nat} hoặc một hạng kiểu \texttt{Int},
-tùy cách ghi kiểu.
-
-Cho \(n\) là một số nguyên và \(S\) là một tập con của các số nguyên.
-Ta viết \(n : \texttt{Int}\) để ghi kiểu của \(n\), và \(n \in S\)
-để phát biểu rằng \(n\) thuộc \(S\). Trong Mathlib, tập \(\{1,2,3\}\)
-gồm ba số nguyên là một phần tử của
+Dấu hai chấm trong \(n : \texttt{Int}\) ghi kiểu của \(n\).
+Nếu \(S\) là một tập các số nguyên, \(n\in S\) phát biểu rằng \(n\)
+thuộc tập ấy. Chẳng hạn, trong Mathlib, tập \(\{1,2,3\}\) gồm
+ba số nguyên có kiểu
 \href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Defs.html\#Set}{\texttt{Set Int}}.
 
-\subsection{Ký hiệu (notation) và ngữ cảnh}
+\subsection{Đọc ký hiệu theo ngữ cảnh}
 
-Hàm bình phương trên tập số thực \(\mathbb{R}\) có thể viết là \(x\mapsto x^2\),
-hoặc đặt tên \(f\) rồi viết \(f(x)=x^2\). Một ký hiệu cũng có thể dùng
-cho nhiều phép toán. Chẳng hạn, dấu \(+\) dùng cho cả phép cộng số và
-phép cộng vectơ. Lean dựa vào ngữ cảnh qua các cơ chế như không gian
-tên, lớp kiểu (\emph{type class}), phép ép kiểu (\emph{coercion}) và
-đối số ẩn (\emph{implicit argument}). Mục tiếp theo minh họa không
-gian tên.
+Ta có thể viết hàm bình phương bằng \(x\mapsto x^2\) hoặc đặt tên
+\(f\) rồi viết \(f(x)=x^2\). Ngược lại, cùng dấu \(+\) có thể chỉ
+phép cộng số hoặc phép cộng vectơ. Lean xét kiểu của các biểu thức
+và những chi tiết đã biết để hiểu ký hiệu đang dùng.
+Chương~\ref{ch:kieu-ham-phu-thuoc} giải thích đối số ẩn
+(\emph{implicit arguments}). Chương~\ref{ch:type-classes} trình bày
+cách lớp kiểu (\emph{type classes}) giúp Lean chọn phép toán.
 
-\section{Không gian tên và tên đầy đủ}
+\section{Dùng lại tên trong một không gian tên}
 
-Nếu dùng lại tên \texttt{x} ở cấp ngoài cùng cho biểu thức
-\texttt{1 + 3}, Lean sẽ báo lỗi vì tên \texttt{x} đã được khai báo.
+Thử khai báo \texttt{x} lần nữa ở ngoài mọi khối
+\texttt{namespace}. Lean báo rằng tên ấy đã được dùng.
+Trong tệp của sách, \texttt{\#guard\_msgs} kiểm tra thông báo
+này để ta có thể giữ nguyên ví dụ và vẫn chạy cả tệp.
 
-\Needspace{5\baselineskip}
 \LeanCode{duplicate}
 
-\texttt{\#guard\_msgs} so sánh lỗi do dòng khai báo sinh ra với thông
-báo dự kiến trong chú thích. Nhờ đó, tệp kiểm tra được lỗi trùng tên.
-
-\Needspace{5\baselineskip}
-\begin{definition}[Không gian tên]
-Trong khối \texttt{namespace Example1}, Lean mặc định thêm tiền tố
-(\emph{prefix}) \texttt{Example1.} vào tên khai báo. Vì vậy,
-\texttt{def x} trong khối có tên đầy đủ \texttt{Example1.x}.
-\end{definition}
+Muốn dùng \texttt{x} cho một giá trị khác, hãy đặt khai báo
+mới trong không gian tên (\emph{namespace}) \texttt{Example1}.
+Lean thêm tiền tố (\emph{prefix}) \texttt{Example1.} vào tên
+trong khối. Vì vậy, hằng mới có tên đầy đủ \texttt{Example1.x}.
 
 \LeanCode{namespace}
 \LeanOutput{namespace}
 
-Trong khối, tên ngắn \texttt{x} chỉ hằng vừa khai báo ở đó và có giá
-trị \(4\). Sau \texttt{end Example1}, tên ngắn ấy lại chỉ hằng ban
-đầu, có giá trị \(3\). Khai báo trong khối vẫn dùng được qua tên đầy
-đủ \texttt{Example1.x}.
+Trong khối, tên ngắn (\emph{unqualified name}) \texttt{x} chỉ
+hằng có giá trị \(4\). Sau \texttt{end Example1}, tên ngắn ấy
+lại chỉ hằng ban đầu có giá trị \(3\). Dùng \texttt{Example1.x}
+để gọi hằng mới từ bên ngoài.
 
-Có thể viết trực tiếp một tên có nhiều thành phần, chẳng hạn tên trong
-Bài~\ref{ex:ch01-ten-dai}. Khi tên viết sau \texttt{def} đã có dấu
-chấm, Lean vẫn thêm tiền tố của khối theo cùng quy tắc.
-Bài~\ref{ex:ch01-tien-to} cho bạn thử quy tắc này.
+Lean vẫn thêm tiền tố của khối khi tên viết sau \texttt{def}
+đã có dấu chấm. Bài~\ref{ex:ch01-tien-to} cho bạn thử quy tắc
+này với các khối lồng nhau.
 
-\Needspace{8\baselineskip}
-\section{Chứng minh một đẳng thức}
+\section{Chứng minh rằng \texorpdfstring{\(x=3\)}{x bằng 3}}
 
-Từ định nghĩa ban đầu, ta tính được \(x=1+2=3\). Dùng
-\texttt{rfl} để Lean kiểm tra đẳng thức \(x=3\).
+Mở định nghĩa của \texttt{x}, ta thấy nó bằng \texttt{1 + 2}.
+Lean tính tổng này ra \(3\). Hai vế của \(x=3\) vì thế trùng
+nhau sau khi rút gọn. Ta dùng \texttt{rfl}, viết tắt của
+\emph{reflexivity} (tính phản xạ), để chứng minh.
 
 \LeanCode{proof}
 
-\Needspace{5\baselineskip}
-\noindent
-\texttt{example} cho phép kiểm tra một phát biểu và chứng minh mà
-không cần đặt tên. Trong Lean, một hạng chứng minh (\emph{proof term})
-có kiểu là mệnh đề (\emph{proposition}) cần chứng minh. Khi mở
-định nghĩa \texttt{x}, Lean
-tính được cùng số tự nhiên ở hai vế, nên \texttt{rfl} chứng minh được
-đẳng thức. Tên \texttt{rfl} gợi đến \emph{reflexivity}, tức tính phản
-xạ của đẳng thức.
+Sau dấu hai chấm của \texttt{example} là mệnh đề
+(\emph{proposition}) cần chứng minh. Sau dấu \texttt{:=} là hạng
+chứng minh (\emph{proof term}). Lean kiểm tra ví dụ mà ta không
+cần đặt tên cho nó. Kiểu của hạng chứng minh ở đây chính là
+mệnh đề \texttt{x = 3}.
 
-Từ dòng mã đó đến chứng minh đã kiểm tra có hai bước. Bộ phân giải
-biểu thức diễn giải ký hiệu, xác định kiểu và tạo hạng chứng minh.
-Nhân Lean kiểm tra hạng ấy có đúng kiểu của mệnh đề đã nêu hay
-không. Khi bạn đang viết chứng minh, Lean InfoView có thể hiện các
-mục tiêu (\emph{goal}) còn lại.
+Khi đọc dòng mã, bộ diễn giải (\emph{elaborator}) điền các chi
+tiết còn thiếu để tạo hạng chứng minh. Nhân Lean (\emph{kernel})
+kiểm tra hạng ấy. Trong lúc bạn viết, InfoView cho biết các
+mục tiêu (\emph{goals}) còn phải chứng minh.
 
-Lean có thể tự tìm chứng minh cho nhiều mục tiêu cụ thể. Ngay với
-logic vị từ bậc nhất, không có thuật toán luôn dừng và quyết định
-đúng tính hợp lệ của mọi công thức. Người viết cần đọc lại phát
-biểu để biết nó có diễn đạt đúng điều mình định chứng minh hay không.
+Ghi chép buổi 1 còn giới thiệu \texttt{abbrev} và \texttt{opaque}.
+Với \texttt{abbrev}, bộ diễn giải thay tên bằng biểu thức sau
+dấu \texttt{:=} trong nhiều trường hợp hơn so với \texttt{def}.
+Với \texttt{opaque}, nhân giữ nguyên tên khi so sánh hai biểu thức.
+Nếu khai báo \texttt{x} bằng \texttt{opaque}, nhân giữ nguyên
+\texttt{x} khi so với \(3\), nên riêng \texttt{rfl} chưa đủ.
+
+Lean có thể tự tìm lời giải cho nhiều mục tiêu. Nếu cho trước
+một công thức tùy ý của logic vị từ bậc nhất, không có thuật toán
+luôn dừng và quyết định đúng công thức ấy có hợp lệ hay không.
+Dù dùng cách tìm nào, bạn vẫn cần đọc lại phát biểu để kiểm tra
+nó có đúng với ý định ban đầu.
 
 \section{Bài tập}
 
-Làm bài trong \texttt{Exercises/Ch01.lean}. Hãy dùng InfoView để kiểm tra
-từng lệnh. Sau khi làm xong, bạn có thể đối chiếu với
-\texttt{Solutions/Ch01.lean}.
+Làm bài trong \texttt{Exercises/Ch01.lean} và xem thông báo
+trong InfoView. Sau đó đối chiếu với \texttt{Solutions/Ch01.lean}.
 
 \begin{exercise}[Hai hằng trong một không gian tên]
 \label{ex:ch01-que-huong}
-Đặt tên không gian tên theo quê bạn. Trong khối đó, khai báo một hằng
-kiểu \texttt{Nat} và một hằng kiểu \texttt{Bool}. Sau khi kết thúc
-khối, dùng \texttt{\#eval} với tên đầy đủ của hằng kiểu \texttt{Nat}.
+Đặt tên khối \texttt{namespace} theo quê bạn. Trong khối, khai báo
+một hằng kiểu \texttt{Nat} và một hằng kiểu \texttt{Bool}. Sau
+\texttt{end}, dùng \texttt{\#eval} với tên đầy đủ của hằng kiểu
+\texttt{Nat}.
 \end{exercise}
 
-\begin{exercise}[Khai báo một tên có ít nhất bốn thành phần]
+\begin{exercise}[Đặt tên có ít nhất bốn thành phần]
 \label{ex:ch01-ten-dai}
-Dùng một lệnh \texttt{def} ở cấp ngoài cùng để khai báo một hằng có
-tên đầy đủ gồm ít nhất bốn thành phần ngăn cách bằng dấu chấm.
-Dùng \texttt{\#eval} với tên vừa khai báo để xem giá trị.
+Viết một khai báo \texttt{def} bên ngoài mọi khối
+\texttt{namespace}. Đặt tên hằng với ít nhất bốn thành phần
+ngăn cách bằng dấu chấm. Dùng \texttt{\#eval} với tên vừa đặt.
 \end{exercise}
 
-\Needspace{14\baselineskip}
+\Needspace{13\baselineskip}
 \begin{exercise}[Dự đoán tên đầy đủ]
 \label{ex:ch01-tien-to}
-Đọc đoạn mã sau và ghi dự đoán về tên đầy đủ của hằng \texttt{baz}
-trong một chú thích trong tệp bài tập.
+Đọc đoạn mã và ghi dự đoán về tên đầy đủ của \texttt{baz}
+trong một chú thích.
 \LeanCode{exercise-nested}
-Viết lệnh \texttt{\#check} sau \texttt{end Foo} để kiểm tra dự đoán.
-Nếu dự đoán sai, hãy viết lại quy tắc Lean dùng để xác định tên đầy đủ.
+Viết lệnh \texttt{\#check} sau \texttt{end Foo} để kiểm tra.
+Nếu kết quả khác dự đoán, hãy viết lại quy tắc đặt tên.
 \end{exercise}
 
 \begin{exercise}[Đọc và sửa thông báo]
 Dự đoán kết quả của \texttt{\#check (2 + 1)} và
 \texttt{\#eval (2 + 1)}, rồi đối chiếu trong InfoView.
-Thử tạo hai khai báo trùng tên trong cùng không gian tên. Đổi tên
+Thử viết hai khai báo trùng tên trong cùng không gian tên. Đổi tên
 khai báo thứ hai và kiểm tra rằng có thể gọi cả hai hằng.
 \end{exercise}
-
-\Needspace{9\baselineskip}
-\begin{chaptersummary}
-\begin{itemize}
-  \item Dùng \texttt{\#eval} để xem giá trị và \texttt{\#check} để xem kiểu.
-  \item Phán đoán \(t : A\) cho biết hạng \(t\) có kiểu \(A\).
-    Chính một kiểu như \texttt{Nat} cũng có kiểu \texttt{Type}.
-  \item Dùng \texttt{def} để khai báo hằng. Tiền tố của khối
-    \texttt{namespace} là một phần của tên đầy đủ.
-  \item Dùng \texttt{example} để viết một phát biểu và chứng minh đi kèm.
-    Lean chấp nhận \texttt{rfl} trong ví dụ trên vì hai vế tính ra cùng một số.
-\end{itemize}
-\end{chaptersummary}
 
 \chapterreferences
 \begin{itemize}

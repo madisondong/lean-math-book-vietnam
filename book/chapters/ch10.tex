@@ -2,118 +2,120 @@
 \label{ch:indexed-predicates}
 
 \begin{chaptergoals}
-Phân biệt tham số và chỉ số trong một họ kiểu, đọc các hàm dựng của
-vị từ quy nạp, và dùng chúng để chứng minh hoặc bác bỏ một mệnh đề cụ thể.
+Bạn sẽ đọc kiểu của một danh sách có độ dài cố định và dùng
+các hàm dựng của \texttt{Even} để kiểm tra tính chẵn.
 \end{chaptergoals}
 
-\section{Kiểu có độ dài ghi trong chỉ số}
+\section{Danh sách có độ dài ghi trong kiểu}
 
-Tham số (\emph{parameter}) được giữ nguyên khi dùng các hàm dựng
-của một khai báo quy nạp. Chỉ số (\emph{index}) có thể thay đổi giữa
-đầu vào và kết quả của hàm dựng. Với danh sách \texttt{L α} ở chương
-trước, \(\alpha\) là tham số. Với \texttt{Vec α n}, \(\alpha\) cũng là
-tham số, còn \(n\) là số phần tử ghi trong chỉ số.
+Có thể ghi độ dài ngay trong kiểu của danh sách.
+\texttt{Vec α n} là kiểu của danh sách gồm đúng \(n\) phần tử
+kiểu \(\alpha\). Như ở \texttt{L α} của chương trước,
+\(\alpha\) giữ nguyên qua các hàm dựng, nên là tham số
+(\emph{parameter}). Độ dài \(n\) có thể đổi từ đầu vào sang
+kết quả, nên là chỉ số (\emph{index}).
 
-Danh sách rỗng có chỉ số 0. Hàm dựng \texttt{cons} nhận một giá trị
-kiểu \(\alpha\) và một đuôi có chỉ số \(n\), rồi trả về danh sách có
-chỉ số \(n+1\). Vì vậy hàm lấy phần tử đầu của
-\texttt{Vec α (n + 1)} chỉ cần nhánh \texttt{cons}. Kiểu đầu vào đã
-loại trường hợp rỗng.
+Danh sách rỗng có độ dài \(0\). Hàm dựng \texttt{cons} thêm
+một phần tử vào đầu danh sách dài \(n\), cho danh sách dài
+\(n+1\). Vì kiểu \texttt{Vec α (n + 1)} đã bảo đảm danh sách
+có phần tử, \texttt{Vec.head} chỉ cần nhánh \texttt{cons}.
 \LeanCode{ch10-parameters-indices}
 
 \section{Chẵn là một vị từ quy nạp}
 
-Vị từ quy nạp (\emph{inductive predicate}) dùng cùng cơ chế khai báo
-nhưng cho kết quả trong \texttt{Prop}. \texttt{Even} ghi chỉ số là
-số đang xét. Chứng cứ của \texttt{Even 0} được tạo bởi \texttt{base}.
-Từ chứng cứ của \texttt{Even n}, \texttt{step} tạo chứng cứ của
-\texttt{Even (n + 2)}. Bởi thế, nếu đầu vào có kiểu
-\texttt{Even (n + 2)}, đối chiếu mẫu (\emph{pattern matching}) cho
-ta chứng cứ của \texttt{Even n} trong nhánh \texttt{step}. Nếu đầu
-vào có kiểu \texttt{Even 1} thì không có hàm dựng nào phù hợp.
-Biểu thức \texttt{nomatch h} khai thác sự bất khả này.
+Vị từ quy nạp (\emph{inductive predicate}) cho một mệnh đề tại
+mỗi chỉ số. Với \texttt{Even}, chỉ số là số tự nhiên cần xét.
+\texttt{base} chứng minh \texttt{Even 0}. Từ một chứng minh
+\texttt{Even n}, \texttt{step} cho chứng minh
+\texttt{Even (n + 2)}.
 
-Ta cũng thường nói một số tự nhiên chẵn khi nó có dạng \(2k\).
-Hai phát biểu tương đương. Với chiều thứ nhất, quy nạp trên chứng
-cứ của \texttt{Even n}. Chọn \(k=0\) ở trường hợp cơ sở. Nếu đã có
-\(n=2k\), thì \(n+2=2(k+1)\). Chiều ngược lại bắt đầu với một số
-\(k\) và xây dựng chứng cứ của \texttt{Even (2 * k)} bằng quy nạp
-trên \(k\), rồi dùng đẳng thức \(n=2k\) để chuyển chứng cứ.
+Nếu \(h\) chứng minh \(n+2\) chẵn, chỉ \texttt{step} mới khớp
+với kiểu của \(h\). Khớp mẫu (\emph{pattern matching}) lấy ra
+chứng minh \(n\) chẵn từng dùng để tạo \(h\). Với
+\texttt{h : Even 1}, cả hai hàm dựng đều không khớp. Lean chấp
+nhận \texttt{nomatch h} vì không còn trường hợp nào phải xét.
+
+Hai cách nói \(n\) chẵn và \(n=2k\) với một số tự nhiên \(k\)
+tương đương. Để đi theo chiều thứ nhất, quy nạp trên chứng minh
+\texttt{Even n}. Ở nhánh \texttt{base}, chọn \(k=0\). Ở nhánh
+\texttt{step}, từ \(n=2k\) suy ra \(n+2=2(k+1)\).
+Ở chiều còn lại, quy nạp trên \(k\) để chứng minh
+\texttt{Even (2 * k)}, rồi dùng đẳng thức \(2k=n\) để thay
+chỉ số.
 \LeanCode{ch10-even-witness}
 
-Trong nhánh \texttt{step} của \texttt{even\_is\_2k}, Lean rút gọn
-\texttt{2 * (k + 1)} thành \texttt{2 * k + 2}. Nhờ đó
-áp dụng \texttt{congrArg} cho hàm \(n\mapsto n+2\) là đủ.
-Ký hiệu \texttt{▸} thay thế theo đẳng thức. Ở
-\texttt{k2\_is\_even}, ta dùng chiều \(2k=n\) để chuyển chứng cứ
-có kiểu \texttt{Even (2 * k)} thành chứng cứ của \texttt{Even n}.
+Trong \texttt{even\_is\_2k}, Lean tự rút gọn
+\texttt{2 * (k + 1)} thành \texttt{2 * k + 2}, nên
+\texttt{congrArg} chỉ cần cộng \(2\) vào hai vế. Trong
+\texttt{k2\_is\_even}, \texttt{hk} có chiều \(n=2k\).
+Ta dùng \texttt{hk.symm ▸} để thay theo chiều \(2k=n\).
 
-\section{Các liên kết logic dưới dạng kiểu quy nạp}
+\section{Khai báo phép hội và phép tuyển}
 
-Cặp có thể được tạo từ hai giá trị. Chứng cứ của phép hội được tạo
-từ hai chứng cứ. Chứng cứ của phép tuyển được tạo theo một trong hai
-cách, tùy mệnh đề nào đã có chứng cứ. Ta khai báo ba kiểu này trong
-không gian tên riêng để đọc rõ quy tắc tạo giá trị hoặc tạo chứng cứ.
+Các chương về logic đã dùng \texttt{And} và \texttt{Or}.
+Ở đây ta khai báo lại chúng trong một không gian tên riêng để
+xem Lean biểu diễn các quy tắc đã dùng như thế nào. \texttt{Prod}
+tạo cặp dữ liệu trong \texttt{Type}, còn \texttt{And} và
+\texttt{Or} là các mệnh đề trong \texttt{Prop}.
 \LeanCode{ch10-logic-types}
 
-\texttt{Or.elim} diễn đạt phép phân tích trường hợp. Muốn suy ra
-\(r\) từ \(p\lor q\), ta chuẩn bị một cách suy ra \(r\) từ \(p\)
-và một cách suy ra \(r\) từ \(q\). Khi mở chứng cứ của tuyển, Lean
-chọn đúng một trong hai cách ấy. \texttt{Prod} trả về một kiểu dữ
-liệu trong \texttt{Type}. Hai ví dụ \texttt{And} và \texttt{Or}
-trả về các mệnh đề trong \texttt{Prop}.
+Trong \texttt{Or.elim}, nhánh \texttt{inl hp} có chứng minh
+của \(p\), nên gọi hàm nhận \(p\) để chứng minh \(r\).
+Nhánh \texttt{inr hq} làm tương tự với \(q\).
 
 \section{Vị từ Collatz và bài toán mở}
 
-Một bước Collatz chia số chẵn cho \(2\) hoặc đưa số lẻ \(n\) thành
-\(3n+1\). Vị từ \texttt{Collatz n} diễn đạt rằng bắt đầu từ \(n\)
-có thể đến \(1\) sau hữu hạn bước. Ta tạo chứng cứ ngược từ đích.
-Từ chứng cứ cho \(n\), có thể lùi về \(2n\). Muốn lùi từ \(3n+1\)
-về \(n\), cần kèm chứng cứ rằng \(n\) lẻ.
+Ở mỗi bước Collatz, chia \(n\) cho \(2\) nếu \(n\) chẵn, hoặc
+thay \(n\) bằng \(3n+1\) nếu \(n\) lẻ. \texttt{Collatz n} nói
+rằng dãy bắt đầu từ \(n\) đến \(1\) sau hữu hạn bước.
+Chứng minh được dựng theo thứ tự ngược. Bắt đầu với \(1\), rồi
+dùng một hàm dựng cho mỗi bước đã đi qua. Bước lùi từ \(3n+1\)
+về \(n\) cần thêm chứng minh \(n\) lẻ.
 \LeanCode{ch10-collatz}
 
-Chứng cứ của \texttt{Collatz 4} lần lượt dùng đường đi
-\(4\to 2\to 1\), nên bắt đầu bằng \texttt{base} cho \(1\) và hai
-lần dùng \texttt{even}. Dòng \texttt{CollatzConjecture} chỉ đặt tên
-cho phát biểu tổng quát. Đây là bài toán mở. Các kiểm tra có cận ở
-Chương~23 xét một miền hữu hạn các số bắt đầu.
+Dãy \(4,2,1\) cho chứng minh \texttt{Collatz 4}. Ghép hai lần
+\texttt{even} vào \texttt{base} theo thứ tự \(1,2,4\).
+\texttt{CollatzConjecture} đặt tên cho giả thuyết còn bỏ ngỏ rằng
+mọi số tự nhiên dương đều có tính chất này. Chương~23 sẽ kiểm
+tra giả thuyết với các số đầu vào đến một cận hữu hạn.
 
 \subsection{Một kiểu có thể làm chỉ số}
 
-Ở ví dụ \texttt{WeirdTree}, nhánh nhận cây mang chỉ số \(A\times A\)
-và trả về cây mang chỉ số \(A\). Cùng một hạng có thể gom hai,
-bốn hoặc nhiều nhãn theo số lần dùng \texttt{branch}. Vì \(A\)
-thay đổi giữa cây con và cây cha, một kiểu cũng có thể là chỉ số.
-Mặt khác, trong cách viết \texttt{Collatz k n}, đích \(k\) là
-tham số tự nhiên giữ nguyên, còn số bắt đầu \(n\) là chỉ số.
+Trong \texttt{WeirdTree}, \texttt{branch} nhận cây có chỉ số
+\(A\times A\) và trả về cây có chỉ số \(A\). Ví dụ dưới đây
+dùng hai lần \texttt{branch}, nên nhãn ở lá là một cặp gồm
+hai cặp giá trị. Chỉ số có thể là một kiểu, như \(A\) ở đây.
+Tham số cũng có thể là một số, như đích \(k\) trong
+\texttt{Collatz k n}. Đích \(k\) giữ nguyên còn số đầu \(n\)
+thay đổi theo mỗi hàm dựng.
 \LeanCode{ch10-type-index}
 
-\texttt{SetThing} lưu chính một kiểu \texttt{Type} làm dữ liệu.
-Khai báo này dùng \texttt{Type 1}, một tầng cao hơn. \texttt{WeirdTree}
-cũng được đặt ở \texttt{Type 1} trong ghi chép vì các hàm dựng lượng
-hóa trên \(A:\texttt{Type}\).
+Mỗi giá trị \texttt{SetThing} chứa một kiểu \(A:\texttt{Type}\).
+Vì thế, khai báo nằm ở tầng cao hơn là \texttt{Type 1}.
+\texttt{WeirdTree} cũng ở tầng này vì các hàm dựng của nó
+nhận \(A:\texttt{Type}\).
 
 \section{Bài tập}
 
 \begin{exercise}[Một vị từ cho số lẻ]
-Khai báo \texttt{Odd} với hai quy tắc, bắt đầu ở \(1\) và cộng \(2\)
-vào chỉ số của một số đã có chứng cứ.
+Khai báo \texttt{Odd} với hai quy tắc. Số \(1\) lẻ, và nếu
+\(n\) lẻ thì \(n+2\) lẻ.
 \end{exercise}
 
 \begin{exercise}[Hai kết luận về tính chẵn]
 Chứng minh đồng thời \texttt{Even 6} và \texttt{¬ Even 3}.
-Với kết luận thứ hai, giảm một chứng cứ giả định của \texttt{Even 3}
-về chứng cứ của \texttt{Even 1}.
+Với kết luận thứ hai, từ giả thiết \texttt{Even 3} hãy suy ra
+\texttt{Even 1}.
 \end{exercise}
 
 \begin{exercise}[Một chuỗi Collatz cụ thể]
-Chứng minh \texttt{Collatz 5} bằng các hàm dựng. Viết dãy số từ \(5\)
-đến \(1\) trước rồi tìm thứ tự ghép các chứng cứ.
+Chứng minh \texttt{Collatz 5} bằng các hàm dựng. Viết dãy số
+từ \(5\) đến \(1\), rồi dựng chứng minh theo thứ tự ngược.
 \end{exercise}
 
 \begin{exercise}[Quy tắc chẵn và lẻ]
 Các câu 1.1–1.3, 2.1–2.5 và 3.1–3.8 của Homework 5 nằm trong
-tệp thực hành. Từ \texttt{Odd (n + 2)}, bóc một bước để lấy
+tệp bài tập. Từ \texttt{Odd (n + 2)}, khớp mẫu để lấy
 \texttt{Odd n}. Với phép trừ tự nhiên, thử \(n=1\) để bác bỏ
 phát biểu tương tự về \texttt{Odd (n - 2)}. Sau đó dùng hai
 quy tắc tăng một để chứng minh mỗi số chẵn hoặc lẻ, và dùng
@@ -132,16 +134,15 @@ mỗi bước \(R(b,c)\) để đi tới \(c\).
 \end{exercise}
 
 Dùng \texttt{Exercises/Ch10.lean} và \texttt{Solutions/Ch10.lean}.
-Hai hướng thực hành thêm là vị từ có thứ tự và vị từ hoán vị trong
+Đọc thêm cách biểu diễn danh sách đã sắp xếp và quan hệ hoán vị trong
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Sorting.lean}{Project Sorting}
 hoặc kiểu chứng cứ của hệ suy diễn trong
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Logic.lean}{Project Logic}.
 
 \begin{chaptersummary}
-Chỉ số giúp Lean loại các mẫu bất khả và cung cấp đúng dữ liệu
-trong những nhánh còn lại. Với vị từ quy nạp, mỗi hàm dựng cho
-một quy tắc tạo chứng cứ. Quy nạp trên chứng cứ theo đúng các
-quy tắc ấy.
+Trước khi viết \texttt{match}, hãy xem những hàm dựng nào cho
+đúng chỉ số của đầu vào. Nếu cần quy nạp trên một chứng minh,
+xác định chứng minh nhỏ hơn mà mỗi nhánh nhận được.
 \end{chaptersummary}
 
 \chapterreferences

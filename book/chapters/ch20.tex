@@ -1,48 +1,41 @@
 \chapter[Lagrange, Cauchy, đẳng cấu và vành Boole]{Lagrange, Cauchy,\\ đẳng cấu và vành Boole}
 \label{ch:lagrange-cauchy}
 
-\begin{chaptergoals}
-Sau chương này, bạn có thể giải thích chứng minh Lagrange bằng
-song ánh, phát biểu Cauchy và định lý đẳng cấu thứ nhất, và đọc
-phụ thuộc tiên đề của một kết quả Mathlib.
-\end{chaptergoals}
+\section{Tiên đề xuất hiện ở đâu?}
 
-\section{Đọc tiên đề của một khai báo}
-
-Lệnh \Verb|#print axioms| liệt kê tiên đề mà một khai báo phụ thuộc.
-Phụ thuộc có thể đi qua các định nghĩa xuất hiện trong cả phát biểu
-lẫn chứng minh. Trong bài ở chương trước, phiên bản của nguồn thay thao
-tác chọn đại diện bằng quy nạp trên thương, nhưng kiểu định lý vẫn
-dùng cấu trúc nhóm thương và tâm của nhóm. Hãy xem cả các khai báo
-đó trước khi kết luận một cách viết chứng minh đã bỏ được tiên đề chọn.
+Trong Chương~\ref{ch:nhom-con}, ta dùng một đại diện của phần tử
+sinh trong \(G/Z(G)\). Nếu thay bước lấy đại diện bằng quy nạp
+trên kiểu thương, danh sách tiên đề có đổi không? Dùng
+\Verb|#print axioms| để so sánh. Lệnh này xét cả các định nghĩa
+xuất hiện trong phát biểu, kể cả cấu trúc nhóm trên thương và
+định nghĩa của tâm.
 
 \LeanCode{ch20-axioms}
 \LeanOutput{ch20-axioms}
 
-Trong \Verb|QuotientGroup.induction_on|, chỉ cần chứng minh cho
-phần tử thương viết dưới dạng lớp của \(g\). Bản này dùng
-\Verb|generalize| để thay tích bằng một tên trong các giả thiết
-được chỉ định. Tiếp theo \Verb|subst| thay \(a,b\) bằng các
-phân tích theo lũy thừa và phần tử ở tâm.
+Lệnh \Verb|QuotientGroup.induction_on| đưa phần tử bất kỳ của
+nhóm thương về lớp của một \(g\). Ta dùng \Verb|generalize| để
+đặt tên cho các thừa số ở tâm trong những giả thiết cần dùng.
+Tiếp theo, \Verb|subst| thay \(a,b\) bằng các tích tương ứng.
+Danh sách tiên đề vẫn có \Verb|Classical.choice|.
 
 \LeanCode{ch20-quotient-induction}
 \LeanOutput{ch20-quotient-induction}
 
-Để xác định phần tiên đề gắn với phát biểu, có thể phát biểu riêng
-kết quả đại số phía sau phép quy nạp. Nếu đã biết mọi phần tử có
-dạng \(g^m z\) với \(z\) giao hoán với mọi phần tử, ta suy ra cả
-nhóm giao hoán. Phát biểu này trực tiếp giả thiết điều kiện phân tích
-và không gọi các cấu trúc thương hay tâm của Mathlib.
+Thử kiểm tra riêng bước cuối của lập luận. Giả sử ta đã biết
+mọi phần tử viết được thành \(g^mz\), với \(z\) giao hoán với
+mọi phần tử. Từ giả thiết ấy ta chứng minh được cả nhóm giao hoán
+mà không dùng nhóm thương. Kết quả in ra chỉ còn \Verb|propext|.
 
 \LeanCode{ch20-factor-axioms}
 \LeanOutput{ch20-factor-axioms}
 
 \section{Định lý Lagrange bằng song ánh}
 
-Với \(H\leq G\), các lớp kề trái \(gH\) phân hoạch \(G\).
-Ký hiệu \(G/H\) trong mục này là tập các lớp kề trái.
-Nó có nghĩa với mọi nhóm con \(H\), kể cả khi \(H\) không chuẩn tắc.
-Chọn một đại diện \(r(q)\) cho mỗi lớp \(q\).
+Muốn đếm số phần tử của nhóm hữu hạn \(G\), ta có thể đếm theo
+các lớp kề trái của nhóm con \(H\). Viết \(G/H\) cho tập các
+lớp kề này. Phép đếm dùng được với mọi nhóm con, kể cả khi \(H\)
+không chuẩn tắc. Chọn một đại diện \(r(q)\) cho mỗi lớp \(q\).
 Nếu \(gH=q\), thì \(r(q)^{-1}g\in H\).
 Ánh xạ
 \[
@@ -55,41 +48,43 @@ do \(r(gH)(r(gH)^{-1}g)=g\).
 
 \LeanCode{ch20-lagrange}
 
-\Verb|Equiv| chứa hai hàm và hai chứng minh hợp thành bằng ánh
-xạ đồng nhất. Việc chọn đại diện bằng \Verb|q.out| làm định nghĩa
-\Verb|noncomputable| (không tính được theo chứng minh đã cho).
-Để đếm, dùng \Verb|Nat.card_congr| cho song ánh và \Verb|Nat.card_prod|
-cho tích. Với \(G\) hữu hạn, đẳng thức thu được là
-\(|G|=|G/H|\cdot|H|\), nên \(|H|\mid|G|\).
+Trong mã, \Verb|Equiv| lưu hai hàm ngược nhau cùng chứng minh
+cho từng chiều hợp thành. Ta dùng \Verb|q.out| để chọn đại diện
+mỗi lớp, nên khai báo cần \Verb|noncomputable|.
+\Verb|Nat.card_congr| cho hai kiểu có song ánh cùng số phần tử.
+\Verb|Nat.card_prod| cho số phần tử của tích. Với \(G\) hữu hạn,
+ta thu được \(|G|=|G/H|\cdot|H|\), nên \(|H|\mid|G|\).
 
-\Verb|Finite G| là mệnh đề \(G\) hữu hạn. \Verb|Fintype G| mang
-dữ liệu liệt kê toàn bộ phần tử. \Verb|Nat.card G| trả số phần
-tử hữu hạn và có quy ước bằng \(0\) nếu \(G\) vô hạn.
-Chứng minh Lean của Lagrange dùng đẳng thức về \Verb|Nat.card|
-và nhận mọi nhóm \(G\). Cách đọc nó như phép đếm số phần tử
-thông thường có giả thiết \(G\) hữu hạn.
+Khi đọc chữ ký Lean, chú ý \Verb|Nat.card G| được quy ước bằng
+\(0\) nếu \(G\) vô hạn. Vì thế Lean có thể phát biểu định lý
+trên với mọi \(G\). Để đọc nó như đẳng thức đếm số phần tử,
+ta dùng trường hợp \(G\) hữu hạn. \Verb|Finite G| phát biểu tính
+hữu hạn. \Verb|Fintype G| còn cho dữ liệu liệt kê các phần tử.
 
 \section{Nhóm cấp nguyên tố và định lý Cauchy}
 
-Nếu \(|G|=p\) nguyên tố, chọn \(g\ne1\). Theo Lagrange, nhóm
-con sinh bởi \(g\) có cấp chia \(p\). Cấp này lớn hơn \(1\)
-vì nhóm con chứa hai phần tử khác nhau là \(g\) và \(1\).
-Vậy nó có cấp \(p\) và bằng \(G\). Do đó \(G\) là nhóm cyclic,
-tức nhóm sinh bởi một phần tử. Đẳng thức cấp cho tính hữu hạn
-nhờ \(p>0\), rồi cho tính có nhiều hơn một phần tử nhờ \(p>1\).
+Giả sử \(G\) có cấp \(p\) nguyên tố. Vì \(p>1\), ta lấy được
+\(g\ne1\). Theo Lagrange, cấp của nhóm con sinh bởi \(g\) là
+ước của \(p\). Nhóm con ấy có cả \(1\) và \(g\), nên cấp phải
+là \(p\). Vậy \(g\) sinh cả \(G\) và \(G\) là nhóm sinh bởi một phần tử (\emph{cyclic group}). Trong Lean, giả thiết \Verb|Nat.card G = p|
+cũng cho biết \(G\) hữu hạn vì \(p\ne0\).
 
 \LeanCode{ch20-prime-stepwise}
 
-Cauchy đi theo chiều khác. Với \(G\) hữu hạn và \(p\) nguyên tố
-chia \(|G|\), tồn tại \(g\in G\) có cấp \(p\). Trong chứng minh
-của McKay, xét các bộ \(p\) phần tử có tích bằng đơn vị. Có
-\(|G|^{p-1}\) bộ vì \(p-1\) tọa độ đầu xác định tọa độ cuối.
-Phép xoay bảo toàn điều kiện tích bằng đơn vị. Mỗi quỹ đạo có
-kích thước \(1\) hoặc \(p\). Vì số bộ chia hết cho \(p\), số
-điểm bất động cũng chia hết cho \(p\). Một điểm bất động là bộ
-hằng \((g,\ldots,g)\) với \(g^p=1\). Bộ hằng đơn vị đóng góp
-một điểm, nên tồn tại thêm một bộ hằng khác. Phần tử của bộ
-đó có cấp \(p\).
+Định lý Cauchy nói rằng nếu \(G\) hữu hạn và số nguyên tố \(p\)
+chia \(|G|\), thì \(G\) có một phần tử cấp \(p\). McKay chứng
+minh bằng cách đếm các bộ \((x_1,\ldots,x_p)\) có tích bằng
+đơn vị. Có \(|G|^{p-1}\) bộ như vậy vì \(p-1\) tọa độ đầu
+xác định tọa độ cuối.
+
+Xoay từng bộ sang trái một vị trí. Tích sau khi xoay là
+\(x_1^{-1}(x_1\cdots x_p)x_1=1\), nên ta vẫn có một bộ trong
+tập đang đếm. Xoay đủ \(p\) lần thì trở về ban đầu. Mỗi quỹ
+đạo vì thế có \(1\) hoặc \(p\) phần tử. Tổng số bộ chia hết
+cho \(p\), nên số bộ đứng yên cũng chia hết cho \(p\).
+Một bộ đứng yên phải có dạng \((g,\ldots,g)\), với \(g^p=1\).
+Trong số đó có bộ toàn phần tử đơn vị. Vậy phải có thêm một
+bộ với \(g\ne1\), tức có phần tử cấp \(p\).
 
 \LeanCode{ch20-cauchy}
 
@@ -99,13 +94,12 @@ số nguyên tố vào lớp kiểu \Verb|Fact p.Prime|. Giả thiết
 \(\mathbb Z\), mọi số nguyên tố chia \Verb|Nat.card ℤ| vì giá trị
 này bằng \(0\). Nhóm này không có phần tử cấp \(2\).
 
-Bản chứng minh từng bước \Verb|cauchy'| trong mã của sách đi qua
-\Verb|vectorsProdEqOne|. Từ tích \(x_1\cdots x_p=1\), ta có tích
-sau khi xoay bằng \(x_1^{-1}(x_1\cdots x_p)x_1=1\), kể cả khi
-nhóm chưa giao hoán. \Verb|Equiv.Perm.exists_fixed_point_of_prime'|
-lấy điểm bất động khác bộ đơn vị. Cuối cùng
-\Verb|List.rotate_one_eq_self_iff_eq_replicate| nhận diện bộ hằng
-và \Verb|orderOf_eq_prime| dùng hai điều kiện \(g^p=1\) và \(g\ne1\).
+Để theo dõi bản dài hơn, mở \Verb|cauchy'| trong
+\Verb|LeanBook/Ch20.lean|. Kiểu \Verb|vectorsProdEqOne| là tập
+các bộ đang đếm. \Verb|Equiv.Perm.exists_fixed_point_of_prime'|
+tìm một bộ đứng yên khác bộ đơn vị.
+\Verb|List.rotate_one_eq_self_iff_eq_replicate| cho các tọa độ
+trong bộ ấy đều bằng nhau. Bước cuối dùng \Verb|orderOf_eq_prime|.
 
 \section{Định lý đẳng cấu thứ nhất}
 
@@ -118,18 +112,19 @@ Phép nhân được bảo toàn vì \(f(gh)=f(g)f(h)\).
 
 \LeanCode{ch20-isomorphism}
 
-Ký hiệu \Verb|≃*| là kiểu dữ liệu của một đẳng cấu nhân
-(multiplicative equivalence). \Verb|Nonempty| biến nhận xét
-có dữ liệu thuộc kiểu đó thành một mệnh đề tồn tại. Hàm Mathlib
-trong đoạn mã cung cấp chính đẳng cấu.
+Ký hiệu \Verb|≃*| cho kiểu các đẳng cấu nhân
+(\emph{multiplicative equivalence}). Để phát biểu rằng có một
+đẳng cấu, ta bọc kiểu ấy bằng \Verb|Nonempty|. Đoạn mã dùng
+đẳng cấu Mathlib đã dựng để chứng minh mệnh đề tồn tại này.
 
 \section{Iđêan và vành Boole}
 
-Trong vành giao hoán \(R\), một iđêan \(I\) là nhóm con cộng
-đóng dưới phép nhân với phần tử bất kỳ của \(R\). Iđêan
-\Verb|⊤| là cả vành. Iđêan thực sự thỏa \(I\ne\top\), tương
-đương \(1\notin I\), vì từ \(1\) có thể nhân với mọi phần tử
-của \(R\). \Verb|Ideal.span| tạo iđêan sinh bởi một tập.
+Một iđêan (\emph{ideal}) của vành giao hoán \(R\) là nhóm con
+cộng đóng dưới phép nhân với mọi phần tử của \(R\). Nếu \(1\)
+nằm trong iđêan thì mọi \(r=r\cdot1\) cũng nằm trong đó, nên
+iđêan bằng cả vành. Vì vậy, để nói \(I\) là iđêan riêng (\emph{proper ideal}), ta
+có thể viết \(I\ne\top\) hoặc \(1\notin I\).
+\Verb|Ideal.span| cho iđêan nhỏ nhất chứa một tập đã cho.
 
 \LeanCode{ch20-ideals}
 
@@ -139,7 +134,7 @@ chứng minh phép nhân giao hoán. Khai triển \((x+x)^2=x+x\)
 cho \((x+x)+(x+x)=x+x\), nên \(x+x=0\).
 Khai triển \((a+b)^2=a+b\) rồi khử \(a+b\) cho \(ab+ba=0\).
 Vì \(ba+ba=0\), cộng \(ba\) hai vế của \(ab+ba=0\) cho \(ab=ba\).
-Tactic \Verb|abel| đổi thứ tự và nhóm lại các số hạng cộng.
+Lệnh \Verb|abel| đổi thứ tự và nhóm lại các số hạng cộng.
 Trong khai triển tích, ta giữ nguyên thứ tự của \(a\) và \(b\).
 Khi thử cách trình bày khác của bài giảng, dùng \Verb|conv_rhs|
 để tập trung biến đổi riêng vế phải của một đẳng thức. Xem
@@ -168,7 +163,7 @@ Câu cuối tiếp nối Homework 8, câu 2f.
 
 \begin{exercise}[Nhóm cấp bình phương của số nguyên tố]
 Phát biểu rằng nếu \(p\) nguyên tố và \(G\) có cấp \(p^2\) thì
-\(G\) giao hoán. Tìm bổ đề nói thương theo tâm là cyclic rồi dùng
+\(G\) giao hoán. Tìm bổ đề cho biết thương theo tâm có một phần tử sinh, rồi dùng
 kết quả ở chương trước. Bài phát triển từ Homework 8, câu 3a.
 \end{exercise}
 
@@ -181,18 +176,10 @@ lượt thành tích hai bình phương và hai lập phương. Sau đó dùng
 Từ \(tv=uvu^{-1}\) và giao hoán giữa các bình phương, suy ra
 \(t^2v^2=v^2\). Từ \(t^{-1}u=vuv^{-1}\) và giao hoán giữa
 các lập phương, suy ra \(t^{-3}u^3=u^3\). Khử thừa số bên phải
-cho \(t^2=t^{-3}=1\), nên \(t=1\). Tactic \Verb|group| giúp
+cho \(t^2=t^{-3}=1\), nên \(t=1\). Lệnh \Verb|group| giúp
 kiểm tra các phép rút gọn tích theo luật nhóm. Các bước dùng giả
 thiết giao hoán nằm trong những bổ đề về \Verb|Commute|.
 \end{exercise}
-
-\begin{chaptersummary}
-Lagrange xuất phát từ việc tách mỗi phần tử thành hai tọa độ theo lớp
-kề và nhóm con. Cauchy dùng giả thiết hữu hạn để diễn giải số phần tử.
-Đẳng cấu là một kiểu có dữ liệu, còn \Verb|Nonempty| phát biểu sự tồn
-tại của dữ liệu ấy. Trong vành Boole, luật cộng giúp suy ra phép nhân
-giao hoán.
-\end{chaptersummary}
 
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture20.lean}{Dalhousie, Lecture 20}.

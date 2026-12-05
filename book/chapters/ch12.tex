@@ -1,91 +1,79 @@
-\chapter{Lớp kiểu và suy ra thể hiện}
+\chapter{Lớp kiểu và cách Lean tìm thể hiện}
 \label{ch:type-classes}
 
 \begin{chaptergoals}
-So sánh hai cách trình bày một cấu trúc đại số, đọc khai báo kế thừa,
-và dự đoán cách Lean tìm một thể hiện trên kiểu tích.
+Bạn sẽ đọc một khai báo kế thừa và theo dõi cách Lean chọn
+phép toán cho một kiểu, chẳng hạn phép cộng trên cặp số tự nhiên.
 \end{chaptergoals}
 
 \section{Tách kiểu nền ra khỏi cấu trúc}
 
-Ở chương trước, kiểu nền thuộc giá trị \texttt{Bundled.Group}.
-Khi kiểu nền đã có sẵn, ta có thể truyền nó làm tham số cho một cấu
-trúc \texttt{GroupStr G}. Chẳng hạn, \texttt{intGS : GroupStr Int}
-gắn các phép toán và luật nhóm vào \texttt{Int}. Ta gọi cách này là
-cấu trúc không đóng gói (\emph{unbundled structure}). Cùng một kiểu
-\texttt{G} có thể đi kèm các cấu trúc khác nhau. Khi truyền
-\texttt{GroupStr G} tường minh, ta quyết định cấu trúc nào được dùng.
+Trong \texttt{Bundled.Group} ở chương trước, kiểu nền là một
+trường. Ta cũng có thể đưa kiểu nền ra ngoài làm tham số.
+Chẳng hạn, \texttt{intGS : GroupStr Int} cho biết các phép toán
+và luật nhóm trên kiểu \texttt{Int} đã có sẵn. Đây là một cấu
+trúc không đóng gói (\emph{unbundled structure}). Khi gọi một hàm
+nhận \texttt{GroupStr G}, ta chỉ rõ cấu trúc muốn dùng trên \(G\).
 \LeanCode{ch12-unbundled}
 
-\texttt{extends} cho phép một cấu trúc kế thừa (\emph{inheritance})
-các trường của cấu trúc khác. Điểm có màu \texttt{ColoredPoint} giữ
-hai tọa độ của \texttt{Point} và thêm \texttt{color}. Lean sinh phép
-chiếu \texttt{toPoint} để lấy phần điểm từ một điểm có màu. Do đó có
-thể truyền \texttt{mypoint.toPoint} cho hàm nào nhận
-\texttt{Point}.
+Với \texttt{extends}, \texttt{ColoredPoint} kế thừa
+(\emph{inheritance}) hai tọa độ của \texttt{Point} và thêm trường
+\texttt{color}. Dùng \texttt{mypoint.toPoint} khi một hàm cần
+\texttt{Point} và ta chỉ có một điểm có màu.
 
 \section{Từ đối số tường minh đến lớp kiểu}
 
-Giả sử cần cách chuyển một giá trị thành chuỗi. Một cách là truyền
-cho \texttt{printWith} một bản ghi \texttt{PrintableOps α} chứa phép
-chuyển cần dùng. Cách này thuận tiện nếu cùng một đoạn mã cần chọn
-giữa hai phép chuyển khác nhau cho cùng kiểu.
-
-Khai báo lớp kiểu (\emph{type class}) bằng \texttt{class} nếu ta
-muốn Lean có thể tìm đối số ấy. Dùng \texttt{instance} để đăng ký
-một thể hiện (\emph{instance}). Đối số trong ngoặc vuông như
-\texttt{[pa : Printable α]} yêu cầu Lean tìm một thể hiện của
-\texttt{Printable α} nếu lời gọi không cung cấp nó.
+Muốn in một giá trị, ta cần biết cách đổi nó thành chuỗi.
+\texttt{printWith} nhận cách đổi đó như một đối số tường minh.
+Nếu thường dùng cùng một cách in cho mỗi kiểu, ta có thể khai
+báo lớp kiểu (\emph{type class}) \texttt{Printable} và đăng ký
+thể hiện (\emph{instance}) bằng \texttt{instance}. Ngoặc vuông
+trong \texttt{[pa : Printable α]} báo cho Lean tìm thể hiện ấy
+khi người gọi để trống.
 \LeanCode{ch12-printable}
 
-Với \texttt{\#synth Printable (Nat × Bool)}, thể hiện
-\texttt{printable\_Prod} phù hợp vì mục tiêu có dạng tích.
-Áp dụng thể hiện ấy tạo hai yêu cầu con. Lean tìm
-\texttt{printable\_Nat} và \texttt{printable\_Bool}, rồi dùng chúng
-để in từng thành phần của cặp.
+Lệnh \texttt{\#synth Printable (Nat × Bool)} tìm được
+\texttt{printable\_Prod}. Thể hiện này cần biết cách in mỗi
+thành phần, nên Lean dùng \texttt{printable\_Nat} cho số và
+\texttt{printable\_Bool} cho giá trị Boolean. Với cặp lồng nhau,
+Lean dùng lại quy tắc cho cặp ở mỗi tầng.
 \LeanOutput{ch12-printable}
 
-Đối số \texttt{(x : α)} thường được truyền trực tiếp.
-Đối số \texttt{\{α : Type\}} thường được suy từ các đối số khác
-hoặc từ kiểu đích. Với đối số lớp kiểu \texttt{[Printable α]},
-Lean tìm thể hiện từ những khai báo có sẵn. Dùng \texttt{@} để
-xem cả đối số ẩn và đối số lớp kiểu trong chữ ký. Ví dụ cặp lồng
-dùng lại quy tắc cho kiểu tích ở nhiều tầng.
+Đọc các dấu ngoặc trong hai dòng \texttt{\#check}. Ta thường
+truyền trực tiếp \texttt{(x : α)}, để Lean suy
+\texttt{\{α : Type\}} từ những đối số đã biết, và để Lean tìm
+thể hiện cho đối số trong ngoặc vuông. Dấu \texttt{@} giúp ta
+xem cả những đối số thường được lược đi.
 
-Nếu một yêu cầu con chưa có thể hiện, suy ra thể hiện
-(\emph{instance synthesis}) có thể thất bại dù định nghĩa cho kiểu
-tích đã được khai báo. Khi đó hãy dùng \texttt{\#synth} cho từng
-thành phần để xác định yêu cầu còn thiếu.
+Nếu Lean báo không tìm được thể hiện cho một kiểu tích,
+hãy dùng \texttt{\#synth} cho từng kiểu thành phần. Một thể
+hiện cho tích chỉ dùng được khi các thể hiện mà nó cần đều có sẵn.
 
 \section{Một monoid trên kiểu tích}
 
-Một monoid gồm một phép toán hai ngôi kết hợp và một phần tử đơn vị
-hai phía. Lớp kiểu \texttt{Monoid} dưới đây minh họa cách gắn cả phép
-toán lẫn luật vào kiểu nền. Ví dụ trên \texttt{Nat} lấy phép cộng
-và số \(0\). Đây là lớp kiểu của riêng chương này, dùng để đọc rõ
-cách Lean suy ra đối số. Các chương dùng Mathlib sẽ dùng lớp kiểu
-đại số của thư viện.
+Chương~\ref{ch:structures} đã dựng một monoid dưới dạng cấu trúc.
+Ở đây ta khai báo \texttt{Monoid} làm lớp kiểu để Lean có thể
+tự chọn phép toán và các luật đi kèm. Ví dụ dùng phép cộng với
+đơn vị \(0\) trên \texttt{Nat}. Các chương sau dùng lớp
+\texttt{Monoid} của Mathlib.
 \LeanCode{ch12-monoid}
 
-Với hai monoid, ta nhân từng tọa độ của cặp và lấy cặp hai đơn vị
-làm đơn vị. Để chứng minh luật kết hợp của tích, chứng minh luật ở
-tọa độ thứ nhất bằng \texttt{mα.mul\_assoc} và ở tọa độ thứ hai bằng
-\texttt{mβ.mul\_assoc}. Bổ đề \texttt{Prod.ext} ghép hai đẳng thức tọa
-độ thành đẳng thức cặp. Hai luật về phần tử đơn vị dùng cùng lập
-luận theo từng tọa độ.
+Trên kiểu tích, ta áp dụng phép toán ở từng tọa độ và lấy cặp hai
+đơn vị làm đơn vị. Để chứng minh luật kết hợp, dùng
+\texttt{mα.mul\_assoc} cho tọa độ đầu và \texttt{mβ.mul\_assoc}
+cho tọa độ thứ hai. \texttt{Prod.ext} ghép hai đẳng thức thành
+đẳng thức giữa hai cặp. Hai luật về đơn vị cũng chứng minh
+theo từng tọa độ.
 
-\texttt{\#synth Monoid (Nat × Nat)} dùng \texttt{prodMonoid}. Cả hai
-yêu cầu con đều là \texttt{Monoid Nat}, nên Lean dùng
-\texttt{natAddMonoid} cho cả hai. Phép toán trên
-\((1,2)\) và \((3,4)\) cho \((1+3,\,2+4)=(4,6)\).
+\texttt{prodMonoid} cần một \texttt{Monoid Nat} cho mỗi tọa độ.
+Lean dùng \texttt{natAddMonoid} ở cả hai chỗ, nên phép toán trên
+\((1,2)\) và \((3,4)\) cho \((1+3,2+4)=(4,6)\).
 \LeanOutput{ch12-monoid}
 
-Trên \texttt{Nat} còn có monoid nhân với đơn vị \(1\).
-Trong ví dụ sau, phép cộng là thể hiện đã đăng ký, nên
-\texttt{2 *** 3} được tính thành \(5\). Dòng có \texttt{@Monoid.mul}
-truyền tường minh cấu trúc \texttt{natMulMonoid} và tính ra \(6\).
-Một kiểu nền có thể mang nhiều cấu trúc toán học. Việc chọn cấu
-trúc cần phù hợp với ý nghĩa của phép toán trong phát biểu.
+Trên cùng kiểu \texttt{Nat}, ta cũng có monoid nhân với đơn vị
+\(1\). Ở ví dụ dưới, \texttt{2 *** 3} dùng thể hiện đã đăng ký
+cho phép cộng, nên cho \(5\). Dòng có \texttt{@Monoid.mul} chỉ
+rõ \texttt{natMulMonoid}, nên cho \(6\).
 \LeanCode{ch12-monoid-choice}
 \LeanOutput{ch12-monoid-choice}
 
@@ -102,7 +90,7 @@ tổng diện tích thành phần. Kiểm tra
 \begin{exercise}[Tìm thể hiện của kiểu tích]
 Trong câu 24.4, dự đoán thể hiện Lean dùng cho
 \texttt{HasArea (Rect × List Rect)} rồi kiểm tra bằng \texttt{\#synth}.
-Giải thích chẩn đoán khi thay danh sách bằng chuỗi
+Giải thích thông báo lỗi khi thay danh sách bằng chuỗi
 \texttt{"hello"}. Kiểu của cặp làm phát sinh yêu cầu
 \texttt{HasArea String}.
 \end{exercise}
@@ -135,10 +123,9 @@ Tệp thực hành là \texttt{Exercises/Ch12.lean}. Lời giải nằm trong
 \texttt{Solutions/Ch12.lean}.
 
 \begin{chaptersummary}
-Lớp kiểu cho phép Lean suy ra đối số theo kiểu đang xét. Một thể
-hiện có thể yêu cầu các thể hiện khác, chẳng hạn hai thể hiện trên
-hai kiểu thành phần của một tích. Dùng \texttt{\#synth} để kiểm tra
-thể hiện được chọn.
+Khi phép toán cho kết quả khác dự đoán, dùng \texttt{\#synth}
+để xem Lean đã chọn thể hiện nào. Với thể hiện trên kiểu tích,
+hãy kiểm tra cả hai kiểu thành phần.
 \end{chaptersummary}
 
 \chapterreferences

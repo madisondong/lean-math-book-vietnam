@@ -1,64 +1,63 @@
 \chapter{Dùng Mathlib qua nhiều lĩnh vực}
 \label{ch:mathlib-linh-vuc}
 
-\begin{chaptergoals}
-Sau chương này, bạn có thể chọn cách biểu diễn cho bốn bài toán
-về iđêan, không gian vectơ, đồng dư và nguyên lý Dirichlet.
-Bạn sẽ kiểm tra các giả thiết hữu hạn hoặc nguyên tố trong từng mô hình.
-\end{chaptergoals}
+\section{Vì sao thương theo iđêan tối đại là một trường?}
 
-\section{Iđêan tối đại và trường thương}
-
-Trong một vành giao hoán có đơn vị, iđêan tối đại là iđêan thực
-sự \(M\) sao cho mọi iđêan chứa nghiêm ngặt \(M\) đều bằng cả
-vành. Mỗi iđêan thực sự \(I\) nằm trong một iđêan tối đại.
-Để áp dụng bổ đề Zorn, xét tập các iđêan thực sự chứa \(I\) với
-thứ tự bao hàm. Với một dây chuyền không rỗng, hợp của các
-iđêan trong dây chuyền là một iđêan. Hai phần tử trong hợp cùng
-nằm trong một iđêan của dây chuyền, nhờ tính so sánh được theo
-bao hàm. Hợp vẫn thiếu \(1\) vì từng iđêan thiếu \(1\). Ứng viên
-\(I\) cũng chặn trên dây chuyền rỗng. Zorn cho phần tử tối đại.
-Mọi iđêan thực sự chứa phần tử đó đều chứa \(I\), nên kết quả
-là iđêan tối đại trong \(R\).
+Ở Chương~\ref{ch:lagrange-cauchy}, ta dùng \(I\ne\top\) để
+nói \(I\) là iđêan riêng. Một iđêan riêng \(M\) gọi là
+\emph{tối đại} nếu iđêan duy nhất chứa nghiêm ngặt \(M\) là
+chính vành \(R\). Mathlib có sẵn hai kết quả thường đi cùng nhau.
+Mỗi iđêan riêng nằm trong một iđêan tối đại, và lấy thương theo
+iđêan tối đại thì được một trường.
 
 \LeanCode{ch21-ideals}
 
-Bản chứng minh trong Lean dùng \Verb|zorn_le_nonempty₀| trên toàn
-bộ tập các iđêan thực sự, với phần tử khởi đầu \(I\). Mỗi chuỗi
-không rỗng cho một cận trên là \Verb|sSup c|. Bổ đề
-\Verb|Submodule.mem_sSup_of_directed| đưa giả thiết \(1\) thuộc
-cận trên về \(1\) thuộc một iđêan trong chuỗi. Kết quả
-\Verb|Maximal| của Zorn bao gồm tính thực sự và điều kiện rằng
-một iđêan thực sự lớn hơn hoặc bằng \(J\) cũng nhỏ hơn hoặc bằng \(J\).
+Để thấy vì sao iđêan tối đại tồn tại, xét một họ không rỗng các
+iđêan riêng mà hai phần tử bất kỳ đều so sánh được theo quan hệ
+bao hàm. Hợp của họ này là một iđêan. Khi cộng hai phần tử thuộc
+hợp, ta luôn tìm được một iđêan trong họ chứa cả hai.
+Hợp không thể chứa \(1\) vì từng iđêan riêng đều thiếu \(1\).
+Vậy họ đã cho có một cận trên là iđêan riêng.
+
+Trong Lean, \Verb|sSup c| là cận trên bé nhất của họ \Verb|c|.
+Bổ đề \Verb|Submodule.mem_sSup_of_directed| cho biết nếu \(1\)
+thuộc cận trên ấy thì nó đã thuộc một iđêan trong họ.
+Áp dụng \Verb|zorn_le_nonempty₀| với điểm xuất phát \(I\), ta
+thu được iđêan riêng tối đại \(J\) chứa \(I\).
 
 \LeanCode{ch21-zorn}
 \LeanOutput{ch21-zorn}
 
-Trong thương \(R/M\), mỗi lớp khác \(0\) có đại diện \(a\notin M\).
-Iđêan sinh bởi \(M\) và \(a\) phải là cả vành. Vì thế có
-\(m\in M\) và \(r\in R\) sao cho \(1=m+ra\). Lấy lớp theo \(M\)
-cho nghịch đảo của lớp \(a\). Tính thực sự của \(M\) bảo đảm
-\(1\ne0\) trong thương. Trong Mathlib, \Verb|IsField| là mệnh đề
-vành đã có là một trường. \Verb|Field| chứa cả dữ liệu phép toán
-và các luật của một cấu trúc trường.
+Giờ lấy một lớp khác \(0\) trong \(R/M\), với đại diện \(a\notin M\).
+Theo tính tối đại, iđêan sinh bởi \(M\) và \(a\) là cả \(R\).
+Do đó có \(m\in M\) và \(r\in R\) sao cho \(1=m+ra\).
+Lấy lớp theo \(M\) cho \([r][a]=1\), nên \([r]\) là nghịch đảo của
+\([a]\). Vì \(M\) riêng nên \(1\ne0\) trong thương.
+\Verb|IsField| phát biểu rằng vành có tính chất của một trường.
+Khi cần dùng các phép toán nghịch đảo và chia trong Lean,
+ta dùng cấu trúc \Verb|Field|.
 
 \section{Hạng, số chiều và giả thiết hữu hạn chiều}
 
-Với trường \(K\), không gian vectơ là một \Verb|Module K V| trên
-nhóm cộng abel \(V\). Kiểu \Verb|V →ₗ[K] W| là kiểu ánh xạ
-tuyến tính (linear map). Hạt nhân \Verb|f.ker| là không gian con
-của \(V\) và ảnh \Verb|f.range| là không gian con của \(W\).
-Khi \(V\) hữu hạn chiều, định lý hạng và số chiều cho
-\(\dim(\operatorname{im} f)+\dim(\ker f)=\dim V\).
-Cơ sở của hạt nhân có thể mở rộng thành cơ sở của \(V\).
-Ảnh của các vectơ cơ sở thêm vào là một cơ sở của ảnh.
+Mathlib dùng \Verb|Module K V| để nói rằng nhóm cộng abel \(V\)
+là không gian vectơ trên trường \(K\). Với ánh xạ tuyến tính
+(\emph{linear map}) \Verb|f : V →ₗ[K] W|, \Verb|f.ker| là không
+gian con của \(V\) và \Verb|f.range| là không gian con của \(W\).
+Nếu \(V\) hữu hạn chiều, mở rộng một cơ sở của hạt nhân thành
+cơ sở của \(V\). Ảnh của các vectơ vừa thêm là một cơ sở của ảnh.
+Đếm hai phần của cơ sở cho
+\[
+\dim(\operatorname{im} f)+\dim(\ker f)=\dim V.
+\]
 
 \LeanCode{ch21-rank-nullity}
 
-Với một tự đồng cấu của \(V\) hữu hạn chiều, đơn ánh tương đương
-hạt nhân bằng \(0\), lại tương đương ảnh có cùng số chiều với \(V\).
-Ảnh là không gian con của \(V\), nên khi cùng số chiều thì nó bằng \(V\).
-Nếu bỏ giả thiết hữu hạn chiều, phép dịch trái trên dãy số hữu tỉ
+Khi \(f\) đi từ \(V\) vào chính \(V\), tính đơn ánh tương đương
+với hạt nhân bằng \(0\). Theo công thức trên, điều này tương đương
+với ảnh có cùng số chiều với \(V\). Một không gian con có cùng số
+chiều với \(V\) thì bằng \(V\), nên \(f\) toàn ánh.
+
+Vì sao cần hữu hạn chiều? Xét phép dịch trái trên dãy số hữu tỉ
 \[
   (x_0,x_1,x_2,\ldots)\longmapsto(x_1,x_2,x_3,\ldots)
 \]
@@ -69,12 +68,14 @@ là toàn ánh vì có thể thêm một tọa độ đầu vào bất kỳ. Nó
 
 \section{Đồng dư và vành các lớp dư}
 
-Đồng dư của hai số nguyên modulo \(n\) là một quan hệ trên \(\mathbb Z\).
-Cách viết \Verb|a ≡ b [ZMOD n]| biểu diễn quan hệ đó.
-Trong \Verb|ZMod n|, hai lớp dư bằng nhau khi hai đại diện
-đồng dư. Bổ đề \Verb|ZMod.intCast_eq_intCast_iff| chuyển
-giữa hai cách phát biểu. Tactic \Verb|push_cast| đẩy phép ép
-kiểu qua các phép toán.
+Viết \Verb|a ≡ b [ZMOD n]| để nói hai số nguyên \(a,b\) đồng dư
+modulo \(n\).
+
+Bổ đề \Verb|ZMod.intCast_eq_intCast_iff| cho phép
+đổi mệnh đề này thành đẳng thức giữa hai lớp của \Verb|ZMod n|.
+Sau khi đổi, dùng \Verb|push_cast| để chuyển phép ép kiểu vào
+từng số hạng, chẳng hạn chuyển lớp của \(a^k\) thành lũy thừa
+bậc \(k\) của lớp \(a\).
 
 \LeanCode{ch21-fermat}
 
@@ -102,22 +103,21 @@ Mệnh đề cuối dùng cùng thư viện để biểu diễn số nguyên t�
 
 \section{Tập hữu hạn và nguyên lý Dirichlet}
 
-\Verb|Finset α| biểu diễn một tập hữu hạn gồm các phần tử kiểu
-\(\alpha\). \Verb|Fintype α| cho phép đếm toàn bộ kiểu \(\alpha\).
-Lệnh tính thứ nhất lọc \(0,\ldots,9\) để lấy \(\{0,3,6,9\}\),
-rồi trả số phần tử. Kiểu \Verb|Fin 6| gồm sáu chỉ số từ \(0\)
-đến \(5\), nên lệnh thứ hai đếm được \(6\).
-Tổng cuối cộng các chỉ số ấy và được \(15\).
+Ba dòng dưới đây làm ba việc khác nhau. Dòng đầu lọc những số
+chia hết cho \(3\) trong \(0,\ldots,9\) rồi đếm tập
+\(\{0,3,6,9\}\). Dòng thứ hai đếm cả kiểu \Verb|Fin 6|.
+Dòng cuối cộng sáu số từ \(0\) đến \(5\) và được \(15\).
+Dùng \Verb|Finset| khi cần một tập hữu hạn trong một kiểu.
+Dùng \Verb|Fintype.card| khi muốn đếm toàn bộ kiểu.
 
 \LeanCode{ch21-finset}
 
-Nếu có nhiều phần tử trong miền hơn trong đối miền, một hàm
-giữa hai kiểu hữu hạn phải gửi hai đầu vào khác nhau về cùng
-một giá trị. Bổ đề \Verb|Fintype.exists_ne_map_eq_of_card_lt|
-cho hai phần tử đó. Để áp dụng cho \(n+1\) số nguyên, hãy
-đưa từng số về lớp dư trong \Verb|ZMod n| với \(n>0\).
-Đối miền có \(n\) lớp. Bằng nhau ở đối miền tương đương có
-cùng phần dư.
+Có \(n+1\) số nguyên và chỉ \(n\) phần dư modulo \(n>0\).
+Phải có hai vị trí khác nhau ứng với cùng một phần dư. Để viết
+nguyên lý Dirichlet (\emph{pigeonhole principle}) trong Lean, đưa
+từng số về lớp của nó trong \Verb|ZMod n|. Đối miền có \(n\)
+phần tử, nên \Verb|Fintype.exists_ne_map_eq_of_card_lt| cho hai
+đầu vào khác nhau mà ảnh bằng nhau.
 
 \section{Quy ước ảnh hưởng đến phát biểu}
 
@@ -144,24 +144,29 @@ một đẳng thức đúng là
 
 \subsection{Đạo hàm ở điểm không khả vi}
 
-Câu 2g cần nói rõ hàm khả vi. Mathlib quy ước \Verb|deriv f x = 0|
-khi \(f\) không khả vi tại \(x\). Hàm bằng \(1\) tại \(0\) và
-bằng \(0\) ở mọi điểm khác là một phản ví dụ. Nó hằng cục bộ
-quanh mỗi điểm khác \(0\) và gián đoạn tại \(0\). Mã tận dụng
-bổ đề rằng đạo hàm bằng \(0\) khi hàm nhận một giá trị hằng thường
-xuyên trong lân cận thủng (punctured neighbourhood).
-Để suy ra hàm hằng từ đạo hàm bằng \(0\) trên \(\mathbb R\),
-thêm \Verb|Differentiable ℝ f|.
+Mathlib quy ước \Verb|deriv f x = 0| tại điểm mà \(f\) không khả
+vi. Lấy hàm bằng \(1\) ở \(0\) và bằng \(0\) ở mọi điểm khác.
+Quanh mỗi điểm khác \(0\), hàm hằng trên một khoảng nhỏ, nên đạo
+hàm bằng \(0\). Tại \(0\), hàm gián đoạn và \Verb|deriv| vẫn trả
+\(0\) theo quy ước. Vậy đẳng thức \Verb|deriv f x = 0| với mọi
+\(x\) chưa đủ để kết luận hàm hằng.
+
+Mã bên dưới dùng một bổ đề áp dụng được ở cả hai trường hợp.
+Nếu có một giá trị \(c\) sao cho trong mỗi lân cận của \(x\)
+đều có \(y\ne x\) với \(f(y)=c\), bổ đề cho
+\Verb|deriv f x = 0|. Khi sửa đề, thêm giả thiết
+\Verb|Differentiable ℝ f|.
 
 \LeanCode{ch21-hw8-deriv}
 
-\subsection{Tổng vô hạn của một dãy không khả tổng}
+\subsection{Khi chuỗi số không hội tụ}
 
-Câu 2h cần \Verb|Summable a|. Khi một dãy trên \(\mathbb R\)
-không khả tổng, \Verb|tsum| trả về \(0\) theo quy ước. Dãy hằng
-\(1\) cho phản ví dụ. Nếu dãy khả tổng và các số hạng đều
-không âm, mỗi số hạng không lớn hơn tổng cả dãy.
-Do đó tổng bằng \(0\) buộc mỗi số hạng bằng \(0\).
+Chuỗi \(1+1+1+\cdots\) phân kỳ. Trong Lean, \Verb|tsum| trả
+\(0\) theo quy ước cho chuỗi này. Vì vậy, ở câu 2h ta phải thêm
+\Verb|Summable a| để biết chuỗi \(\sum_n a_n\) hội tụ.
+Với chuỗi hội tụ có các số hạng không âm, mỗi số hạng nằm giữa
+\(0\) và tổng của chuỗi. Nếu tổng bằng \(0\), mọi số hạng đều
+phải bằng \(0\).
 
 \LeanCode{ch21-hw8-tsum}
 
@@ -212,14 +217,6 @@ compact cho chính kiểu con, còn \(a\) làm chứng đoạn không rỗng.
 \end{exercise}
 
 \LeanCode{ch21-hw8-maximum}
-
-\begin{chaptersummary}
-Kiểu và giả thiết quyết định định lý Mathlib áp dụng được.
-Hữu hạn chiều kiểm soát lập luận theo số chiều. Tính nguyên tố trong
-\Verb|Fact| cung cấp cấu trúc cần thiết trên lớp dư. Việc đưa các
-số nguyên về \(n\) lớp dư làm hiện ra đối miền hữu hạn của bài
-toán Dirichlet.
-\end{chaptersummary}
 
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture21.lean}{Dalhousie, Lecture 21}.

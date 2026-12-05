@@ -2,77 +2,66 @@
 \label{ch:structures}
 
 \begin{chaptergoals}
-Đọc các khai báo quy nạp của sai và tồn tại, dùng trường và phép chiếu
-của cấu trúc, rồi xây dựng một nhóm kèm chứng minh cho các luật của nó.
+Bạn sẽ dùng các trường của cấu trúc để lưu tọa độ của một điểm,
+rồi dùng cùng cách viết để lưu phép toán và các luật của một nhóm.
 \end{chaptergoals}
 
-\section{Từ chứng cứ tồn tại đến dữ liệu có nhiều trường}
+\section{Mệnh đề tồn tại và cặp phụ thuộc}
 
-Mệnh đề sai \texttt{False} không có hàm dựng. Nếu có giả thiết
-\texttt{h : False}, ta có thể mở nó bằng \texttt{nomatch} để chứng
-minh bất kỳ mệnh đề \(q\) nào. Với mệnh đề tồn tại \(\exists x,P(x)\),
-ta tạo chứng cứ bằng một phần tử làm chứng \(x\) và chứng cứ của
-\(P(x)\). Khi mục tiêu là một mệnh đề \(q\), ta mở chứng cứ tồn tại
-và dùng quy tắc suy ra \(q\) từ mỗi \(x\) và \(P(x)\).
+Ta tiếp tục khai báo lại các mệnh đề của các chương trước.
+\texttt{False} không có hàm dựng, nên \texttt{nomatch h} trong
+\texttt{False.elim} dùng được với bất kỳ kết luận \(q\) nào.
+Trong \texttt{Exists.elim}, nhánh \texttt{intro} cho ta phần tử
+làm chứng \(x\) và chứng minh của \(P(x)\) để suy ra \(q\).
 \LeanCode{ch11-false-exists}
 
-Trong khai báo này, \texttt{Exists P} có kiểu \texttt{Prop}.
-Quy tắc đang viết cho phép dùng chứng cứ tồn tại để chứng minh
-\(q\) trong \texttt{Prop}. Khi cần giữ trực tiếp một phần tử làm
-chứng để lấy ra và tính toán, ta có thể lưu nó trong một cấu trúc
-thuộc \texttt{Type}, kèm trường chứng cứ nếu bài toán cần.
+\texttt{Exists P} thuộc \texttt{Prop}. Nếu cần giữ phần tử làm
+chứng để lấy ra và tính toán, ta có thể dùng kiểu con
+(\emph{subtype}) \texttt{\{x : A // P x\}}. Mỗi giá trị của
+kiểu con gồm \(x\) và một chứng minh của \(P(x)\). Phép chiếu
+(\emph{projection}) cho phép lấy \(x\) ra.
 
-\paragraph{Cặp phụ thuộc (dependent pair).}
-Investigation B của Homework 5 đặt bốn kiểu cạnh nhau.
-\(\exists x:A,\ P(x)\) thuộc \texttt{Prop}. Với kiểu con
-(\emph{subtype}) \texttt{\{x : A // P x\}}, ta có một giá trị
-có thể lấy ra bằng phép chiếu và một chứng cứ về nó.
-Ký hiệu \(\Sigma\, x:A,\,B(x)\) giữ một giá trị thứ hai thuộc
-họ kiểu \(B\). Ví dụ sau ghép một độ dài \(n\) với danh sách
-\texttt{Bool} có đúng độ dài ấy. Ký hiệu \texttt{Σ'} còn nhận
-họ kiểu như \(P:A\to\texttt{Prop}\). Hai hàm
-\texttt{toPSigma} và \texttt{ofPSigma} minh họa cách đi qua lại
-giữa kiểu con và cặp phụ thuộc có thành phần thứ hai là chứng cứ.
+Trong một cặp phụ thuộc (\emph{dependent pair})
+\(\Sigma\,x:A,\,B(x)\), kiểu của thành phần thứ hai phụ thuộc
+vào thành phần thứ nhất. Chẳng hạn, ta ghép \(n\) với một danh
+sách \texttt{Bool} dài đúng \(n\). Ký hiệu \texttt{Σ'} còn cho
+phép thành phần thứ hai là một chứng minh. Hai hàm
+\texttt{toPSigma} và \texttt{ofPSigma} chuyển qua lại giữa trường
+hợp này và kiểu con.
 \LeanCode{ch11-dependent-pairs}
-Xem Mục~\ref{app:hw5-b} để so sánh mức vũ trụ, phép chiếu và
-điều kiện bằng nhau của bốn loại cặp.
+Khảo sát B của Homework 5 so sánh mức vũ trụ, các phép chiếu và
+điều kiện bằng nhau trong từng trường hợp. Xem Mục~\ref{app:hw5-b}.
 
 \section{Điểm và phép chiếu}
 
-\begin{definition}[Cấu trúc và trường]
-Khai báo \texttt{structure} tạo một kiểu có một hàm dựng.
-Mỗi thành phần được đặt tên là một trường (\emph{field}). Lean
-sinh các phép chiếu (\emph{projection}) để lấy giá trị từng trường.
-\end{definition}
-
-Một điểm trong ví dụ có hai tọa độ tự nhiên. Hai trường đều có giá
-trị mặc định \(0\), nên có thể chỉ ghi trường cần thay đổi. Ta có
-thể tạo điểm bằng hàm dựng \texttt{Point.mk}, cú pháp
-\texttt{⟨2, 3⟩}, hoặc ghi tên trường trong khối \texttt{where}.
-Để truy cập tọa độ đầu, viết \texttt{Point.x p} hoặc \texttt{p.x}.
+Một \texttt{Point} có hai tọa độ tự nhiên. Khai báo
+\texttt{structure} đặt tên cho từng thành phần, gọi là trường
+(\emph{field}). Ta có thể tạo điểm bằng hàm dựng \texttt{Point.mk},
+viết \texttt{⟨2, 3⟩}, hoặc gán giá trị cho các trường sau
+\texttt{where}. Cả hai tọa độ có mặc định \(0\), nên ta chỉ
+cần ghi những tọa độ muốn đổi. Để lấy tọa độ đầu, viết
+\texttt{Point.x p} hoặc \texttt{p.x}.
 \LeanCode{ch11-point}
 
-Biểu thức \texttt{\{ p with y := p.y + 1 \}} tạo một điểm mới, lấy
-trường \texttt{x} từ điểm cũ và tính lại \texttt{y}. Vì phép chiếu
-\texttt{x} vào điểm mới rút gọn về \texttt{p.x}, chứng minh
-\texttt{liftY\_x} dùng được \texttt{rfl}. Khi cần cả hai tọa độ,
-\texttt{let ⟨x, y⟩ := p} tách điểm thành các thành phần đã đưa cho
-hàm dựng.
+\texttt{\{ p with y := p.y + 1 \}} tạo một điểm mới, giữ nguyên
+hoành độ và tăng tung độ thêm \(1\). Hoành độ rút gọn
+ngay thành \texttt{p.x}, nên \texttt{liftY\_x} dùng được
+\texttt{rfl}. Muốn lấy cả hai tọa độ, viết
+\texttt{let ⟨x, y⟩ := p}.
 
-\texttt{Point3} minh họa tên hàm dựng do người viết chọn.
-Dòng \texttt{mkPoint ::} tạo \texttt{Point3.mkPoint}. Mẫu bản
-ghi trong \texttt{h} đặt tên cho trường được lấy. Quy tắc eta
-trong \texttt{eta\_law} cho phép dựng lại một điểm từ hai phép chiếu.
+Trong \texttt{Point3}, dòng \texttt{mkPoint ::} đặt tên hàm dựng
+là \texttt{Point3.mkPoint}. Hàm \texttt{h} dùng mẫu có tên trường
+để lấy các tọa độ. Đẳng thức \texttt{eta\_law} dùng lại quy tắc
+eta ở Chương~\ref{ch:recursion}.
 \LeanCode{ch11-point3}
 
-\section{Nhóm cùng kiểu nền}
+\section{Gộp kiểu nền và các luật của nhóm}
 
-Một nhóm đóng gói (\emph{bundled group}) chứa kiểu nền
-(\emph{carrier type}) \(G\), phép toán \(\star\), phần tử đơn vị
-\(e\), nghịch đảo \(a^{-1}\), và chứng cứ của các luật.
-Các trường sau có thể dùng tên của các trường trước. Chẳng hạn,
-trường \texttt{mul} nhận hai phần tử trong kiểu \texttt{carrier},
-còn \texttt{mul\_assoc} phát biểu luật kết hợp của chính phép toán ấy.
+Trong biểu diễn nhóm đóng gói (\emph{bundled group}), ta đặt kiểu
+nền (\emph{carrier type}) \(G\), phép toán \(\star\), đơn vị \(e\),
+phép lấy nghịch đảo và các luật của nhóm vào cùng một cấu trúc.
+Trường \texttt{mul} có thể dùng trường \texttt{carrier} đã khai
+báo, còn \texttt{mul\_assoc} nêu luật kết hợp của \texttt{mul}.
 \LeanCode{ch11-bundled-group}
 
 Trong nhóm cộng các số nguyên, \(\star\) là phép cộng, đơn vị là
@@ -80,38 +69,41 @@ Trong nhóm cộng các số nguyên, \(\star\) là phép cộng, đơn vị là
 \texttt{Int.add\_assoc}, \texttt{Int.zero\_add} và
 \texttt{Int.add\_left\_neg} cung cấp đúng ba chứng cứ cần thiết.
 
-Phiên bản nhóm trong ghi chép dùng luật kết hợp, đơn vị trái và
-nghịch đảo trái. Để thấy phép khử trái, lấy đẳng thức
-\(a\star b=a\star c\) và áp dụng hàm \(u\mapsto a^{-1}\star u\) cho
-hai vế. Nhờ luật kết hợp, mỗi vế rút về một tích với đơn vị trái.
-Đoạn mã tách phép tính ấy thành bổ đề \texttt{undo\_left}.
+Khai báo này chỉ yêu cầu tính kết hợp, đơn vị trái và nghịch đảo
+trái. Ba luật đủ để chứng minh luật giản ước trái
+(\emph{left cancellation}). Từ \(a\star b=a\star c\), nhân cả
+hai vế với \(a^{-1}\) ở bên trái. Dùng tính kết hợp rồi thay
+\(a^{-1}\star a=e\), ta được \(b=c\). Bổ đề
+\texttt{undo\_left} viết gọn phép tính này.
 \LeanCode{ch11-cancel}
 
-Đặt \(c=a^{-1}\). Khi đó \(c\star(a\star e)=c\star a\), vì cả hai
-vế bằng \(e\), nên phép khử trái cho \(a\star e=a\). Tiếp theo
-\(c\star(a\star c)=e\star c=c=c\star e\), nên khử \(c\) cho
-\(a\star c=e\). Vì vậy các luật bên phải cũng suy ra được từ ba
-trường đã chọn.
+Đặt \(c=a^{-1}\). Hai vế của \(c\star(a\star e)=c\star a\)
+đều bằng \(e\). Giản ước \(c\) cho luật đơn vị phải
+\(a\star e=a\). Sau đó, từ
+\(c\star(a\star c)=e\star c=c=c\star e\), giản ước \(c\) một
+lần nữa để được luật nghịch đảo phải \(a\star c=e\).
 \LeanCode{ch11-right-laws}
 
 \subsection{Từ nửa nhóm đến nhóm}
 
-Homework 6 chọn một cách đóng gói khác. Trước hết lưu kiểu nền
-khác rỗng cùng phép toán kết hợp trong \texttt{Semigroup}. Thêm
-phần tử đơn vị và hai luật đơn vị để được \texttt{Monoid}, rồi
-thêm nghịch đảo và hai luật nghịch đảo để được \texttt{Group}.
-\texttt{CoeSort} cho Lean hiểu một giá trị cấu trúc như kiểu
-nền của nó ở vị trí cần một kiểu. Vị từ \texttt{IsMonoid S}
-ghi rằng phép toán đã có của \(S\) nhận một đơn vị hai phía.
-Vị từ \texttt{IsGroup S} ghi thêm sự tồn tại nghịch đảo cho
-mỗi phần tử đối với đơn vị ấy.
+Homework 6 xây các cấu trúc theo từng tầng. \texttt{Semigroup}
+lưu một kiểu nền khác rỗng và một phép toán kết hợp. Thêm
+đơn vị hai phía để được \texttt{Monoid}, rồi thêm nghịch đảo
+hai phía để được \texttt{Group}. Khi viết \texttt{a : S} với
+\texttt{S : Semigroup}, Lean hiểu rằng \texttt{a} có kiểu
+\texttt{S.carrier}. Phép ép kiểu (\emph{coercion}) này dùng
+\texttt{CoeSort} để lấy kiểu nền của \texttt{S}.
+
+\texttt{IsMonoid S} nói rằng phép toán trên \(S\) có đơn vị hai
+phía. \texttt{IsGroup S} còn yêu cầu mỗi phần tử có nghịch đảo
+đối với đơn vị đó.
 \LeanCode{ch11-hierarchy}
 
-Định lý \texttt{monoid\_is\_monoid} chỉ cần lấy đơn vị và các
-luật sẵn có. Với phần tử lũy đẳng \(c\star c=c\), dùng
-\(c\star e=c\) để chuyển thành \(c\star c=c\star e\). Khử bên
-trái cho \(c=e\). Lời giải Lean dùng cấu trúc ở trên để
-chứng minh cả hai luật khử và bổ sung luật giao hoán cho \texttt{Ab}.
+Trong \texttt{monoid\_is\_monoid}, lấy đơn vị và các luật từ
+cấu trúc đã cho. Nếu \(c\) lũy đẳng, tức \(c\star c=c\), luật
+đơn vị phải cho \(c\star c=c\star e\). Giản ước trái suy ra
+\(c=e\). Tệp lời giải chứng minh cả hai luật giản ước và thêm
+luật giao hoán vào \texttt{Ab}.
 
 \section{Bài tập}
 
@@ -132,9 +124,9 @@ Viết phép toán, đơn vị, nghịch đảo rồi cung cấp ba chứng minh
 
 \begin{exercise}[Tồn tại và phép hội]
 Làm các câu 1.4–1.8 của Homework 5. Để suy ra hai mệnh đề
-tồn tại từ một nhân chứng chung, dùng cùng phần tử làm chứng
-hai lần. Để bác bỏ chiều ngược, một mệnh đề có thể đòi
-\texttt{true}, còn mệnh đề kia đòi \texttt{false}.
+tồn tại từ một phần tử làm chứng chung, dùng phần tử đó hai lần.
+Để bác bỏ chiều ngược, chọn hai vị từ trên \texttt{Bool}, một
+vị từ chỉ đúng tại \texttt{true}, vị từ kia chỉ đúng tại \texttt{false}.
 \end{exercise}
 
 \begin{exercise}[Các mô hình monoid và luật nhóm]
@@ -157,9 +149,9 @@ Viết mã trong \texttt{Exercises/Ch11.lean} và đối chiếu với
 \texttt{Solutions/Ch11.lean}.
 
 \begin{chaptersummary}
-Cấu trúc lưu dữ liệu dưới các trường có tên. Một trường có thể
-lưu chứng cứ về những trường đã khai báo. Khi đóng gói nhóm,
-kiểu nền, phép toán và các luật cùng nằm trong một giá trị.
+Khi đọc một cấu trúc đại số, hãy phân biệt kiểu nền, phép toán
+và những trường chứa chứng minh. Trong ví dụ về nhóm, hãy chỉ ra
+luật nào nằm trong khai báo và luật nào được suy ra.
 \end{chaptersummary}
 
 \chapterreferences

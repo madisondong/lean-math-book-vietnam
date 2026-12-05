@@ -1,61 +1,92 @@
-\chapter{Tăng tốc bộ kiểm tra và đọc giả định tính toán}
+\chapter{Dừng sớm khi kiểm tra Collatz}
 \label{ch:collatz-fast}
 
-\begin{chaptergoals}
-Bạn sẽ giải thích lý do có thể dừng một đường Collatz khi nó đi xuống dưới số đã bắt đầu, chứng minh bất biến của phép kiểm tra theo thứ tự tăng dần và đối chiếu hai bộ kiểm tra trên cùng một đầu vào.
-\end{chaptergoals}
+\section{Từ 13 về 10 là đủ khi đã biết đường từ 10}
 
-\section{Khi nào có thể dừng sớm?}
-
-Trong \texttt{checkNaive}, mỗi đường đi được theo dõi đến \(1\). Giả sử ta đã có chứng minh \texttt{Collatz j} với mọi \(0<j<n\). Khi theo dõi đường đi từ \(n\), gặp một giá trị dương \(m<n\) là đủ. Phần đường đi đã quan sát đưa ta tới \(m\), còn chứng minh có sẵn cho \(m\) cho phép hoàn tất lập luận. Ví dụ, từ \(13\) ta gặp \(40,20,10\). Nếu đã chứng minh tính chất cho \(10\), ta chỉ cần biết ba bước đầu của đường đi từ \(13\).
+Từ \(13\), dãy Collatz đi lần lượt qua \(40,20,10\).
+Nếu đã chứng minh rằng dãy đi từ \(10\) tới \(1\), ta có
+thể dừng phép kiểm tra ở \(10\). Ba bước vừa tính ghép
+được với đoạn đã biết. Ý tưởng này áp dụng cho mọi \(n\).
+Kiểm tra theo thứ tự tăng dần thì khi đến \(n\), ta đã biết
+kết quả cho mọi số dương nhỏ hơn \(n\).
 
 \LeanCode{ch24-checker}
 
-\texttt{below n fuel m} kiểm tra đường đi từ \(m\) tới một giá trị nhỏ hơn ngưỡng \(n\). Ngưỡng này giữ nguyên khi gọi đệ quy. \texttt{checkFrom fuel count n} kiểm tra \texttt{count} số bắt đầu từ \(n\) theo thứ tự tăng dần. \texttt{checkFast} bắt đầu ở \(2\) vì \texttt{Collatz.one} đã cho sẵn trường hợp \(1\). Phép trừ trên \texttt{Nat} bảo đảm \(N-1=0\) khi \(N=0\), nên cả \(N=0\) và \(N=1\) đều không cần gọi \texttt{below}.
+\texttt{below n fuel m} đi từ \(m\) và tìm một số nhỏ hơn
+\(n\) trong số lượt đã cho. Ngưỡng \(n\) giữ nguyên qua
+mọi lời gọi đệ quy. \texttt{checkFrom fuel count n} xét
+tối đa \texttt{count} số liên tiếp bắt đầu tại
+\(n\). Vì đã có \texttt{Collatz.one}, \texttt{checkFast}
+bắt đầu từ \(2\). Trên \texttt{Nat}, cả \(0-1\) và \(1-1\)
+đều bằng \(0\), nên ở hai cận này hàm trả về mà không
+cần gọi \texttt{below}.
 
-\section{Kiểm tra chứng minh dừng sớm}
+\section{Vì sao có thể ghép với đoạn đã biết?}
+
+Giả thiết \texttt{hsmall} cho chứng minh của mọi số dương
+dưới ngưỡng \(n\). Nếu số hiện tại \(m<n\), ta dùng ngay
+chứng minh đó. Nếu \(m\ge n\), \texttt{step\_pos} cho biết
+số sau một bước vẫn dương. Ta dùng giả thiết quy nạp cho số
+mới rồi dùng \texttt{step\_sound} để lùi lại một bước.
 
 \LeanCode{ch24-below}
 
-Hai giả thiết giữ vai trò khác nhau. \texttt{hsmall} cho chứng minh của từng số dương dưới ngưỡng. \texttt{hm} bảo đảm số đang theo dõi là dương. Nếu gặp \(m<n\), ta dùng trực tiếp \texttt{hsmall m hm}. Nếu \(m\ge n\), \texttt{step\_pos} bảo đảm bước tiếp theo vẫn dương, quy nạp cho \texttt{Collatz (step m)}, rồi \texttt{step\_sound} lùi chứng minh về \(m\).
-
-Điều kiện dương là cần thiết. Ta có \texttt{below 2 1 0 = true} vì \(0<2\), nhưng \(0\) không thỏa \texttt{Collatz}. Thật vậy, quy nạp trên một chứng minh \texttt{Collatz m} cho \(m>0\). Nhánh \texttt{one} hiển nhiên dương, nhánh \texttt{double} dùng tính dương của số được nhân đôi, và nhánh \texttt{odd} dùng điều kiện số dư bằng \(1\).
-Từ \(27\), giá trị đầu tiên nhỏ hơn \(27\) là \(23\), sau
-\(96\) lần chuyển. Bộ kiểm tra nhận ra nó ở lượt thứ \(97\).
-Hai dòng đầu sau đây kiểm tra đúng ngưỡng số lượt.
+Vì sao phải giữ giả thiết \(m>0\)? Phép thử
+\texttt{below 2 1 0} trả \texttt{true} vì \(0<2\), trong khi
+\texttt{Collatz.pos} ở chương trước loại \(0\).
+Với \(27\), số đầu tiên nhỏ hơn chính nó là \(23\), sau
+\(96\) bước. Ta cần \(97\) lượt để nhận ra \(23\).
 
 \LeanCode{ch24-descent-27}
 
-\section{Bất biến khi duyệt theo thứ tự tăng dần}
+\section{Giữ chứng minh cho các số đã xét}
 
-Bất biến (\emph{invariant}) tại đầu lần kiểm tra số \(n\) là “mọi số dương nhỏ hơn \(n\) đã thỏa \texttt{Collatz}”. Khi số cần kiểm tra tiếp bằng \(n\), \texttt{below\_sound} chứng minh được \texttt{Collatz n}. Để chuyển sang \(n+1\), ta xét một \(j\) dương nhỏ hơn \(n+1\). Nếu \(j=n\), dùng chứng minh mới. Nếu \(j\ne n\), suy ra \(j<n\) và dùng bất biến cũ. Sau khi xét \texttt{count} số, bất biến mở rộng tới mọi \(j<n+\texttt{count}\).
+Trước khi xét \(n\), ta có chứng minh cho mọi \(j\) với
+\(0<j<n\). Đó là bất biến (\emph{invariant}) của phép kiểm tra.
+Nếu \texttt{below} thành công ở \(n\), ta có thêm chứng minh
+cho \(n\). Khi chuyển sang xét \(n+1\), một số dương
+\(j<n+1\) hoặc bằng \(n\), hoặc nhỏ hơn \(n\). Trường hợp
+đầu lấy chứng minh mới, trường hợp sau lấy chứng minh đã có.
 
 \LeanCode{ch24-invariant}
 
-Chứng minh quy nạp trên số lượng còn lại, với \(n\) được tổng quát hóa vì đầu đoạn đổi thành \(n+1\). Khi trả \texttt{true}, bộ kiểm tra đã xét đủ \texttt{count} số mới trong đoạn nửa mở \([n,n+\texttt{count})\). Kết luận bao gồm mọi \(j\) dương nhỏ hơn \(n+\texttt{count}\), kể cả các số đã có chứng minh trước khi vào đoạn. Khi bắt đầu ở \(2\), chỉ số dương \(1\) nằm dưới ngưỡng. Với mọi \(0<n\le N\), ta có \(n<2+(N-1)\) trong \(\mathbb N\). Trường hợp \(N=0\) không có \(n\) thỏa giả thiết. Trường hợp \(N=1\) đã được chứng minh từ \texttt{Collatz.one}.
+Ta quy nạp theo số lượng cần xét và để số đầu đoạn thay
+đổi. Nếu hàm trả \texttt{true}, sau \texttt{count} lần
+kiểm tra ta có chứng minh cho mọi số dương nhỏ hơn
+\(n+\texttt{count}\). Với \texttt{checkFast}, số đầu đoạn
+là \(2\) và chỉ có \(1\) trong bất biến ban đầu. Trong
+\(\mathbb N\), từ \(0<j\le N\) suy ra \(j<2+(N-1)\).
+Vì vậy, kết quả bao gồm đúng các số cần thiết để chứng minh
+\texttt{CollatzUpTo N}.
 
 \LeanCode{ch24-final}
 \LeanOutput{ch24-final}
 
-\section{Đọc một phép thử và một phép chứng minh}
+\section{So sánh thời gian chạy và đọc các tiên đề}
 
-Bản demo đầy đủ của buổi 24 chạy bộ kiểm tra với \(1000\) lượt và cận \(10^9\) bằng tính toán native. Ghi chép của khóa học báo \(86{,}9\) giây cho lần dựng định lý đó trên máy của buổi học. Định lý của demo áp dụng cho mọi số tự nhiên dương không vượt quá \(10^9\). Tiên đề tính toán xuất hiện trong danh sách phụ thuộc của định lý, có tên bắt đầu bằng \texttt{fast\_upto\_1e9c.\_native}. Số đo của buổi học gắn với cận và môi trường gốc.
-Có thể dựng riêng tệp đó bằng \texttt{lake build Demo.Lecture24}
-từ dự án của khóa học. Bài giảng cũng so sánh hai bộ kiểm tra
-trong trình thông dịch trên cùng đầu vào \(N=10^5\) và
-\texttt{fuel = 1000}. Với hai hàm cùng trả \texttt{true},
-buổi học ghi khoảng \(10{,}8\) giây cho \texttt{checkNaive}
-và \(0{,}4\) giây cho \texttt{checkFast}. Phép so sánh này
-giữ cố định chế độ chạy để thấy tác dụng của việc dừng sớm.
+Trong phép đo của buổi học, hai bộ kiểm tra chạy bằng
+trình thông dịch, cùng cận \(10^5\) và \(1000\) lượt.
+Cả hai trả \texttt{true}. Máy của buổi học chạy
+\texttt{checkNaive} trong khoảng \(10{,}8\) giây và
+\texttt{checkFast} trong khoảng \(0{,}4\) giây.
 
-Để chạy lại ví dụ nhỏ của sách, dùng \texttt{lake build Demos} để thấy tiên đề thêm vào khi dùng \texttt{decide +native}. Để so sánh hai bộ kiểm tra chạy dưới dạng mã máy, dùng \texttt{lake exe collatz\_bench}. Chương trình dùng cùng \texttt{fuel} và cùng \(N\) cho cả hai hàm. Kết quả Boolean in kèm thời gian giúp nhận ra khi hai hàm chưa cùng hoàn thành công việc.
+Tệp chạy thử của khóa học còn kiểm tra đến \(10^9\) bằng
+mã máy, với \(1000\) lượt cho mỗi số. Buổi học ghi
+\(86{,}9\) giây cho lần dựng định lý đó. Dùng
+\texttt{lake build Demo.Lecture24} trong dự án gốc để
+chạy lại. \texttt{\#print axioms} liệt kê thêm một tiên đề
+có tên bắt đầu bằng \texttt{fast\_upto\_1e9c.\_native}.
+Tiên đề này ghi nhận kết quả tính bằng mã đã biên dịch.
+
+Ví dụ nhỏ của sách dựng được bằng \texttt{lake build Demos}.
+Để đo hai bộ kiểm tra chạy dưới dạng mã máy, dùng
+\texttt{lake exe collatz\_bench}. Lệnh này chạy cả hai
+bộ với cùng cận và số lượt, rồi in cả thời gian lẫn
+kết quả. Khi ghi phép đo của bạn, hãy ghi thêm chế độ
+biên dịch và số lần lặp.
 
 \LeanCode{ch24-native}
 \LeanOutput{ch24-native}
-
-Khi so sánh thời gian, ghi cận, số lượt, chế độ biên dịch và số
-lần lặp. Chỉ so thời gian kiểm tra thành công khi cả hai bộ kiểm
-tra trả \texttt{true}.
 
 \section{Bài tập}
 
@@ -69,11 +100,7 @@ Phát biểu bằng lời kết luận của \texttt{checkFrom\_sound} khi \text
 Chạy hai bộ kiểm tra trên cùng cận và cùng số lượt. Lặp lại phép đo và ghi các kết quả Boolean, khoảng thời gian quan sát được, cùng cách biên dịch. Giải thích vì sao một kết quả ở \(N\) cố định không phát biểu gì về các số lớn hơn \(N\).
 \end{exercise}
 
-\begin{chaptersummary}
-\texttt{below} hợp lệ nhờ giả thiết về các số dưới ngưỡng. \texttt{checkFrom} mở rộng giả thiết đó theo thứ tự tăng dần. \texttt{checkFast\_sound} kết nối chương trình với mệnh đề trên đoạn \([1,N]\). Khi dùng kết quả chạy mã đã biên dịch, đọc tiên đề để thấy giả định tính toán đi kèm.
-\end{chaptersummary}
-
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/CollatzCheck/Lecture24.lean}{Lecture 24, bộ kiểm tra}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/Demo/Lecture24.lean}{Lecture 24, bản demo}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/Demo/Lecture24.lean}{Lecture 24, tệp chạy thử}.
 \href{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}{Kiểm tra chứng minh trong tài liệu Lean}.

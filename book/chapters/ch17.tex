@@ -1,80 +1,72 @@
 \chapter{Tìm và kiểm tra bổ đề trong Mathlib}
 \label{ch:tim-bo-de}
 
-\begin{chaptergoals}
-Sau chương này, bạn có thể tìm bổ đề bằng tên, tactic hoặc công cụ
-tìm kiếm, rồi đối chiếu kiểu và giả thiết trong một chứng minh về nhóm
-hoặc tổng hữu hạn.
-\end{chaptergoals}
+\section{Tìm theo tên hoặc theo mục tiêu}
 
-\section{Tìm bổ đề rồi kiểm tra kiểu}
-
-Cho \(m,n:\mathbb N\) và \(h:m<n\). Ta muốn chứng minh \(m+1\leq n\).
-Dò theo tên, hãy bắt đầu với tiền tố \Verb|Nat.| và thử
-\Verb|succ_le_of_lt|. Dò từ mục tiêu, hãy thử \Verb|exact?|.
-Tactic này tìm biểu thức có kiểu đúng bằng mục tiêu. \Verb|apply?| tìm
-bổ đề có kết luận khớp và có thể để lại điều kiện phải chứng minh.
-\Verb|rw?| tìm quy tắc viết lại. \Verb|simp?| chạy bộ đơn giản hóa
-và gợi ý những quy tắc đã dùng. \Verb|hint| thử các tactic đã đăng ký
-trong những mô-đun đã nhập. Trong ví dụ về \(x\ne0\), một gợi ý là
-\Verb|positivity|. Nếu phép tìm kiếm chỉ làm tiến triển một phần,
-hãy đọc các mục tiêu còn lại để quyết định bước toán học tiếp theo.
+Cho \(m,n\in\mathbb N\) và \(h:m<n\). Để chứng minh \(m+1\leq n\),
+thử tên \Verb|Nat.succ_le_of_lt| theo quy tắc đọc tên ở
+Chương~\ref{ch:chon-tactic}. Nếu chưa biết tên, dùng \Verb|exact?|
+để tìm một biểu thức giải
+được mục tiêu. \Verb|apply?| tìm bổ đề khớp với kết luận và có
+thể để lại các điều kiện cần chứng minh. \Verb|rw?| tìm bổ đề để
+viết lại một biểu thức. \Verb|simp?| cho biết các quy tắc rút gọn
+đã dùng. \Verb|hint| thử các lệnh đã đăng ký trong những mô-đun
+được nhập. Ví dụ, với \(x\ne0\) và giả thiết \(x>0\), một gợi ý
+là \Verb|positivity|.
 
 \LeanCode{ch17-search}
 
-Các dòng có dấu hỏi là thao tác tra cứu. Khi viết lời giải để dùng lại,
-hãy thay gợi ý bằng bổ đề hoặc biểu thức đã kiểm tra. Đọc cả chiều
-của mệnh đề tương đương. Nếu có \(x\leq y\) và cần \(x-y\leq0\),
-kiểu của \Verb|sub_nonpos| cho biết phải gọi \Verb|.mpr|. Bên trái
-của mệnh đề tương đương là kết luận đang cần.
+Khi đã tìm được một bổ đề, dùng \Verb|#check| để xem nó cần giả
+thiết nào. Chẳng hạn, \Verb|sub_nonpos| cho
+\(x-y\leq0\iff x\leq y\). Từ \(x\leq y\) để suy ra \(x-y\leq0\),
+dùng chiều từ phải sang trái, tức \Verb|sub_nonpos.mpr|. Khi
+viết lời giải, có thể thay lệnh dò tìm bằng chính bổ đề đã chọn.
 
 \LeanCode{ch17-signature}
 
-Khi tên chưa rõ, Loogle tìm theo dạng biểu thức hoặc kiểu. Thử
-tìm dạng của bất đẳng thức tam giác \(|a+b|\leq|a|+|b|\) rồi
-kiểm tra \Verb|abs_add_le|. Một truy vấn như \Verb|Real.sqrt, ⊢ _ ≤ _|
-lọc theo tên xuất hiện và dạng kết luận cùng lúc.
-LeanSearch nhận mô tả bằng từ khóa
-hoặc một câu ngắn. Khi tìm được ứng viên, hãy mở định nghĩa bằng
-\texttt{F12} trong VS Code và đọc các bổ đề lân cận. Chú ý miền,
-lớp kiểu và các giả thiết ẩn. Đối chiếu kết quả với phiên bản
-Mathlib của dự án.
+Loogle tìm theo dạng biểu thức hoặc kiểu. Chẳng hạn, truy vấn
+\Verb|Real.sqrt, ⊢ _ ≤ _| tìm các bất đẳng thức có nhắc đến
+\Verb|Real.sqrt|. Để tìm bất đẳng thức tam giác, thử dạng
+\(|a+b|\leq|a|+|b|\), rồi kiểm tra bổ đề \Verb|abs_add_le|.
+LeanSearch nhận từ khóa hoặc một câu mô tả. Khi có tên bổ đề,
+nhấn \texttt{F12} trong VS Code để đọc khai báo tại phiên bản
+Mathlib của dự án và xem các bổ đề gần đó.
 \href{https://loogle.lean-lang.org/}{Loogle},
 \href{https://leansearch.net/}{LeanSearch},
 \href{https://leanprover-community.github.io/mathlib4_docs/}{tài liệu Mathlib}.
 
-\section{Nhóm có mọi bình phương bằng đơn vị}
+\section{Một nhóm có \texorpdfstring{\(x^2=1\)}{x bình phương bằng 1} với mọi phần tử}
 
-\begin{examplebox}[Tìm bổ đề ở một bước của chứng minh]
-Giả sử \(G\) là nhóm và \(x^2=1\) với mọi \(x\in G\).
-Với mỗi \(x\), ta có \(x^{-1}=x^{-1}(xx)=x\).
-Áp dụng đẳng thức này lần lượt cho \(ab\), \(b\), \(a\) và dùng
-\((ab)^{-1}=b^{-1}a^{-1}\), ta được \(ab=ba\).
-Bổ đề cần tìm là \Verb|mul_inv_rev|.
+\begin{examplebox}[Tìm bổ đề về nghịch đảo của một tích]
+Giả sử \(G\) là một nhóm và \(x^2=1\) với mọi \(x\in G\).
+Khi đó \(x^{-1}=x^{-1}(xx)=(x^{-1}x)x=x\). Áp dụng đẳng thức
+này cho \(ab\), \(b\) và \(a\), ta có
+\(ab=(ab)^{-1}=b^{-1}a^{-1}=ba\). Bổ đề \Verb|mul_inv_rev|
+cung cấp công thức tính nghịch đảo của tích.
 \end{examplebox}
 
 \LeanCode{ch17-squares}
 
-Giả thiết nói bậc của mỗi phần tử là một ước của \(2\).
-Phần tử đơn vị có bậc \(1\). Giả thiết \Verb|hsq| giữ nguyên
-lượng từ vì chứng minh dùng nó cả cho tích \(ab\).
+Điều kiện \Verb|hsq| phải đúng với mọi phần tử vì chứng minh dùng
+nó cả cho \(ab\). Giả thiết \(x^2=1\) cho biết bậc của \(x\)
+là một ước của \(2\). Riêng phần tử đơn vị có bậc \(1\).
 
 \section{Tổng các số lẻ đầu tiên}
 
-\Verb|Finset.range n| chứa các chỉ số \(0\le i<n\). Số hạng đầu
-là \(1\) nếu \(n>0\), còn \(n=0\) cho tổng rỗng. Ở bước quy nạp,
-\Verb|Finset.sum_range_succ| tách số hạng \(2n+1\). Giả thiết quy nạp
-thay tổng cũ bằng \(n^2\), nên chỉ còn khai triển \((n+1)^2\).
+\Verb|Finset.range n| gồm các chỉ số \(0\leq i<n\). Tổng các số
+\(2i+1\) bắt đầu từ \(1\) khi \(n>0\), và là tổng rỗng khi \(n=0\).
+Ở bước quy nạp, \Verb|Finset.sum_range_succ| tách số hạng mới
+\(2n+1\). Thay tổng cũ bằng \(n^2\) theo giả thiết quy nạp, rồi
+kiểm tra \(n^2+2n+1=(n+1)^2\).
 
 \LeanCode{ch17-odd-sum}
 
-\section{Khi bổ đề có thêm một điều kiện}
+\section{Kiểm tra điều kiện của bổ đề}
 
-Muốn chứng minh bình phương của một số tự nhiên chẵn là số chẵn,
-ta có thể dùng chiều ngược của \Verb|Nat.even_pow'|.
-Bổ đề yêu cầu số mũ khác \(0\), vì \(n^0=1\) là số lẻ ngay cả
-khi \(n\) chẵn. \Verb|refine| đặt bổ đề vào chứng minh và để lại
-mục tiêu cụ thể \(2\ne0\). \Verb|decide| xử lý mục tiêu này.
+Để suy ra \(n^2\) chẵn từ \(n\) chẵn, dùng chiều ngược của
+\Verb|Nat.even_pow'|. Bổ đề đòi số mũ khác \(0\), vì \(n^0=1\)
+là số lẻ ngay cả khi \(n\) chẵn. \Verb|refine| áp dụng bổ đề và
+để lại mục tiêu \(2\ne0\), sau đó \Verb|decide| giải mục tiêu ấy.
 
 \LeanCode{ch17-even-square}
 
@@ -86,10 +78,9 @@ cho \(|a|-|b|\leq|a+b|\) trên \(\mathbb R\). Ghi lại công cụ tra cứu và
 dùng \Verb|#check| trước khi áp dụng. Nguồn bài là Homework 7, câu 2 và 5.
 \end{exercise}
 
-\begin{exercise}[Đọc kiểu]
-Cho một ứng dụng trên \(\mathbb R\) của mỗi bổ đề \Verb|min_le_left|,
-\Verb|abs_of_nonneg| và \Verb|mul_pos|. Homework 8, câu 2 dùng lại kỹ
-năng đọc kiểu này để đối chiếu phát biểu.
+\begin{exercise}[Dùng bổ đề với số thực]
+Viết một ví dụ trên \(\mathbb R\) cho mỗi bổ đề \Verb|min_le_left|,
+\Verb|abs_of_nonneg| và \Verb|mul_pos|. Homework 8, câu 2 cũng yêu cầu đọc kiểu để đối chiếu với một phát biểu bằng lời.
 \end{exercise}
 
 \begin{exercise}[Tổng các số chẵn]
@@ -99,15 +90,10 @@ Trong \(\mathbb N\), chứng minh \(\sum_{0\le i<n}2i=n(n-1)\).
 Nguồn bài là Homework 7, câu 19.
 \end{exercise}
 
-\begin{exercise}[Kiểm tra trường hợp bị loại]
+\begin{exercise}[Vì sao phải loại số mũ bằng không?]
 Dùng \(n=2\) và số mũ \(0\) để giải thích vì sao \Verb|Nat.even_pow'|
 yêu cầu số mũ khác \(0\).
 \end{exercise}
-
-\begin{chaptersummary}
-Tìm bổ đề theo kiểu mục tiêu hoặc bước toán còn thiếu. Trước khi dùng
-bổ đề, kiểm tra giả thiết, chiều tương đương và điều kiện trên chỉ số.
-\end{chaptersummary}
 
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture17.lean}{Dalhousie, Lecture 17}.

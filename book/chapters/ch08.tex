@@ -4,123 +4,109 @@
 \begin{chaptergoals}
 Sau chương này, bạn có thể
 \begin{itemize}
-  \item giải thích vì sao \texttt{rfl} giải được một số đẳng thức,
-  \item vận chuyển một chứng minh bằng \texttt{Eq.subst} và ký hiệu \texttt{▸},
-  \item nối các đẳng thức trong một khối \texttt{calc},
+  \item nhận ra khi nào có thể chứng minh một đẳng thức bằng \texttt{rfl},
+  \item dùng \texttt{Eq.subst} và \texttt{▸} để thay thế theo đẳng thức,
+  \item trình bày một chuỗi đẳng thức bằng \texttt{calc},
   \item định nghĩa một kiểu quy nạp và viết hàm đệ quy trên kiểu đó.
 \end{itemize}
 \end{chaptergoals}
 
 \section{Đẳng thức kiểm tra được bằng tính toán}
 
-Với \(a,b\) cùng kiểu, đẳng thức \(a=b\) là một mệnh đề. Lean
-dùng \texttt{Eq.refl a} để chứng minh \(a=a\). Ta còn có thể
-dùng chứng minh ấy nếu hai vế trở thành cùng một hạng theo
-các quy tắc rút gọn của Lean, như trong các ví dụ số bên dưới.
-Khi ấy hai vế
+Với \(a\) và \(b\) cùng kiểu, \(a=b\) là một mệnh đề.
+\texttt{Eq.refl a} chứng minh \(a=a\) bằng tính phản xạ
+(\emph{reflexivity}). Lean cũng chấp nhận chứng minh này khi
+hai vế có cùng dạng sau khi rút gọn. Ta nói chúng
 \emph{bằng nhau theo định nghĩa} (\emph{definitionally equal}).
 
 \LeanCode{ch08-types}
 \LeanOutput{ch08-types}
 
-\texttt{@Eq} cho thấy hai đối số của đẳng thức phải cùng kiểu.
-Lean không tìm được cách đọc số \(2\) theo kiểu \texttt{Bool}
-trong \texttt{true = 2}. Trong \texttt{true = True}, phép ép
-\texttt{Bool} sang \texttt{Prop} chuyển \texttt{true} thành
-mệnh đề \texttt{true = true}. Đẳng thức bên ngoài khi đó so sánh
-hai mệnh đề.
+Dòng \texttt{\#check @Eq} cho thấy cả hai vế đều có kiểu
+\(\alpha\). Lean báo lỗi ở \texttt{true = 2} vì không có số \(2\)
+kiểu \texttt{Bool}. Còn ở \texttt{true = True}, Lean ép vế trái
+sang \texttt{Prop}, tức đọc \texttt{true} thành mệnh đề
+\texttt{true = true}. Hai vế của đẳng thức ngoài khi đó đều là mệnh đề.
 
 \LeanCode{ch08-reflexivity}
 
-Ở dòng đầu, cả \(2+2\) lẫn \(3+1\) rút gọn thành \(4\),
-nên \texttt{Eq.refl 4} có kiểu mà mục tiêu yêu cầu.
-Trong ví dụ tiếp theo, mở định nghĩa \texttt{f} đưa
-\texttt{f 3} về \(3\cdot3\). Từ khóa \texttt{rfl} dùng
-quy tắc phản xạ sau những bước rút gọn đó.
+Hai vế của \(2+2=3+1\) cùng rút gọn thành \(4\), nên
+\texttt{Eq.refl 4} là chứng minh của đẳng thức đó.
+Tương tự, mở định nghĩa \texttt{f} rồi tính \(3\cdot3\) cho
+thấy vì sao \texttt{rfl} chứng minh được \texttt{f 3 = 9}.
 
-\begin{examplebox}[Vị trí của đối số quyết định bước rút gọn]
-Phép cộng trên \texttt{Nat} được định nghĩa bằng đệ quy trên đối
-số thứ hai. Trong \texttt{n + 0}, phương trình ứng với đối số
-thứ hai bằng \(0\) áp dụng ngay, kể cả khi chưa biết \(n\).
-Trong \texttt{0 + n}, Lean chưa thể chọn phương trình vì \(n\)
-chưa hiện thành \(0\) hoặc số kế tiếp. Mã ghi lại chẩn đoán
-của cách dùng \texttt{rfl} tại đây.
+\begin{examplebox}[Vì sao \texttt{n + 0} rút gọn được ngay?]
+Phép cộng trên \texttt{Nat} xét số hạng thứ hai. Khi số hạng
+này là \(0\), như trong \texttt{n + 0}, Lean trả về số hạng
+đầu. Trong \texttt{0 + n}, Lean chưa thể chọn nhánh vì chưa biết
+\(n\) là \(0\) hay là số kế tiếp của một số khác.
 \end{examplebox}
 
 \LeanCode{ch08-rfl-failure}
 
-Dòng chứng minh thành công dùng định lý \texttt{Nat.zero\_add n}.
-Định lý này đúng cho mọi \(n\). Chương~9 sẽ chỉ cách chứng minh
-mệnh đề cùng dạng bằng quy nạp.
+Để chứng minh \texttt{0 + n = n}, dùng bổ đề
+\texttt{Nat.zero\_add n}. Chương~\ref{ch:recursion} sẽ chứng minh
+một đẳng thức cùng dạng bằng quy nạp.
 
-\section{Thay thế một hạng bằng một hạng bằng nó}
+\section{Thay thế theo đẳng thức}
 
-\begin{definition}[Phép thay thế Leibniz]
-Cho \(a,b:A\), \(h:a=b\) và vị từ \(P:A\to\texttt{Prop}\).
-Từ \(h\) và một chứng minh của \(P(a)\), ta suy ra \(P(b)\).
-Trong Lean, \texttt{Eq.subst} thực hiện phép thay thế
-(\emph{substitution}) này. Đối số \texttt{motive} chỉ họ mệnh
-đề cho biết vị trí của hạng cần thay.
-\end{definition}
+Luật Leibniz cho phép thay thế theo đẳng thức
+(\emph{substitution}). Cho \(a,b:A\) và vị từ
+\(P:A\to\texttt{Prop}\). Nếu \(a=b\) và \(P(a)\) đúng, thì
+\(P(b)\) cũng đúng. Trong \texttt{Eq.subst}, đối số
+\texttt{motive} chỉ vị từ \(P\), qua đó xác định chỗ cần thay.
 
 \LeanCode{ch08-substitution}
 
-Trong \texttt{my\_symm}, chọn \(P(x)\) là \(x=a\). Ta có
-\(P(a)\) bằng phản xạ. Thay \(a\) bằng \(b\) ở vị trí \(x\)
-cho \(P(b)\), tức \(b=a\). Để chứng minh
-\(f(a)=f(b)\), chọn \(P(x)\) là \(f(a)=f(x)\) rồi bắt đầu
-từ \(f(a)=f(a)\). Bước thay thế lần này diễn ra trong đối số
-của hàm ở vế phải.
+Trong \texttt{my\_symm}, chọn \(P(x)\) là \(x=a\). Từ \(a=a\)
+và \(a=b\), \texttt{Eq.subst} cho \(P(b)\), tức \(b=a\).
+Để chứng minh \(f(a)=f(b)\), ta chọn \(P(x)\) là \(f(a)=f(x)\).
+Lần này, ta thay đối số của hàm ở vế phải.
 
-Ký hiệu \texttt{h ▸ ha} cũng vận chuyển \texttt{ha} bằng
-đẳng thức \texttt{h}. Kiểu đích \texttt{P b} giúp Lean nhận ra
-vị từ cần dùng. Khi vị trí thay khó nhận ra, hãy viết
-\texttt{Eq.subst} với \texttt{motive} tường minh.
+Nếu \texttt{h : a = b} và \texttt{ha : P a}, ta cũng có thể
+viết \texttt{h ▸ ha} để chứng minh \texttt{P b}. Lean dựa vào
+kiểu đích để tìm vị từ cần dùng. Nếu Lean không suy ra được vị
+từ, hãy ghi rõ \texttt{motive} trong \texttt{Eq.subst}.
 
 \section{Một dãy đẳng thức}
 
-\texttt{Eq.symm} đổi chiều đẳng thức. \texttt{Eq.trans}
-ghép \(a=b\) và \(b=c\) thành \(a=c\). Khi cần vài bước
-liên tiếp, khối \texttt{calc} cho phép trình bày mỗi đẳng thức
-trên một dòng cùng chứng minh của nó.
+\texttt{Eq.symm} đổi chiều đẳng thức. \texttt{Eq.trans} ghép
+\(a=b\) với \(b=c\) để suy ra \(a=c\) bằng tính bắc cầu
+(\emph{transitivity}). Trong đoạn \texttt{calc}, ta viết mỗi
+bước trên một dòng và nêu lý do cho bước đó.
 
 \LeanCode{ch08-calc}
 
-Đẳng thức thứ nhất dùng tính giao hoán của phép nhân để chuyển
-\(c\) sang trái. Dòng tiếp theo dùng luật phân phối, với \(c\)
-là thừa số bên trái. Dấu \texttt{\_} ở đầu dòng tiếp theo
-nhắc lại vế phải của dòng trước. Lean ghép hai chứng minh
-nhờ tính bắc cầu (\emph{transitivity}).
+Dòng đầu dùng tính giao hoán của phép nhân để đưa \(c\) sang
+trái. Dòng sau dùng luật phân phối. Dấu \texttt{\_} đầu dòng
+thay cho vế phải của dòng trước.
 
-\section{Số tự nhiên dựng từ hai hàm dựng}
+\section{Một kiểu số tự nhiên}
 
-Một \emph{kiểu quy nạp} (\emph{inductive type}) được sinh bởi
-các \emph{hàm dựng} (\emph{constructors}) đã khai báo. Kiểu
-\texttt{N} của buổi 8 có hàm dựng \texttt{N.zero} và
-\texttt{N.succ}. Ta có thể đọc hai khai báo này như hai quy tắc.
+Một \emph{kiểu quy nạp} (\emph{inductive type}) cho biết cách
+tạo giá trị qua các hàm dựng (\emph{constructors}). Kiểu
+\texttt{N} trong bài giảng có hai hàm dựng \texttt{N.zero} và
+\texttt{N.succ}.
 \[
 \dfrac{}{\mathrm{zero}:N}
 \qquad
 \dfrac{n:N}{\mathrm{succ}(n):N}
 \]
-Từ \texttt{zero} và các lần áp dụng \texttt{succ}, ta tạo được
-những hạng như \texttt{succ (succ zero)}.
+Ta viết số \(2\) trong kiểu này là \texttt{succ (succ zero)}.
 
 \LeanCode{ch08-inductive}
 
-\texttt{isZero} xem lớp ngoài cùng của đầu vào. Ở nhánh
-\texttt{succ}, dấu \texttt{\_} bỏ qua đối số vì kết quả luôn
-là \texttt{false}. Hàm \texttt{pred} cũng có hai nhánh nhưng
-giữ đối số của \texttt{succ}. Chẳng hạn, \texttt{pred (succ zero)}
-rút gọn thành \texttt{zero} ngay sau một bước so khớp.
+\texttt{isZero} trả về \texttt{true} ở nhánh \texttt{zero} và
+\texttt{false} ở nhánh \texttt{succ}. Dấu \texttt{\_} cho biết
+nhánh thứ hai không dùng số bên trong \texttt{succ}.
+\texttt{pred} lấy chính số đó, nên \texttt{pred (succ zero)}
+rút gọn thành \texttt{zero}.
 
-\texttt{add} minh họa \emph{đệ quy cấu trúc}
-(\emph{structural recursion}). Đối số đầu \(n\) được giữ nguyên.
-Khi đối số thứ hai là \texttt{succ m}, lời gọi \texttt{add n m}
-dùng phần nằm bên trong hàm dựng, nên nhỏ hơn theo cấu trúc.
-Bộ kiểm tra kết thúc của Lean dùng sự giảm đó để chấp nhận
-định nghĩa. Để kiểm tra ví dụ cuối, rút gọn một bước ở nhánh
-\texttt{succ} rồi một bước ở nhánh \texttt{zero}.
+\texttt{add} giữ nguyên \(n\) và xét đối số thứ hai. Ở nhánh
+\texttt{succ m}, nó gọi lại chính mình với \(m\), tức phần
+nằm trong \texttt{succ m}. Lean chấp nhận lời gọi này vì nó
+làm đối số nhỏ đi theo cấu trúc. Đây là \emph{đệ quy cấu trúc}
+(\emph{structural recursion}). Ví dụ cuối rút gọn theo hai bước.
 \[
 \texttt{add n (succ zero)}
 \quad\longrightarrow\quad
@@ -180,10 +166,9 @@ thu lại hướng đông.
 \end{exercise}
 
 \begin{chaptersummary}
-\texttt{rfl} dùng phản xạ khi hai hạng bằng nhau theo định nghĩa.
-\texttt{Eq.subst} dùng một chứng minh đẳng thức để thay thế trong
-một vị từ. Kiểu quy nạp cung cấp các hàm dựng và cho phép định
-nghĩa hàm bằng cách phân tích các hàm dựng đó.
+Trước một đẳng thức, hãy thử rút gọn hai vế. Nếu cần dùng một
+đẳng thức đã biết, xác định vị trí cần thay trước khi chọn
+\texttt{motive}. Với hàm đệ quy, hãy tìm đối số nhỏ đi ở mỗi lời gọi.
 \end{chaptersummary}
 
 \chapterreferences

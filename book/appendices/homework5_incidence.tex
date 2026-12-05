@@ -1,157 +1,157 @@
 \section{Homework 5, khảo sát A. Hình học liên thuộc}
 \label{app:hw5-a}
 
-Một hình học liên thuộc (\emph{incidence geometry}) gồm kiểu điểm,
-kiểu đường thẳng và quan hệ \texttt{On} cho biết điểm nào nằm trên
-đường nào. Qua hai điểm phân biệt có đúng một đường thẳng. Mỗi đường
-chứa ít nhất hai điểm phân biệt. Toàn bộ hình học có ba điểm phân
-biệt không cùng nằm trên một đường. Các trường \texttt{line\_through},
-\texttt{line\_unique}, \texttt{two\_points} và \texttt{three\_points}
-ghi riêng bốn yêu cầu này.
+Hình học liên thuộc (\emph{incidence geometry}) có điểm, đường
+thẳng và quan hệ \texttt{On} cho biết điểm nào nằm trên đường nào.
+Qua hai điểm phân biệt có đúng một đường, và mỗi đường chứa ít
+nhất hai điểm phân biệt. Ngoài ra, phải có ba điểm không thẳng
+hàng. Trong \texttt{IncidenceGeometry}, hai trường
+\texttt{line\_through} và \texttt{line\_unique} tách sự tồn tại
+của đường qua hai điểm khỏi tính duy nhất. Hai trường còn lại
+là \texttt{two\_points} và \texttt{three\_points}.
 
-\subsection{A.1. Hai đường thẳng phân biệt có nhiều nhất một điểm chung}
+\subsection{A.1. Hai đường phân biệt có nhiều nhất một điểm chung}
 
-Giả sử \(l\ne m\) và \(p\ne q\), với \(p,q\) cùng nằm trên cả
-\(l\) lẫn \(m\). Hai đường đều đi qua cặp điểm \(p,q\), nên
-\texttt{line\_unique} cho \(l=m\). Mâu thuẫn với \(l\ne m\).
-Định lý \texttt{at\_most\_one\_common\_point} chỉ cần tiên đề duy
-nhất của đường qua hai điểm.
+Nếu hai đường \(l,m\) cùng đi qua hai điểm phân biệt \(p,q\),
+\texttt{line\_unique} cho \(l=m\). Định lý
+\texttt{at\_most\_one\_common\_point} áp dụng ngay kết quả này
+để suy ra điều trái với giả thiết \(l\ne m\).
 
 \LeanCode{hw5-incidence-axioms}
 
 \subsection{A.2. Hình học tam giác}
 
-Dùng \texttt{Vertex} với ba giá trị \(a,b,c\) cho cả điểm lẫn đường
-thẳng. Đường mang nhãn \(a\) là cạnh \(bc\), tương tự với hai nhãn
-còn lại. Vì thế \(p\) nằm trên đường \(l\) khi \(p\ne l\).
+Dùng ba giá trị \(a,b,c\) của \texttt{Vertex} để đặt tên cho cả
+điểm và đường. Cạnh \(bc\) mang tên đỉnh đối diện \(a\), và hai
+cạnh còn lại cũng được đặt tên theo cách đó. Vậy điểm \(p\) nằm
+trên đường \(l\) khi \(p\ne l\).
 
-Qua hai điểm phân biệt \(p,q\), đường cần tìm mang nhãn
-\texttt{third p q}. Bổ đề \texttt{third\_spec} dùng giả thiết
-\(p\ne q\) để loại ba trường hợp có hai nhãn bằng nhau. Còn đúng
-một nhãn khác cả \(p\) lẫn \(q\), nên đường tìm được là duy nhất.
-Mỗi đường có hai điểm và không đường nào chứa đủ cả ba. Trong Lean,
-\texttt{decide} kiểm tra ba trường hữu hạn này nhờ thể hiện
-\texttt{Fintype} liệt kê đủ ba giá trị của \texttt{Vertex}.
+Qua hai điểm phân biệt \(p,q\), đường duy nhất mang tên đỉnh còn
+lại \texttt{third p q}. Bổ đề \texttt{third\_spec} dùng \(p\ne q\)
+để loại những trường hợp hai đầu vào trùng nhau. Mỗi cạnh chứa
+đúng hai đỉnh, nên cả ba đỉnh không cùng nằm trên một cạnh.
+Lệnh \texttt{decide} kiểm tra ba
+trường còn lại của cấu trúc bằng danh sách hữu hạn do
+\texttt{Fintype} cung cấp.
 
 \LeanCode{hw5-incidence-triangle}
 
-Tam giác đạt số điểm và số đường tối thiểu. Mọi mô hình đều có ba
-điểm không thẳng hàng theo \texttt{three\_points}. Ba đường nối từng
-cặp của bộ ba ấy phân biệt vì nếu hai đường trùng nhau thì cả ba
-điểm cùng nằm trên đường đó.
+Tam giác đạt số điểm và số đường tối thiểu. Theo
+\texttt{three\_points}, mỗi mô hình có ba điểm không thẳng hàng.
+Ba đường nối từng cặp điểm phải phân biệt, vì nếu hai đường
+trùng nhau thì cả ba điểm đều nằm trên đường đó.
 
-\subsection{A.3. Tiên đề Playfair sai trong tam giác}
+\subsection{A.3. Vì sao tam giác không thỏa Playfair?}
 
-Đề bài dùng mệnh đề tồn tại của tiên đề Playfair. Với mọi đường
-\(l\) và mọi điểm \(p\) nằm ngoài \(l\), phải có một đường đi qua
-\(p\) mà không có điểm chung với \(l\).
+Trong bài này, tiên đề Playfair yêu cầu rằng với mọi đường
+\(l\) và mọi điểm \(p\) nằm ngoài \(l\), có một đường qua \(p\)
+song song với \(l\). Hai đường song song khi chúng không có
+điểm chung.
 
-Chọn đường có nhãn \(a\) và điểm có nhãn \(a\). Điểm này nằm ngoài
-đường. Nếu đường \(m\) đi qua điểm \(a\), nhãn của \(m\) khác
-\(a\), nên \(r=\texttt{third}\,(a,m)\) khác cả hai nhãn. Vậy \(r\)
-nằm trên cả đường \(a\) lẫn đường \(m\). Điều đó trái với giả thiết
-hai đường song song.
+Chọn điểm \(a\) và đường mang tên \(a\), tức cạnh \(bc\). Nếu
+một đường \(m\) đi qua điểm \(a\), tên của \(m\) khác \(a\).
+Đỉnh còn lại \(r=\texttt{third}\,(a,m)\) có tên khác cả \(a\)
+lẫn \(m\), nên nằm trên cả hai đường. Vậy qua điểm \(a\) không
+có đường nào song song với cạnh \(bc\).
 
 \LeanCode{hw5-incidence-playfair}
 
-Một hệ quả của các tiên đề liên thuộc phải đúng trong mọi mô hình
-của chúng. \texttt{triangle} thỏa các tiên đề liên thuộc và
-\texttt{triangle\_not\_playfair} bác bỏ Playfair trong mô hình ấy.
-Vì vậy, các tiên đề liên thuộc không suy ra Playfair. Mô hình ở
-phần kế tiếp cũng cho thấy các tiên đề này không suy ra phủ định
-của Playfair.
+Nếu Playfair suy ra được từ các tiên đề liên thuộc, nó phải đúng
+trong mọi mô hình thỏa các tiên đề ấy. Mô hình tam giác bác bỏ
+điều đó, như \texttt{triangle\_not\_playfair} đã chứng minh.
 
 \subsection{A.4. Hình học bốn điểm thỏa Playfair}
 
-Đánh số bốn điểm từ \(0\) đến \(3\). Mỗi đường là một cặp được ghi
-theo thứ tự tăng \(i<j\), nên một tập hai điểm có đúng một đại diện.
-Sáu đường là \(01,02,03,12,13,23\). Quan hệ \texttt{edgeOn} kiểm tra
-điểm có bằng một trong hai đầu mút hay không. Mỗi cặp điểm phân biệt
-xác định một đường bằng cách đặt đầu mút nhỏ hơn trước. Mỗi đường
-có đúng hai điểm nên mọi bộ ba điểm phân biệt đều không thẳng hàng.
+Đánh số các điểm từ \(0\) đến \(3\). Một đường là một cặp điểm
+phân biệt, viết với đầu mút nhỏ hơn đứng trước. Vậy có sáu đường
+\(01,02,03,12,13,23\). Quan hệ \texttt{edgeOn} kiểm tra một điểm
+có phải là một trong hai đầu mút hay không. Mỗi đường có đúng
+hai điểm nên bất kỳ ba điểm phân biệt nào cũng không thẳng hàng.
 
-Với đường \(l\) và điểm \(p\) ngoài \(l\), gọi \(q\) là điểm thứ tư,
-nằm ngoài cả \(l\) lẫn \(\{p\}\). Đường \(pq\) đi qua \(p\) và
-rời \(l\). Trong Lean, miền tìm kiếm là bốn điểm và sáu cặp tăng,
-nên \texttt{decide} xác nhận trực tiếp mệnh đề tồn tại.
+Nếu \(p\) nằm ngoài \(l\), gọi \(q\) là điểm thứ tư, khác \(p\)
+và không nằm trên \(l\). Đường \(pq\) đi qua \(p\) và không có
+điểm chung với \(l\). Trong Lean, \texttt{decide} kiểm tra mệnh đề
+này trên bốn điểm và sáu đường.
 
 \LeanCode{hw5-incidence-four-points}
 
-Định lý \texttt{playfair\_independent} dùng hai mô hình để bác bỏ
-cả mệnh đề “mọi hình học liên thuộc đều thỏa Playfair” lẫn mệnh đề
-“mọi hình học liên thuộc đều bác bỏ Playfair”.
+Cùng với tam giác, mô hình này cho thấy các tiên đề liên thuộc
+không quyết định Playfair đúng hay sai. Mã ghi hai kết quả ấy
+trong định lý \texttt{playfair\_independent}.
 
-Bốn điểm và sáu đường đều là cận dưới. Trong một mô hình thỏa
-Playfair, lấy ba điểm không thẳng hàng \(a,b,c\). Gọi \(l\) là đường
-\(ab\) và chọn đường \(m\) qua \(c\) song song với \(l\). Theo
-\texttt{two\_points}, trên \(m\) có một điểm \(d\ne c\). Vì hai
-đường rời nhau, \(d\) khác \(a\) và \(b\). Ngoài \(l,m\), bốn
-đường \(ac,ad,bc,bd\) đều cắt cả \(l\) và \(m\), nên khác
-\(l,m\). Hai trong bốn đường này mà trùng nhau sẽ có hai điểm chung
-với \(l\) hoặc với \(m\), trái với A.1. Vậy có ít nhất bốn điểm
-và sáu đường.
+Để thấy vì sao không thể dùng ít hơn bốn điểm hoặc sáu đường,
+lấy ba điểm không thẳng hàng \(a,b,c\) trong một mô hình thỏa
+Playfair. Gọi \(l\) là đường \(ab\) và chọn đường \(m\) qua
+\(c\) song song với \(l\). Theo \texttt{two\_points}, đường
+\(m\) còn có một điểm \(d\ne c\). Vì \(l\) và \(m\) không có
+điểm chung, \(d\) cũng khác \(a,b\).
+
+Bốn đường \(ac,ad,bc,bd\) đều cắt cả \(l\) và \(m\), nên
+khác \(l,m\). Nếu hai trong bốn đường này trùng nhau, đường đó
+sẽ có hai điểm chung với \(l\) hoặc với \(m\), trái với A.1.
+Vậy ta đã tìm được bốn điểm và sáu đường phân biệt.
 
 \subsection{A.4. Mặt phẳng Fano}
 
-Dùng \(\mathbb Z/7\mathbb Z\) để đánh nhãn cho bảy điểm và bảy
-đường. Với \(S=\{0,1,3\}\), đường nhãn \(l\) chứa ba điểm của tập
-\(l+S\). Lean dùng \texttt{Fin 7}, với phép trừ theo modulo \(7\),
-để viết điều kiện \(p-l\in S\).
+Đặt tên cho bảy điểm và bảy đường bằng các số dư modulo \(7\).
+Với \(S=\{0,1,3\}\), đường \(l\) gồm ba điểm \(l+s\) với
+\(s\in S\). Trong Lean, kiểu \texttt{Fin 7} thực hiện phép trừ
+theo modulo \(7\), nên ta có thể kiểm tra điểm \(p\) bằng điều
+kiện \(p-l\in S\).
 
-Sáu hiệu \(s-t\) với \(s,t\in S\) và \(s\ne t\) lần lượt nhận
-đúng một lần từng giá trị \(1,2,3,4,5,6\). Vì vậy, cho hai điểm
-phân biệt \(p,q\), đẳng thức \(p-q=s-t\) xác định duy nhất
-\((s,t)\), rồi \(l=p-s=q-t\) là đường qua hai điểm. Tương tự,
-với hai đường phân biệt \(l,m\), hiệu \(m-l=s-t\) xác định duy
-nhất điểm chung \(p=l+s=m+t\). Các điểm \(0,1,2\) không thẳng hàng
-vì đường duy nhất qua \(0,1\) chứa \(0,1,3\). Trong Lean, phần
-kiểm tra hữu hạn cho sự tồn tại của điểm chung. Định lý ở A.1 cho
-tính duy nhất.
+Trong sáu cặp có thứ tự \((s,t)\) gồm hai phần tử phân biệt của
+\(S\), sáu hiệu \(s-t\) nhận mỗi giá trị từ \(1\) đến \(6\) đúng
+một lần. Do đó, với hai điểm phân biệt \(p,q\), chọn cặp duy nhất
+thỏa \(s-t=p-q\). Đường đi qua \(p,q\) là \(l=p-s=q-t\). Tương
+tự, với hai đường phân biệt \(l,m\), chọn cặp duy nhất thỏa
+\(s-t=m-l\). Điểm chung là \(p=l+s=m+t\). Các điểm \(0,1,2\)
+không thẳng hàng vì đường qua \(0,1\) chứa đúng \(0,1,3\).
+Trong mã Lean, phép kiểm tra hữu hạn tìm điểm chung của hai
+đường. Định lý ở A.1 bảo đảm điểm ấy là duy nhất.
 
 \LeanCode{hw5-incidence-fano}
 
-\subsection{A.4. Số điểm của mô hình và số điểm trên đường}
+\subsection{A.4. Các tiên đề có ấn định số điểm không?}
 
-Hai mô hình trả lời câu hỏi về số lượng. Tam giác có ba điểm và
-mọi đường chứa hai điểm. Mặt phẳng Fano có bảy điểm và mọi đường
-chứa ba điểm. Vì cả hai cùng thỏa các tiên đề liên thuộc nên các
-tiên đề ấy không ấn định số điểm của toàn mô hình hay số điểm trên
-một đường.
+Ta đã có tam giác với ba điểm, mỗi đường chứa hai điểm, và mặt
+phẳng Fano với bảy điểm, mỗi đường chứa ba điểm. Vì cả hai đều
+thỏa các tiên đề liên thuộc, các tiên đề ấy cho phép cả số điểm
+toàn mô hình lẫn số điểm trên một đường thay đổi.
 
 \LeanCode{hw5-incidence-cardinalities}
 
 \subsection{A.4. Biểu diễn đường bằng hai điểm}
 
-Một giá trị \texttt{PairRep G} là cặp có thứ tự gồm hai điểm phân
-biệt của hình học \texttt{G}. Hàm \texttt{lineOf G} chọn đường đi
-qua hai điểm bằng \texttt{Classical.choose}. Tiên đề duy nhất của
-đường qua hai điểm bảo đảm đường này do cặp điểm xác định. Ta cho
-hai đại diện \(x,y\) tương đương khi chúng xác định cùng một đường.
-Bổ đề \texttt{same\_line\_iff} cho một cách đọc trực tiếp. Hai đầu
-mút của \(y\) phải cùng nằm trên đường của \(x\).
+Trong hình học \texttt{G}, một giá trị \texttt{PairRep G} là một
+cặp có thứ tự gồm hai điểm phân biệt. Dùng \texttt{Classical.choose}
+để định nghĩa \texttt{lineOf G}, đường duy nhất đi qua hai điểm.
+Hai cặp \(x,y\) cùng biểu diễn một đường khi
+\texttt{lineOf G x} và \texttt{lineOf G y} bằng nhau. Theo
+\texttt{same\_line\_iff}, chỉ cần kiểm tra cả hai điểm của \(y\)
+có nằm trên đường do \(x\) xác định hay không.
 
 \LeanCode{hw5-incidence-pairs}
 
-Quan hệ trên là quan hệ tương đương vì nó được định nghĩa bằng
-đẳng thức của giá trị \texttt{lineOf G}. \texttt{Setoid.ker} tạo
-quan hệ này. Kiểu thương \texttt{PairLine G} gộp \((p,q)\) và
-\((q,p)\), cũng như những cặp khác nhau trên một đường có từ ba
-điểm trở lên. Ví dụ, trong mặt phẳng Fano, hai cặp \((0,1)\) và
-\((0,3)\) cùng biểu diễn đường \(0\).
+\texttt{Setoid.ker} dùng đẳng thức giữa các giá trị của
+\texttt{lineOf G} để lập quan hệ tương đương (\emph{equivalence
+relation}). Trong kiểu thương (\emph{quotient type})
+\texttt{PairLine G}, cặp \((p,q)\) và \((q,p)\) thuộc cùng một
+lớp. Hai cặp \((0,1)\) và \((0,3)\) trong mặt phẳng Fano cũng
+thuộc cùng một lớp vì đều xác định đường \(0\).
 
-Hàm cảm sinh từ kiểu thương đến \texttt{G.Line} đơn ánh theo
-\texttt{Setoid.kerLift\_injective}. Nó cũng toàn ánh. Với mỗi
-đường \(l\), trường \texttt{two\_points} cho hai điểm phân biệt
-trên \(l\). Lớp của cặp ấy được gửi đến \(l\), theo
-\texttt{line\_unique}. Do đó \texttt{pairLineEquiv} là một song
-ánh. Có thể chuyển quan hệ liên thuộc theo song ánh này, bằng cách
-cho \(p\) nằm trên một lớp khi \(p\) nằm trên đường tương ứng.
+Hàm gửi mỗi lớp đến đường tương ứng là đơn ánh theo
+\texttt{Setoid.kerLift\_injective}. Hàm này cũng toàn ánh vì
+\texttt{two\_points} cho phép chọn một cặp điểm trên mỗi đường
+\(l\), và \texttt{line\_unique} bảo đảm cặp đó xác định đúng
+\(l\). Vậy \texttt{pairLineEquiv} là một song ánh. Dùng song ánh
+này, ta nói điểm \(p\) nằm trên một lớp nếu \(p\) nằm trên đường
+ứng với lớp đó.
 
 \LeanCode{hw5-incidence-quotient}
 
-Trong các mô hình hữu hạn, nhãn đường và quan hệ liên thuộc cho
-phép kiểm tra bằng tính toán. Với một hình học bất kỳ, phép dựng
-kiểu thương chỉ dùng các tiên đề đã cho và phép chọn cổ điển để
-lấy đường qua một cặp điểm. Phép chọn ấy giải thích vì sao
-\texttt{lineOf} và song ánh được khai báo \texttt{noncomputable}.
+Trong các mô hình hữu hạn ở trên, ta có thể tìm đường bằng cách
+thử từng đường. Ở đây, các tiên đề bảo đảm đường đi qua cặp điểm
+tồn tại và duy nhất, còn \texttt{Classical.choose} lấy đường ấy
+mà không cung cấp thuật toán. Vì vậy \texttt{lineOf} và song ánh
+được khai báo \texttt{noncomputable}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Đề Homework 5, khảo sát A}.

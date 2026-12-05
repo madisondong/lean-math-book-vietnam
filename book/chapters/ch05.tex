@@ -5,24 +5,23 @@
 Sau chương này, bạn có thể
 \begin{itemize}
   \item đọc \(h:p\) khi \(p\) là một mệnh đề,
-  \item viết chứng minh của phép hội và phép tuyển bằng các hằng Lean,
-  \item dùng chứng minh của \(p\lor q\) bằng cách xử lý cả hai trường hợp,
-  \item kiểm tra một phát biểu về phép hội và phép tuyển bằng phản ví dụ.
+  \item chứng minh mệnh đề có phép hội hoặc phép tuyển,
+  \item xét hai trường hợp khi biết \(p\lor q\),
+  \item tìm phản ví dụ cho một phát biểu về phép hội và phép tuyển.
 \end{itemize}
 \end{chaptergoals}
 
-\section{Từ hạng đến chứng minh}
+\section{Kiểu của một chứng minh}
 
-Chương~4 dùng \texttt{Proof p} để mô hình hóa kiểu của một chứng
-minh. Trong Lean, chính mệnh đề \(p:\texttt{Prop}\) là kiểu của
-các chứng minh cho \(p\). Ký hiệu \(h:p\) nói rằng hạng \(h\) có
-kiểu \(p\), tức \(h\) là một chứng minh của \(p\).
-\texttt{Prop} là \emph{vũ trụ mệnh đề} (\emph{universe of propositions}).
-Nó chứa các kiểu mà phần tử là chứng minh.
+Chương~4 tạm dùng \texttt{Proof p} cho kiểu của chứng minh
+mệnh đề \(p\). Trong Lean, chính \(p\) là kiểu ấy. Nếu
+\(p:\texttt{Prop}\), ta đọc \(h:p\) là “\(h\) chứng minh \(p\)”.
+Đó là \emph{tương ứng Curry–Howard}
+(\emph{Curry–Howard correspondence}). \texttt{Prop} là
+vũ trụ chứa các mệnh đề.
 
-\begin{definition}[Cách hiểu Brouwer–Heyting–Kolmogorov]
-Cách hiểu Brouwer–Heyting–Kolmogorov, viết tắt là BHK, mô tả dữ
-liệu cần có để dựng hoặc dùng một chứng minh trong logic kiến thiết.
+Cách hiểu Brouwer–Heyting–Kolmogorov (BHK) cho biết cần
+cung cấp gì để chứng minh một mệnh đề ghép trong logic kiến thiết.
 \begin{itemize}
   \item Với \(p\to q\), cần một hàm biến chứng minh của \(p\) thành
     chứng minh của \(q\).
@@ -31,66 +30,52 @@ liệu cần có để dựng hoặc dùng một chứng minh trong logic kiến
   \item Với \(p\lor q\), cần chứng minh của một vế và thông tin cho
     biết đã chọn vế nào.
 \end{itemize}
-\end{definition}
 
-Buổi học minh họa phép tuyển bằng \emph{hợp rời có nhãn}
-(\emph{disjoint union}). Với hai tập \(X,Y\), ta gắn nhãn trái cho
-từng phần tử của \(X\) và nhãn phải cho từng phần tử của \(Y\).
-Chẳng hạn, nếu \(0\) thuộc cả hai tập thì \((\mathrm{trái},0)\) và
-\((\mathrm{phải},0)\) vẫn khác nhau. Trong Lean, \texttt{Sum} thực hiện
-ý tưởng này cho kiểu dữ liệu, còn \texttt{Or} là liên từ trong
-\texttt{Prop}. Nhãn trái và phải tương ứng với các cách dựng chứng
-minh \texttt{Or.inl} và \texttt{Or.inr}. Tương tự, \texttt{Prod}
-chứa cặp dữ liệu và \texttt{And} ghép cặp chứng minh.
+Hãy hình dung phép tuyển như \emph{hợp rời}
+(\emph{disjoint union}) của hai tập. Nếu \(0\) có mặt ở
+cả hai tập, nhãn trái và nhãn phải phân biệt hai bản sao
+của nó. Lean dùng \texttt{Sum} để lưu dữ liệu theo cách đó.
+Khi dựng chứng minh của \texttt{Or}, ta viết \texttt{Or.inl}
+nếu đã chứng minh vế trái, hoặc \texttt{Or.inr} nếu đã
+chứng minh vế phải.
+Tương tự, \texttt{Prod} ghép hai giá trị và \texttt{And}
+ghép hai chứng minh.
 
-Việc đọc mệnh đề như kiểu và chứng minh như hạng là
-\emph{tương ứng Curry–Howard} (\emph{Curry–Howard correspondence}).
-Khi \(p\) và \(q\) là mệnh đề, \(p\to q\) vừa là một mệnh đề kéo
-theo, vừa là kiểu của hàm nhận một chứng minh của \(p\) và trả về
-chứng minh của \(q\).
-
-Cách hiểu kiến thiết yêu cầu ta chỉ ra nhánh đã chọn khi dựng
-một phép tuyển. Với \(p\) tùy ý, các quy tắc kiến thiết không
-cung cấp chứng minh chung cho \(p\lor\neg p\). Chương~6 sẽ xét
-cách dùng nguyên lý này trong một chứng minh cổ điển.
+Ta cần biết chọn vế nào để chứng minh một phép tuyển.
+Logic kiến thiết không có quy tắc chung để chứng minh
+\(p\lor\neg p\) cho mọi \(p\). Chương~6 trình bày cách
+dùng nguyên lý này trong logic cổ điển.
 
 \section{Dựng và tách một phép hội}
 
 \LeanCode{ch05-and}
 
-Chứng minh \texttt{my\_theorem} bắt đầu bằng một đối số
-\texttt{h : p ∧ q}. Từ đó \texttt{And.right h} có kiểu \(q\), còn
-\texttt{And.left h} có kiểu \(p\). Ta ghép hai hạng theo thứ tự mới
-bằng \texttt{And.intro}. Cả hàm vì thế có kiểu
-\(p\land q\to q\land p\). Dòng \texttt{reorder} dùng cùng ý tưởng
-cho hai kiểu dữ liệu \(A,B\), với các phép chiếu \texttt{pair.2}
-và \texttt{pair.1}.
+\texttt{my\_theorem} nhận \texttt{h : p ∧ q}. Ta lấy
+chứng minh của \(q\) bằng \texttt{And.right h}, lấy
+chứng minh của \(p\) bằng \texttt{And.left h}, rồi
+ghép theo thứ tự mới bằng \texttt{And.intro}.
+\texttt{reorder} đổi chỗ hai thành phần của một cặp
+dữ liệu theo cách tương tự.
 
-Lean dùng \texttt{theorem} cho một chứng minh có tên. Ta gọi kết
-quả bằng tên khi cần một chứng minh của mệnh đề đó. Lệnh
-\texttt{def} được dùng cho các định nghĩa dữ liệu và hàm như
-\texttt{reorder}. Trong ghi chép, \texttt{sorry} tạm đánh dấu một
-hạng chưa viết. Một chứng minh chứa dấu này vẫn còn việc phải làm.
-Từ khóa \texttt{noncomputable} dùng cho định nghĩa mà Lean có thể
-bỏ qua bước sinh mã thực thi, như mô hình ở chương~4. Hạng đứng
-sau dấu \texttt{:=} vẫn phải có kiểu đã khai báo.
+\texttt{theorem} đặt tên cho một chứng minh. Ở đây,
+\texttt{def} đặt tên cho hàm \texttt{reorder}. Trong ghi
+chép, \texttt{sorry} đánh dấu chỗ chứng minh còn thiếu.
+Khi dùng \texttt{noncomputable}, như trong ví dụ ở chương~4,
+Lean bỏ qua bước sinh mã thực thi và vẫn kiểm tra kiểu
+của biểu thức sau \texttt{:=}.
 
 \section{Dựng và dùng một phép tuyển}
 
 \LeanCode{ch05-or}
 
-Luật đưa vào có hai dạng. Từ \texttt{hp : p}, ta viết
-\texttt{Or.inl hp : p ∨ q}. Từ \texttt{hq : q}, ta viết
-\texttt{Or.inr hq : p ∨ q}. Để dùng \texttt{h : p ∨ q},
-ta chọn một mục tiêu chung \(r\). Nếu có một hàm \(p\to r\)
-và một hàm \(q\to r\), \texttt{Or.elim} dùng chứng minh
-\texttt{h} để thu được chứng minh của \(r\).
-
-Trong \texttt{or\_commutes}, mục tiêu chung là \(q\lor p\).
-Nếu vế đang có là \(p\), ta đưa \(p\) vào vế phải của
-\(q\lor p\). Nếu vế đang có là \(q\), ta đưa \(q\) vào
-vế trái. Ví dụ \texttt{shared\_result} giữ nguyên cấu trúc
-hai nhánh và cho mục tiêu \(r\) dưới dạng tham số.
+Để dùng \texttt{h : p ∨ q}, hãy chứng minh cùng một
+mục tiêu \(r\) trong hai trường hợp. \texttt{Or.elim h}
+nhận các hàm \(p\to r\) và \(q\to r\).
+Trong \texttt{or\_commutes}, mục tiêu là \(q\lor p\).
+Nếu có \(p\), dùng \texttt{Or.inr} để chọn vế phải.
+Nếu có \(q\), dùng \texttt{Or.inl} để chọn vế trái.
+\texttt{shared\_result} viết cách xét hai trường hợp
+này cho một mục tiêu \(r\) bất kỳ.
 
 \section{Kiểm tra phát biểu trước khi chứng minh}
 
@@ -100,23 +85,18 @@ chép là
   p\lor(q\land r)\to(p\lor q)\land r.
 \]
 Lấy \(p=\mathrm{True}\), \(q=\mathrm{False}\) và \(r=\mathrm{False}\).
-Ta dựng được vế trái bằng chứng minh của \(p\). Nếu có phép kéo theo
-trên, áp dụng nó sẽ cho một cặp mà thành phần phải có kiểu
-\texttt{False}. Do đó, phép kéo theo với ba mệnh đề cụ thể ấy sai.
+Vế trái đúng vì \(p\) đúng. Nếu phép kéo theo trên đúng,
+thành phần phải của kết luận sẽ chứng minh \texttt{False}.
+Ba mệnh đề đã chọn vì thế cho một phản ví dụ.
 
 \LeanCode{ch05-counterexample}
 
-Mệnh đề phân phối dùng mục tiêu \((p\lor q)\land(p\lor r)\).
-Nếu biết \(p\), ta đưa chứng minh ấy vào vế trái của cả hai
-phép tuyển. Nếu biết \(q\land r\), ta dùng chứng minh của \(q\)
-ở phép tuyển đầu và chứng minh của \(r\) ở phép tuyển sau.
+Mệnh đề phân phối đúng có kết luận
+\((p\lor q)\land(p\lor r)\). Nếu biết \(p\), chọn vế trái
+của cả hai phép tuyển. Nếu biết \(q\land r\), dùng \(q\)
+cho phép tuyển đầu và \(r\) cho phép tuyển sau.
 
 \LeanCode{ch05-distribution}
-
-Hai nhánh đều dựng cùng kiểu kết quả. Vì vậy \texttt{Or.elim}
-ghép được chúng thành một chứng minh của mệnh đề phân phối.
-Chương~6 áp dụng cùng cách phân trường hợp cho các mệnh đề có phủ
-định và chỉ rõ chỗ nào cần thêm nguyên lý cổ điển.
 
 \section{Bài tập}
 Viết lời giải trong \texttt{Exercises/Ch05.lean}. Hãy thử viết
@@ -157,13 +137,6 @@ dùng phép chiếu và phép lặp. Với dữ liệu Boolean, đi từ
 lặp lại cho \((\mathrm{false},\mathrm{false})\). Tương đương
 logic yêu cầu mỗi chiều có chứng minh. Đẳng cấu kiểu dữ
 liệu đòi hai phép hợp trả lại đúng dữ liệu ban đầu.
-
-\begin{chaptersummary}
-Trong Lean, chứng minh của \(p\) là một hạng kiểu \(p\).
-\texttt{And.intro} ghép hai chứng minh. \texttt{Or.inl} và
-\texttt{Or.inr} chọn một vế, còn \texttt{Or.elim} dùng chứng minh
-của một trong hai vế để đạt cùng mục tiêu.
-\end{chaptersummary}
 
 \chapterreferences
 \begin{itemize}

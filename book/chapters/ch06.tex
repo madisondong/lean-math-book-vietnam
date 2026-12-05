@@ -13,116 +13,108 @@ Sau chương này, bạn có thể
 
 \section{Chia chứng minh thành các bước}
 
-Khi một chứng minh có nhiều bước, ta có thể đặt tên cho từng
-kết quả trung gian bằng \texttt{have} và ghi rõ kiểu của nó.
-\texttt{show} chỉ rõ kiểu mà phần tiếp theo phải có.
-Trong ví dụ của buổi 6, ta chứng minh từ \((p\lor q)\land r\)
-suy ra \(p\lor(q\land r)\).
+Giả sử biết \((p\lor q)\land r\). Ta có thể lấy \(r\) một lần
+rồi dùng lại khi xét \(p\lor q\). Viết \texttt{have} để đặt
+tên \texttt{hr} cho chứng minh đó, rồi viết \texttt{show}
+để ghi rõ mục tiêu tiếp theo là \(p\lor(q\land r)\).
 
 \LeanCode{ch06-structure}
 
-Từ \texttt{h}, ta lấy \texttt{hr : r} trước khi tách
-\texttt{h.left}. Trong nhánh có \(p\), mục tiêu
-\(p\lor(q\land r)\) nhận được ngay bằng \texttt{Or.inl}.
-Trong nhánh có \(q\), ta ghép \(q\) với \texttt{hr} bằng
-\texttt{⟨hq, hr⟩} rồi đưa cặp chứng minh vào vế phải.
-Cú pháp \texttt{⟨…, …⟩} dùng \emph{hàm dựng vô danh}
-(\emph{anonymous constructor}). Kiểu cần dựng là \(q\land r\),
-nên Lean chọn \texttt{And.intro}. Ký hiệu \texttt{h.right}
-và \texttt{h.2} đều lấy thành phần phải của một chứng minh phép hội.
-Bản \texttt{linear\_distributivity'} gọi \texttt{Or.elim} trực tiếp
-và ghép hai vế bằng tên đầy đủ \texttt{And.intro}. Cả hai cách
-đặt cùng một mục tiêu cho hai nhánh.
+Khi có \(p\), ta chọn vế trái bằng \texttt{Or.inl}. Khi có \(q\),
+ta ghép \texttt{hq} với \texttt{hr} rồi chọn vế phải. Cú
+pháp \texttt{⟨hq, hr⟩} dùng \emph{hàm dựng vô danh}
+(\emph{anonymous constructor}). Lean nhìn kiểu \(q\land r\)
+để chọn \texttt{And.intro}. Bản \texttt{linear\_distributivity'}
+viết rõ tên hàm dựng. Cả \texttt{h.right} và \texttt{h.2}
+đều lấy chứng minh của vế phải.
 
 \section{Mệnh đề đúng, mệnh đề sai và phủ định}
 
-\texttt{True.intro} là chứng minh của \texttt{True}. Hằng
-\texttt{trivial} cũng có kiểu \texttt{True}. Ngược lại,
-\texttt{False} là một kiểu mệnh đề không có hàm dựng. Nếu ngữ cảnh
-đã có \texttt{h : False}, quy tắc loại bỏ \texttt{False.elim h}
-cho phép đạt bất kỳ mục tiêu mệnh đề nào.
+\texttt{True.intro} và \texttt{trivial} đều chứng minh
+\texttt{True}. \texttt{False} là mệnh đề không có hàm dựng.
+Nếu đã suy được \texttt{h : False}, ta dùng \texttt{False.elim h}
+để chứng minh mệnh đề đang xét.
 
 \begin{definition}[Phủ định]
-Lean định nghĩa \(\neg p\) là \(p\to\mathrm{False}\).
-Chứng minh \texttt{hnp : ¬p} nhận một chứng minh \texttt{hp : p}
-và trả về mâu thuẫn \texttt{hnp hp : False}.
+Trong Lean, phủ định (\emph{negation}) \(\neg p\) là
+mệnh đề \(p\to\mathrm{False}\).
 \end{definition}
 
 \LeanCode{ch06-negation}
 
-Trong \texttt{not\_not\_introduction}, ta biết \texttt{hp : p}.
-Để chứng minh \(\neg\neg p\), ta giả sử \texttt{hnp : ¬p} rồi
-áp dụng \texttt{hnp} cho \texttt{hp}. Trong \texttt{not\_and\_not},
-giả thiết \texttt{h} mang cả hai hạng cần dùng.
+Lời giải \texttt{not\_not\_introduction} giả sử có chứng
+minh \texttt{hnp} của \(\neg p\), rồi áp dụng nó cho chứng
+minh \texttt{hp} của \(p\) để suy ra mâu thuẫn. Dòng
+\texttt{hnp hp} thực hiện bước đó. Trong \texttt{not\_and\_not},
+ta lấy hai chứng minh từ cùng một phép hội.
 
-Ví dụ cuối là chiều phản đảo của một phép kéo theo
-(\emph{contraposition}). Với \(h:p\to q\), giả sử \(\neg q\).
-Nếu \(p\) đúng, \(h\) cho chứng minh của \(q\), tạo mâu thuẫn với
-giả thiết. \texttt{absurd} nhận hai hạng mâu thuẫn và tạo chứng
-minh cho mục tiêu đang cần.
+Ở ví dụ phản đảo (\emph{contraposition}), từ \(p\to q\)
+và \(\neg q\), ta cần chứng minh \(\neg p\). Giả sử có
+một chứng minh của \(p\). Áp dụng \(p\to q\) cho ta chứng
+minh của \(q\), mâu thuẫn với \(\neg q\). \texttt{absurd}
+dùng mâu thuẫn đó.
 
 \section{Hai chiều của một tương đương}
 
-Mệnh đề \(p\leftrightarrow q\) yêu cầu chứng minh cả \(p\to q\)
-lẫn \(q\to p\). Hàm dựng \texttt{Iff.intro} nhận hai hạng theo
-thứ tự này. Khi đã có \texttt{h : p ↔ q}, dùng \texttt{h.mp}
-cho chiều thuận và \texttt{h.mpr} cho chiều ngược.
+Muốn chứng minh \(p\leftrightarrow q\), ta viết hai chiều
+\(p\to q\) và \(q\to p\), rồi ghép bằng \texttt{Iff.intro}.
+Với một chứng minh \texttt{h : p ↔ q}, \texttt{h.mp}
+lấy chiều thuận và \texttt{h.mpr} lấy chiều ngược.
 
 \LeanCode{ch06-iff}
 
-Ở cả hai chiều, ta đổi chỗ hai chứng minh. Kiểu đích của từng
-nhánh quyết định thành phần nào là \(p\) và thành phần nào là \(q\).
+Để chứng minh giao hoán của phép hội, mỗi chiều chỉ cần
+đổi chỗ hai chứng minh.
 
 \section{Khi chứng minh dùng nguyên lý cổ điển}
 
-Trong Lean, \texttt{Classical.em p} là chứng minh của
-\(p\lor\neg p\). Đây là \emph{nguyên lý bài trung}
-(\emph{law of excluded middle}). Để khử phủ định kép,
-bắt đầu với \(h:\neg\neg p\) rồi xét hai vế của nguyên lý bài
-trung. Nếu có \(p\), đó chính là kết quả. Nếu có \(\neg p\),
-áp dụng \(h\) và dùng \texttt{False.elim}.
+\texttt{Classical.em p} chứng minh \emph{nguyên lý bài trung}
+(\emph{law of excluded middle}) \(p\lor\neg p\). Muốn
+suy \(p\) từ \(h:\neg\neg p\), ta xét hai vế. Vế \(p\)
+cho ngay kết luận. Vế \(\neg p\) mâu thuẫn với \(h\), nên
+ta dùng \texttt{False.elim}.
 
 \LeanCode{ch06-dne}
 
-\texttt{Classical.byContradiction} cung cấp kiểu hàm
-\(\neg\neg p\to p\). Trong lời giải viết từng nhánh ở trên,
-ta thấy rõ bước dùng nguyên lý cổ điển.
+\texttt{Classical.byContradiction} cũng chứng minh
+\(\neg\neg p\to p\).
 
-Hai chiều của luật De Morgan cho phép hội có cách chứng minh
-khác nhau. Với \(\neg p\lor\neg q\), mỗi trường hợp mâu thuẫn
-với một thành phần của \(p\land q\). Chứng minh này chỉ dùng các
-quy tắc kiến thiết đã học. Với \(h:\neg(p\land q)\), chứng minh
-chiều ngược xét \texttt{Classical.em p}. Nếu có \(p\), bất kỳ
-chứng minh nào của \(q\) đều cho cặp bị \(h\) loại bỏ, nên suy ra
-\(\neg q\). Nếu có \(\neg p\), chọn ngay vế trái của kết luận.
+Trong luật De Morgan cho phép hội, từ \(\neg p\lor\neg q\)
+ta suy \(\neg(p\land q)\) bằng cách lấy thành phần mâu
+thuẫn ở mỗi trường hợp. Để đi chiều ngược, giả sử
+\(h:\neg(p\land q)\) và xét \texttt{Classical.em p}.
+Nếu có \(p\), một chứng minh của \(q\) sẽ cho \(p\land q\),
+mâu thuẫn với \(h\). Vì thế có \(\neg q\). Nếu đã có
+\(\neg p\), chọn ngay vế trái của kết luận.
 
 \LeanCode{ch06-classical}
 \LeanOutput{ch06-classical}
 
-\texttt{\#print axioms} liệt kê các phụ thuộc của hạng chứng minh,
-kể cả các phụ thuộc qua kết quả đã dùng. Với chứng minh chiều
-ngược ở trên, Lean báo \texttt{propext}, \texttt{Classical.choice}
-và \texttt{Quot.sound}. Chương~7 cho một mô hình trong đó riêng
-chiều này thất bại.
+Kết quả \texttt{\#print axioms} cho thấy chiều đầu
+không cần tiên đề. Chiều ngược dùng \texttt{propext},
+\texttt{Classical.choice} và \texttt{Quot.sound}.
+Chương~7 cho một mô hình trong đó chiều ngược thất bại.
 
 \begin{examplebox}[Một tương đương sai ngay cả trong logic cổ điển]
 Homework 3, câu 1.8 hỏi về
 \(\neg(p\land q)\leftrightarrow(\neg p\land\neg q)\). Chọn
-\(p=\mathrm{True}\) và \(q=\mathrm{False}\). Vế trái chứng
-minh được bằng cách lấy thành phần \(q\). Vế phải đòi
-\(\neg\mathrm{True}\), mâu thuẫn với \texttt{True.intro}.
+\(p=\mathrm{True}\) và \(q=\mathrm{False}\). Vế trái
+đúng vì nếu có \(p\land q\), ta lấy được \texttt{False}
+từ thành phần \(q\). Vế phải đòi \(\neg\mathrm{True}\),
+mâu thuẫn với \texttt{True.intro}.
 \end{examplebox}
 
 \LeanCode{ch06-counterexample}
 
-\section{Hai hạng chứng minh cùng một mệnh đề}
+\section{Hai chứng minh của cùng một mệnh đề}
 
-Homework 3 câu 4 đưa ra hai cách chứng minh \(p\land q\to p\lor q\).
-Mỗi cách chọn một tọa độ của phép hội và đặt nó vào đúng vế của
-phép tuyển. Lean có nguyên tắc \emph{không phân biệt chứng minh}
-(\emph{proof irrelevance}). Hai hạng của cùng một mệnh đề bằng
-nhau theo định nghĩa. Trong đoạn mã sau, \texttt{@} giúp chỉ rõ
-cả hai hạng có cùng tham số \(p,q\).
+Để chứng minh \(p\land q\to p\lor q\), ta có thể lấy
+chứng minh của \(p\) hoặc lấy chứng minh của \(q\).
+Dù viết theo hai cách, Lean coi chúng bằng nhau theo
+định nghĩa vì chúng chứng minh cùng một mệnh đề.
+Đây là \emph{tính không phân biệt chứng minh}
+(\emph{proof irrelevance}). Trong mã, \texttt{@}
+giúp truyền cùng hai tham số \(p,q\) cho cả hai.
 
 \LeanCode{ch06-irrelevance}
 
@@ -156,29 +148,21 @@ các phụ thuộc của kết quả.
 
 \subsection{Bài luyện theo Homework 3}
 
-Trong tệp bài tập, câu 1.1–1.10 trải từ phép phân phối tới
-phủ định ba lần. Câu 3.1–3.5 viết lại năm chứng minh bằng
-các cách trình bày khác nhau. Câu 4 kiểm tra đúng mệnh đề
-trước khi dùng tính không phân biệt chứng minh. Câu 5 dùng
-phủ định kép của bài trung. Nếu \(h:\neg(p\lor\neg p)\), giả
-sử \(p\) sẽ cho một phép tuyển mâu thuẫn với \(h\). Ta thu
-được \(\neg p\); đưa kết quả đó vào vế phải lại mâu thuẫn
-với \(h\). Chính hai lần dùng \(h\) tạo chứng minh kiến thiết.
+Các câu 1.1–1.10 luyện phép phân phối và phủ định, còn
+các câu 3.1–3.5 yêu cầu viết lại năm chứng minh. Câu 4
+so sánh hai chứng minh của cùng mệnh đề. Ở câu 5, để
+chứng minh \(\neg\neg(p\lor\neg p)\), giả sử \(h\) phủ
+định \(p\lor\neg p\). Nếu có \(p\), đưa \(p\) vào vế trái
+sẽ mâu thuẫn với \(h\). Ta thu được \(\neg p\), rồi đưa
+nó vào vế phải để lại mâu thuẫn với \(h\). Câu 6 xét
+chiều dùng logic cổ điển của luật De Morgan.
 
-Câu 6 trở lại chiều cổ điển của De Morgan. Ở khảo sát A,
-\texttt{Classical.choice} cho một định nghĩa
-\texttt{noncomputable} có kết quả Boolean. Có chứng minh
-giá trị đó thỏa điều kiện là một việc khác với có thủ tục
-tính giá trị đó. Khảo sát B so sánh ba nguyên lý cổ điển
-khi chúng lượng hóa qua mọi mệnh đề và khi \(p,q\) đã cố
-định. Tệp giải cho các chứng minh và dẫn sang phản mô hình
-tập mở ở chương~7.
-
-\begin{chaptersummary}
-Phủ định là một hàm vào \texttt{False}. Mệnh đề tương đương
-có hai chiều. Nguyên lý bài trung cung cấp một trường hợp
-\(p\) và một trường hợp \(\neg p\) để chứng minh cùng mục tiêu.
-\end{chaptersummary}
+Khảo sát A dùng \texttt{Classical.choice} để khai báo
+một kết quả Boolean kèm chứng minh về giá trị của nó.
+Khai báo này dùng \texttt{noncomputable} vì phép chọn
+không cho thủ tục tính kết quả. Khảo sát B so sánh các
+nguyên lý cổ điển khi áp dụng cho mọi mệnh đề và khi
+giữ \(p,q\) cố định.
 
 \chapterreferences
 \begin{itemize}

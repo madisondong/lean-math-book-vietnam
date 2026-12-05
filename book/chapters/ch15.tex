@@ -1,109 +1,100 @@
-\chapter[Tổ chức chứng minh và dùng tactic tự động]{Tổ chức chứng minh\\ và dùng tactic tự động}
+\chapter[Chứng minh từng bước và dùng lệnh tự động]{Chứng minh từng bước\\ và dùng lệnh tự động}
 \label{ch:organizing-proofs}
 
-\begin{chaptergoals}
-Dùng bộ đơn giản hóa, tổ chức một chứng minh nhiều bước, và chọn
-tactic tự động dựa trên dạng toán của mục tiêu.
-\end{chaptergoals}
+\section{Rút gọn với \texttt{simp}}
 
-\section{Đơn giản hóa rồi đọc các bổ đề đã dùng}
+Lệnh \texttt{simp} dùng bộ đơn giản hóa
+(\emph{simplifier}) để viết lại mục tiêu hoặc giả thiết. Chẳng hạn,
+nó bỏ hai số hạng bằng \(0\) trong \texttt{a + 0 + 0}.
+\texttt{simp?} thử rút gọn và cho biết những bổ đề đã dùng. Muốn
+chỉ dùng một danh sách bổ đề, viết \texttt{simp only}. Dòng thứ
+ba dưới đây chỉ cần \texttt{Nat.zero\_add} để bỏ số \(0\) ở bên
+trái phép cộng. Khi muốn giữ tập quy tắc mặc định và thêm giả
+thiết \texttt{h}, viết \texttt{simp [h]}.
 
-\texttt{simp} gọi bộ đơn giản hóa (\emph{simplifier}), dùng quy tắc
-viết lại để đưa biểu thức hoặc mệnh đề về dạng đơn giản hơn.
-Chẳng hạn, nó có thể bỏ các số hạng bằng
-\(0\) trong \texttt{a + 0 + 0}. \texttt{simp?} thử đơn giản hóa rồi
-gợi ý một danh sách bổ đề. Khi muốn làm rõ quy tắc của một bước,
-có thể giới hạn danh sách bằng \texttt{simp only}.
 \LeanCode{ch15-simp}
-
-\texttt{simp only [Nat.zero\_add]} diễn đạt trực tiếp thao tác bỏ
-số \(0\) ở vế trái phép cộng tự nhiên. \texttt{simp} có ích khi
-muốn dùng cả tập quy tắc chuẩn, còn \texttt{simp [h]} thêm một
-giả thiết hoặc một bổ đề cụ thể vào lần chạy hiện tại. Hãy kiểm
-tra mục tiêu sau khi đơn giản hóa để xem bước toán học nào còn thiếu.
 
 \section{Quy nạp và xét trường hợp}
 
-Để chứng minh \(0+n=n\), điểm mấu chốt là
-\(0+\operatorname{succ}(n)=\operatorname{succ}(0+n)\) theo
-định nghĩa phép cộng. Từ giả thiết quy nạp \(0+n=n\), suy ra
-\(\operatorname{succ}(0+n)=\operatorname{succ}(n)\) bằng
-\texttt{congrArg}. So với chứng minh bằng biểu thức ở
-Chương~\ref{ch:recursion}, tactic \texttt{induction} mở các nhánh
-và đưa giả thiết quy nạp vào nhánh kế tiếp.
+Trong bước quy nạp của \(0+n=n\), Lean rút gọn
+\(0+\operatorname{succ}(n)\) thành \(\operatorname{succ}(0+n)\).
+Dùng \texttt{congrArg Nat.succ} để biến giả thiết quy nạp \(0+n=n\)
+thành đẳng thức giữa hai số kế tiếp. Ở \texttt{zero\_add'}, lệnh
+\texttt{induction} đặt tên cho giả thiết đó là \texttt{ih}.
+\texttt{zero\_add''} gọi đệ quy để lấy cùng chứng minh, theo cách
+đã dùng ở Chương~\ref{ch:recursion}.
+
+Ví dụ thứ ba chỉ cần biết \(n\) là \(0\) hay là số kế tiếp của
+một số \(k\). Lệnh \texttt{cases} mở hai nhánh theo hai hàm dựng
+của \texttt{Nat}. Hai nhánh này đủ để chứng minh
+\(n=0\lor\exists k,\ n=k+1\).
+
 \LeanCode{ch15-induction}
-
-\texttt{zero\_add''} lấy chứng cứ cho \(0+n=n\) bằng cách gọi đệ quy.
-\texttt{zero\_add'} nhận cùng chứng cứ đó dưới tên \texttt{ih},
-do tactic đưa vào nhánh kế tiếp. Cả hai dùng \texttt{congrArg Nat.succ}
-để chuyển đẳng thức của tiền nhiệm thành đẳng thức của số kế tiếp.
-
-\texttt{cases} cũng tách các hàm dựng, nhưng không đưa giả thiết
-quy nạp vào nhánh. Ví dụ \(n=0\lor\exists k,\ n=k+1\) chỉ cần biết
-\(n\) có hàm dựng nào, nên \texttt{cases} là đủ.
 
 \section{Đặt tên cho bước trung gian}
 
-\texttt{have} đặt tên cho một mệnh đề trung gian rồi yêu cầu
-chứng minh mệnh đề đó. \texttt{show} trình bày lại mục tiêu dưới
-dạng tương đương theo phép rút gọn của Lean. Một chuỗi \texttt{calc}
-cho phép ghi rõ lý do của từng bước. Ví dụ, từ \(a\leq 2b\) và
-\(b\leq 3\), ta nhân bất đẳng thức thứ hai với \(2>0\), rồi nối
-\(a\leq 2b\leq 2\cdot 3=6\). Phép tính trung gian chuẩn bị đủ thông
-tin cho kết luận cuối.
+Từ \(a\leq 2b\) và \(b\leq3\), ta cần thêm \(2b\leq2\cdot3\).
+Dùng \texttt{have} để đặt tên cho bất đẳng thức này, rồi ghép
+các bước thành \(a\leq2b\leq2\cdot3=6\) bằng \texttt{calc}.
+\texttt{show} đổi cách viết của mục tiêu khi cách viết mới bằng
+mục tiêu cũ theo định nghĩa. Ở đây, nó nhắc lại \(a\leq6\)
+ngay trước chuỗi tính.
+
 \LeanCode{ch15-structure}
 
-Tactic tổ hợp (\emph{tactic combinator}) điều khiển cách áp dụng
-các tactic khác. \texttt{constructor <;> assumption} chạy
-\texttt{assumption} trên từng mục tiêu do \texttt{constructor}
-sinh ra. \texttt{first | t₁ | t₂} thử các lựa chọn theo thứ tự.
-\texttt{first} dừng ở lựa chọn thành công đầu tiên, dù vẫn còn mục tiêu con.
-\texttt{try t} bỏ qua một lần chạy thất bại. \texttt{repeat t} lặp
-khi còn áp dụng được, còn \texttt{all\_goals t} chạy trên mọi mục
-tiêu hiện có. Khi mỗi nhánh cần lập luận khác, viết riêng từng
-nhánh giúp người đọc thấy chính xác bước nào được dùng.
+Dùng tổ hợp lệnh chứng minh (\emph{tactic combinator}) khi muốn áp
+dụng cùng một lệnh cho nhiều mục tiêu. Ví dụ,
+\texttt{constructor <;> assumption} chạy \texttt{assumption}
+trên từng mục tiêu do \texttt{constructor} tạo ra.
+\texttt{all\_goals t} áp dụng \texttt{t} cho mọi mục tiêu đang mở.
+\texttt{first | t₁ | t₂} thử các lệnh theo thứ tự và dừng ở lệnh đầu
+tiên chạy được, kể cả khi vẫn còn mục tiêu con. \texttt{try t} bỏ
+qua lần thử thất bại. \texttt{repeat t} chạy lại \texttt{t} cho đến
+khi lệnh không còn áp dụng được.
 
-\texttt{rintro} đưa giả thiết vào rồi phân tích theo mẫu ngay.
-\texttt{refine} dùng một phần hạng chứng minh và để các lỗ làm mục
-tiêu mới. \texttt{specialize h 5} thay giả thiết tổng quát \(h\)
-bằng trường hợp tại \(5\) trong nhánh hiện hành. Nếu cần giữ
-nhiều trường hợp của cùng một giả thiết, viết
-\texttt{have h3 := h 3} và \texttt{have h5 := h 5}.
+\texttt{rintro} đưa giả thiết vào và tách nó theo mẫu ngay.
+\texttt{refine} điền một phần biểu thức chứng minh và biến mỗi chỗ
+\texttt{?\_} thành một mục tiêu mới. Lệnh \texttt{specialize h 5}
+thay giả thiết tổng quát \texttt{h} bằng trường hợp tại \(5\)
+trong nhánh hiện tại. Muốn dùng đồng thời cả hai trường hợp, ta có
+thể lưu riêng \texttt{have h3 := h 3} và \texttt{have h5 := h 5}.
 
 \section{Chia trường hợp và phản chứng}
 
-Với một mệnh đề tổng quát \(p\), dùng \texttt{classical} để có
-nguyên tắc bài trung sẵn dùng. \texttt{by\_cases hp : p} cho
-hai nhánh lần lượt có \(p\) và \(\neg p\). Trong ví dụ
-\(\neg p\to q\), nhánh đầu đã đủ cho \(p\lor q\), còn nhánh sau
-dùng giả thiết suy ra \(q\). \texttt{by\_contra hp} mở một chứng minh
-bằng phản chứng (\emph{proof by contradiction}). \texttt{push Not}
-đưa phủ định qua các liên kết và lượng từ theo những tương đương
-thích hợp. Qua lượng từ phổ quát, ví dụ dưới đây dùng tương đương
-cổ điển \(\neg(\forall n,\,P(n))\iff\exists n,\,\neg P(n)\).
+Với một mệnh đề tùy ý \(p\), \texttt{classical} cho phép chia
+trường hợp theo luật bài trung. Lệnh \texttt{by\_cases hp : p}
+mở hai nhánh với \(p\) và \(\neg p\). Để suy ra \(p\lor q\)
+từ \(\neg p\to q\), nhánh đầu dùng ngay chứng minh của \(p\).
+Nhánh sau áp dụng giả thiết để có \(q\).
+
+Lệnh \texttt{by\_contra hp} bắt đầu một chứng minh phản chứng
+(\emph{proof by contradiction}) bằng cách giả sử điều cần chứng
+minh là sai. Lệnh \texttt{push Not} đưa dấu phủ định vào trong
+các phép nối hoặc lượng từ. Ví dụ cuối dùng tương đương cổ điển
+\(\neg(\forall n,\,P(n))\iff\exists n,\,\neg P(n)\).
+
 \LeanCode{ch15-classical}
 
-\section{Chọn công cụ theo dạng mục tiêu}
+\section{Chọn lệnh theo dạng mục tiêu}
 
-Tệp chương này nhập các mô-đun Mathlib cho số thực và cho các tactic
-\texttt{norm\_num}, \texttt{linarith} và \texttt{push Not}.
-\texttt{omega} xử lý nhiều bài toán số học tuyến tính trên
-\texttt{Nat} và \texttt{Int}. \texttt{decide} tính với thể hiện
-\texttt{Decidable}. \texttt{norm\_num} chuẩn hóa các biểu thức số
-cụ thể. \texttt{linarith} kết hợp các quan hệ tuyến tính trong giả
-thiết để chứng minh kết luận hoặc tìm mâu thuẫn. \texttt{nlinarith}
-còn xử lý được nhiều bài có đa thức bậc cao hơn.
+Tệp Lean của chương nhập các mô-đun Mathlib cho số thực và các
+lệnh \texttt{norm\_num}, \texttt{linarith}, \texttt{push Not}.
+Dưới đây, \texttt{omega} xử lý số học tuyến tính trên \texttt{Nat}
+và \texttt{Int}, \texttt{decide} kiểm tra phép chia hết cụ thể,
+còn \texttt{norm\_num} tính với các số đã cho.
+
 \LeanCode{ch15-automation}
 
-Trong bài \(x+y<5\), cộng \(x<2\) với \(y<3\) là đủ. Trong bài
-\(1<x^2\) với \(x>1\), một lý do toán học là
-\(x^2-1=(x-1)(x+1)>0\). Hai thừa số đều dương theo giả thiết.
-Khi tactic tự động không kết thúc, một bước hữu ích là ghi ra
-chính xác đẳng thức hoặc dấu của biểu thức còn thiếu.
+Từ \(x<2\) và \(y<3\), \texttt{linarith} kết hợp hai bất đẳng
+thức để chứng minh \(x+y<5\). Còn bài \(1<x^2\) có lũy thừa
+nên ví dụ dùng \texttt{nlinarith}. Nếu muốn giải thích bước toán
+học, viết \(x^2-1=(x-1)(x+1)>0\) vì \(x>1\) làm cả hai thừa
+số dương. Biết phép biến đổi này cũng giúp ta chọn bổ đề phụ khi
+một lệnh tự động chưa giải được mục tiêu.
 
 \section{Bài tập}
 
-\begin{exercise}[Chuyên biệt hóa giả thiết]
+\begin{exercise}[Áp dụng giả thiết tại hai giá trị]
 Với \(f:\mathbb{N}\to\mathbb{N}\) và \(f(n)\leq n\) với mọi \(n\),
 chứng minh \(f(3)+f(5)\leq 8\). Lấy riêng hai trường hợp của giả
 thiết rồi dùng số học tuyến tính.
@@ -112,17 +103,16 @@ thiết rồi dùng số học tuyến tính.
 \begin{exercise}[Phép tuyển trong một phép hội]
 Chứng minh \((p\lor q)\land r\iff(p\land r)\lor(q\land r)\).
 Dùng \texttt{constructor} để tách hai chiều và dùng mẫu trong
-\texttt{rintro} để mở chứng cứ theo từng trường hợp.
+\texttt{rintro} để tách chứng minh theo từng trường hợp.
 Sau khi hoàn tất \texttt{and\_or\_distrib}, dùng \texttt{\#print}
-để tìm chỗ hạng chứng minh lấy thành phần của hội và phân nhánh theo tuyển.
+để tìm chỗ lấy từng thành phần của phép hội và chỗ tách hai nhánh của phép tuyển.
 \end{exercise}
 
 \begin{exercise}[Ba mục tiêu con]
 Với \(x:\mathbb{R}\) và \(x>0\), chứng minh đồng thời
 \(0<x\), \(x\leq x+1\) và \(0\leq x^2+1\).
 Viết một lời giải dùng \texttt{<;>} với \texttt{first}.
-Trong lời giải thứ hai, dùng \texttt{all\_goals try} để thử một tactic
-trên tất cả mục tiêu, rồi xử lý riêng những mục tiêu còn lại.
+Trong lời giải thứ hai, dùng \texttt{all\_goals try} để thử một lệnh trên tất cả mục tiêu, rồi xử lý riêng những mục tiêu còn lại.
 \end{exercise}
 
 \begin{exercise}[Phép tuyển cổ điển]
@@ -131,7 +121,7 @@ theo \(p\). Xác định bước dùng logic cổ điển. Nguồn bài là Home
 \end{exercise}
 
 \begin{exercise}[Cộng hai số nguyên lẻ]
-Cho \(a,b\in\mathbb Z\) cùng dư \(1\) modulo \(2\). Chứng minh
+Cho \(a,b\in\mathbb Z\) đều có số dư \(1\) khi chia cho \(2\). Chứng minh
 \((a+b)\bmod 2=0\). Giữ kiểu \texttt{Int} để bài gồm cả các giá trị âm.
 Nguồn bài là Homework 7, câu 9.
 \end{exercise}
@@ -144,12 +134,12 @@ mâu thuẫn với giả thiết. Nguồn bài là Homework 7, câu 10.
 
 \begin{exercise}[Dùng một giả thiết hai lần]
 Cho \(f:\mathbb N\to\mathbb N\) và \(f(x)=2x\) với mọi \(x\).
-Chứng minh \(f(f(1))=4\) bằng một lần gọi tactic đơn giản hóa.
+Chứng minh \(f(f(1))=4\) bằng một lần gọi \texttt{simp}.
 Viết lời giải thứ hai chỉ dùng \texttt{rw} với hai đẳng thức
 ứng với hai đối số khác nhau. Nguồn bài là Homework 7, câu 12.
 \end{exercise}
 
-\begin{exercise}[Xâu chuỗi quan hệ]
+\begin{exercise}[Nối các bước bất đẳng thức]
 Từ \(a\leq 2b\) và \(b\leq 3\) trên \(\mathbb R\), chứng minh \(a\leq 6\)
 bằng \texttt{calc}. Trong bước giữa, viện dẫn trực tiếp bổ đề nhân
 bất đẳng thức với một số không âm. Nguồn bài là Homework 7, câu 16.
@@ -157,13 +147,6 @@ bất đẳng thức với một số không âm. Nguồn bài là Homework 7, c
 
 Thực hành trong \texttt{Exercises/Ch15.lean}, rồi xem
 \texttt{Solutions/Ch15.lean}.
-
-\begin{chaptersummary}
-\texttt{simp} viết lại, \texttt{induction} cung cấp giả thiết quy nạp,
-và \texttt{have} hoặc \texttt{calc} lưu lại các bước quan trọng.
-Chọn tactic tự động theo kiểu dữ liệu, dạng phép toán và các giả
-thiết đang có.
-\end{chaptersummary}
 
 \chapterreferences
 \begin{itemize}

@@ -1,71 +1,72 @@
 \section{Homework 5, khảo sát B. Cặp phụ thuộc}
 \label{app:hw5-b}
 
-Trong cặp phụ thuộc (dependent pair) \(\langle x,y\rangle\), kiểu
-của \(y\) có thể thay đổi theo \(x\). Đề bài so sánh bốn cách
-biểu diễn cặp này. Ta dựng giá trị, thử phép chiếu, rồi xét khi
-nào hai cặp bằng nhau.
+Chương~\ref{ch:structures} đã dùng một cặp phụ thuộc
+(\emph{dependent pair}) để ghép một danh sách với độ dài của nó.
+Ở đây ta so sánh bốn cách viết cặp phụ thuộc trong Lean, từ
+mệnh đề tồn tại đến \Verb|Σ'|.
 
-\subsection{B.1. Dựng cặp và xác định vũ trụ}
+\subsection{B.1. Dựng cặp và đọc mức vũ trụ}
 
-Ba ví dụ đầu lấy \(n=3\). Lean rút gọn \(3+3\) về \(6\), nên
-\Verb|rfl| chứng minh đẳng thức. Trong ví dụ thứ tư, thành phần
-thứ nhất là kiểu \Verb|Nat|, còn \Verb|3| thuộc kiểu vừa chọn.
-Ở ví dụ cuối, \Verb|BoolList 2| là kiểu con của \Verb|List Bool|
-gồm các danh sách có độ dài \(2\). Cặp ngoài lưu độ dài, còn
-cặp trong lưu danh sách cùng chứng cứ về độ dài.
+Ba ví dụ đầu cùng chọn \(n=3\), với \Verb|rfl| chứng minh
+\(3+3=6\). Ở ví dụ thứ tư, cặp gồm kiểu \Verb|Nat| và một giá
+trị thuộc kiểu đó là \Verb|3|. Ở ví dụ cuối, cặp ngoài ghi độ
+dài \(2\). Cặp trong chứa danh sách và chứng minh rằng danh sách
+ấy có độ dài \(2\), đúng theo kiểu \Verb|BoolList 2|.
 
 \LeanCode{hw5b-witnesses}
 \LeanCode{hw5b-universes}
 \LeanOutput{hw5b-universes}
 
-Bốn kết quả đầu lần lượt thuộc \Verb|Prop|, \Verb|Type|,
-\Verb|Type| và \Verb|Type 1|. Kết quả cuối thuộc \Verb|Type|.
-Lý do trường hợp \Verb|Σ A : Type, A| lên một bậc là miền
-của thành phần thứ nhất chính là \Verb|Type|, mà
+Trong kết quả của \Verb|#check|, mức vũ trụ (\emph{universe level})
+đứng sau dấu hai chấm. Riêng \Verb|Σ A : Type, A| thuộc \Verb|Type 1|
+vì thành phần đầu chạy qua các kiểu thuộc \Verb|Type|, mà
 \Verb|Type : Type 1|.
 
-Với \Verb|Σ|, họ kiểu có dạng \Verb|B : A → Type v|. Với
-\Verb|Σ'|, họ có dạng \Verb|B : A → Sort v|. Cả hai nhận họ
-trả về kiểu trong \Verb|Type| hoặc \Verb|Type 1|. Ví dụ,
-họ hằng trả về \Verb|Nat| có giá trị trong \Verb|Type|,
-còn họ hằng trả về \Verb|Type| có giá trị trong \Verb|Type 1|.
-Họ mệnh đề \Verb|fun n => n + n = 6| dùng được với \Verb|Σ'|.
-Lean từ chối nó với \Verb|Σ|. Ta vẫn viết được \Verb|Σ _ : Nat, Prop|
-vì \Verb|Prop : Type|. Thành phần thứ hai lúc đó là một mệnh đề
-như \Verb|True|, khác với thành phần là chứng minh của mệnh đề ấy.
+Họ \(B\) trong \Verb|Σ| có dạng \Verb|B : A → Type v|.
+\Verb|Σ'| cho phép \Verb|B : A → Sort v|. Cả hai dùng được với họ
+hằng có giá trị \Verb|Nat : Type| hoặc \Verb|Type : Type 1|.
+Để thành phần thứ hai là một chứng minh của \(n+n=6\), dùng
+\Verb|Σ' n : Nat, n + n = 6|. Họ \Verb|fun n => n + n = 6|
+trả về một mệnh đề, nên Lean báo lỗi nếu dùng nó trong \Verb|Σ|.
+Còn \Verb|Σ _ : Nat, Prop| hợp lệ vì \Verb|Prop : Type|. Giá trị
+thứ hai của cặp ấy có thể là mệnh đề \Verb|True|. Còn
+\Verb|True.intro| là một chứng minh có kiểu \Verb|True|.
 
 \LeanCode{hw5b-families}
 \LeanOutput{hw5b-families}
 
-\subsection{B.2. Hai hàm đổi biểu diễn}
+\subsection{B.2. Đổi qua lại giữa hai cách viết}
 
-Hai phép đổi trong Chương~\ref{ch:structures} giữ nguyên phần
-tử \(x\) và chứng cứ \(P(x)\), rồi dùng hàm dựng của kiểu đích.
-Để kiểm tra hợp thành, tách đầu vào theo hàm dựng của nó.
-Áp dụng hai phép đổi liên tiếp đưa \(\langle x,h_x\rangle\) về
-chính \(\langle x,h_x\rangle\) theo định nghĩa.
+Hai hàm \Verb|toPSigma| và \Verb|ofPSigma| ở
+Chương~\ref{ch:structures} đều lấy \(x\) và chứng minh
+\(h_x:P(x)\) từ cặp đầu vào, rồi ghép lại bằng hàm dựng của
+kiểu đích. Để chứng minh chúng là hai hàm ngược nhau, dùng
+\Verb|cases| để viết cặp đầu vào dưới dạng \(\langle x,h_x\rangle\).
+Sau hai lần đổi, Lean rút gọn về chính cặp ấy nên \Verb|rfl|
+là đủ.
 
 \LeanCode{ch11-dependent-pairs}
 \LeanCode{hw5b-inverses}
 
-\subsection{B.3. Tồn tại và phép chọn}
+\subsection{B.3. Từ kiểu con sang mệnh đề tồn tại và ngược lại}
 
-Từ một phần tử của kiểu con, lấy giá trị \Verb|a.val| và chứng
-cứ \Verb|a.property| để dựng \Verb|Exists.intro|. Theo chiều
-ngược lại, phép khớp mẫu (pattern matching) trực tiếp trên
-\Verb|h : ∃ x, P x| báo lỗi
+Với phần tử \texttt{a} của kiểu con, dùng \Verb|a.val| và
+\Verb|a.property| làm hai đối số của \Verb|Exists.intro|. Theo
+chiều ngược lại, thử đối chiếu mẫu (\emph{pattern matching})
+trực tiếp trên \Verb|h : ∃ x, P x|. Lean báo
 \texttt{recursor Exists.casesOn can only eliminate into Prop}.
-Kết luận định dựng là một kiểu con trong \Verb|Type|. Bộ khử
-(eliminator) của \Verb|Exists| chỉ cho dùng các trường của nó khi
-kết luận thuộc \Verb|Prop|.
+Quy tắc khử (\emph{eliminator}) của \Verb|Exists| chỉ cho tách
+chứng minh tồn tại để chứng minh một mệnh đề khác. Ở đây, ta
+muốn tạo một phần tử của kiểu con trong \Verb|Type|.
 
-\Verb|Classical.choose h| chọn một \(x\) thỏa \(P(x)\) và
-\Verb|Classical.choose_spec h| chứng minh tính chất đó. Dùng
-hai hạng này để tạo kiểu con. \Verb|#print axioms| cho thấy
-\Verb|ofExists| dùng \Verb|Classical.choice|. Khai báo mang
-\Verb|noncomputable| vì phép chọn này không cung cấp thuật toán
-tính phần tử.
+\Verb|Classical.choose h| chọn một \(x\) thỏa \(P(x)\), còn
+\Verb|Classical.choose_spec h| chứng minh \(P(x)\). Hàm
+\Verb|ofExists| ghép chúng thành một phần tử của kiểu con.
+
+Lệnh \Verb|#print axioms| liệt kê \Verb|Classical.choice|.
+Phép chọn này không cung cấp thuật toán tính \(x\), nên cần
+khai báo hàm với \Verb|noncomputable|.
 
 \LeanCode{hw5b-exists}
 \LeanOutput{hw5b-exists}
@@ -73,46 +74,47 @@ tính phần tử.
 \subsection{B.4. Có thể lấy lại phần tử làm chứng ban đầu không?}
 
 Hai hạng \(\langle0,\mathrm{trivial}\rangle\) và
-\(\langle1,\mathrm{trivial}\rangle\) đều chứng minh cùng mệnh đề
-\(\exists n:\mathbb N,\ \mathrm{True}\). Theo tính không phân biệt
-chứng minh (proof irrelevance), chúng bằng nhau theo định nghĩa.
-Nếu một hàm \(w\) có thể trả lại đúng số đã đưa vào mỗi hạng ấy,
-áp dụng \Verb|congrArg w| cho đẳng thức này sẽ cho \(0=1\).
-Điều đó mâu thuẫn với \Verb|Nat.zero_ne_one|. Phép chọn ở B.3
-chỉ bảo đảm kết quả thỏa mệnh đề, nên không vướng yêu cầu khôi
-phục số ban đầu.
+\(\langle1,\mathrm{trivial}\rangle\) chứng minh cùng một mệnh đề
+\(\exists n:\mathbb N,\ \mathrm{True}\). Theo tính không phân
+biệt chứng minh (\emph{proof irrelevance}), Lean coi hai chứng
+minh ấy bằng nhau theo định nghĩa. Nếu \(w\) trả lại đúng số dùng
+để dựng từng chứng minh, áp dụng \Verb|congrArg w| cho đẳng thức
+của chúng sẽ cho \(0=1\), trái với \Verb|Nat.zero_ne_one|.
+Phép chọn ở B.3 chỉ bảo đảm số được chọn thỏa mệnh đề.
 
 \LeanCode{hw5b-no-witness}
 
-\subsection{B.5. Thành phần thứ nhất quyết định được gì?}
+\subsection{B.5. Biết thành phần đầu có đủ để so sánh hai cặp không?}
 
-Với kiểu con, một đẳng thức giữa hai giá trị đầu cho phép
-coi hai chứng cứ thuộc cùng mệnh đề. Tính không phân biệt chứng minh
-cho chúng bằng nhau. \Verb|Subtype.ext| thực hiện đúng bước đó.
+Với hai phần tử của một kiểu con, nếu thành phần đầu bằng nhau
+thì thành phần thứ hai của cả hai chứng minh cùng một mệnh đề.
+Theo tính không phân biệt chứng minh vừa dùng ở B.4, hai cặp
+bằng nhau. Bổ đề \Verb|Subtype.ext| cho phép áp dụng kết quả này.
 
-Với \Verb|Σ n : Nat, BoolList n|, thành phần thứ hai chứa dữ
-liệu danh sách. Hai cặp trong đề cùng có thành phần đầu là
-\(2\). Nếu chúng bằng nhau, áp dụng hàm lấy danh sách sẽ cho
-\Verb|[true, false] = [false, true]|, trái với phép so sánh
-trên danh sách Boolean.
+Ở \Verb|Σ n : Nat, BoolList n|, thành phần thứ hai còn có dữ liệu
+là danh sách. Hai cặp trong đề cùng có thành phần đầu bằng \(2\).
+Nếu chúng bằng nhau, lấy danh sách của mỗi cặp sẽ cho
+\Verb|[true, false] = [false, true]|. Hai danh sách khác ngay ở
+phần tử đầu.
 
 \LeanCode{hw5b-extensionality}
 
-\subsection{B.6. Bảng tổng hợp}
+\subsection{B.6. Vũ trụ, phép chiếu và đẳng thức}
 
-Với họ kiểu tổng quát, để so sánh thành phần thứ hai, ta có
-thể vận chuyển (transport) dọc theo đẳng thức của thành phần
-đầu. Mã dưới đây dùng đẳng thức dị kiểu (heterogeneous
-equality) \Verb|HEq| cùng với đẳng thức của hai thành phần đầu.
-Nếu họ chỉ trả về mệnh đề, \Verb|psigma_proof_ext| cho thấy
-chỉ cần đẳng thức của hai thành phần đầu.
+Sau khi biết hai thành phần đầu bằng nhau, ta dùng đẳng thức đó
+để đưa hai thành phần sau về cùng một kiểu rồi mới so sánh.
+Bước đổi kiểu này gọi là vận chuyển (\emph{transport}). Trong
+mã, \Verb|HEq| diễn đạt đẳng thức giữa hai giá trị có thể khác
+kiểu (\emph{heterogeneous equality}). Nếu kiểu của thành phần
+thứ hai là một mệnh đề, hai chứng minh tự động bằng nhau sau
+bước đổi kiểu. Đó là trường hợp \Verb|psigma_proof_ext|.
 
 \LeanCode{hw5b-equality}
 
-Các ký hiệu \(u,v\) trong bảng là mức vũ trụ (universe level).
-Giá trị của kiểu \Verb|Exists| là chứng minh. Ba kiểu còn lại
-đều cho phép chiếu cả hai trường. Với kiểu con và với \Verb|Σ'|
-có họ trả về mệnh đề, trường thứ hai chiếu ra là chứng minh.
+Trong bảng, ``Chiếu chỉ các phép chiếu trực tiếp từ một cặp.
+Các ký hiệu \(u,v\) là mức vũ trụ. Miền \(A\) thuộc
+\(\mathrm{Type}(u)\) ở dòng \Verb|Sigma| và thuộc
+\(\mathrm{Sort}(u)\) ở các dòng còn lại.
 
 \smallskip
 \begingroup
@@ -135,18 +137,13 @@ Cả hai &
 \Verb|Sigma B|\newline \(\mathrm{Type}(\max(u,v))\) &
 \raggedright Giá trị trong \(B(x):\mathrm{Type}(v)\) &
 Cả hai &
-\raggedright Hai giá trị đầu bằng nhau. Hai giá trị sau bằng nhau sau khi vận chuyển.\tabularnewline
+\raggedright Hai thành phần đầu bằng nhau. Hai thành phần sau bằng nhau khi đưa về cùng kiểu.\tabularnewline
 \Verb|PSigma B|\newline \(\mathrm{Sort}(\max(1,u,v))\) &
 \raggedright Giá trị trong \(B(x):\mathrm{Sort}(v)\) &
 Cả hai &
-\raggedright Điều kiện như \Verb|Sigma|. Nếu \(B(x)\) là mệnh đề, chỉ cần hai giá trị đầu bằng nhau.\tabularnewline
+\raggedright Như ở dòng \Verb|Sigma|. Nếu \(B(x)\) là mệnh đề, chỉ cần hai thành phần đầu bằng nhau.\tabularnewline
 \end{tabular}
 \endgroup
-
-Ở dòng kiểu con và \Verb|PSigma|, miền \(A\) thuộc
-\(\mathrm{Sort}(u)\). Ở dòng \Verb|Sigma|, \(A\) thuộc
-\(\mathrm{Type}(u)\). Các chữ ký sau cho phép đối chiếu trực
-tiếp cả trường hợp miền là một mệnh đề.
 
 \LeanCode{hw5b-signatures}
 \LeanOutput{hw5b-signatures}

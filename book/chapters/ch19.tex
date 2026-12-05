@@ -1,38 +1,38 @@
 \chapter{Nhóm con, đồng cấu và nhóm thương}
 \label{ch:nhom-con}
 
-\begin{chaptergoals}
-Sau chương này, bạn có thể đọc kiểu của nhóm con, đồng cấu và nhóm
-thương trong Mathlib. Bạn sẽ chứng minh hạt nhân chuẩn tắc và theo
-dõi một chứng minh dùng tâm của nhóm.
-\end{chaptergoals}
+\section{Lấy phần tử của một nhóm con}
 
-\section{Nhóm con và ba cách dùng một phần tử}
+Cho \(H\) là nhóm con của \(G\). Khi đã có \(x:G\),
+\Verb|x ∈ H| là mệnh đề nói rằng \(x\) thuộc \(H\). Nếu viết ngay
+\Verb|x : H|, ta đã có cả phần tử lẫn chứng cứ nó thuộc \(H\).
+Lấy phần tử trong nhóm lớn bằng \Verb|(x : G)|, còn
+\Verb|x.property| cho chứng cứ thuộc \(H\).
 
-Với \Verb|[Group G]|, kiểu \(G\) mang các phép toán và luật nhóm.
-Một \Verb|H : Subgroup G| chứa tập nền \(H\subseteq G\) và chứng cứ
-rằng tập nền chứa đơn vị, đóng với phép nhân và phép nghịch đảo.
-Ta có thể viết \(x\in H\) với \(x:G\), hoặc lấy một phần tử
-\Verb|x : H|. Trong cách viết thứ hai, Lean dùng ép kiểu (coercion)
-để hiểu \(H\) là kiểu các phần tử của \(G\) kèm chứng cứ thuộc \(H\).
-Dùng \Verb|(x : G)| để lấy giá trị trong nhóm lớn và
-\Verb|x.property| để lấy chứng cứ thuộc nhóm con.
+Trong Lean, \Verb|[Group G]| cho biết kiểu \(G\) đã có cấu trúc
+nhóm. \Verb|H : Subgroup G| gồm một tập con chứa đơn vị, kèm các
+luật đóng với tích và nghịch đảo. Phép ép kiểu cho phép dùng
+\(H\) như kiểu các phần tử của nhóm con. Nhờ đó, ví dụ sau lấy
+hai phần tử của \(H\) rồi dùng ngay luật đóng với tích.
 
 \LeanCode{ch19-subgroups}
 
-Giao của hai nhóm con là \Verb|H ⊓ K|. Cận trên bé nhất
-\Verb|H ⊔ K| là nhóm con sinh bởi \(H\cup K\).
-Ký hiệu \Verb|⊥| chỉ nhóm con chỉ gồm đơn vị, còn \Verb|⊤| chỉ toàn
-nhóm. \Verb|Subgroup.zpowers g| gồm các lũy thừa nguyên \(g^k\).
-Tâm \(Z(G)\) gồm những phần tử giao hoán với mọi phần tử của \(G\).
+Đọc \Verb|H ⊓ K| là giao của hai nhóm con. Ký hiệu \Verb|H ⊔ K|
+chỉ nhóm con nhỏ nhất chứa cả \(H\) và \(K\), tức nhóm con sinh
+bởi \(H\cup K\). Hai trường hợp biên là \Verb|⊥|, nhóm con chỉ
+có phần tử đơn vị, và \Verb|⊤|, toàn bộ \(G\).
+\Verb|Subgroup.zpowers g| gồm các lũy thừa \(g^k\) với \(k\in\mathbb Z\).
+Còn tâm (\emph{center}) \(Z(G)\) gồm các phần tử giao hoán với mọi
+phần tử của \(G\).
 
 \section{Hạt nhân và ảnh của đồng cấu}
 
-Ký hiệu \Verb|G →* Q| là kiểu đồng cấu nhân (multiplicative homomorphism).
-Một giá trị \(f\) kiểu này chứa hàm \(G\to Q\) và chứng minh bảo toàn
-đơn vị và tích. Phép ép kiểu cho phép viết \Verb|f x|.
-Hạt nhân \Verb|f.ker| gồm các \(x\) với \(f(x)=1\), còn ảnh
-\Verb|f.range| gồm các phần tử \(f(x)\).
+Khai báo \Verb|f : G →* Q| cho một đồng cấu nhân
+(\emph{multiplicative homomorphism}). Lean lưu hàm \(G\to Q\)
+cùng chứng minh rằng nó bảo toàn đơn vị và tích. Khi cần tính
+giá trị tại \(x\), cứ viết \Verb|f x|.
+Hạt nhân (\emph{kernel}) \Verb|f.ker| gồm các \(x\) có \(f(x)=1\).
+Ảnh (\emph{range}) \Verb|f.range| gồm các giá trị \(f(x)\).
 
 \begin{examplebox}[Hạt nhân là nhóm con chuẩn tắc]
 Một nhóm con \(N\) chuẩn tắc (normal) nếu \(gxg^{-1}\in N\) với
@@ -45,37 +45,39 @@ Trong mã, \Verb|MonoidHom.mem_ker| đưa giả thiết và mục tiêu về đ�
 
 \LeanCode{ch19-homomorphisms}
 
-\section{Nhóm thương và tâm}
+\section{Khi nhóm thương theo tâm có một phần tử sinh}
 
-Với nhóm con chuẩn tắc \(N\), thương \(G/N\) là nhóm các lớp
-kề. Đồng cấu chính tắc gửi \(g\) đến lớp \(gN\).
-Ký hiệu \Verb|G ⧸ N| cho kiểu thương. Giả thiết \Verb|[N.Normal]|
-cho phép Lean tổng hợp cấu trúc nhóm trên kiểu đó.
-Tâm \(Z(G)\) chuẩn tắc nên ta có thể xét \(G/Z(G)\).
+Với nhóm con chuẩn tắc \(N\), ta có nhóm thương (\emph{quotient group})
+\(G/N\). Đồng cấu chính tắc gửi \(g\) đến lớp kề \(gN\).
+Trong Lean, kiểu \Verb|G ⧸ N| có cấu trúc nhóm nhờ
+\Verb|[N.Normal]|. Tâm \(Z(G)\) là nhóm con chuẩn tắc nên ta
+có thể xét \(G/Z(G)\).
 
-Nếu \(G/Z(G)\) sinh bởi lớp của \(g\), mọi \(a,b\in G\) có dạng
-\(a=g^mz\), \(b=g^nw\) với \(m,n\in\mathbb Z\) và \(z,w\in Z(G)\).
-Hai lũy thừa của \(g\) giao hoán. Hai thừa số còn lại giao hoán
-với mọi phần tử, nên có thể đổi thứ tự của hai tích. Vì vậy \(ab=ba\).
+Giả sử lớp của \(g\) sinh ra cả \(G/Z(G)\). Vì lớp của \(a\) là
+lũy thừa bậc \(m\) của lớp đó, \(a\) và \(g^m\) chỉ khác nhau
+một thừa số \(z\in Z(G)\). Viết \(a=g^mz\) và tương tự
+\(b=g^nw\), với \(m,n\in\mathbb Z\). Hai lũy thừa của \(g\) giao
+hoán, còn \(z,w\) giao hoán với mọi phần tử. Ta đổi được thứ tự
+các thừa số để có \(ab=ba\).
 
 \LeanCode{ch19-quotient}
 
-Ghi chú buổi 19 dùng \Verb|commutative_of_cyclic_center_quotient|
-và ghi nhận cảnh báo lỗi thời (deprecated). Đọc gợi ý thay thế
-trong Mathlib trước khi sao chép mã. Ở phiên bản của sách,
-\Verb|isMulCommutative_of_isCyclic_quotient_center_self| trả về
-tính giao hoán của nhóm. Trường \Verb|.is_comm.comm| lấy đẳng thức
-cho cặp \(a,b\). Dòng \Verb|let _ := h| cung cấp thể hiện
-\Verb|IsCyclic| mà bổ đề yêu cầu.
+Ghi chú buổi 19 gọi \Verb|commutative_of_cyclic_center_quotient|.
+Khi Lean báo tên này đã lỗi thời (\emph{deprecated}), mở gợi ý
+thay thế trong InfoView. Đoạn trên dùng bổ đề của phiên bản Mathlib
+đi kèm sách. Dòng
+\Verb|let _ := h| cho Lean dùng \Verb|h| như một thể hiện
+\Verb|IsCyclic|. Trường \Verb|.is_comm.comm| lấy đẳng thức
+cho đúng cặp \(a,b\).
 
-Trong chứng minh từng bước, \Verb|QuotientGroup.mk_surjective|
-cho một đại diện \(g\) của phần tử sinh \(q\). \Verb|QuotientGroup.eq|
-chuyển đẳng thức của các lớp thành điều kiện
-\((g^m)^{-1}a\in Z(G)\). Tương tự ta được \((g^n)^{-1}b\in Z(G)\).
-Tactic \Verb|set| đặt tên \Verb|z| và \Verb|w| cho hai phần tử đó.
-Sau khi đã có các đẳng thức phân tích \(a,b\) và các tính chất giao
-hoán, \Verb|clear_value| bỏ giá trị định nghĩa của hai tên. Mục tiêu
-còn lại chỉ cần các tính chất đã nêu.
+Để tự dựng chứng minh, dùng \Verb|QuotientGroup.mk_surjective|
+lấy đại diện \(g\) của phần tử sinh \(q\). Bổ đề
+\Verb|QuotientGroup.eq| cho \((g^m)^{-1}a\in Z(G)\) từ đẳng
+thức giữa các lớp. Với \(b\), ta làm tương tự. Lệnh \Verb|set|
+đặt tên \Verb|z| và \Verb|w| cho hai phần tử ở tâm. Khi đã có
+\(a=g^mz\), \(b=g^nw\) và các luật giao hoán cần dùng,
+\Verb|clear_value| bỏ cách viết cụ thể của \Verb|z| và
+\Verb|w| để phần tính toán còn lại chỉ dùng các luật đó.
 
 \LeanCode{ch19-central-factors}
 
@@ -94,15 +96,16 @@ Vì vậy \(ae=a(ba)=(ab)a=ea=a\). Lời giải dùng
 
 \LeanCode{ch19-semigroup-axioms}
 
-Câu 11 là lập luận đối ngẫu. Dùng kiểu đối (opposite type)
-\Verb|Sᵐᵒᵖ| với phép nhân đảo thứ tự, rồi chuyển kết luận về \(S\).
-Trong câu 12, nếu mọi phương trình \(ax=b\) và \(ya=b\) đều có
-nghiệm, chọn \(t\in S\) và giải \(et=t\). Mọi \(a\) có dạng
-\(tx\), nên \(ea=e(tx)=(et)x=tx=a\). Giải \(ba=e\) rồi áp dụng
-câu 10. Phải thêm \Verb|[Nonempty S]| vào chữ ký của
-\Verb|group_of_solutions| như nhận xét trong đề gốc. Trên kiểu rỗng,
-hai họ phương trình đều đúng một cách hiển nhiên, trong khi đơn vị
-không tồn tại.
+Ở câu 11, đổi thứ tự phép nhân bằng kiểu đối (\emph{opposite type})
+\Verb|Sᵐᵒᵖ|. Đơn vị phải trở thành đơn vị trái trong kiểu này, nên
+ta đưa được câu 11 về câu 10.
+
+Ở câu 12, các phương trình \(ax=b\) và \(ya=b\) đều có nghiệm.
+Chọn \(t\in S\) rồi giải \(et=t\). Vì mọi \(a\) đều viết được
+thành \(tx\), ta có \(ea=e(tx)=(et)x=tx=a\). Giải tiếp \(ba=e\)
+để lấy nghịch đảo trái rồi áp dụng câu 10. Bước chọn \(t\) cần
+\Verb|[Nonempty S]|. Trên kiểu rỗng, hai giả thiết về phương
+trình vẫn đúng vì không có đầu vào, nhưng đơn vị không tồn tại.
 
 \section{Bài tập}
 
@@ -110,11 +113,10 @@ không tồn tại.
 Từ các tiên đề nhóm, chứng minh \(a^{-1}(ab)=b\),
 \(ab=ac\Rightarrow b=c\) và \((ab)^{-1}=b^{-1}a^{-1}\).
 Sau đó kiểm tra \((\mathbb Z,+)\) là nhóm abel bằng cấu trúc
-\Verb|AddCommGroup ℤ|. Nhóm abel là nhóm giao hoán.
-Các bài ôn dùng một số kết quả của Homework 6, câu 1–9 và 16.
+\Verb|AddCommGroup ℤ|. Các bài ôn dùng một số kết quả của Homework 6, câu 1–9 và 16.
 \end{exercise}
 
-\begin{exercise}[Bậc của ảnh]
+\begin{exercise}[Cấp của phần tử qua đồng cấu]
 Cho \(f:G\to Q\) là đồng cấu nhóm. Chứng minh cấp phần tử
 \(\operatorname{ord}(f(x))\) là ước của \(\operatorname{ord}(x)\),
 tức \(\operatorname{ord}(f(x))\mid\operatorname{ord}(x)\).
@@ -152,12 +154,6 @@ và hai thứ tự hợp thành. \Verb|Symmetry| gồm các hoán vị giao hoá
 với phép đổi đỉnh đối diện. Dùng song ánh đổi tọa độ để chuyển nhóm
 sang mô hình còn lại. Đối chiếu với \Verb|DihedralGroup 4|.
 \end{exercise}
-
-\begin{chaptersummary}
-Một nhóm con có thể xuất hiện như tập nền hoặc như kiểu các phần tử.
-Đồng cấu là dữ liệu mang chứng minh và có thể dùng như hàm qua ép kiểu.
-Tính chuẩn tắc cho phép trang bị cấu trúc nhóm cho thương.
-\end{chaptersummary}
 
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture19.lean}{Dalhousie, Lecture 19}.

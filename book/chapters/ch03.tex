@@ -13,51 +13,44 @@ Sau chương này, bạn có thể
 
 \section{Truyền một kiểu làm đối số}
 
-Phép chiếu thứ nhất của \texttt{Nat × Bool} và của
-\texttt{String × Nat} dùng cùng một quy tắc. Trong mỗi trường hợp ta lấy
-thành phần đầu, mặc dù kiểu của kết quả thay đổi. Một cách viết chung
-cần nhận hai kiểu \(A,B\) trước khi nhận cặp.
+Lấy thành phần đầu của \texttt{(1, true)} hay \texttt{("Hi", 17)}
+đều làm bằng phép chiếu thứ nhất. Để dùng chung một hàm \texttt{first}
+cho cả hai cặp, ta cho hàm nhận hai kiểu \(A,B\) trước khi nhận cặp.
 
 \LeanCode{ch03-explicit}
 \LeanOutput{ch03-explicit}
 
-Hàm dùng được cho nhiều kiểu theo cách này được gọi là \emph{đa hình}
-(\emph{polymorphic}). Dòng có \texttt{first Nat Bool} chọn
-\(A=\texttt{Nat}\) và \(B=\texttt{Bool}\). Dòng sau vẫn truyền hai đối
-số kiểu. Mỗi dấu \texttt{\_} tạo một chỗ trống để bộ phân giải điền.
-Từ cặp \texttt{("Hi", 17)}, Lean chọn \texttt{String} và \texttt{Nat}.
-Trong bài giảng, hai kiểu ở đầu chữ ký của \texttt{first} làm rõ quan
-hệ giữa kiểu của cặp và kiểu của phần tử được lấy ra.
+\texttt{first} là hàm \emph{đa hình} (\emph{polymorphic}) vì dùng được
+với nhiều kiểu. Trong \texttt{first Nat Bool}, ta ghi hai kiểu đó.
+Trong \texttt{first \_ \_ ("Hi", 17)}, hai dấu gạch dưới đánh dấu
+hai chỗ Lean cần điền. Kiểu của cặp cho biết phải điền
+\texttt{String} và \texttt{Nat}.
 
 \section{Đối số ẩn và thông tin để suy kiểu}
 
-\begin{definition}[Đối số tường minh và đối số ẩn]
-Ta có thể viết tham số kiểu bằng \texttt{(A : Type)} hoặc
-\texttt{\{A : Type\}}. Dấu ngoặc tròn khai báo \emph{đối số tường minh}
-(\emph{explicit argument}). Dấu ngoặc nhọn khai báo
-\emph{đối số ẩn} (\emph{implicit argument}), để khi gọi hàm, Lean có
-thể chèn đối số đó và suy ra giá trị của nó từ các đối số khác hoặc
-kiểu kết quả mà ngữ cảnh yêu cầu.
-\end{definition}
+Vì Lean thường suy được hai kiểu từ cặp, ta có thể viết
+\texttt{\{A B : Type\}} trong chữ ký thay cho
+\texttt{(A B : Type)}. Ngoặc tròn đánh dấu tham số
+\emph{tường minh} (\emph{explicit}), còn ngoặc nhọn
+đánh dấu tham số \emph{ẩn} (\emph{implicit}). Khi gọi
+hàm, Lean tự chèn đối số ẩn rồi tìm kiểu từ những gì
+ta đã cung cấp hoặc từ kiểu kết quả đang cần.
 
 \LeanCode{ch03-implicit}
 \LeanOutput{ch03-implicit}
 
-Lệnh \texttt{\#print} cho thấy chữ ký và biểu thức đã được Lean xử lý.
-Lean có thể in \texttt{pair.fst} dù mã viết \texttt{pair.1}. Hai cách
-viết cùng chỉ phép chiếu thứ nhất. Để xem chi tiết hơn, dòng
-\texttt{set\_option pp.explicit true in} đổi cách in trong đúng lệnh
-\texttt{\#check} kế tiếp. Chữ ký của \texttt{Prod.fst} cũng có hai đối
-số kiểu ẩn. Các chỉ số vũ trụ trong kết quả in sẽ được giải thích
-ở chương~4.
+Lệnh \texttt{\#print} in cả chữ ký lẫn thân hàm. Trong thân hàm,
+\texttt{pair.fst} là cách viết khác của \texttt{pair.1}.
+\texttt{set\_option pp.explicit true in} chỉ đổi cách in ở lệnh
+\texttt{\#check} ngay sau nó. Chương~4 giải thích các chỉ số
+vũ trụ trong chữ ký của \texttt{Prod.fst}.
 
-Tiền tố \texttt{@} cho phép truyền đối số ẩn một cách tường minh.
-\texttt{@first Int Bool (1, true)} chọn kiểu \texttt{Int} cho phần tử
-đầu. Số \texttt{1} được diễn giải trong kiểu đó. Đối số ẩn không tự
-điền được trong mọi trường hợp. Bộ phân giải tạo một
-\emph{siêu biến} (\emph{metavariable}) cho chỗ còn thiếu. Khi cả đối số
-lẫn kiểu kết quả đều không cho biết kiểu cần tìm, ta phải bổ sung
-thông tin.
+Muốn tự truyền đối số ẩn, viết \texttt{@} trước tên hàm.
+Trong \texttt{@first Int Bool (1, true)}, kiểu \texttt{Int}
+được ghi rõ nên số \(1\) trong cặp có kiểu \texttt{Int}.
+Lean dùng một \emph{siêu biến} (\emph{metavariable}) để đánh
+dấu chỗ chưa suy ra. Ví dụ danh sách rỗng dưới đây cho thấy
+khi nào cần điền thêm thông tin.
 
 \section{Danh sách đa hình}
 
@@ -69,51 +62,44 @@ thông tin.
 \LeanCode{ch03-lists}
 \LeanOutput{ch03-lists}
 
-Ở đây, \texttt{doubleton} dựng danh sách hai phần tử cùng kiểu.
-\texttt{doubleton true false} đủ để suy ra danh sách kiểu
-\texttt{List Bool}. Riêng ký hiệu \texttt{[]} không chứa phần tử nào
-cho Lean biết kiểu. \texttt{\#print List.nil} cho thấy đối số kiểu
-của danh sách rỗng. Viết \texttt{([] : List Nat)} xác định kiểu đó.
-Một hàm bậc cao (\emph{higher-order function}) như hàm
-áp dụng một phép biến đổi hai lần cũng có thể đa hình. Bài tập
-cuối chương yêu cầu thử cùng một hàm bậc cao với hai phép
-biến đổi ở hai kiểu cụ thể.
+Trong \texttt{doubleton true false}, Lean suy ra
+\texttt{List Bool} từ hai đối số. Còn \texttt{[]} không
+có phần tử nào để suy kiểu. \texttt{\#print List.nil}
+cho thấy danh sách rỗng vẫn cần một đối số kiểu. Viết
+\texttt{([] : List Nat)} cho Lean biết đối số đó là \texttt{Nat}.
 
 \section{Khi kiểu kết quả phụ thuộc vào một giá trị}
 
 \begin{definition}[Kiểu hàm phụ thuộc]
 Cho một kiểu \(A\) và một họ kiểu \(B\) gán cho mỗi \(a:A\) một kiểu
 \(B(a)\). Một \emph{kiểu hàm phụ thuộc} (\emph{dependent function type})
-được viết \texttt{(a : A) → B a}. Một hàm có kiểu đó trả về một hạng
-kiểu \(B(a)\) khi được gọi với \(a\).
+được viết \texttt{(a : A) → B a}. Khi gọi một hàm kiểu này
+với đối số \(a\), kết quả có kiểu \(B(a)\).
 \end{definition}
 
-Khi \(B(a)\) không phụ thuộc vào \(a\), ta có kiểu hàm thông thường.
-Ở ví dụ \texttt{first}, kiểu của kết quả phụ thuộc vào đối số kiểu
-\(A\). Sự phụ thuộc cũng có thể diễn ra theo một giá trị Boolean.
+Nếu \(B(a)\) giữ nguyên với mọi \(a\), ta có kiểu hàm thông thường.
+Trong \texttt{first}, kiểu kết quả thay đổi theo đối số kiểu \(A\).
+Dưới đây, kiểu kết quả thay đổi theo một giá trị Boolean.
 
 \LeanCode{ch03-dependent}
 
-\texttt{T true} rút gọn thành \texttt{Nat}, còn \texttt{T false} rút gọn
-thành \texttt{String}. Vì vậy, \texttt{a} và \texttt{b} đều có khai báo
-hợp lệ theo hai nhánh của họ kiểu. Cách viết \texttt{if} thông thường
-trong ghi chép không đủ thông tin cho định nghĩa hàm với một biến
-\texttt{x : Bool} chưa biết.
+\texttt{T true} rút gọn thành \texttt{Nat}, còn \texttt{T false}
+rút gọn thành \texttt{String}. Ta thử viết một hàm nhận \(x\)
+và trả kết quả kiểu \texttt{T x} bằng \texttt{if}.
 
 \LeanCode{ch03-if-failure}
 
-Biểu thức \texttt{if} ở đây yêu cầu cả hai nhánh có kiểu chung
-\texttt{T x}. Tại nhánh trả về \texttt{5}, Lean vẫn thấy
-\texttt{x} chưa được xác định trong kiểu đó. Với
-\emph{so khớp mẫu} (\emph{pattern matching}), mỗi nhánh thay mẫu
-\texttt{true} hoặc \texttt{false} vào kiểu đích tương ứng.
+\texttt{if} ở đây đòi cả hai nhánh có kiểu \texttt{T x}.
+Khi kiểm tra nhánh trả về \(5\), Lean vẫn coi \texttt{x}
+là biến nên chưa rút gọn \texttt{T x} về \texttt{Nat}.
+Với \emph{so khớp mẫu} (\emph{pattern matching}), mỗi
+nhánh được kiểm tra sau khi đã thay mẫu \texttt{true}
+hoặc \texttt{false} vào kiểu kết quả.
 
 \LeanCode{ch03-match}
 
-Nhánh \texttt{true} cần hạng kiểu \texttt{T true}, nên \texttt{5}
-phù hợp. Nhánh \texttt{false} cần hạng kiểu \texttt{T false}, nên
-\texttt{"Hi"} phù hợp. Hai chứng minh \texttt{rfl} ở cuối kiểm tra
-riêng cách hàm tính trên từng đầu vào.
+Hai dòng \texttt{rfl} kiểm tra kết quả của \texttt{f\_fixed}
+trên từng đầu vào.
 
 \section{Bài tập}
 
@@ -142,28 +128,17 @@ trường hợp tương ứng.
 
 \subsection{Bài luyện theo Homework 1}
 
-Các câu 6.1–6.6 đặt cùng một thao tác trên nhiều kiểu. Thử cả
-hai kiểu cặp rồi so sánh chữ ký tường minh, chữ ký ẩn và cách
-ghi kiểu cho danh sách rỗng. Các câu 7.1–7.7 bắt đầu với
-\texttt{Mono.twice}. Hàm đó nhận \texttt{Nat → Nat}, trong khi
-bản thân nó có kiểu \texttt{(Nat → Nat) → (Nat → Nat)}.
-Lời gọi \texttt{twice twice} vì thế cần bản đa hình. Khi dùng
-bản đa hình, đối số kiểu ở lần gọi ngoài là \texttt{Nat → Nat}.
+Các câu 6.1–6.6 luyện hàm đa hình, đối số ẩn và cách ghi kiểu
+cho danh sách rỗng. Các câu 7.1–7.7 xét một \emph{hàm bậc cao}
+(\emph{higher-order function}), tức hàm nhận hoặc trả về hàm.
+\texttt{Mono.twice} nhận đối số kiểu \texttt{Nat → Nat}.
+Nếu dùng \texttt{twice} đa hình để viết \texttt{twice twice},
+đối số kiểu ở lần gọi ngoài là \texttt{Nat → Nat}.
 
-Phần đọc thêm của tệp đi kèm có các ánh xạ ngược nhau ở khảo
-sát A và phép mã hóa số Church ở khảo sát C. Số \(n\) được
-biểu diễn bằng thao tác lặp hàm đúng \(n\) lần. Để đọc lại giá
-trị, áp dụng thao tác cho \texttt{Nat.succ} và bắt đầu từ \(0\).
-Trong khảo sát, hãy so sánh cách dùng kiểu của phép nhân với
-cách dùng kiểu của phép mũ. Phần giải giữ số mục C.1–C.8.
-
-\begin{chaptersummary}
-Các hàm đa hình trong chương nhận kiểu làm đối số. Dấu
-\texttt{\_} là vị trí cần điền, còn ngoặc nhọn cho phép Lean
-tự chèn vị trí đó khi gọi hàm.
-Trong kiểu hàm phụ thuộc, mỗi mẫu đầu vào có thể xác định một kiểu
-kết quả riêng.
-\end{chaptersummary}
+Khảo sát A dựng các cặp ánh xạ ngược nhau. Trong khảo sát C,
+số Church \(n\) biểu diễn \(n\) lần áp dụng một hàm. Muốn đọc
+lại số, ta lặp \texttt{Nat.succ} từ \(0\). Các lời giải C.1–C.8
+so sánh cách dùng kiểu khi viết phép nhân và phép mũ.
 
 \chapterreferences
 \begin{itemize}
