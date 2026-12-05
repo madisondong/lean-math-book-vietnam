@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 
 namespace Solutions.Ch15
@@ -24,8 +25,42 @@ example (x : ℝ) (hx : 0 < x) : 0 < x ∧ x ≤ x + 1 ∧ 0 ≤ x ^ 2 + 1 := by
 
 example (x : ℝ) (hx : 0 < x) : 0 < x ∧ x ≤ x + 1 ∧ 0 ≤ x ^ 2 + 1 := by
   refine ⟨?_, ?_, ?_⟩
-  · exact hx
+  all_goals try exact hx
   · linarith
   · positivity
+
+-- Homework 7, câu 3.
+example (p q : Prop) (h : p → q) : ¬ p ∨ q := by
+  classical
+  by_cases hp : p
+  · exact Or.inr (h hp)
+  · exact Or.inl hp
+
+-- Homework 7, câu 9 và 10.
+example (a b : ℤ) (ha : a % 2 = 1) (hb : b % 2 = 1) : (a + b) % 2 = 0 := by
+  omega
+
+example (n : ℕ) (hn : n ≠ 0) : ∃ k : ℕ, n = k + 1 := by
+  cases n with
+  | zero => exact (hn rfl).elim
+  | succ k => exact ⟨k, rfl⟩
+
+-- Homework 7, câu 12. Hai đẳng thức viết lại có đối số khác nhau.
+example (f : ℕ → ℕ) (h : ∀ x, f x = 2 * x) : f (f 1) = 4 := by
+  simp [h]
+
+example (f : ℕ → ℕ) (h : ∀ x, f x = 2 * x) : f (f 1) = 4 := by
+  rw [h (f 1), h 1]
+
+-- Homework 7, câu 14. Cho phép quan sát hạng chứng minh được elaborator dựng.
+set_option pp.proofs true in
+#print and_or_distrib
+
+-- Homework 7, câu 16. Hai bất đẳng thức, sau đó là một đẳng thức số.
+example (a b : ℝ) (h1 : a ≤ 2 * b) (h2 : b ≤ 3) : a ≤ 6 := by
+  calc
+    a ≤ 2 * b := h1
+    _ ≤ 2 * 3 := mul_le_mul_of_nonneg_left h2 (by norm_num)
+    _ = 6 := by norm_num
 
 end Solutions.Ch15

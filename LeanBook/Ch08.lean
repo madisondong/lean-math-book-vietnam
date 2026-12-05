@@ -2,6 +2,16 @@
 
 namespace LeanBook.Ch08
 
+-- BEGIN: ch08-types
+#check @Eq
+#check Eq 2 3
+#check true = True
+
+/-- error: failed to synthesize instance of type class -/
+#guard_msgs (error, drop info, substring := true) in
+#check true = 2
+-- END: ch08-types
+
 -- BEGIN: ch08-reflexivity
 example : 2 + 2 = 3 + 1 := Eq.refl 4
 
@@ -28,6 +38,8 @@ theorem congruence {A B : Type} (f : A → B) {a b : A} (h : a = b) :
 
 example {A : Type} {P : A → Prop} {a b : A} (h : a = b) (ha : P a) :
     P b := h ▸ ha
+
+example (a b : Nat) (h : a = b) : b + 1 = a + 1 := h ▸ rfl
 -- END: ch08-substitution
 
 -- BEGIN: ch08-calc

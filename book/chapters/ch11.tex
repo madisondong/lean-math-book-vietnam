@@ -22,6 +22,19 @@ Quy tắc đang viết cho phép dùng chứng cứ tồn tại để chứng mi
 chứng để lấy ra và tính toán, ta có thể lưu nó trong một cấu trúc
 thuộc \texttt{Type}, kèm trường chứng cứ nếu bài toán cần.
 
+\paragraph{Cặp phụ thuộc.}
+Investigation B của Homework 5 đặt bốn kiểu cạnh nhau.
+\(\exists x:A,\ P(x)\) thuộc \texttt{Prop}. Với kiểu con
+(\emph{subtype}) \texttt{\{x : A // P x\}}, ta có một giá trị
+có thể lấy ra bằng phép chiếu và một chứng cứ về nó.
+Ký hiệu \(\Sigma\, x:A,\,B(x)\) giữ một giá trị thứ hai thuộc
+họ kiểu \(B\). Ví dụ sau ghép một độ dài \(n\) với danh sách
+\texttt{Bool} có đúng độ dài ấy. Ký hiệu \texttt{Σ'} còn nhận
+họ kiểu như \(P:A\to\texttt{Prop}\). Hai hàm
+\texttt{toPSigma} và \texttt{ofPSigma} minh họa cách đi qua lại
+giữa kiểu con và cặp phụ thuộc có thành phần thứ hai là chứng cứ.
+\LeanCode{ch11-dependent-pairs}
+
 \section{Điểm và phép chiếu}
 
 \begin{definition}[Cấu trúc và trường]
@@ -43,6 +56,12 @@ trường \texttt{x} từ điểm cũ và tính lại \texttt{y}. Vì phép chi�
 \texttt{liftY\_x} dùng được \texttt{rfl}. Khi cần cả hai tọa độ,
 \texttt{let ⟨x, y⟩ := p} tách điểm thành các thành phần đã đưa cho
 hàm dựng.
+
+\texttt{Point3} minh họa tên hàm dựng do người viết chọn.
+Dòng \texttt{mkPoint ::} tạo \texttt{Point3.mkPoint}. Mẫu bản
+ghi trong \texttt{h} đặt tên cho trường được lấy. Quy tắc eta
+trong \texttt{eta\_law} cho phép dựng lại một điểm từ hai phép chiếu.
+\LeanCode{ch11-point3}
 
 \section{Nhóm cùng kiểu nền}
 
@@ -71,6 +90,26 @@ vế bằng \(e\), nên phép khử trái cho \(a\star e=a\). Tiếp theo
 \(c\star(a\star c)=e\star c=c=c\star e\), nên khử \(c\) cho
 \(a\star c=e\). Vì vậy các luật bên phải cũng suy ra được từ ba
 trường đã chọn.
+\LeanCode{ch11-right-laws}
+
+\subsection{Từ nửa nhóm đến nhóm}
+
+Homework 6 chọn một cách đóng gói khác. Trước hết lưu kiểu nền
+khác rỗng cùng phép toán kết hợp trong \texttt{Semigroup}. Thêm
+phần tử đơn vị và hai luật đơn vị để được \texttt{Monoid}, rồi
+thêm nghịch đảo và hai luật nghịch đảo để được \texttt{Group}.
+\texttt{CoeSort} cho Lean hiểu một giá trị cấu trúc như kiểu
+nền của nó ở vị trí cần một kiểu. Vị từ \texttt{IsMonoid S}
+ghi rằng phép toán đã có của \(S\) nhận một đơn vị hai phía.
+Vị từ \texttt{IsGroup S} ghi thêm sự tồn tại nghịch đảo cho
+mỗi phần tử đối với đơn vị ấy.
+\LeanCode{ch11-hierarchy}
+
+Định lý \texttt{monoid\_is\_monoid} chỉ cần lấy đơn vị và các
+luật sẵn có. Với phần tử lũy đẳng \(c\star c=c\), dùng
+\(c\star e=c\) để chuyển thành \(c\star c=c\star e\). Khử bên
+trái cho \(c=e\). Lời giải Lean dùng cấu trúc ở trên để
+chứng minh cả hai luật khử và bổ sung luật giao hoán cho \texttt{Ab}.
 
 \section{Bài tập}
 
@@ -89,6 +128,29 @@ Dùng kiểu \texttt{Unit} làm kiểu nền của một \texttt{Bundled.Group}.
 Viết phép toán, đơn vị, nghịch đảo rồi cung cấp ba chứng minh.
 \end{exercise}
 
+\begin{exercise}[Tồn tại và phép hội]
+Làm các câu 1.4–1.8 của Homework 5. Để suy ra hai mệnh đề
+tồn tại từ một nhân chứng chung, dùng cùng phần tử làm chứng
+hai lần. Để bác bỏ chiều ngược, một mệnh đề có thể đòi
+\texttt{true}, còn mệnh đề kia đòi \texttt{false}.
+\end{exercise}
+
+\begin{exercise}[Các mô hình monoid và luật nhóm]
+Làm các câu 5.1–5.6 và 6.1–6.3 của Homework 5, rồi làm các
+câu 1–5 của Homework 6. Thử phép cộng, phép nối danh sách,
+phép toán theo từng tọa độ, phép toán đảo hai đối số và phép
+hợp thành. Chứng minh tính duy nhất của đơn vị bằng cách
+tính cùng một tích theo hai luật đơn vị.
+\end{exercise}
+
+\begin{exercise}[Hình chữ nhật và mẫu tên trường]
+Trong Homework 7, câu 24.1–24.2, dùng cấu trúc \texttt{Rect}
+có mặc định \(1\) ở cả hai cạnh. Khai báo \texttt{unitSquare},
+\texttt{wide} và \texttt{tall} như mô tả trong tệp bài tập.
+Viết \texttt{Rect.area} bằng mẫu tên trường. Chương tiếp
+theo dùng lại các hình này để suy ra thể hiện \texttt{HasArea}.
+\end{exercise}
+
 Viết mã trong \texttt{Exercises/Ch11.lean} và đối chiếu với
 \texttt{Solutions/Ch11.lean}.
 
@@ -101,6 +163,6 @@ kiểu nền, phép toán và các luật cùng nằm trong một giá trị.
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture11.lean}{ghi chép và mã buổi 11}, ngày 13 tháng 10 năm 2026.
-  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, câu 1.4–1.8 và phần 5–6. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 1–5 và 13–16. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.1–24.2.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, câu 1.4–1.8, phần 5–6 và một ví dụ từ Investigation B. Các khảo sát A và C lần lượt dùng hình học liên thuộc và trò chơi về số bước. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 1–5 và 13–16. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.1–24.2.
   \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/structures_and_records.html}{chương 9}.
 \end{itemize}

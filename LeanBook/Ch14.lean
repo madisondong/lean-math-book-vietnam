@@ -17,6 +17,13 @@ example {α : Type} {P : α → Prop} (h : ∃ x, P x) :
 -- END: ch14-witness
 
 -- BEGIN: ch14-hypothesis
+example (a b c : Nat) : a + (b + c) = a + (c + b) := by
+  rw [Nat.add_comm b c]
+
+example (a b : Nat) (h : 0 + a = b) : a = b := by
+  rw [Nat.zero_add] at h
+  exact h
+
 example (f : Nat → Nat) (a b c : Nat) (h : f (a + (b + c)) = 10) :
     f (a + (c + b)) = 10 := by
   rw [Nat.add_comm b c] at h
@@ -25,6 +32,27 @@ example (f : Nat → Nat) (a b c : Nat) (h : f (a + (b + c)) = 10) :
 example (p q : Prop) (hp : p) (hnp : ¬ p) : q := by
   contradiction
 -- END: ch14-hypothesis
+
+-- BEGIN: ch14-boolean-only
+namespace Attempt1
+
+class DecidableX (p : Prop) where
+  decideX : Bool
+
+def is_even : Nat → Bool
+  | 0 => true
+  | 1 => false
+  | n + 2 => is_even n
+
+def is_evil (n : Nat) : Bool := !is_even n
+
+instance (n : Nat) : DecidableX (Ch10.Even n) := ⟨is_evil n⟩
+
+example : Ch10.Even 0 := .base
+#eval @DecidableX.decideX (Ch10.Even 0) inferInstance
+
+end Attempt1
+-- END: ch14-boolean-only
 
 -- BEGIN: ch14-decider
 def is_even : (n : Nat) → Decidable (Ch10.Even n)

@@ -29,6 +29,12 @@ và chữ ký của chúng chứa những đối số kiểu cần dùng. Ta g�
 hai thành phần, Lean suy ra \(\alpha=\texttt{Bool}\) và
 \(\beta=\texttt{Nat}\).
 
+Lệnh \texttt{set\_option autoImplicit false} yêu cầu tên tham
+số phải được khai báo khi dùng trong chữ ký. Hai biến trong
+\texttt{section} hết phạm vi sau lệnh \texttt{end}.
+Chẩn đoán ở cuối ví dụ cho thấy tên \(\alpha\) đứng riêng
+không còn được phân giải tại đó.
+
 \section{Vũ trụ và tham số mức}
 
 \begin{definition}[Vũ trụ kiểu]
@@ -184,6 +190,24 @@ Cho \texttt{h : p → q} và \texttt{hp : p}. Viết hạng có kiểu
 \(\bigl(p\to q\bigr)\to\bigl(q\to r\bigr)\to p\to r\).
 \end{exercise}
 
+\subsection{Bài luyện theo Homework 1 và Homework 2}
+
+Homework 1 câu 2.3 liên hệ nghịch lý Girard với lập luận
+Burali–Forti về tập mọi số thứ tự. Câu 6.7 yêu cầu dự đoán
+mức vũ trụ của các kiểu hàm. Khảo sát B thử mã hóa \texttt{Nat},
+\texttt{Bool}, \texttt{String} và các kiểu hàm dựng từ chúng.
+Tệp giải đưa một kiểu mã nhỏ và hàm giải mã.
+
+Homework 2 câu 1.1–1.5 thử nhiều cách đưa tham số vào
+chữ ký. Các câu 2.1–2.7 đưa lại những luật trên cây suy diễn
+vào mô hình \texttt{Proof}. Câu cuối giải thích vì sao mỗi
+nhánh của phép tuyển phải dẫn đến cùng kết luận. Luật
+giả định \texttt{Proof (A ∨ B) → Proof A}, khi áp dụng cho
+\(A=\mathrm{False}\) và \(B=\mathrm{True}\), cho phép suy
+\(\mathrm{False}\) từ phép tuyển dựng ở bên phải. Tệp giải
+đặt luật sai ở vị trí một giả thiết tường minh.
+Khảo sát A bổ sung quy tắc xác định mức của kiểu hàm.
+
 \begin{chaptersummary}
 \texttt{variable} đưa tham số chung vào các khai báo cần dùng chúng.
 Vũ trụ phân mức các kiểu. Một cây suy diễn ghi lại cách đi từ giả
@@ -200,4 +224,7 @@ thiết tới kết luận. Các hạng Lean thực hiện từng bước của 
     câu 2.3, 6.7–6.8 và
     \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework2.lean}{Homework 2},
     câu 1.1–1.5, 2.1–2.7 và khảo sát A.
+  \item Carlo Angiuli và Daniel Gratzer, \emph{Principles of Dependent
+    Type Theory}, \href{https://www.carloangiuli.com/papers/type-theory-book.pdf\#page=82}{mục 2.6.4}
+    về nghịch lý Girard và lập luận Burali–Forti.
 \end{itemize}

@@ -28,6 +28,7 @@ end Implicit
 -- BEGIN: ch03-lists
 def doubleton {A : Type} (x y : A) : List A := [x, y]
 
+#print List.nil
 #check ([] : List Nat)
 #eval doubleton true false
 #eval List.length (doubleton "Hà Nội" "Huế")

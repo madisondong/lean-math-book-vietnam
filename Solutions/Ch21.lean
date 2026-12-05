@@ -1,11 +1,20 @@
 import LeanBook.Ch21
+import Mathlib.Analysis.Calculus.Deriv.Inverse
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.Topology.Order.Compact
+import Mathlib.Tactic.NormNum
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Zify
 
 set_option autoImplicit false
 
 namespace Solutions.Ch21
+
+open Filter
+open scoped Topology
 
 -- 21.1. Mệnh đề hai chiều, áp dụng cho tự đồng cấu của V.
 example {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
@@ -35,5 +44,78 @@ example (n : ℕ) (hn : 0 < n) (f : Fin (n + 1) → ℤ) :
     simp
   obtain ⟨i, j, hij, hsame⟩ := Fintype.exists_ne_map_eq_of_card_lt g hcard
   exact ⟨i, j, hij, (ZMod.intCast_eq_intCast_iff' (f i) (f j) n).mp hsame⟩
+
+-- Homework 8, câu 2b: phát biểu gốc đã đúng.
+theorem compact_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X → Y) (hf : Continuous f) (K : Set X)
+    (hK : IsCompact K) : IsCompact (f '' K) :=
+  hK.image hf
+
+-- BEGIN: ch21-hw8-nat
+theorem diagnostic_subtraction :
+    ((1 : ℕ) - 2) ^ 2 ≠ 1 ^ 2 - 2 * 1 * 2 + 2 ^ 2 := by decide
+
+theorem square_sub_int (m n : ℕ) :
+    ((m : ℤ) - n) ^ 2 = (m : ℤ) ^ 2 - 2 * m * n + (n : ℤ) ^ 2 := by
+  ring
+
+example (m n : ℕ) (h : n ≤ m) : (m - n) ^ 2 + 2 * m * n = m ^ 2 + n ^ 2 := by
+  zify [h]
+  ring
+
+-- END: ch21-hw8-nat
+
+-- BEGIN: ch21-hw8-deriv
+noncomputable def spike (x : ℝ) : ℝ := if x = 0 then 1 else 0
+
+theorem deriv_spike (x : ℝ) : deriv spike x = 0 := by
+  apply deriv_zero_of_frequently_const (c := 0)
+  by_cases hx : x = 0
+  · subst x
+    apply Filter.Eventually.frequently
+    filter_upwards [eventually_mem_nhdsWithin (a := (0 : ℝ))
+        (s := {0}ᶜ)] with y hy
+    simpa [spike] using hy
+  · have h : {0}ᶜ ∈ 𝓝 x :=
+      isOpen_compl_singleton.mem_nhds (by simpa using hx)
+    apply Filter.Eventually.frequently
+    filter_upwards [Filter.Eventually.filter_mono nhdsWithin_le_nhds h] with y hy
+    simpa [spike] using hy
+
+example : spike 0 ≠ spike 1 := by norm_num [spike]
+
+theorem differentiable_constant (f : ℝ → ℝ) (hd : Differentiable ℝ f)
+    (h : ∀ x, deriv f x = 0) (x y : ℝ) : f x = f y :=
+  is_const_of_deriv_eq_zero hd h x y
+
+-- END: ch21-hw8-deriv
+
+-- BEGIN: ch21-hw8-tsum
+theorem not_summable_ones : ¬ Summable (fun _ : ℕ ↦ (1 : ℝ)) := by
+  intro h
+  have : Finite ℕ := Finite.of_summable_const (by norm_num : 0 < (1 : ℝ)) h
+  exact not_finite ℕ
+
+example : (∑' _ : ℕ, (1 : ℝ)) = 0 :=
+  tsum_eq_zero_of_not_summable not_summable_ones
+
+theorem all_zero_of_tsum_eq_zero (a : ℕ → ℝ) (hs : Summable a)
+    (ha : ∀ n, 0 ≤ a n) (h : ∑' n, a n = 0) (n : ℕ) : a n = 0 := by
+  have hn := hs.le_tsum n (fun i _ ↦ ha i)
+  rw [h] at hn
+  exact le_antisymm hn (ha n)
+
+-- END: ch21-hw8-tsum
+
+-- BEGIN: ch21-hw8-maximum
+theorem extreme_value (a b : ℝ) (hab : a ≤ b)
+    (f : Set.Icc a b → ℝ) (hf : Continuous f) :
+    ∃ x, ∀ y, f y ≤ f x := by
+  let _ : CompactSpace (Set.Icc a b) := isCompact_iff_compactSpace.mp isCompact_Icc
+  have hnonempty : (Set.univ : Set (Set.Icc a b)).Nonempty :=
+    ⟨⟨a, le_rfl, hab⟩, Set.mem_univ _⟩
+  obtain ⟨x, _, hx⟩ := isCompact_univ.exists_isMaxOn hnonempty hf.continuousOn
+  exact ⟨x, fun y ↦ hx (Set.mem_univ y)⟩
+-- END: ch21-hw8-maximum
 
 end Solutions.Ch21

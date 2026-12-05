@@ -45,6 +45,13 @@ Với \texttt{\#synth Printable (Nat × Bool)}, thể hiện
 để in từng thành phần của cặp.
 \LeanOutput{ch12-printable}
 
+Đối số \texttt{(x : α)} thường được truyền trực tiếp.
+Đối số \texttt{\{α : Type\}} thường được suy từ các đối số khác
+hoặc từ kiểu đích. Với đối số lớp kiểu \texttt{[Printable α]},
+Lean tìm thể hiện từ những khai báo có sẵn. Dùng \texttt{@} để
+xem cả đối số ẩn và đối số lớp kiểu trong chữ ký. Ví dụ cặp lồng
+dùng lại quy tắc cho kiểu tích ở nhiều tầng.
+
 Nếu một yêu cầu con chưa có thể hiện, suy ra thể hiện
 (\emph{instance synthesis}) có thể thất bại dù định nghĩa cho kiểu
 tích đã được khai báo. Khi đó hãy dùng \texttt{\#synth} cho từng
@@ -73,18 +80,48 @@ yêu cầu con đều là \texttt{Monoid Nat}, nên Lean dùng
 \((1,2)\) và \((3,4)\) cho \((1+3,\,2+4)=(4,6)\).
 \LeanOutput{ch12-monoid}
 
+Trên \texttt{Nat} còn có monoid nhân với đơn vị \(1\).
+Trong ví dụ sau, phép cộng là thể hiện đã đăng ký, nên
+\texttt{2 *** 3} được tính thành \(5\). Dòng có \texttt{@Monoid.mul}
+truyền tường minh cấu trúc \texttt{natMulMonoid} và tính ra \(6\).
+Một kiểu nền có thể mang nhiều cấu trúc toán học. Việc chọn cấu
+trúc cần phù hợp với ý nghĩa của phép toán trong phát biểu.
+\LeanCode{ch12-monoid-choice}
+\LeanOutput{ch12-monoid-choice}
+
 \section{Bài tập}
 
 \begin{exercise}[Diện tích của từng thành phần]
-Tạo cấu trúc \texttt{Rect} có hai trường kích thước tự nhiên và lớp
-kiểu \texttt{HasArea}. Diện tích của hình chữ nhật là tích hai
-cạnh. Định nghĩa diện tích của một cặp bằng tổng hai diện tích.
+Dùng \texttt{Rect} và ba hình từ Chương~11. Trong Homework 7,
+câu 24.3, tạo lớp kiểu \texttt{HasArea} và các thể hiện cho
+hình chữ nhật, tích và danh sách. Mỗi cặp hoặc danh sách dùng
+tổng diện tích thành phần. Kiểm tra
+\texttt{area (wide, [tall, unitSquare]) = 41}.
 \end{exercise}
 
 \begin{exercise}[Tìm thể hiện của kiểu tích]
-Dự đoán kết quả của \texttt{\#synth HasArea (Rect × Rect)}.
-Chỉ ra những thể hiện thành phần Lean cần tìm, rồi kiểm tra dự
-đoán và tính diện tích của một cặp hình chữ nhật.
+Trong câu 24.4, dự đoán thể hiện Lean dùng cho
+\texttt{HasArea (Rect × List Rect)} rồi kiểm tra bằng \texttt{\#synth}.
+Giải thích chẩn đoán khi thay danh sách bằng chuỗi
+\texttt{"hello"}. Kiểu của cặp làm phát sinh yêu cầu
+\texttt{HasArea String}.
+\end{exercise}
+
+\begin{exercise}[Những cấu trúc khác nhau từ phép cộng]
+Làm các câu 13–16 của Homework 6 với hệ cấu trúc đóng gói ở
+chương trước. Phép cộng trên \(\mathbb N\) có đơn vị \(0\),
+nhưng \(1\) không có nghịch đảo cộng trong kiểu đó. Phép cộng
+trên số tự nhiên dương là một phép toán kết hợp. Nếu có đơn vị
+trái \(e\), xét \(e+1=1\) sẽ suy ra \(e=0\), trái điều kiện dương.
+Với \(\mathbb Z\), số đối làm nghịch đảo và phép cộng giao hoán.
+\end{exercise}
+
+\begin{exercise}[Nhóm và kiểu hữu hạn, bài mở rộng]
+Các câu 17–19 của Homework 6 dùng nhóm hoán vị để tìm phản ví dụ
+cho giao hoán, và dùng một danh sách chứa mọi giá trị để biểu
+diễn tính hữu hạn. Trên \texttt{Bool}, lấy \texttt{false} làm đơn
+vị và phép tuyển loại trừ (\emph{exclusive or}) làm phép toán.
+Các bài khảo sát của bộ đề tiếp tục với đối xứng của hình vuông.
 \end{exercise}
 
 \begin{exercise}[Monoid của danh sách]
@@ -107,6 +144,6 @@ thể hiện được chọn.
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture12.lean}{ghi chép và mã buổi 12}, ngày 15 tháng 10 năm 2026.
-  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.3–24.4. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, phần 5. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 13–16.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.3–24.4. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, phần 5. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 13–19.
   \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/type_classes.html}{chương 10}. Lịch đọc ngày 15 tháng 10 còn giao chương 5, 8 và 9.
 \end{itemize}

@@ -37,8 +37,8 @@ nếu với mỗi \(\varepsilon>0\), có \(N\in\mathbb N\) sao cho mọi
 
 \LeanCode{ch18-definition}
 
-Chứng minh dãy hằng dùng mốc \(N=0\). Sau khi chọn \(0\), hàm
-\Verb|fun _ _ ↦ ...| nhận một chỉ số \(n\) cùng chứng cứ \(n\geq0\).
+Chứng minh dãy hằng dùng \Verb|use 0| để chọn mốc \(N=0\).
+\Verb|intro _ _| nhận một chỉ số \(n\) cùng chứng cứ \(n\geq0\).
 Hai đối số này không xuất hiện ở phần còn lại vì sai số của dãy
 hằng bằng \(0\) ở mọi chỉ số.
 
@@ -57,6 +57,15 @@ Bước \Verb|rw| trong mã chuẩn hóa biểu thức bên trong trị tuyệt 
 Sau đó \Verb|abs_add_le| áp dụng bất đẳng thức tam giác.
 
 \LeanCode{ch18-sum}
+
+Trong buổi học, tổng của hai hàm được viết là \Verb|s + t|.
+\Verb|Pi.add_apply| chuyển \Verb|(s + t) n| thành \Verb|s n + t n|.
+Sau đó \Verb|congr 1| đưa đẳng thức giữa hai trị tuyệt đối về
+đẳng thức giữa các biểu thức bên trong. Tactic \Verb|ring|
+xử lý phép chuyển vế. Đây là một cách tách bước viết lại trong
+chứng minh tổng để xem mục tiêu con riêng.
+
+\LeanCode{ch18-congruence}
 
 Trong ví dụ này, Lean mở định nghĩa \Verb|ConvergesTo| khi dùng
 \Verb|intro| hoặc áp dụng \Verb|hs| và \Verb|ht| cho sai số. Ta
@@ -78,11 +87,14 @@ trị tuyệt đối của hiệu.
 
 \begin{remark}[Duyệt lời giải do công cụ tạo]
 Buổi 18 trình bày một chứng minh đã viết trên lớp và hai bản
-chứng minh do công cụ đề xuất. Để so các bản, trước hết đối chiếu
+chứng minh do công cụ đề xuất. Đọc \Verb|convergesTo_add_claude_v1|
+ở chỗ viết lại bằng một lệnh, rồi đọc \Verb|convergesTo_add_claude_v2|
+ở chỗ tách phép viết lại, đẳng thức và bất đẳng thức tam giác.
+Để so các bản, trước hết đối chiếu
 kiểu dãy, mốc \(n\geq N\) và kết luận giới hạn. Sau đó tìm trong mỗi
 chứng minh hai lần lấy \(\varepsilon/2\), mốc \(\max(N_1,N_2)\) và
-bất đẳng thức tam giác. Đổi tên và gom tactic có thể giữ nguyên
-lập luận.
+bất đẳng thức tam giác. Khi nhờ công cụ điền một bước, giữ nguyên kiểu
+định lý và chỉ giao mục tiêu con đã chọn.
 \end{remark}
 
 \section{Bài tập}
@@ -96,13 +108,30 @@ Giả sử \(x\leq\varepsilon\) với mọi \(\varepsilon>0\) trên
 \begin{exercise}[Đổi hữu hạn số hạng]
 Giả sử \(s\) hội tụ về \(a\) và \(s(n)=t(n)\) với mọi \(n\geq K\)
 cho một \(K\in\mathbb N\). Chứng minh \(t\) hội tụ về \(a\).
-Bài phát triển từ Homework 8, câu 1a.
+Đây là Homework 8, câu 1a, \Verb|limit_of_eventual_agreement|.
+Mốc \(K\) chỉ phụ thuộc điều kiện bằng nhau của hai dãy. Với mỗi
+\(\varepsilon>0\), lấy thêm mốc \(N\) từ hội tụ của \(s\) rồi dùng
+\(\max(K,N)\).
 \end{exercise}
 
 \begin{exercise}[Giới hạn dương]
-Nếu \(s\) hội tụ về \(a>0\), chứng minh \(s(n)>0\) với mọi \(n\)
-kể từ một mốc. Chọn \(\varepsilon=a/2\), rồi lấy cận dưới
-cho \(s(n)-a\). Bài phát triển từ Homework 8, câu 1b.
+Nếu \(s\) hội tụ về \(a>0\), chứng minh
+\(\exists N\in\mathbb N,\ \forall n\geq N,\ s(n)>0\).
+Chọn \(\varepsilon=a/2\), rồi lấy cận dưới cho \(s(n)-a\).
+Đây là Homework 8, câu 1b, \Verb|eventually_positive|.
+\end{exercise}
+
+Đối với hai lời giải, trước hết so kiểu dãy, lượng từ và dấu bất đẳng
+thức với đề bài. Sau khi Lean kiểm tra, đọc danh sách tiên đề ở mỗi
+tên định lý. Hai kết quả dưới đây được lấy từ \Verb|Solutions/Ch18.lean|.
+\LeanCode{ch18-homework-check}
+\LeanOutput{ch18-homework-check}
+
+\begin{exercise}[Bổ sung từ Lean Compact Course]
+Giả sử tồn tại \(a\in\mathbb R\) và \(N\in\mathbb N\) sao cho
+\(s(n)=a\) với mọi \(n\geq N\). Chứng minh \(s\) có giới hạn bằng
+\Verb|limit_of_eventual_agreement| và định lý dãy hằng.
+Bài đọc bổ sung là \Verb|ConvergentSequences.lean|.
 \end{exercise}
 
 \begin{chaptersummary}

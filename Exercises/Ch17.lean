@@ -9,3 +9,6 @@
 --
 -- 17.3. Chứng minh (∑ i ∈ Finset.range n, 2 * i) = n * (n - 1)
 -- với n : ℕ. Vì chỉ số bắt đầu tại 0 nên số hạng đầu là 0.
+
+-- 17.4 mở rộng từ Lecture 17. Kiểm tra Nat.even_pow' và giải thích
+-- vì sao không thể bỏ điều kiện số mũ khác 0. Xem ví dụ even_square.

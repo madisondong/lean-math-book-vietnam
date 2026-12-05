@@ -14,4 +14,26 @@ namespace Exercises.Ch05
 -- Gợi ý từ Homework 3, câu 1.2. Hãy xét hai vế của phép hội
 -- lần lượt và tái sử dụng chứng minh của p khi có.
 
+/-! Luyện theo Homework 2, phần 3. -/
+
+-- 3.1. Dùng #check với And.intro, And.left và And.right.
+-- Chỉ ra luật suy diễn mà mỗi chữ ký biểu diễn.
+-- 3.2–3.3. Viết and_intro, and_elim_left, and_elim_right,
+-- imp_elim và imp_intro dưới dạng định lý. Giải thích vì sao
+-- viết hàm và áp dụng hàm đã đủ cho hai luật về phép kéo theo.
+-- 3.4. Viết năm luật ở câu 2.4 dưới dạng định lý Lean với
+-- Or.inl, Or.inr, Or.elim, False.elim và True.intro.
+-- 3.5. Dựng thm1 : (A → B) → A → (B ∨ C),
+-- thm2 : (A → False) → A → B và
+-- thm3 : A ∨ B → (A → C) → C ∨ B.
+-- 3.6. So sánh khai báo một hằng Nat và một chứng minh của True
+-- bằng def và theorem. Kiểm tra kiểu của True ∧ False, Nat, Nat → Nat.
+-- 3.7. Cho A : Prop và hyp_A : A bằng variable. So sánh
+-- def usesHyp : A := hyp_A với theorem usesHyp' : A := hyp_A.
+-- Làm rõ giả thiết của định lý trong chữ ký.
+
+-- Khảo sát C. Dịch curry, uncurry và swapPair sang phép hội.
+-- Chứng minh A ∧ A ↔ A rồi so sánh hai lần đi-về giữa Bool × Bool
+-- và Bool khi giữ lại thành phần thứ nhất.
+
 end Exercises.Ch05

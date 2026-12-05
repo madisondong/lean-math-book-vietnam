@@ -9,9 +9,11 @@ open scoped BigOperators
 
 namespace Solutions.Ch17
 
--- 17.1. Tìm theo dạng inf/sup cho hấp thụ. Với trị tuyệt đối,
--- áp dụng bất đẳng thức tam giác cho a = (a+b) + (-b).
+-- 17.1. Tìm theo dạng inf/sup cho hấp thụ và theo tên các phép
+-- toán cho bổ đề trị tuyệt đối. Một cách kiểm tra độc lập dùng tam giác.
 example (A B : Set ℕ) : A ∩ (A ∪ B) = A := inf_sup_self
+
+example (a b : ℝ) : |a| - |b| ≤ |a + b| := abs_sub_abs_le_abs_add a b
 
 example (a b : ℝ) : |a| - |b| ≤ |a + b| := by
   have h := abs_add_le (a + b) (-b)
@@ -31,5 +33,9 @@ example (n : ℕ) : (∑ i ∈ Finset.range n, 2 * i) = n * (n - 1) := by
       simp only [Nat.mul_comm 2]
     _ = (∑ i ∈ Finset.range n, i) * 2 := (Finset.sum_mul ..).symm
     _ = n * (n - 1) := Finset.sum_range_id_mul_two n
+
+-- 17.4. Với số mũ 0, kết quả luôn bằng 1, kể cả khi cơ số chẵn.
+example : Even (2 : ℕ) ∧ ¬ Even ((2 : ℕ) ^ 0) := by
+  simp [Nat.even_iff]
 
 end Solutions.Ch17

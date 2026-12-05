@@ -89,6 +89,11 @@ nhiên. Do đó, \texttt{f 3} tính \(3+5\). Trong \texttt{mystery},
 \texttt{\&\&} kết hợp hai giá trị Boolean, nên \texttt{mystery true}
 tính \texttt{true \&\& false} và cho \texttt{false}.
 
+Ghi chép của buổi học dùng \texttt{Nat.add} và
+\texttt{Nat.succ} để cho thấy một phép toán cũng là một hạng.
+\texttt{Nat.add} nhận lần lượt hai số tự nhiên, còn
+\texttt{Nat.succ} nhận một số và cho số kế tiếp.
+
 Một phép so sánh như \texttt{n > 0} biểu diễn một mệnh đề kiểu
 \texttt{Prop}. Khi cần kết quả Boolean để tính toán, \texttt{decide}
 chạy thủ tục quyết định của phép so sánh đó. Vì \(0>0\) sai nên
@@ -144,6 +149,21 @@ Viết một hàm tính \(2n+k\) khi nhận \(n\) và \(k\) lần lượt, rồi
 phiên bản nhận một cặp. Cố định \(n=4\) trong hàm đầu và tính kết quả
 khi \(k=9\).
 \end{exercise}
+
+\subsection{Bài luyện theo Homework 1}
+
+Các câu 1.4–1.6 trong tệp bài tập lần lượt so sánh hai cách
+tạo tên lồng, thử tên mơ hồ và dùng đường dẫn gốc để chọn
+khai báo bị che. Các câu 2.1–2.2 đối chiếu kiểu với kết quả
+tính và chuẩn bị cho vũ trụ kiểu ở chương~4.
+
+Ở các câu 3.1–3.3, hãy giải thích vì sao danh sách của bạn đã đủ.
+Một hàm \(\texttt{Bool}\to\texttt{Bool}\) được xác định bởi hai
+giá trị \(f(\mathrm{false})\) và \(f(\mathrm{true})\).
+Mỗi giá trị có hai lựa chọn độc lập, nên có \(2^2=4\) hàm.
+Các câu 4.1–4.3 và 5.1–5.4 bổ sung phép đổi ngoặc của bộ ba,
+so sánh ba số, hai thứ tự hợp hàm và hai phép đổi cách gọi hàm.
+Lời giải đi kèm giữ số câu của đề gốc.
 
 \Needspace{7\baselineskip}
 \begin{chaptersummary}

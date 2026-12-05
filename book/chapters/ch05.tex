@@ -138,6 +138,26 @@ bằng \texttt{Or.elim}. Trong nhánh đã biết \(p\), hãy dựng luôn
 kết quả. Trong nhánh biết \(q\), hãy xét phép tuyển thứ hai.
 \end{exercise}
 
+\subsection{Bài luyện theo Homework 2}
+
+Các câu 3.1–3.5 trở lại năm luật của mô hình \texttt{Proof}
+với các hằng sẵn có. Hai phép với dấu kéo theo giờ dùng
+trực tiếp biểu thức \texttt{fun} và phép áp dụng hàm. Câu
+3.6 dùng chẩn đoán có chủ đích để phân biệt khai báo một
+số với khai báo một định lý. Câu 3.7 so sánh cách
+\texttt{def} và \texttt{theorem} thu nhận biến đã khai báo
+bằng \texttt{variable}. Nếu một giả thiết chỉ xuất hiện
+trong thân chứng minh, hãy đưa nó vào phát biểu để người
+đọc thấy điều kiện của kết luận.
+
+Khảo sát C nối các phép đổi chỗ, đổi ngoặc và currying với
+phép hội. Chẳng hạn \(A\land A\leftrightarrow A\) có hai chiều
+dùng phép chiếu và phép lặp. Với dữ liệu Boolean, đi từ
+\((\mathrm{false},\mathrm{true})\) qua phép chiếu thứ nhất rồi
+lặp lại cho \((\mathrm{false},\mathrm{false})\). Tương đương
+logic yêu cầu mỗi chiều có chứng minh. Đẳng cấu kiểu dữ
+liệu đòi hai phép hợp trả lại đúng dữ liệu ban đầu.
+
 \begin{chaptersummary}
 Trong Lean, chứng minh của \(p\) là một hạng kiểu \(p\).
 \texttt{And.intro} ghép hai chứng minh. \texttt{Or.inl} và

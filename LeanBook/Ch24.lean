@@ -16,6 +16,14 @@ def checkFrom (fuel : Nat) : Nat → Nat → Bool
 def checkFast (fuel N : Nat) : Bool := checkFrom fuel (N - 1) 2
 -- END: ch24-checker
 
+-- BEGIN: ch24-descent-27
+example : below 27 96 27 = false := by decide
+example : below 27 97 27 = true := by decide
+
+example : below 2 1 0 = true := rfl
+example : ¬ Collatz 0 := fun h ↦ Nat.not_lt_zero 0 h.pos
+-- END: ch24-descent-27
+
 -- BEGIN: ch24-below
 theorem below_sound (n : Nat) (hsmall : ∀ m, 0 < m → m < n → Collatz m)
     (fuel m : Nat) (hm : 0 < m) (h : below n fuel m = true) : Collatz m := by

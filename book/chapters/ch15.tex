@@ -1,4 +1,4 @@
-\chapter{Tổ chức chứng minh và dùng tactic tự động}
+\chapter[Tổ chức chứng minh và dùng tactic tự động]{Tổ chức chứng minh\\ và dùng tactic tự động}
 \label{ch:organizing-proofs}
 
 \begin{chaptergoals}
@@ -33,6 +33,11 @@ Chương~\ref{ch:recursion}, tactic \texttt{induction} mở các nhánh
 và đưa giả thiết quy nạp vào nhánh kế tiếp.
 \LeanCode{ch15-induction}
 
+\texttt{zero\_add''} lấy chứng cứ cho \(0+n=n\) bằng cách gọi đệ quy.
+\texttt{zero\_add'} nhận cùng chứng cứ đó dưới tên \texttt{ih},
+do tactic đưa vào nhánh kế tiếp. Cả hai dùng \texttt{congrArg Nat.succ}
+để chuyển đẳng thức của tiền nhiệm thành đẳng thức của số kế tiếp.
+
 \texttt{cases} cũng tách các hàm dựng, nhưng không đưa giả thiết
 quy nạp vào nhánh. Ví dụ \(n=0\lor\exists k,\ n=k+1\) chỉ cần biết
 \(n\) có hàm dựng nào, nên \texttt{cases} là đủ.
@@ -52,6 +57,7 @@ Tactic tổ hợp (\emph{tactic combinator}) điều khiển cách áp dụng
 các tactic khác. \texttt{constructor <;> assumption} chạy
 \texttt{assumption} trên từng mục tiêu do \texttt{constructor}
 sinh ra. \texttt{first | t₁ | t₂} thử các lựa chọn theo thứ tự.
+\texttt{first} dừng ở lựa chọn thành công đầu tiên, dù vẫn còn mục tiêu con.
 \texttt{try t} bỏ qua một lần chạy thất bại. \texttt{repeat t} lặp
 khi còn áp dụng được, còn \texttt{all\_goals t} chạy trên mọi mục
 tiêu hiện có. Khi mỗi nhánh cần lập luận khác, viết riêng từng
@@ -107,13 +113,46 @@ thiết rồi dùng số học tuyến tính.
 Chứng minh \((p\lor q)\land r\iff(p\land r)\lor(q\land r)\).
 Dùng \texttt{constructor} để tách hai chiều và dùng mẫu trong
 \texttt{rintro} để mở chứng cứ theo từng trường hợp.
+Sau khi hoàn tất \texttt{and\_or\_distrib}, dùng \texttt{\#print}
+để tìm chỗ hạng chứng minh lấy thành phần của hội và phân nhánh theo tuyển.
 \end{exercise}
 
 \begin{exercise}[Ba mục tiêu con]
 Với \(x:\mathbb{R}\) và \(x>0\), chứng minh đồng thời
 \(0<x\), \(x\leq x+1\) và \(0\leq x^2+1\).
-Viết một lời giải dùng tactic tổ hợp và một lời giải ghi riêng từng
-nhánh.
+Viết một lời giải dùng \texttt{<;>} với \texttt{first}.
+Trong lời giải thứ hai, dùng \texttt{all\_goals try} để thử một tactic
+trên tất cả mục tiêu, rồi xử lý riêng những mục tiêu còn lại.
+\end{exercise}
+
+\begin{exercise}[Phép tuyển cổ điển]
+Từ \(p\to q\), chứng minh \(\neg p\lor q\) bằng cách chia trường hợp
+theo \(p\). Xác định bước dùng logic cổ điển. Nguồn bài là Homework 7, câu 3.
+\end{exercise}
+
+\begin{exercise}[Cộng hai số nguyên lẻ]
+Cho \(a,b\in\mathbb Z\) cùng dư \(1\) modulo \(2\). Chứng minh
+\((a+b)\bmod 2=0\). Giữ kiểu \texttt{Int} để bài gồm cả các giá trị âm.
+Nguồn bài là Homework 7, câu 9.
+\end{exercise}
+
+\begin{exercise}[Số tự nhiên khác không]
+Cho \(n\in\mathbb N\) với \(n\ne 0\). Dùng \texttt{cases} để chứng minh
+có \(k\in\mathbb N\) sao cho \(n=k+1\). Trong nhánh \(0\), chỉ ra
+mâu thuẫn với giả thiết. Nguồn bài là Homework 7, câu 10.
+\end{exercise}
+
+\begin{exercise}[Dùng một giả thiết hai lần]
+Cho \(f:\mathbb N\to\mathbb N\) và \(f(x)=2x\) với mọi \(x\).
+Chứng minh \(f(f(1))=4\) bằng một lần gọi tactic đơn giản hóa.
+Viết lời giải thứ hai chỉ dùng \texttt{rw} với hai đẳng thức
+ứng với hai đối số khác nhau. Nguồn bài là Homework 7, câu 12.
+\end{exercise}
+
+\begin{exercise}[Xâu chuỗi quan hệ]
+Từ \(a\leq 2b\) và \(b\leq 3\) trên \(\mathbb R\), chứng minh \(a\leq 6\)
+bằng \texttt{calc}. Trong bước giữa, viện dẫn trực tiếp bổ đề nhân
+bất đẳng thức với một số không âm. Nguồn bài là Homework 7, câu 16.
 \end{exercise}
 
 Thực hành trong \texttt{Exercises/Ch15.lean}, rồi xem

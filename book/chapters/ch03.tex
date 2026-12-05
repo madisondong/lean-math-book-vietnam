@@ -72,8 +72,9 @@ thông tin.
 Ở đây, \texttt{doubleton} dựng danh sách hai phần tử cùng kiểu.
 \texttt{doubleton true false} đủ để suy ra danh sách kiểu
 \texttt{List Bool}. Riêng ký hiệu \texttt{[]} không chứa phần tử nào
-cho Lean biết kiểu. Viết \texttt{([] : List Nat)} xác định kiểu
-tường minh. Một hàm bậc cao (\emph{higher-order function}) như hàm
+cho Lean biết kiểu. \texttt{\#print List.nil} cho thấy đối số kiểu
+của danh sách rỗng. Viết \texttt{([] : List Nat)} xác định kiểu đó.
+Một hàm bậc cao (\emph{higher-order function}) như hàm
 áp dụng một phép biến đổi hai lần cũng có thể đa hình. Bài tập
 cuối chương yêu cầu thử cùng một hàm bậc cao với hai phép
 biến đổi ở hai kiểu cụ thể.
@@ -138,6 +139,23 @@ là \texttt{false}. Viết \texttt{defaultFor : (b : Bool) → Result b}
 bằng hai mẫu. Hãy cho hàm trả về \(0\) và \texttt{false} ở hai
 trường hợp tương ứng.
 \end{exercise}
+
+\subsection{Bài luyện theo Homework 1}
+
+Các câu 6.1–6.6 đặt cùng một thao tác trên nhiều kiểu. Thử cả
+hai kiểu cặp rồi so sánh chữ ký tường minh, chữ ký ẩn và cách
+ghi kiểu cho danh sách rỗng. Các câu 7.1–7.7 bắt đầu với
+\texttt{Mono.twice}. Hàm đó nhận \texttt{Nat → Nat}, trong khi
+bản thân nó có kiểu \texttt{(Nat → Nat) → (Nat → Nat)}.
+Lời gọi \texttt{twice twice} vì thế cần bản đa hình. Khi dùng
+bản đa hình, đối số kiểu ở lần gọi ngoài là \texttt{Nat → Nat}.
+
+Phần đọc thêm của tệp đi kèm có các ánh xạ ngược nhau ở khảo
+sát A và phép mã hóa số Church ở khảo sát C. Số \(n\) được
+biểu diễn bằng thao tác lặp hàm đúng \(n\) lần. Để đọc lại giá
+trị, áp dụng thao tác cho \texttt{Nat.succ} và bắt đầu từ \(0\).
+Trong khảo sát, hãy so sánh cách dùng kiểu của phép nhân với
+cách dùng kiểu của phép mũ. Phần giải giữ số mục C.1–C.8.
 
 \begin{chaptersummary}
 Các hàm đa hình trong chương nhận kiểu làm đối số. Dấu

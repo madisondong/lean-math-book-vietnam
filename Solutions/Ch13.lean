@@ -10,7 +10,22 @@ example (p q r : Prop) : (p ∧ q) → (q ∨ r) ∧ p := by
 
 example (f : Nat → Nat) (a b c : Nat) (h : f (a + (b + c)) = 10) :
     f (a + (c + b)) = 10 := by
-  rw [Nat.add_comm c b]
+  rw [Nat.add_comm b c] at h
   exact h
+
+-- Homework 2, câu 3.2. Các luật dựng và tách phép hội bằng tactic.
+theorem and_intro (A B : Prop) : A → B → A ∧ B := by
+  intro hA hB
+  exact ⟨hA, hB⟩
+
+theorem and_elim_left (A B : Prop) : A ∧ B → A := by
+  intro h
+  obtain ⟨hA, _⟩ := h
+  exact hA
+
+theorem and_elim_right (A B : Prop) : A ∧ B → B := by
+  intro h
+  obtain ⟨_, hB⟩ := h
+  exact hB
 
 end Solutions.Ch13

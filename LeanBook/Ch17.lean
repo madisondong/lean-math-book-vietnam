@@ -1,5 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Group.Nat.Even
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
@@ -19,10 +21,14 @@ example (m n : ℕ) (h : m < n) : m + 1 ≤ n :=
 
 example (x : ℝ) (hx : 0 < x) : x ≠ 0 :=
   ne_of_gt hx
+
+example (x : ℝ) (hx : 0 < x) : x ≠ 0 := by hint
 -- END: ch17-search
 
 -- BEGIN: ch17-signature
+#check @sub_pos
 #check @sub_nonpos
+#check @sub_neg
 #check @abs_add_le
 
 example (x y : ℝ) (h : x ≤ y) : x - y ≤ 0 :=
@@ -51,5 +57,13 @@ theorem sum_first_odds (n : ℕ) :
       rw [Finset.sum_range_succ, ih]
       ring
 -- END: ch17-odd-sum
+
+-- BEGIN: ch17-even-square
+#check Nat.even_pow'
+
+theorem even_square (n : ℕ) (hn : Even n) : Even (n ^ 2) := by
+  refine (Nat.even_pow' ?_).mpr hn
+  decide
+-- END: ch17-even-square
 
 end LeanBook.Ch17

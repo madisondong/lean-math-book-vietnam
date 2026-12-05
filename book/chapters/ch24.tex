@@ -20,6 +20,11 @@ Trong \texttt{checkNaive}, mỗi đường đi được theo dõi đến \(1\). 
 Hai giả thiết giữ vai trò khác nhau. \texttt{hsmall} cho chứng minh của từng số dương dưới ngưỡng. \texttt{hm} bảo đảm số đang theo dõi là dương. Nếu gặp \(m<n\), ta dùng trực tiếp \texttt{hsmall m hm}. Nếu \(m\ge n\), \texttt{step\_pos} bảo đảm bước tiếp theo vẫn dương, quy nạp cho \texttt{Collatz (step m)}, rồi \texttt{step\_sound} lùi chứng minh về \(m\).
 
 Điều kiện dương là cần thiết. Ta có \texttt{below 2 1 0 = true} vì \(0<2\), nhưng \(0\) không thỏa \texttt{Collatz}. Thật vậy, quy nạp trên một chứng minh \texttt{Collatz m} cho \(m>0\). Nhánh \texttt{one} hiển nhiên dương, nhánh \texttt{double} dùng tính dương của số được nhân đôi, và nhánh \texttt{odd} dùng điều kiện số dư bằng \(1\).
+Từ \(27\), giá trị đầu tiên nhỏ hơn \(27\) là \(23\), sau
+\(96\) lần chuyển. Bộ kiểm tra nhận ra nó ở lượt thứ \(97\).
+Hai dòng đầu sau đây kiểm tra đúng ngưỡng số lượt.
+
+\LeanCode{ch24-descent-27}
 
 \section{Bất biến khi duyệt theo thứ tự tăng dần}
 
@@ -27,7 +32,7 @@ Bất biến (\emph{invariant}) tại đầu lần kiểm tra số \(n\) là “
 
 \LeanCode{ch24-invariant}
 
-Chứng minh quy nạp trên số lượng còn lại, với \(n\) được tổng quát hóa vì đầu đoạn đổi thành \(n+1\). Bộ kiểm tra xét đúng \texttt{count} số mới trong đoạn nửa mở \([n,n+\texttt{count})\). Kết luận bao gồm mọi \(j\) dương nhỏ hơn \(n+\texttt{count}\), kể cả các số đã có chứng minh trước khi vào đoạn. Khi bắt đầu ở \(2\), chỉ số dương \(1\) nằm dưới ngưỡng. Với mọi \(0<n\le N\), ta có \(n<2+(N-1)\) trong \(\mathbb N\). Trường hợp \(N=0\) không có \(n\) thỏa giả thiết. Trường hợp \(N=1\) đã được chứng minh từ \texttt{Collatz.one}.
+Chứng minh quy nạp trên số lượng còn lại, với \(n\) được tổng quát hóa vì đầu đoạn đổi thành \(n+1\). Khi trả \texttt{true}, bộ kiểm tra đã xét đủ \texttt{count} số mới trong đoạn nửa mở \([n,n+\texttt{count})\). Kết luận bao gồm mọi \(j\) dương nhỏ hơn \(n+\texttt{count}\), kể cả các số đã có chứng minh trước khi vào đoạn. Khi bắt đầu ở \(2\), chỉ số dương \(1\) nằm dưới ngưỡng. Với mọi \(0<n\le N\), ta có \(n<2+(N-1)\) trong \(\mathbb N\). Trường hợp \(N=0\) không có \(n\) thỏa giả thiết. Trường hợp \(N=1\) đã được chứng minh từ \texttt{Collatz.one}.
 
 \LeanCode{ch24-final}
 \LeanOutput{ch24-final}
@@ -35,13 +40,22 @@ Chứng minh quy nạp trên số lượng còn lại, với \(n\) được tổ
 \section{Đọc một phép thử và một phép chứng minh}
 
 Bản demo đầy đủ của buổi 24 chạy bộ kiểm tra với \(1000\) lượt và cận \(10^9\) bằng tính toán native. Ghi chép của khóa học báo \(86{,}9\) giây cho lần dựng định lý đó trên máy của buổi học. Định lý của demo áp dụng cho mọi số tự nhiên dương không vượt quá \(10^9\). Tiên đề tính toán xuất hiện trong danh sách phụ thuộc của định lý, có tên bắt đầu bằng \texttt{fast\_upto\_1e9c.\_native}. Số đo của buổi học gắn với cận và môi trường gốc.
+Có thể dựng riêng tệp đó bằng \texttt{lake build Demo.Lecture24}
+từ dự án của khóa học. Bài giảng cũng so sánh hai bộ kiểm tra
+trong trình thông dịch trên cùng đầu vào \(N=10^5\) và
+\texttt{fuel = 1000}. Với hai hàm cùng trả \texttt{true},
+buổi học ghi khoảng \(10{,}8\) giây cho \texttt{checkNaive}
+và \(0{,}4\) giây cho \texttt{checkFast}. Phép so sánh này
+giữ cố định chế độ chạy để thấy tác dụng của việc dừng sớm.
 
 Để chạy lại ví dụ nhỏ của sách, dùng \texttt{lake build Demos} để thấy tiên đề thêm vào khi dùng \texttt{decide +native}. Để so sánh hai bộ kiểm tra chạy dưới dạng mã máy, dùng \texttt{lake exe collatz\_bench}. Chương trình dùng cùng \texttt{fuel} và cùng \(N\) cho cả hai hàm. Kết quả Boolean in kèm thời gian giúp nhận ra khi hai hàm chưa cùng hoàn thành công việc.
 
 \LeanCode{ch24-native}
 \LeanOutput{ch24-native}
 
-Thời gian của một lần chạy tùy máy, phiên bản, chế độ biên dịch và trạng thái tải. Khi ghi báo cáo, nêu đủ cận, số lượt, chế độ và số lần lặp. Nếu một chương trình báo \texttt{false} vì hết lượt, riêng thời gian chạy chưa trả lời được câu hỏi bộ nào kiểm tra thành công nhanh hơn.
+Khi so sánh thời gian, ghi cận, số lượt, chế độ biên dịch và số
+lần lặp. Chỉ so thời gian kiểm tra thành công khi cả hai bộ kiểm
+tra trả \texttt{true}.
 
 \section{Bài tập}
 
@@ -59,4 +73,7 @@ Chạy hai bộ kiểm tra trên cùng cận và cùng số lượt. Lặp lại
 \texttt{below} hợp lệ nhờ giả thiết về các số dưới ngưỡng. \texttt{checkFrom} mở rộng giả thiết đó theo thứ tự tăng dần. \texttt{checkFast\_sound} kết nối chương trình với mệnh đề trên đoạn \([1,N]\). Khi dùng kết quả chạy mã đã biên dịch, đọc tiên đề để thấy giả định tính toán đi kèm.
 \end{chaptersummary}
 
-\noindent Tài liệu. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/README.txt}{Buổi 24, đọc CollatzCheck/Lecture24.lean rồi Demo/Lecture24.lean}. Xem thêm \href{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}{tài liệu Lean về kiểm tra chứng minh và tiên đề native}.
+\chapterreferences
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/CollatzCheck/Lecture24.lean}{Lecture 24, bộ kiểm tra}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/Demo/Lecture24.lean}{Lecture 24, bản demo}.
+\href{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}{Kiểm tra chứng minh trong tài liệu Lean}.

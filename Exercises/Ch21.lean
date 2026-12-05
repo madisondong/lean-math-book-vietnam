@@ -9,3 +9,13 @@
 -- 21.3. Với f : Fin (n + 1) → Fin n, chứng minh ¬ Function.Injective f.
 -- Với n > 0 và f : Fin (n + 1) → ℤ, chứng minh
 -- ∃ i j, i ≠ j ∧ f i % (n : ℤ) = f j % (n : ℤ).
+--
+-- Homework 8, câu 2b: chứng minh ảnh của tập compact qua hàm liên tục
+-- giữa hai không gian tô pô vẫn compact. Giữ đúng miền của f và K.
+--
+-- Homework 8, câu 2e, 2g và 2h: kiểm tra trừ cắt trên Nat,
+-- deriv ở điểm không khả vi và tsum của dãy không khả tổng.
+-- Mỗi câu cần phản ví dụ, phát biểu sửa và chứng minh phát biểu sửa.
+--
+-- Homework 8, câu 3b: với a ≤ b, chứng minh một hàm liên tục
+-- f : Set.Icc a b → ℝ có điểm đạt giá trị lớn nhất.

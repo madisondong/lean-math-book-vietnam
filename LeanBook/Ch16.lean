@@ -1,5 +1,7 @@
+import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fintype.Basic
+import Mathlib.Tactic.Contrapose
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -32,12 +34,26 @@ example (x y : ℝ) : 2 * x * y ≤ x ^ 2 + y ^ 2 := by
   nlinarith [sq_nonneg (x - y)]
 -- END: ch16-fragments
 
+-- BEGIN: ch16-arithmetic-border
+example (n : ℕ) : n / 3 + n / 3 + n / 3 ≤ n := by omega
+
+example : (1 : ℝ) / 4 + 1 / 6 = 5 / 12 := by norm_num
+
+example (x : ℝ) (h : x ^ 2 ≠ 1) : x ≠ 1 := by
+  contrapose! h
+  rw [h]
+  norm_num
+-- END: ch16-arithmetic-border
+
 -- BEGIN: ch16-simplify
 example (xs : List ℕ) : (xs ++ []).reverse.reverse = xs := by
   simp only [List.append_nil, List.reverse_reverse]
 
 example (x y : ℝ) (h : x ≤ y) : x - y ≤ 0 :=
   sub_nonpos.mpr h
+
+example (x y : ℝ) (h : x ≤ y) : Real.exp x ≤ Real.exp y :=
+  Real.exp_le_exp.mpr h
 -- END: ch16-simplify
 
 -- BEGIN: ch16-denominators

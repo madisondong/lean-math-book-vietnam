@@ -13,7 +13,18 @@ Từ số tự nhiên dương \(n\), ta chuyển sang \(n/2\) nếu \(n\) chẵn
 
 Các constructor đọc theo hướng từ cuối đường đi về đầu. \texttt{one} cho biết đường đi từ \(1\) đã tới đích. Từ chứng minh \texttt{Collatz n}, \texttt{double} lùi qua một bước chẵn để được \texttt{Collatz (2*n)}. Constructor \texttt{odd} cần cả điều kiện lẻ và chứng minh từ \(3n+1\).
 
-Trong logic cổ điển, \texttt{Classical.propDecidable} cho một thể hiện \texttt{Decidable} đối với mệnh đề bất kỳ, kể cả \texttt{Collatz n}. Thể hiện đó không tính được. Ở đây ta định nghĩa một bộ kiểm tra trả về \texttt{Bool} với số lượt hữu hạn. Định lý về bộ kiểm tra có một chiều: kết quả \texttt{true} bảo đảm đường đi tới \(1\). Mã dưới đây ghi hai tính chất dùng chung của một bước. Ta có thể lùi một chứng minh qua bước đó, và điểm xuất phát dương dẫn tới một số dương.
+Với \(N=2\), các điều kiện \(0<n\le2\) cho đúng hai trường
+hợp. \texttt{omega} tách hai khả năng, rồi mỗi nhánh dùng một
+chứng minh bằng constructor. Tính dương của mọi số thỏa
+\texttt{Collatz} cũng có thể kiểm tra bằng quy nạp trên chứng minh.
+
+\LeanCode{ch23-hand}
+
+Trong logic cổ điển, \texttt{Classical.propDecidable} cho một thể hiện \texttt{Decidable} đối với mệnh đề bất kỳ, kể cả \texttt{Collatz n}. Thể hiện đó không tính được. Đề xuất một thủ tục trả lời
+cho từng \(n\) đòi hỏi thiết kế thuật toán và chứng minh nó kết
+thúc với câu trả lời đúng ở mọi đầu vào. Việc có một thủ tục
+quyết định cho từng số cũng chưa tự cho chứng minh rằng mọi
+đầu vào đều nhận câu trả lời dương. Ở đây ta định nghĩa một bộ kiểm tra trả về \texttt{Bool} với số lượt hữu hạn. Định lý về bộ kiểm tra có một chiều: kết quả \texttt{true} bảo đảm đường đi tới \(1\). Mã dưới đây ghi hai tính chất dùng chung của một bước. Ta có thể lùi một chứng minh qua bước đó, và điểm xuất phát dương dẫn tới một số dương.
 
 \LeanCode{ch23-step}
 
@@ -38,7 +49,12 @@ Giả thiết \texttt{h} tách thành hai phương trình Boolean bằng \texttt
 \LeanCode{ch23-run}
 \LeanOutput{ch23-run}
 
-Hai dòng đầu in kết quả kiểm tra \(27\) với \(100\) và \(112\) lượt. Kết quả đầu cho biết bộ kiểm tra hết lượt. Kết quả sau cung cấp chứng cứ theo định lý \texttt{reaches\_sound}. Cả \texttt{naive\_upto\_10} và \texttt{naive\_upto\_12\_kernel} đều dùng một định lý nối chương trình với phát biểu toán học.
+Hai dòng đầu in kết quả kiểm tra \(27\) với \(100\) và \(112\)
+lượt. Kết quả đầu cho biết bộ kiểm tra hết lượt. Kết quả sau cung
+cấp chứng cứ theo định lý \texttt{reaches\_sound}.
+Với \(26\), đường đi có \(10\) bước nên \(11\) lượt là đủ.
+Khi áp dụng \texttt{reaches\_sound}, phải điền số lượt để có
+một đẳng thức Boolean cụ thể. Cả \texttt{naive\_upto\_10} và \texttt{naive\_upto\_12\_kernel} đều dùng một định lý nối chương trình với phát biểu toán học.
 
 \section{Bốn nơi phép tính có thể chạy}
 
@@ -50,6 +66,37 @@ Hai dòng đầu in kết quả kiểm tra \(27\) với \(100\) và \(112\) lư�
 \end{description}
 
 \texttt{\#eval} hiển thị kết quả chạy và thuận tiện để tìm mức \texttt{fuel}. Một chứng minh đòi hỏi thêm phương trình Boolean đúng và định lý về tính đúng của bộ kiểm tra. Để so sánh thời gian, giữ nguyên hàm kiểm tra, cận \(N\), số lượt và điều kiện chạy. Các cận tối đa khác nhau trong ghi chép của buổi học đo khả năng chạy tới từng quy mô, còn tỷ số thời gian chỉ nên tính từ các phép thử có cùng đầu vào.
+
+\subsection{Đọc phép đo trong buổi 23}
+
+Lệnh \texttt{set\_option profiler true in} ghi thời gian của các
+bước xử lý một khai báo. Hạ \texttt{profiler.threshold} để xem
+cả các bước ngắn. Hai ví dụ dưới đây dùng cùng \(N\) và
+\texttt{fuel}. So sánh mục thời gian chạy tactic với mục thời gian
+kiểm tra kiểu. Nếu bộ phân giải biểu thức đạt \texttt{maxRecDepth},
+ta có thể nâng giới hạn cho riêng khai báo. Điều đó không thay
+việc đệ quy của bộ rút gọn bằng vòng lặp mã máy.
+
+\LeanCode{ch23-profile}
+
+Mã \texttt{checkNaive} dùng phép hội Boolean tính ngắn mạch
+(short-circuit). Nếu kiểm tra số hiện tại thất bại, nó trả
+\texttt{false} ngay. Nếu thành công, lời gọi đệ quy là thao tác cuối.
+Trình biên dịch có thể biến đệ quy đuôi (tail recursion) này thành
+vòng lặp. Tính chất đó của mã biên dịch không buộc bộ rút gọn của
+nhân hay bộ phân giải biểu thức hoạt động theo cùng cách.
+
+Trong tệp demo của buổi học, định nghĩa đã được biên dịch trước
+khi chứng minh chạy. \texttt{timeit} nhận phép tính trì hoãn bởi
+\texttt{IO.lazyPure}, nên phép tính nằm trong khoảng đo.
+Nếu sửa tệp bộ kiểm tra của khóa học, dựng lại bằng
+\texttt{lake build CollatzCheck} rồi khởi động lại tệp demo
+trong trình soạn thảo. Ở ví dụ nhỏ của sách, phép chạy
+\texttt{decide +native} cho một tiên đề bổ sung. Tên tiên đề
+xuất hiện sau toàn bộ các phụ thuộc logic của chứng minh.
+
+\LeanCode{ch23-native}
+\LeanOutput{ch23-native}
 
 \section{Bài tập}
 
@@ -67,4 +114,8 @@ Chứng minh \texttt{CollatzUpTo 8} với \texttt{checkNaive\_sound}. Kiểm tra
 Ta tách đích toán học khỏi thủ tục kiểm tra. Chứng minh quy nạp cho \texttt{reaches\_sound} dùng điều kiện giảm số lượt. Chứng minh cho \texttt{checkNaive\_sound} dùng cận của đoạn. Chế độ đánh giá quyết định phần phép tính nào do nhân kiểm tra và phần nào phải được ghi nhận như một giả định.
 \end{chaptersummary}
 
-\noindent Tài liệu. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/README.txt}{Buổi 23, đọc CollatzCheck/Lecture23.lean rồi Demo/Lecture23.lean}. Homework 7, câu 4, 13 và 25 giúp ôn kiểu hữu hạn và \texttt{Decidable}.
+\chapterreferences
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/CollatzCheck/Lecture23.lean}{Lecture 23, bộ kiểm tra}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/Demo/Lecture23.lean}{Lecture 23, bản demo}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/README.txt}{Thứ tự đọc và cách dựng dự án gốc}.
+Homework 7, câu 4, 13 và 25 giúp ôn kiểu hữu hạn và \texttt{Decidable}.

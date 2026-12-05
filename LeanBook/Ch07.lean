@@ -5,6 +5,7 @@ namespace LeanBook.Ch07
 -- BEGIN: ch07-forall
 example : (p : Prop) → p → p := fun _ hp => hp
 example : ∀ p : Prop, p → p := fun _ hp => hp
+example : ∀ p q : Prop, p → q → p := fun _ _ hp _ => hp
 
 theorem forall_and_split {A : Type} {P Q : A → Prop} :
     (∀ x : A, P x ∧ Q x) → (∀ x : A, P x) ∧ (∀ x : A, Q x) :=

@@ -1,4 +1,4 @@
-\chapter{Chứng minh tồn tại và thủ tục quyết định}
+\chapter[Chứng minh tồn tại và thủ tục quyết định]{Chứng minh tồn tại\\ và thủ tục quyết định}
 \label{ch:decidability}
 
 \begin{chaptergoals}
@@ -24,11 +24,12 @@ của tồn tại với hàm dựng của hội.
 
 \section{Viết lại giả thiết và nhận ra mâu thuẫn}
 
-\texttt{rw [h]} thường viết lại mục tiêu. Thêm \texttt{at} và tên
-giả thiết để đổi ngay giả thiết đó. Trong ví dụ bên dưới, phép đổi
-chỗ được áp dụng cho \(b+c\) bên trong \(f\). Ghi rõ hai đối số
-\(b,c\) giúp Lean chọn đúng tổng con. Sau khi viết lại,
-\texttt{h} đã có kiểu của mục tiêu.
+\texttt{rw [h]} thường viết lại mục tiêu. Trong biểu thức \(a+(b+c)\),
+\texttt{rw [Nat.add\_comm]} có thể đổi tổng ở ngoài thành \((b+c)+a\).
+Chỉ rõ \texttt{Nat.add\_comm b c} để viết lại tổng con \(b+c\).
+Thêm \texttt{at} và tên giả thiết để biến đổi giả thiết đó.
+Chẳng hạn, sau \texttt{rw [Nat.zero\_add] at h}, chứng cứ của \(0+a=b\)
+trở thành chứng cứ của \(a=b\).
 \LeanCode{ch14-hypothesis}
 
 Tactic \texttt{contradiction} tìm mâu thuẫn trong ngữ cảnh. Với
@@ -44,6 +45,17 @@ lời đúng. Có thể chứng minh riêng một định lý liên hệ kết q
 Boolean với \(p\). Cũng có thể yêu cầu mỗi nhánh của thủ tục
 trả kèm chứng cứ.
 
+\begin{examplebox}[Kết quả Boolean thiếu chứng cứ]
+Mô hình thử \texttt{Attempt1.DecidableX} chỉ yêu cầu một giá trị
+\texttt{Bool}, dù tham số có kiểu \texttt{Prop}. Hàm \texttt{is\_even}
+đếm lùi theo bước hai và trả lời đúng. Hàm \texttt{is\_evil} đảo kết quả
+đó, nhưng vẫn có đúng kiểu để đăng ký vào lớp. Trong cùng đoạn mã,
+\texttt{Even.base} chứng minh \(0\) chẵn và lệnh tính cho kết quả
+\texttt{false}. Kiểu \texttt{DecidableX} chưa ràng buộc hai dữ kiện này.
+\end{examplebox}
+\LeanCode{ch14-boolean-only}
+\LeanOutput{ch14-boolean-only}
+
 \begin{definition}[Mệnh đề quyết định được]
 Giá trị kiểu \texttt{Decidable p} cung cấp một trong hai trường hợp.
 \texttt{isTrue} mang chứng cứ của \(p\), còn \texttt{isFalse}
@@ -52,7 +64,9 @@ mang chứng cứ của \(\neg p\). Một thủ tục quyết định
 \texttt{Decidable (P x)} từ đầu vào \(x\).
 \end{definition}
 
-Dùng \texttt{Even} của Chương~10. Với \(0\), sinh chứng cứ dương
+Buổi học gọi cách mang chứng cứ là \texttt{Attempt2}. Ở đây ta dùng
+trực tiếp \texttt{Decidable} của Lean với \texttt{Even} ở Chương~10.
+Với \(0\), sinh chứng cứ dương
 từ \texttt{Even.base}. Với \(1\), dùng \texttt{one\_not\_even}.
 Với \(n+2\), gọi đệ quy để quyết định trường hợp \(n\). Nếu \(n\)
 chẵn thì \(n+2\) chẵn. Nếu \(n\) không chẵn, giả sử \(n+2\) chẵn
@@ -76,29 +90,36 @@ phát biểu ấy.
 \section{Bài tập}
 
 \begin{exercise}[Tính trên một kiểu hữu hạn]
-Dùng \texttt{decide} để chứng minh \(n.\mathrm{val}^{2}\leq 25\)
+Dùng \texttt{decide} để chứng minh \(n.\mathrm{val}\cdot n.\mathrm{val}\leq 25\)
 với mọi \texttt{n : Fin 6}. Giải thích phạm vi giá trị của
-\texttt{n.val}.
+\texttt{n.val}. Đây là Homework 7, câu 4.
 \end{exercise}
 
 \begin{exercise}[Quyết định một hình chữ nhật có vuông hay không]
-Định nghĩa hình chữ nhật có hai cạnh kiểu \texttt{Nat}. Đặt
+Với kiểu \texttt{Rect} và hình \texttt{tall} kích thước \(5\times7\)
+như trong Homework 7, câu 25.1, đặt
 \texttt{IsSquare r} là mệnh đề hai cạnh bằng nhau. Dùng
-\texttt{Nat.decEq} để tạo thể hiện quyết định được, rồi chứng
-minh hai trường hợp có kết quả trái ngược.
+\texttt{Nat.decEq} để tạo thể hiện quyết định được. Dùng \texttt{decide}
+để kiểm tra hình \(4\times4\) và chứng minh \texttt{tall} không vuông.
 \end{exercise}
 
 \begin{exercise}[Phạm vi của thủ tục]
-Giải thích vì sao cách liệt kê sáu giá trị của
-\texttt{Fin 6} không trực tiếp giải một lượng từ trên
-\texttt{Nat}.
+Trả lời hai ý của Homework 7, câu 25.3.
+\begin{enumerate}
+  \item Vì sao cách liệt kê sáu giá trị của \texttt{Fin 6} không chứng minh
+        được \(\forall n:\mathbb N,\ \mathrm{Div3}(3n)\)?
+        Viết chứng minh quy nạp cho phát biểu.
+  \item Giải thích vì sao một khai báo \texttt{div3Dec} có chứng cứ kiểm
+        tra được trong Lean không thể trả lời sai theo cách của \texttt{is\_evil}.
+\end{enumerate}
 \end{exercise}
 
 \begin{exercise}[Quyết định chia hết cho ba]
 Khai báo \texttt{Div3} bằng trường hợp cơ sở tại \(0\) và bước
-cộng \(3\). Dùng \texttt{nomatch} để loại các chỉ số \(1\) và
-\(2\), rồi viết thủ tục \texttt{div3Dec}. Kiểm tra
-\texttt{Div3 27} và \(\neg\)\texttt{Div3 100} bằng \texttt{decide}.
+cộng \(3\). Chứng minh \texttt{not\_div3\_one}, \texttt{not\_div3\_two}
+và \texttt{div3\_of\_step}. Định nghĩa \texttt{div3Dec} rồi đăng ký
+thể hiện \texttt{Decidable}. Kiểm tra \texttt{Div3 27} và
+\(\neg\)\texttt{Div3 100} bằng \texttt{decide}. Đây là Homework 7, câu 25.2.
 \end{exercise}
 
 Viết mã trong \texttt{Exercises/Ch14.lean}. Xem lời giải ở

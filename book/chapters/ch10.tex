@@ -78,6 +78,21 @@ lần dùng \texttt{even}. Dòng \texttt{CollatzConjecture} chỉ đặt tên
 cho phát biểu tổng quát. Đây là bài toán mở. Các kiểm tra có cận ở
 Chương~23 xét một miền hữu hạn các số bắt đầu.
 
+\subsection{Một kiểu có thể làm chỉ số}
+
+Ở ví dụ \texttt{WeirdTree}, nhánh nhận cây mang chỉ số \(A\times A\)
+và trả về cây mang chỉ số \(A\). Cùng một hạng có thể gom hai,
+bốn hoặc nhiều nhãn theo số lần dùng \texttt{branch}. Vì \(A\)
+thay đổi giữa cây con và cây cha, một kiểu cũng có thể là chỉ số.
+Mặt khác, trong cách viết \texttt{Collatz k n}, đích \(k\) là
+tham số tự nhiên giữ nguyên, còn số bắt đầu \(n\) là chỉ số.
+\LeanCode{ch10-type-index}
+
+\texttt{SetThing} lưu chính một kiểu \texttt{Type} làm dữ liệu.
+Khai báo này dùng \texttt{Type 1}, một tầng cao hơn. \texttt{WeirdTree}
+cũng được đặt ở \texttt{Type 1} trong ghi chép vì các hàm dựng lượng
+hóa trên \(A:\texttt{Type}\).
+
 \section{Bài tập}
 
 \begin{exercise}[Một vị từ cho số lẻ]
@@ -94,6 +109,26 @@ về chứng cứ của \texttt{Even 1}.
 \begin{exercise}[Một chuỗi Collatz cụ thể]
 Chứng minh \texttt{Collatz 5} bằng các hàm dựng. Viết dãy số từ \(5\)
 đến \(1\) trước rồi tìm thứ tự ghép các chứng cứ.
+\end{exercise}
+
+\begin{exercise}[Quy tắc chẵn và lẻ]
+Các câu 1.1–1.3, 2.1–2.5 và 3.1–3.8 của Homework 5 nằm trong
+tệp thực hành. Từ \texttt{Odd (n + 2)}, bóc một bước để lấy
+\texttt{Odd n}. Với phép trừ tự nhiên, thử \(n=1\) để bác bỏ
+phát biểu tương tự về \texttt{Odd (n - 2)}. Sau đó dùng hai
+quy tắc tăng một để chứng minh mỗi số chẵn hoặc lẻ, và dùng
+quy nạp trên chứng cứ chẵn để loại trường hợp có cả hai.
+\end{exercise}
+
+\begin{exercise}[Tham số, hai kiểu thứ tự và quan hệ đi tới]
+Làm các câu 4.1–4.7. Chọn kiểu \texttt{LabeledChain} để giữ nhãn
+và kiểu \texttt{CountedChain} để đếm số bước. Viết phép chuyển
+\texttt{Vec.toList} và chứng minh độ dài. Định nghĩa \texttt{Le}
+từ \(n\le n\) và quy tắc tăng vế phải. Định nghĩa \texttt{Le'}
+từ \(0\le m\) và quy tắc tăng đồng thời hai vế. Chứng minh hai
+quan hệ tương đương. Với \texttt{Reach R a b}, giữ đầu \(a\)
+và quan hệ \(R\) làm tham số. Bắt đầu tại \(a\) rồi nối thêm
+mỗi bước \(R(b,c)\) để đi tới \(c\).
 \end{exercise}
 
 Dùng \texttt{Exercises/Ch10.lean} và \texttt{Solutions/Ch10.lean}.

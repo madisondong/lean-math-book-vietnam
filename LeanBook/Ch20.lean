@@ -14,6 +14,39 @@ namespace LeanBook.Ch20
 #print axioms QuotientGroup.Quotient.group
 -- END: ch20-axioms
 
+-- BEGIN: ch20-quotient-induction
+theorem comm_of_cyclic_center_quotient'' {G : Type*} [Group G]
+    (h : IsCyclic (G ⧸ Subgroup.center G)) (a b : G) : a * b = b * a := by
+  obtain ⟨q, hq⟩ := h.exists_generator
+  induction q using QuotientGroup.induction_on with
+  | H g =>
+    obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.mp (hq a)
+    obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.mp (hq b)
+    rw [← QuotientGroup.mk_zpow, QuotientGroup.eq] at hm hn
+    have hz := Subgroup.mem_center_iff.mp hm
+    have hw := Subgroup.mem_center_iff.mp hn
+    have ha : a = g ^ m * ((g ^ m)⁻¹ * a) := (mul_inv_cancel_left _ _).symm
+    have hb : b = g ^ n * ((g ^ n)⁻¹ * b) := (mul_inv_cancel_left _ _).symm
+    generalize (g ^ m)⁻¹ * a = z at ha hz
+    generalize (g ^ n)⁻¹ * b = w at hb hw
+    subst ha hb
+    exact (LeanBook.Ch19.commute_of_central_factors g z w m n
+      (fun x ↦ (hz x).symm) (fun x ↦ (hw x).symm)).eq
+
+#print axioms comm_of_cyclic_center_quotient''
+-- END: ch20-quotient-induction
+
+-- BEGIN: ch20-factor-axioms
+theorem commute_of_central_powers {G : Type*} [Group G] (g : G)
+    (h : ∀ a : G, ∃ m : ℤ, ∃ z : G, (∀ x : G, Commute z x) ∧ a = g ^ m * z)
+    (a b : G) : a * b = b * a := by
+  obtain ⟨m, z, hz, rfl⟩ := h a
+  obtain ⟨n, w, hw, rfl⟩ := h b
+  exact (LeanBook.Ch19.commute_of_central_factors g z w m n hz hw).eq
+
+#print axioms commute_of_central_powers
+-- END: ch20-factor-axioms
+
 -- BEGIN: ch20-lagrange
 noncomputable def cosetCoordinates {G : Type*} [Group G] (H : Subgroup G) :
     G ≃ (G ⧸ H) × H := by
@@ -55,6 +88,65 @@ theorem cauchy {G : Type*} [Group G] [Finite G] {p : ℕ}
   let _ : Fact p.Prime := ⟨hp⟩
   exact exists_prime_orderOf_dvd_card' p hdiv
 -- END: ch20-cauchy
+
+-- BEGIN: ch20-prime-stepwise
+theorem cyclic_of_prime_card' {G : Type*} [Group G] {p : ℕ} (hp : p.Prime)
+    (hcard : Nat.card G = p) : IsCyclic G := by
+  have : Finite G := Nat.finite_of_card_ne_zero (hcard ▸ hp.ne_zero)
+  have : Nontrivial G := Finite.one_lt_card_iff_nontrivial.mp (hcard ▸ hp.one_lt)
+  obtain ⟨g, hg⟩ := exists_ne (1 : G)
+  have hdvd := lagrange (Subgroup.zpowers g)
+  rw [hcard] at hdvd
+  rcases hp.eq_one_or_self_of_dvd _ hdvd with h1 | hp'
+  · have hmem : g ∈ Subgroup.zpowers g := Subgroup.mem_zpowers g
+    rw [Subgroup.card_eq_one.mp h1, Subgroup.mem_bot] at hmem
+    exact (hg hmem).elim
+  · have htop : Subgroup.zpowers g = ⊤ :=
+      Subgroup.eq_top_of_card_eq _ (hp'.trans hcard.symm)
+    exact isCyclic_iff_exists_zpowers_eq_top.mpr ⟨g, htop⟩
+-- END: ch20-prime-stepwise
+
+open Equiv.Perm in
+theorem cauchy' {G : Type*} [Group G] [Finite G] {p : ℕ} [hp : Fact p.Prime]
+    (hG : p ∣ Nat.card G) : ∃ g : G, orderOf g = p := by
+  let _ : Fintype G := Fintype.ofFinite G
+  rw [Nat.card_eq_fintype_card] at hG
+  let X := vectorsProdEqOne G p
+  let rot (k : ℕ) (v : X) := VectorsProdEqOne.rotate v k
+  have hcard : p ∣ Fintype.card X := by
+    rw [VectorsProdEqOne.card]
+    exact hG.trans (dvd_pow_self _ (Nat.sub_ne_zero_of_lt hp.out.one_lt))
+  have hrot (i j : ℕ) (v : X) : rot j (rot i v) = rot (i + j) v :=
+    VectorsProdEqOne.rotate_rotate v i j
+  have hround (v : X) : rot p v = v := VectorsProdEqOne.rotate_length v
+  let σ : Equiv.Perm X :=
+    { toFun := rot 1
+      invFun := rot (p - 1)
+      left_inv := fun v ↦ by rw [hrot, Nat.add_sub_cancel' hp.out.one_lt.le, hround]
+      right_inv := fun v ↦ by rw [hrot, Nat.sub_add_cancel hp.out.one_lt.le, hround] }
+  have hpow (k : ℕ) (v : X) : (σ ^ k) v = rot k v := by
+    induction k generalizing v with
+    | zero => exact (VectorsProdEqOne.rotate_zero v).symm
+    | succ k ih =>
+      rw [pow_succ, Equiv.Perm.mul_apply, ih]
+      change rot k (rot 1 v) = rot (k + 1) v
+      rw [hrot, Nat.add_comm 1 k]
+  have hσ : σ ^ p ^ 1 = 1 := Equiv.ext fun v ↦ by
+    rw [pow_one, hpow, hround]
+    rfl
+  let v₀ : X := ⟨List.Vector.replicate p 1, (List.prod_replicate p 1).trans (one_pow p)⟩
+  have hv₀ : σ v₀ = v₀ := Subtype.ext (Subtype.ext (List.rotate_replicate (1 : G) p 1))
+  obtain ⟨v, hv, hvne⟩ := exists_fixed_point_of_prime' hcard hσ hv₀
+  have hlist : v.1.1.rotate 1 = v.1.1 := congrArg (fun w : X ↦ w.1.1) hv
+  obtain ⟨g, hg⟩ := List.rotate_one_eq_self_iff_eq_replicate.mp hlist
+  rw [v.1.2] at hg
+  refine ⟨g, orderOf_eq_prime ?_ ?_⟩
+  · have hprod : v.1.1.prod = 1 := v.2
+    simpa only [hg, List.prod_replicate] using hprod
+  · intro hg1
+    apply hvne
+    exact Subtype.ext (Subtype.ext (by rw [hg, hg1]; rfl))
+
 
 -- BEGIN: ch20-isomorphism
 theorem first_iso {G Q : Type*} [Group G] [Group Q] (f : G →* Q) :

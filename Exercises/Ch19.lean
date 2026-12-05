@@ -10,3 +10,14 @@
 -- 19.3. Với [Finite G] và H : Subgroup G, chứng minh
 -- Nat.card H ≤ Nat.card G bằng phép chèn H → G.
 -- Nếu bỏ giả thiết hữu hạn, xét nhóm con tầm thường của một nhóm vô hạn.
+-- Phát biểu lại cho nhóm tùy ý bằng Cardinal.mk và cùng phép chèn.
+--
+-- Homework 6, câu 6–12: chứng minh các luật về nghịch đảo và
+-- phương trình một phía. Với [Semigroup S], chứng minh điều kiện
+-- đơn vị và nghịch đảo một phía suy ra điều kiện nhóm hai phía.
+-- Nếu thay bằng hai họ phương trình nhân giải được, cần [Nonempty S].
+--
+-- Investigation A/B: dùng bốn đỉnh và cặp tọa độ nhị phân.
+-- Chứng minh hai cách biểu diễn tương ứng và bảo toàn đỉnh đối diện,
+-- phép quay một phần tư vòng và phản xạ theo trục ngang.
+-- Chương 12 giải các câu 17–19 của Homework 6.

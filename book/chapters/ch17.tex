@@ -15,7 +15,10 @@ Dò theo tên, hãy bắt đầu với tiền tố \Verb|Nat.| và thử
 Tactic này tìm biểu thức có kiểu đúng bằng mục tiêu. \Verb|apply?| tìm
 bổ đề có kết luận khớp và có thể để lại điều kiện phải chứng minh.
 \Verb|rw?| tìm quy tắc viết lại. \Verb|simp?| chạy bộ đơn giản hóa
-và gợi ý những quy tắc đã dùng.
+và gợi ý những quy tắc đã dùng. \Verb|hint| thử các tactic đã đăng ký
+trong những mô-đun đã nhập. Trong ví dụ về \(x\ne0\), một gợi ý là
+\Verb|positivity|. Nếu phép tìm kiếm chỉ làm tiến triển một phần,
+hãy đọc các mục tiêu còn lại để quyết định bước toán học tiếp theo.
 
 \LeanCode{ch17-search}
 
@@ -29,7 +32,9 @@ của mệnh đề tương đương là kết luận đang cần.
 
 Khi tên chưa rõ, Loogle tìm theo dạng biểu thức hoặc kiểu. Thử
 tìm dạng của bất đẳng thức tam giác \(|a+b|\leq|a|+|b|\) rồi
-kiểm tra \Verb|abs_add_le|. LeanSearch nhận mô tả bằng từ khóa
+kiểm tra \Verb|abs_add_le|. Một truy vấn như \Verb|Real.sqrt, ⊢ _ ≤ _|
+lọc theo tên xuất hiện và dạng kết luận cùng lúc.
+LeanSearch nhận mô tả bằng từ khóa
 hoặc một câu ngắn. Khi tìm được ứng viên, hãy mở định nghĩa bằng
 \texttt{F12} trong VS Code và đọc các bổ đề lân cận. Chú ý miền,
 lớp kiểu và các giả thiết ẩn. Đối chiếu kết quả với phiên bản
@@ -56,41 +61,52 @@ lượng từ vì chứng minh dùng nó cả cho tích \(ab\).
 
 \section{Tổng các số lẻ đầu tiên}
 
-\Verb|Finset.range n| gồm các chỉ số \(0,\ldots,n-1\) nếu \(n>0\).
-Số hạng \(2i+1\) bắt đầu từ \(1\). Với \(n=0\), tổng rỗng bằng \(0\).
-Ở bước quy nạp, \Verb|Finset.sum_range_succ| tách số hạng có chỉ số \(n\)
-khỏi tổng đến \(n+1\) số hạng. Giả thiết quy nạp thay phần tổng cũ
-bằng \(n^2\). Bước còn lại là \(n^2+(2n+1)=(n+1)^2\).
+\Verb|Finset.range n| chứa các chỉ số \(0\le i<n\). Số hạng đầu
+là \(1\) nếu \(n>0\), còn \(n=0\) cho tổng rỗng. Ở bước quy nạp,
+\Verb|Finset.sum_range_succ| tách số hạng \(2n+1\). Giả thiết quy nạp
+thay tổng cũ bằng \(n^2\), nên chỉ còn khai triển \((n+1)^2\).
 
 \LeanCode{ch17-odd-sum}
+
+\section{Khi bổ đề có thêm một điều kiện}
+
+Muốn chứng minh bình phương của một số tự nhiên chẵn là số chẵn,
+ta có thể dùng chiều ngược của \Verb|Nat.even_pow'|.
+Bổ đề yêu cầu số mũ khác \(0\), vì \(n^0=1\) là số lẻ ngay cả
+khi \(n\) chẵn. \Verb|refine| đặt bổ đề vào chứng minh và để lại
+mục tiêu cụ thể \(2\ne0\). \Verb|decide| xử lý mục tiêu này.
+
+\LeanCode{ch17-even-square}
 
 \section{Bài tập}
 
 \begin{exercise}[Hai bổ đề cần tìm]
-Tìm một bổ đề chứng minh \(A\cap(A\cup B)=A\) cho \(A,B\subseteq\mathbb N\).
-Sau đó tìm hoặc suy ra từ bất đẳng thức tam giác
-\(|a|-|b|\leq|a+b|\) với \(a,b\in\mathbb R\).
-Ghi lại công cụ tra cứu và kiểm tra tên trước khi hoàn thành mỗi chứng minh.
-Nguồn bài là Homework 7, câu 2 và 5.
+Tìm bổ đề cho \(A\cap(A\cup B)=A\) trên các tập con của \(\mathbb N\) và
+cho \(|a|-|b|\leq|a+b|\) trên \(\mathbb R\). Ghi lại công cụ tra cứu và
+dùng \Verb|#check| trước khi áp dụng. Nguồn bài là Homework 7, câu 2 và 5.
 \end{exercise}
 
 \begin{exercise}[Đọc kiểu]
-Đọc kiểu của \Verb|min_le_left|, \Verb|abs_of_nonneg| và \Verb|mul_pos|.
-Với mỗi bổ đề, viết bằng lời một ứng dụng trên \(\mathbb R\).
-Đây là bài tiếp nối Homework 7, câu 11. Homework 8, câu 2 dùng cùng
-cách đọc kiểu để đối chiếu phát biểu Lean với bản gốc.
+Cho một ứng dụng trên \(\mathbb R\) của mỗi bổ đề \Verb|min_le_left|,
+\Verb|abs_of_nonneg| và \Verb|mul_pos|. Homework 8, câu 2 dùng lại kỹ
+năng đọc kiểu này để đối chiếu phát biểu.
 \end{exercise}
 
 \begin{exercise}[Tổng các số chẵn]
-Chứng minh \(\sum_{0\le i<n}2i=n(n-1)\) trong \(\mathbb N\).
-Số hạng đầu là \(0\). Sau khi đưa thừa số \(2\) ra ngoài tổng,
-dùng bổ đề \Verb|Finset.sum_range_id_mul_two|. Nguồn bài là Homework 7, câu 19.
+Trong \(\mathbb N\), chứng minh \(\sum_{0\le i<n}2i=n(n-1)\).
+Đưa thừa số \(2\) ra ngoài dấu tổng. Khi đó có thể áp dụng bổ đề
+\Verb|Finset.sum_range_id_mul_two|.
+Nguồn bài là Homework 7, câu 19.
+\end{exercise}
+
+\begin{exercise}[Kiểm tra trường hợp bị loại]
+Dùng \(n=2\) và số mũ \(0\) để giải thích vì sao \Verb|Nat.even_pow'|
+yêu cầu số mũ khác \(0\).
 \end{exercise}
 
 \begin{chaptersummary}
-Một truy vấn tốt bắt đầu từ kiểu mục tiêu hoặc từ bước toán còn thiếu.
-Đối chiếu giả thiết và chiều của mệnh đề tương đương trước khi dùng bổ đề.
-Với tổng hữu hạn, kiểm tra chỉ số đầu và số hạng thêm vào ở bước quy nạp.
+Tìm bổ đề theo kiểu mục tiêu hoặc bước toán còn thiếu. Trước khi dùng
+bổ đề, kiểm tra giả thiết, chiều tương đương và điều kiện trên chỉ số.
 \end{chaptersummary}
 
 \chapterreferences

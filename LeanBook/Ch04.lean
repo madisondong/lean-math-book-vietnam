@@ -3,6 +3,8 @@
 namespace LeanBook.Ch04
 
 -- BEGIN: ch04-variables
+set_option autoImplicit false
+
 section
 variable {α β : Type}
 
@@ -14,6 +16,9 @@ end
 #check first
 #check identity
 #eval first (makepair true 4)
+/-- error: Unknown identifier -/
+#guard_msgs (substring := true) in
+#check α
 -- END: ch04-variables
 
 -- BEGIN: ch04-universes

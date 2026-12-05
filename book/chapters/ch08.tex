@@ -20,6 +20,16 @@ các quy tắc rút gọn của Lean, như trong các ví dụ số bên dưới
 Khi ấy hai vế
 \emph{bằng nhau theo định nghĩa} (\emph{definitionally equal}).
 
+\LeanCode{ch08-types}
+\LeanOutput{ch08-types}
+
+\texttt{@Eq} cho thấy hai đối số của đẳng thức phải cùng kiểu.
+Lean không tìm được cách đọc số \(2\) theo kiểu \texttt{Bool}
+trong \texttt{true = 2}. Trong \texttt{true = True}, phép ép
+\texttt{Bool} sang \texttt{Prop} chuyển \texttt{true} thành
+mệnh đề \texttt{true = true}. Đẳng thức bên ngoài khi đó so sánh
+hai mệnh đề.
+
 \LeanCode{ch08-reflexivity}
 
 Ở dòng đầu, cả \(2+2\) lẫn \(3+1\) rút gọn thành \(4\),
@@ -130,6 +140,30 @@ Dùng \texttt{calc} chứng minh \(a+b+c=a+(c+b)\) với
 đổi thứ tự hai số ở trong ngoặc.
 \end{exercise}
 
+\begin{exercise}[Đối chiếu các câu 1.1–3.6 của Homework 4]
+Tệp bài tập giữ từng số câu. Viết hạng chứng minh cho nhóm 1,
+dùng \texttt{Eq.subst} với \texttt{motive} tường minh cho nhóm 2,
+và viết từng phép biến đổi của nhóm 3 bằng \texttt{calc}.
+Trong câu 2.4, chọn \(a\) làm phần tử làm chứng cho chiều từ
+\(P(a)\) tới mệnh đề tồn tại.
+\end{exercise}
+
+\begin{exercise}[Cú pháp khác và tín hiệu tuần hoàn]
+Làm các câu 5.1–5.5 và 6.1–6.4 trong tệp bài tập. Ví dụ
+\texttt{Signal} có chu kỳ ba bước. Khi dùng định lý
+\texttt{three\_steps} với lượng từ tồn tại, vận chuyển chứng cứ
+qua đẳng thức và giữ nguyên phần tử làm chứng.
+\end{exercise}
+
+\begin{exercise}[Hai chiều của luật Leibniz, bài nối tiếp]
+Các câu 7.1–7.4 và 9.1–9.6 có đề và lời giải trong tệp Lean.
+Ở câu 9.1, xét vị từ \(P(t)\) có nghĩa \(a=t\).
+Ở câu 9.5, một vị từ chỉ nhận giá trị \(\mathrm{True}\) đủ
+chứng tỏ giả thiết về một vị từ đã chọn không xác định được
+đẳng thức. Câu 9.6 xây dựng các quy tắc cho một quan hệ riêng
+từ phép thay thế và phản xạ. Phần 8 về rút gọn thuộc Chương~9.
+\end{exercise}
+
 \begin{exercise}[Tính bắc cầu qua phép thay thế]
 Cho \texttt{hab : a = b} và \texttt{hbc : b = c}.
 Chứng minh \texttt{a = c} bằng \texttt{Eq.subst} với
@@ -159,7 +193,9 @@ nghĩa hàm bằng cách phân tích các hàm dựng đó.
     \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture8.lean}{Mã và ghi chép Lecture 8}
     về đẳng thức, phép thay thế, \texttt{calc} và kiểu \texttt{N}.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4},
-    câu 1.1–1.10, 2.1–2.4, 3.1–3.2 và biến thể từ câu 6.1–6.2.
+    câu 1.1–1.10, 2.1–2.4, 3.1–3.6, 5.1–7.4 và 9.1–9.6.
+    Investigation A và B mở rộng sang tính ngoại diên của hàm
+    và đẳng cấu giữa các kiểu.
   \item \href{https://lean-lang.org/theorem_proving_in_lean4/}{Theorem Proving in Lean 4},
     chương 4 và 7 là bài đọc của ngày 1 tháng 10.
 \end{itemize}

@@ -60,6 +60,28 @@ cho ta đẳng thức về \(\ell(\mathit{tail}\mathbin{+\!\!+}ys)\).
 Thứ tự số hạng trong định lý khớp với cách \texttt{Nat.add} rút gọn
 theo đối số thứ hai. Có thể đổi thứ tự bằng \texttt{Nat.add\_comm}.
 
+\subsection{Đối số ẩn và phép rút gọn}
+
+Trong \texttt{length}, tham số kiểu \(\alpha\) nằm trước dấu hai
+chấm và giữ nguyên trong các nhánh. Trong \texttt{length\_fixed},
+đối số ẩn \(\alpha\) nằm trong chữ ký hàm sau dấu hai chấm. Cú pháp
+định nghĩa bằng phương trình ghi một mẫu cho đối số này, dù
+người gọi thường để Lean suy ra nó. Dấu \texttt{\_} đầu mỗi
+nhánh giữ vị trí của tham số đó.
+\LeanCode{ch09-binders}
+
+\texttt{\#reduce} rút gọn cả dưới dấu \texttt{fun}. Phép tính
+\texttt{n + 0} rút về \texttt{n}. Phép tính \texttt{0 + n} cần
+biết cấu trúc của \texttt{n} để chọn nhánh. Lean còn có quy tắc
+eta (\emph{eta rule}) cho hàm và cấu trúc. Hai đẳng thức cuối
+dùng quy tắc này. Khi phân tích một \texttt{Bool} chưa biết,
+hai nhánh \texttt{true} và \texttt{false} vẫn phải được xét.
+
+Hai ví dụ đệ quy hỏng trong ghi chép gọi lại trên chính đối số
+cũ hoặc trên số kế tiếp. Đệ quy cấu trúc yêu cầu một phần nhỏ
+hơn theo hàm dựng. Với đệ quy tổng quát hơn, Lean có thể dùng
+một chứng minh giảm theo độ đo.
+
 \section{Ký hiệu và độ ưu tiên}
 
 \texttt{infixr} khai báo ký hiệu trung tố kết hợp về bên phải.
@@ -94,6 +116,23 @@ Từ \texttt{length\_append}, suy ra
 Định nghĩa \texttt{map} cho \texttt{L}. Với hàm \(f:\alpha\to\beta\),
 chứng minh danh sách nhận được khi áp dụng \(f\) cho từng phần tử
 có cùng độ dài với danh sách ban đầu.
+\end{exercise}
+
+\begin{exercise}[Phép cộng, phép nhân và phép nối]
+Làm các câu 4.1–4.10 của Homework 4 theo số câu trong tệp Lean.
+Dùng \texttt{zero\_add} và \texttt{succ\_add} cho giao hoán.
+Trong \texttt{mul\_one}, mở định nghĩa tới \texttt{add N.zero m}
+rồi dùng bổ đề đã có. Với \texttt{zero\_mul}, xét từng nhánh của
+đối số đệ quy. Trong bài độ dài cuối nhóm, chứng minh bằng quy nạp
+trực tiếp rồi so sánh với cách đổi thứ tự hai số hạng.
+\end{exercise}
+
+\begin{exercise}[Dự đoán kết quả của \texttt{rfl}]
+Tệp Lean liệt kê các câu 8.1–8.4. Đoán trước những đẳng thức
+đóng được bằng \texttt{rfl} rồi dùng \texttt{\#reduce}. Xét
+cả trường hợp hàm, tích và kiểu có nhiều hàm dựng. Cuối cùng
+tự viết một hàm đệ quy và giải thích vì sao một đẳng thức đúng
+về nó cần định lý thay vì chỉ dùng phản xạ.
 \end{exercise}
 
 Viết mã trong \texttt{Exercises/Ch09.lean} rồi đối chiếu với

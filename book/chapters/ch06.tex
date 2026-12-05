@@ -30,6 +30,9 @@ Cú pháp \texttt{⟨…, …⟩} dùng \emph{hàm dựng vô danh}
 (\emph{anonymous constructor}). Kiểu cần dựng là \(q\land r\),
 nên Lean chọn \texttt{And.intro}. Ký hiệu \texttt{h.right}
 và \texttt{h.2} đều lấy thành phần phải của một chứng minh phép hội.
+Bản \texttt{linear\_distributivity'} gọi \texttt{Or.elim} trực tiếp
+và ghép hai vế bằng tên đầy đủ \texttt{And.intro}. Cả hai cách
+đặt cùng một mục tiêu cho hai nhánh.
 
 \section{Mệnh đề đúng, mệnh đề sai và phủ định}
 
@@ -81,6 +84,10 @@ trung. Nếu có \(p\), đó chính là kết quả. Nếu có \(\neg p\),
 
 \LeanCode{ch06-dne}
 
+\texttt{Classical.byContradiction} cung cấp kiểu hàm
+\(\neg\neg p\to p\). Trong lời giải viết từng nhánh ở trên,
+ta thấy rõ bước dùng nguyên lý cổ điển.
+
 Hai chiều của luật De Morgan cho phép hội có cách chứng minh
 khác nhau. Với \(\neg p\lor\neg q\), mỗi trường hợp mâu thuẫn
 với một thành phần của \(p\land q\). Chứng minh này chỉ dùng các
@@ -107,6 +114,17 @@ minh được bằng cách lấy thành phần \(q\). Vế phải đòi
 \end{examplebox}
 
 \LeanCode{ch06-counterexample}
+
+\section{Hai hạng chứng minh cùng một mệnh đề}
+
+Homework 3 câu 4 đưa ra hai cách chứng minh \(p\land q\to p\lor q\).
+Mỗi cách chọn một tọa độ của phép hội và đặt nó vào đúng vế của
+phép tuyển. Lean có nguyên tắc \emph{không phân biệt chứng minh}
+(\emph{proof irrelevance}). Hai hạng của cùng một mệnh đề bằng
+nhau theo định nghĩa. Trong đoạn mã sau, \texttt{@} giúp chỉ rõ
+cả hai hạng có cùng tham số \(p,q\).
+
+\LeanCode{ch06-irrelevance}
 
 \section{Bài tập}
 
@@ -135,6 +153,26 @@ Chứng minh \(\neg(p\land q)\to\neg p\lor\neg q\) bằng
 \texttt{Classical.em q}. Dùng \texttt{\#print axioms} để đọc
 các phụ thuộc của kết quả.
 \end{exercise}
+
+\subsection{Bài luyện theo Homework 3}
+
+Trong tệp bài tập, câu 1.1–1.10 trải từ phép phân phối tới
+phủ định ba lần. Câu 3.1–3.5 viết lại năm chứng minh bằng
+các cách trình bày khác nhau. Câu 4 kiểm tra đúng mệnh đề
+trước khi dùng tính không phân biệt chứng minh. Câu 5 dùng
+phủ định kép của bài trung. Nếu \(h:\neg(p\lor\neg p)\), giả
+sử \(p\) sẽ cho một phép tuyển mâu thuẫn với \(h\). Ta thu
+được \(\neg p\); đưa kết quả đó vào vế phải lại mâu thuẫn
+với \(h\). Chính hai lần dùng \(h\) tạo chứng minh kiến thiết.
+
+Câu 6 trở lại chiều cổ điển của De Morgan. Ở khảo sát A,
+\texttt{Classical.choice} cho một định nghĩa
+\texttt{noncomputable} có kết quả Boolean. Có chứng minh
+giá trị đó thỏa điều kiện là một việc khác với có thủ tục
+tính giá trị đó. Khảo sát B so sánh ba nguyên lý cổ điển
+khi chúng lượng hóa qua mọi mệnh đề và khi \(p,q\) đã cố
+định. Tệp giải cho các chứng minh và dẫn sang phản mô hình
+tập mở ở chương~7.
 
 \begin{chaptersummary}
 Phủ định là một hàm vào \texttt{False}. Mệnh đề tương đương

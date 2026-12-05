@@ -1,17 +1,20 @@
 namespace Solutions.Ch14
 
-example : ∀ n : Fin 6, n.val ^ 2 ≤ 25 := by decide
+example : ∀ n : Fin 6, n.val * n.val ≤ 25 := by decide
 
 structure Rect where
-  width : Nat
-  height : Nat
+  width : Nat := 1
+  height : Nat := 1
+
+def wide : Rect := { width := 5 }
+def tall : Rect := { wide with height := 7 }
 
 def IsSquare (r : Rect) : Prop := r.width = r.height
 
 instance (r : Rect) : Decidable (IsSquare r) := Nat.decEq r.width r.height
 
 example : IsSquare ⟨4, 4⟩ := by decide
-example : ¬ IsSquare ⟨4, 7⟩ := by decide
+example : ¬ IsSquare tall := by decide
 
 -- Bài 14.1 cho một mệnh đề có thể kiểm tra qua sáu giá trị của `Fin 6`.
 -- Một mệnh đề với lượng từ trên toàn bộ `Nat` không có cách vét cạn
@@ -40,5 +43,19 @@ instance (n : Nat) : Decidable (Div3 n) := div3Dec n
 
 example : Div3 27 := by decide
 example : ¬ Div3 100 := by decide
+
+-- Homework 7, câu 25.3(a). Quy nạp thay cho vét cạn toàn bộ Nat.
+theorem div3_mul (n : Nat) : Div3 (3 * n) := by
+  induction n with
+  | zero => exact .zero
+  | succ n ih =>
+      rw [Nat.mul_succ]
+      exact .step ih
+
+-- Câu 25.3(b). Khi trả .isTrue, thủ tục phải đưa ra chứng cứ của Div3 n.
+-- Khi trả .isFalse, nó phải chứng minh Div3 n dẫn đến False.
+-- Trong hai trường hợp, kết quả sai sẽ đòi hỏi một chứng cứ mâu thuẫn.
+theorem div3Dec_correct (n : Nat) : decide (Div3 n) = true ↔ Div3 n :=
+  decide_eq_true_iff
 
 end Solutions.Ch14

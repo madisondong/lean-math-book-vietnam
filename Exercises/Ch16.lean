@@ -1,10 +1,10 @@
 -- Bài tập Chương 16. Thử viết từng chứng minh trong một tệp có import Mathlib.
 --
--- 16.1. Với x : ℝ, chứng minh (x - 2) * (x^2 + 2*x + 4) = x^3 - 8.
+-- 16.1. Với x : ℝ, chứng minh (x - 1) * (x^2 + x + 1) = x^3 - 1.
 -- Với f : ℕ → ℕ, chứng minh id ∘ f = f. Giải thích sự khác nhau.
 --
--- 16.2. Trên ℝ, cho y ≠ 0, x / y = 2 và x + y = 9, chứng minh y = 3.
--- Tiếp đó, từ u^2 ≠ 4, chứng minh u ≠ 2 bằng cách giả sử u = 2.
+-- 16.2. Trên ℝ, cho y ≠ 0, x / y = 3 và x + y = 8, chứng minh y = 2.
+-- Tiếp đó, từ x^2 ≠ 1, chứng minh x ≠ 1 bằng cách giả sử x = 1.
 --
 -- 16.3. Đoán tên tám bổ đề rồi kiểm tra bằng #check.
 -- (a) a ≤ b → c ≤ d → a + c ≤ b + d
@@ -26,3 +26,7 @@
 --
 -- 16.6. Từ x > 0, chứng minh x + 1/x ≥ 2 bằng cách viết lại hiệu x + 1/x - 2.
 -- Chứng minh a^2 + b^2 + c^2 ≥ a*b + b*c + c*a trên ℝ.
+-- Vì sao cần khử mẫu biến trước khi gọi tactic chuẩn hóa đa thức?
+
+-- 16.7. Homework 7, câu 13. Thử decide với Nat.Prime 104729.
+-- Tìm chứng minh bằng norm_num và giải thích cách hai tactic xử lý mục tiêu.

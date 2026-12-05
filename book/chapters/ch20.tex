@@ -17,6 +17,25 @@ dùng cấu trúc nhóm thương và tâm của nhóm. Hãy xem cả các khai b
 đó trước khi kết luận một cách viết chứng minh đã bỏ được tiên đề chọn.
 
 \LeanCode{ch20-axioms}
+\LeanOutput{ch20-axioms}
+
+Trong \Verb|QuotientGroup.induction_on|, chỉ cần chứng minh cho
+phần tử thương viết dưới dạng lớp của \(g\). Bản này dùng
+\Verb|generalize| để thay tích bằng một tên trong các giả thiết
+được chỉ định. Tiếp theo \Verb|subst| thay \(a,b\) bằng các
+phân tích theo lũy thừa và phần tử ở tâm.
+
+\LeanCode{ch20-quotient-induction}
+\LeanOutput{ch20-quotient-induction}
+
+Để xác định phần tiên đề gắn với phát biểu, có thể phát biểu riêng
+kết quả đại số phía sau phép quy nạp. Nếu đã biết mọi phần tử có
+dạng \(g^m z\) với \(z\) giao hoán với mọi phần tử, ta suy ra cả
+nhóm giao hoán. Phát biểu này trực tiếp giả thiết điều kiện phân tích
+và không gọi các cấu trúc thương hay tâm của Mathlib.
+
+\LeanCode{ch20-factor-axioms}
+\LeanOutput{ch20-factor-axioms}
 
 \section{Định lý Lagrange bằng song ánh}
 
@@ -56,7 +75,10 @@ Nếu \(|G|=p\) nguyên tố, chọn \(g\ne1\). Theo Lagrange, nhóm
 con sinh bởi \(g\) có cấp chia \(p\). Cấp này lớn hơn \(1\)
 vì nhóm con chứa hai phần tử khác nhau là \(g\) và \(1\).
 Vậy nó có cấp \(p\) và bằng \(G\). Do đó \(G\) là nhóm cyclic,
-tức nhóm sinh bởi một phần tử.
+tức nhóm sinh bởi một phần tử. Đẳng thức cấp cho tính hữu hạn
+nhờ \(p>0\), rồi cho tính có nhiều hơn một phần tử nhờ \(p>1\).
+
+\LeanCode{ch20-prime-stepwise}
 
 Cauchy đi theo chiều khác. Với \(G\) hữu hạn và \(p\) nguyên tố
 chia \(|G|\), tồn tại \(g\in G\) có cấp \(p\). Trong chứng minh
@@ -76,6 +98,14 @@ số nguyên tố vào lớp kiểu \Verb|Fact p.Prime|. Giả thiết
 \Verb|[Finite G]| ở Cauchy có tác dụng thực sự. Với nhóm cộng
 \(\mathbb Z\), mọi số nguyên tố chia \Verb|Nat.card ℤ| vì giá trị
 này bằng \(0\). Nhóm này không có phần tử cấp \(2\).
+
+Bản chứng minh từng bước \Verb|cauchy'| trong mã của sách đi qua
+\Verb|vectorsProdEqOne|. Từ tích \(x_1\cdots x_p=1\), ta có tích
+sau khi xoay bằng \(x_1^{-1}(x_1\cdots x_p)x_1=1\), kể cả khi
+nhóm chưa giao hoán. \Verb|Equiv.Perm.exists_fixed_point_of_prime'|
+lấy điểm bất động khác bộ đơn vị. Cuối cùng
+\Verb|List.rotate_one_eq_self_iff_eq_replicate| nhận diện bộ hằng
+và \Verb|orderOf_eq_prime| dùng hai điều kiện \(g^p=1\) và \(g\ne1\).
 
 \section{Định lý đẳng cấu thứ nhất}
 
@@ -111,6 +141,10 @@ Khai triển \((a+b)^2=a+b\) rồi khử \(a+b\) cho \(ab+ba=0\).
 Vì \(ba+ba=0\), cộng \(ba\) hai vế của \(ab+ba=0\) cho \(ab=ba\).
 Tactic \Verb|abel| đổi thứ tự và nhóm lại các số hạng cộng.
 Trong khai triển tích, ta giữ nguyên thứ tự của \(a\) và \(b\).
+Khi thử cách trình bày khác của bài giảng, dùng \Verb|conv_rhs|
+để tập trung biến đổi riêng vế phải của một đẳng thức. Xem
+\Verb|comm_of_idempotent| để đối chiếu cách đưa hai vế về một
+đẳng thức trung gian rồi gọi \Verb|abel|.
 
 \LeanCode{ch20-boolean}
 
@@ -144,6 +178,12 @@ trong một nhóm. Chứng minh nhóm giao hoán. Với \(x,y\), đặt
 \(u=x^2\), \(v=y^3\) và \(t=uvu^{-1}v^{-1}\). Viết \(t\) lần
 lượt thành tích hai bình phương và hai lập phương. Sau đó dùng
 \(g=g^3(g^{-1})^2\) để chứng minh \(t\) nằm trong tâm.
+Từ \(tv=uvu^{-1}\) và giao hoán giữa các bình phương, suy ra
+\(t^2v^2=v^2\). Từ \(t^{-1}u=vuv^{-1}\) và giao hoán giữa
+các lập phương, suy ra \(t^{-3}u^3=u^3\). Khử thừa số bên phải
+cho \(t^2=t^{-3}=1\), nên \(t=1\). Tactic \Verb|group| giúp
+kiểm tra các phép rút gọn tích theo luật nhóm. Các bước dùng giả
+thiết giao hoán nằm trong những bổ đề về \Verb|Commute|.
 \end{exercise}
 
 \begin{chaptersummary}

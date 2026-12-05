@@ -10,8 +10,8 @@ Bạn sẽ kiểm tra các giả thiết hữu hạn hoặc nguyên tố trong t
 \section{Iđêan tối đại và trường thương}
 
 Trong một vành giao hoán có đơn vị, iđêan tối đại là iđêan thực
-sự \(M\) sao cho không có iđêan thực sự nào chứa \(M\) một cách
-thực sự. Mỗi iđêan thực sự \(I\) nằm trong một iđêan tối đại.
+sự \(M\) sao cho mọi iđêan chứa nghiêm ngặt \(M\) đều bằng cả
+vành. Mỗi iđêan thực sự \(I\) nằm trong một iđêan tối đại.
 Để áp dụng bổ đề Zorn, xét tập các iđêan thực sự chứa \(I\) với
 thứ tự bao hàm. Với một dây chuyền không rỗng, hợp của các
 iđêan trong dây chuyền là một iđêan. Hai phần tử trong hợp cùng
@@ -22,6 +22,17 @@ Mọi iđêan thực sự chứa phần tử đó đều chứa \(I\), nên kế
 là iđêan tối đại trong \(R\).
 
 \LeanCode{ch21-ideals}
+
+Bản chứng minh trong Lean dùng \Verb|zorn_le_nonempty₀| trên toàn
+bộ tập các iđêan thực sự, với phần tử khởi đầu \(I\). Mỗi chuỗi
+không rỗng cho một cận trên là \Verb|sSup c|. Bổ đề
+\Verb|Submodule.mem_sSup_of_directed| đưa giả thiết \(1\) thuộc
+cận trên về \(1\) thuộc một iđêan trong chuỗi. Kết quả
+\Verb|Maximal| của Zorn bao gồm tính thực sự và điều kiện rằng
+một iđêan thực sự lớn hơn hoặc bằng \(J\) cũng nhỏ hơn hoặc bằng \(J\).
+
+\LeanCode{ch21-zorn}
+\LeanOutput{ch21-zorn}
 
 Trong thương \(R/M\), mỗi lớp khác \(0\) có đại diện \(a\notin M\).
 Iđêan sinh bởi \(M\) và \(a\) phải là cả vành. Vì thế có
@@ -80,6 +91,8 @@ Dùng \Verb|let _| để chuyển giả thiết \Verb|hp| thành thể hiện
 sau. Cần loại \(n=1\) vì trong vành một phần tử \Verb|ZMod 1|,
 hai vế tự động bằng nhau. Với \(n=0\), \Verb|ZMod 0| là \(\mathbb Z\),
 và biểu thức bên trái dấu bằng là \(0!=1\), khác \(-1\).
+Phát biểu \Verb|wilson| lấy giả thiết nguyên tố qua
+\Verb|Fact|, còn \Verb|wilson_iff| chứa cả chiều nhận biết.
 Mathlib có bổ đề về tập các số nguyên
 tố vô hạn, từ đó lấy được số nguyên tố lớn hơn một cận bất kỳ.
 Mệnh đề cuối dùng cùng thư viện để biểu diễn số nguyên tố
@@ -106,6 +119,52 @@ cho hai phần tử đó. Để áp dụng cho \(n+1\) số nguyên, hãy
 Đối miền có \(n\) lớp. Bằng nhau ở đối miền tương đương có
 cùng phần dư.
 
+\section{Quy ước ảnh hưởng đến phát biểu}
+
+Homework 8 yêu cầu so sánh miền, lượng từ và hai chiều của
+mệnh đề trước khi chạy Lean. Trong bốn phát biểu 2a–2d, câu
+2b đã đúng. Ảnh \(f(K)\) của tập compact \(K\) qua hàm liên tục
+là compact, viết bằng \Verb|hK.image hf|. Câu 2a thiếu chiều toàn
+ánh kéo theo đơn ánh. Câu 2c thêm tính nguyên tố và loại \(n=1\)
+dù giả thiết Bézout áp dụng cho mọi \(n\ge1\). Câu 2d thay cấp
+của phần tử bằng cấp nhóm nguồn. Xem Chương~\ref{ch:nhom-con}
+cho câu 2d và trường hợp kiểu vô hạn ở câu 2f.
+
+\subsection{Phép trừ trên số tự nhiên}
+
+Câu 2e dùng phép trừ cắt tại \(0\) (truncated subtraction).
+Với \(m=1,n=2\), vế trái \((m-n)^2\) bằng \(0\), còn vế
+phải \(m^2-2mn+n^2\) bằng \(4\). Nếu định khai triển
+hiệu theo luật vành, ép cả \(m,n\) sang \(\mathbb Z\)
+trước khi trừ. Nếu muốn giữ toàn bộ phép toán trên \(\mathbb N\),
+một đẳng thức đúng là
+\((m-n)^2+2mn=m^2+n^2\) với giả thiết thêm \(n\le m\).
+
+\LeanCode{ch21-hw8-nat}
+
+\subsection{Đạo hàm ở điểm không khả vi}
+
+Câu 2g cần nói rõ hàm khả vi. Mathlib quy ước \Verb|deriv f x = 0|
+khi \(f\) không khả vi tại \(x\). Hàm bằng \(1\) tại \(0\) và
+bằng \(0\) ở mọi điểm khác là một phản ví dụ. Nó hằng cục bộ
+quanh mỗi điểm khác \(0\) và gián đoạn tại \(0\). Mã tận dụng
+bổ đề rằng đạo hàm bằng \(0\) khi hàm nhận một giá trị hằng thường
+xuyên trong lân cận thủng (punctured neighbourhood).
+Để suy ra hàm hằng từ đạo hàm bằng \(0\) trên \(\mathbb R\),
+thêm \Verb|Differentiable ℝ f|.
+
+\LeanCode{ch21-hw8-deriv}
+
+\subsection{Tổng vô hạn của một dãy không khả tổng}
+
+Câu 2h cần \Verb|Summable a|. Khi một dãy trên \(\mathbb R\)
+không khả tổng, \Verb|tsum| trả về \(0\) theo quy ước. Dãy hằng
+\(1\) cho phản ví dụ. Nếu dãy khả tổng và các số hạng đều
+không âm, mỗi số hạng không lớn hơn tổng cả dãy.
+Do đó tổng bằng \(0\) buộc mỗi số hạng bằng \(0\).
+
+\LeanCode{ch21-hw8-tsum}
+
 \section{Bài tập}
 
 \begin{exercise}[Hai chiều của một mệnh đề]
@@ -129,6 +188,30 @@ Với \(n>0\) và \(n+1\) số nguyên có chỉ số \(i=0,\ldots,n\),
 chứng minh có hai chỉ số khác nhau cùng phần dư modulo \(n\).
 Hai bài dựa trên phần cuối của Lecture 21.
 \end{exercise}
+
+\begin{exercise}[Ảnh của tập compact]
+Câu 2b của Homework 8 cho một hàm liên tục \(f:X\to Y\) và một
+tập compact \(K\subseteq X\). Đối chiếu giả thiết với mã đề bài,
+rồi chứng minh \Verb|IsCompact (f '' K)| bằng \Verb|IsCompact.image|.
+\end{exercise}
+
+\begin{exercise}[Ba phản ví dụ và ba phát biểu sửa lại]
+Với mỗi câu 2e, 2g, 2h của Homework 8, dựng một phản ví dụ,
+phát biểu lại với đúng kiểu hoặc giả thiết rồi chứng minh.
+Đọc danh sách tiên đề của các khai báo và ghi giả thiết nào
+đã ngăn phản ví dụ.
+\end{exercise}
+
+\begin{exercise}[Giá trị lớn nhất trên đoạn đóng]
+Làm câu 3b của Homework 8. Phát biểu rằng nếu \(a\le b\) thì
+mọi hàm liên tục trên \([a,b]\) đạt giá trị lớn nhất ở một điểm
+của đoạn. Dùng kiểu con \Verb|Set.Icc a b| làm miền xác định,
+kiểm tra đoạn một điểm \(a=b\) và giải thích tại sao cần
+\(a\le b\). Trong lời giải, \Verb|CompactSpace| trang bị tính
+compact cho chính kiểu con, còn \(a\) làm chứng đoạn không rỗng.
+\end{exercise}
+
+\LeanCode{ch21-hw8-maximum}
 
 \begin{chaptersummary}
 Kiểu và giả thiết quyết định định lý Mathlib áp dụng được.

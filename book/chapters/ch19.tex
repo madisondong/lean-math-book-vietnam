@@ -60,13 +60,49 @@ với mọi phần tử, nên có thể đổi thứ tự của hai tích. Vì v
 
 \LeanCode{ch19-quotient}
 
-Bản ghi buổi 19 dùng \Verb|commutative_of_cyclic_center_quotient|
+Ghi chú buổi 19 dùng \Verb|commutative_of_cyclic_center_quotient|
 và ghi nhận cảnh báo lỗi thời (deprecated). Đọc gợi ý thay thế
 trong Mathlib trước khi sao chép mã. Ở phiên bản của sách,
 \Verb|isMulCommutative_of_isCyclic_quotient_center_self| trả về
 tính giao hoán của nhóm. Trường \Verb|.is_comm.comm| lấy đẳng thức
 cho cặp \(a,b\). Dòng \Verb|let _ := h| cung cấp thể hiện
 \Verb|IsCyclic| mà bổ đề yêu cầu.
+
+Trong chứng minh từng bước, \Verb|QuotientGroup.mk_surjective|
+cho một đại diện \(g\) của phần tử sinh \(q\). \Verb|QuotientGroup.eq|
+chuyển đẳng thức của các lớp thành điều kiện
+\((g^m)^{-1}a\in Z(G)\). Tương tự ta được \((g^n)^{-1}b\in Z(G)\).
+Tactic \Verb|set| đặt tên \Verb|z| và \Verb|w| cho hai phần tử đó.
+Sau khi đã có các đẳng thức phân tích \(a,b\) và các tính chất giao
+hoán, \Verb|clear_value| bỏ giá trị định nghĩa của hai tên. Mục tiêu
+còn lại chỉ cần các tính chất đã nêu.
+
+\LeanCode{ch19-central-factors}
+
+\section{Tiên đề nhóm từ phép toán kết hợp}
+
+Homework 6, câu 10–12 xét một nửa nhóm (semigroup), tức tập có phép
+nhân kết hợp. \Verb|IsGroup S| diễn đạt rằng có một đơn vị hai phía
+và mỗi phần tử có một nghịch đảo hai phía. Trong câu 10, giả sử \(e\)
+là đơn vị trái và \(ba=e\). Lấy thêm \(c\) sao cho \(cb=e\).
+Từ tính kết hợp suy ra
+\[
+ab=(cb)(ab)=c((ba)b)=c(eb)=cb=e.
+\]
+Vì vậy \(ae=a(ba)=(ab)a=ea=a\). Lời giải dùng
+\Verb|[Semigroup S]| để lấy tính kết hợp từ Mathlib.
+
+\LeanCode{ch19-semigroup-axioms}
+
+Câu 11 là lập luận đối ngẫu. Dùng kiểu đối (opposite type)
+\Verb|Sᵐᵒᵖ| với phép nhân đảo thứ tự, rồi chuyển kết luận về \(S\).
+Trong câu 12, nếu mọi phương trình \(ax=b\) và \(ya=b\) đều có
+nghiệm, chọn \(t\in S\) và giải \(et=t\). Mọi \(a\) có dạng
+\(tx\), nên \(ea=e(tx)=(et)x=tx=a\). Giải \(ba=e\) rồi áp dụng
+câu 10. Phải thêm \Verb|[Nonempty S]| vào chữ ký của
+\Verb|group_of_solutions| như nhận xét trong đề gốc. Trên kiểu rỗng,
+hai họ phương trình đều đúng một cách hiển nhiên, trong khi đơn vị
+không tồn tại.
 
 \section{Bài tập}
 
@@ -75,22 +111,46 @@ Từ các tiên đề nhóm, chứng minh \(a^{-1}(ab)=b\),
 \(ab=ac\Rightarrow b=c\) và \((ab)^{-1}=b^{-1}a^{-1}\).
 Sau đó kiểm tra \((\mathbb Z,+)\) là nhóm abel bằng cấu trúc
 \Verb|AddCommGroup ℤ|. Nhóm abel là nhóm giao hoán.
-Các bài ôn dựa vào Homework 6, câu 1–12 và 16.
+Các bài ôn dùng một số kết quả của Homework 6, câu 1–9 và 16.
 \end{exercise}
 
 \begin{exercise}[Bậc của ảnh]
 Cho \(f:G\to Q\) là đồng cấu nhóm. Chứng minh cấp phần tử
-\(\operatorname{ord}(f(x))\) chia hết \(\operatorname{ord}(x)\)
-theo nghĩa \(\operatorname{ord}(f(x))\mid\operatorname{ord}(x)\).
+\(\operatorname{ord}(f(x))\) là ước của \(\operatorname{ord}(x)\),
+tức \(\operatorname{ord}(f(x))\mid\operatorname{ord}(x)\).
 Giải thích vì sao thay cấp của \(x\) bằng số phần tử của \(G\)
-làm đổi phát biểu. Lấy cảm hứng từ Homework 8, câu 2d.
+làm yếu kết luận dù kết luận yếu đúng khi nhóm nguồn hữu hạn.
+Hãy giữ điều kiện hữu hạn của đề Homework 8, câu 2d khi đối chiếu
+hai phát biểu. Bổ đề cho cấp của ảnh còn đúng khi bỏ điều kiện này.
 \end{exercise}
 
 \begin{exercise}[Số phần tử của nhóm con]
 Với nhóm hữu hạn \(G\) và \(H\leq G\), chứng minh
 \(|H|\leq|G|\) bằng phép chèn đơn ánh. Đọc quy ước
 \Verb|Nat.card| trên kiểu vô hạn và chỉ ra vì sao phải giữ
-giả thiết hữu hạn. Lấy cảm hứng từ Homework 8, câu 2f.
+giả thiết hữu hạn. Dùng \Verb|Multiplicative ℤ| và nhóm con
+tầm thường để cho một phản ví dụ cụ thể cho Homework 8, câu 2f.
+Giữ cùng phép chèn và dùng \Verb|Cardinal.mk| nếu muốn phát biểu
+so sánh lực lượng cho cả nhóm vô hạn.
+\end{exercise}
+
+\begin{exercise}[Luật nhóm và phương trình nhân]
+Làm Homework 6, câu 6–12. Chứng minh tính duy nhất của nghịch
+đảo, nghịch đảo của nghịch đảo và công thức nghịch đảo của tích.
+Giải hai phương trình \(ax=b\), \(ya=b\) trong một nhóm. Sau đó
+chứng minh những điều kiện về đơn vị và nghịch đảo một phía
+tương đương với điều kiện nhóm, và giải thích vai trò của
+\Verb|Nonempty| trong chiều dùng tính giải được của hai phương trình.
+\end{exercise}
+
+\begin{exercise}[Đối xứng của hình vuông]
+Hai khảo sát của Homework 6 dùng bốn đỉnh kiểu quy nạp và
+cặp tọa độ trong \(\{0,1\}^2\). Viết hai hàm đổi biểu diễn
+bảo toàn các cặp đỉnh đối diện. Kiểm tra phép quay một phần tư
+vòng ngược chiều kim đồng hồ, phản xạ qua trục ngang đi qua tâm
+và hai thứ tự hợp thành. \Verb|Symmetry| gồm các hoán vị giao hoán
+với phép đổi đỉnh đối diện. Dùng song ánh đổi tọa độ để chuyển nhóm
+sang mô hình còn lại. Đối chiếu với \Verb|DihedralGroup 4|.
 \end{exercise}
 
 \begin{chaptersummary}

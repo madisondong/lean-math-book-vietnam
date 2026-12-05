@@ -24,3 +24,7 @@ end Foo
 -- END: exercise-nested
 
 -- Viết dự đoán và lệnh kiểm tra ở đây.
+
+-- 1.4 (bài mở rộng). Dự đoán kết quả của #check (2 + 1) và #eval (2 + 1).
+-- Dùng InfoView để đối chiếu. Thử khai báo một tên mới hai lần trong
+-- cùng không gian tên, rồi đổi tên khai báo thứ hai và kiểm tra lại.

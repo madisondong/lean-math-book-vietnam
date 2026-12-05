@@ -31,6 +31,10 @@ lý mục tiêu \(q\). Các lệnh \texttt{trace\_state} in trạng thái tại
 Ở cuối chứng minh, Lean kiểm tra hạng do tactic dựng ra. Khi
 \texttt{exact hq} đóng nhánh đầu, điều được kiểm tra là
 \texttt{hq} có đúng kiểu \(q\) của mục tiêu đang xét.
+Để xem chính hạng đó, dùng \texttt{\#print}. Tùy chọn
+\texttt{pp.proofs} làm hiện các chứng minh trong phần in.
+\LeanCode{ch13-proof-term}
+\LeanOutput{ch13-proof-term}
 
 \section{Đưa giả thiết vào và áp dụng một suy luận}
 
@@ -79,13 +83,20 @@ Sau khi tách giả thiết hội, ghi lại mục tiêu của từng nhánh
 \begin{exercise}[Chọn đúng vị trí viết lại]
 Với \(f:\mathbb{N}\to\mathbb{N}\) và
 \(h:f(a+(b+c))=10\), chứng minh \(f(a+(c+b))=10\).
-Truyền các đối số cho \texttt{Nat.add\_comm} để đổi đúng tổng con trong
-mục tiêu.
+Hãy viết lại giả thiết \texttt{h}. Trước tiên, thử
+\texttt{rw [Nat.add\_comm] at h} trong một bản nháp và quan sát nó đổi
+chỗ \(a\) với \(b+c\). Sau đó truyền đối số \(b,c\) để đổi đúng tổng con.
+Bài này theo Homework 7, câu 6.1.
+\end{exercise}
+
+\begin{exercise}[Các luật cho phép hội]
+Dùng tactic để viết lại ba khai báo \texttt{and\_intro},
+\texttt{and\_elim\_left} và \texttt{and\_elim\_right} trong Homework 2,
+câu 3.2. Hai quy tắc tách lần lượt cho \(A\) và \(B\) từ \(A\land B\).
 \end{exercise}
 
 Viết mã trong \texttt{Exercises/Ch13.lean} và đối chiếu với
-\texttt{Solutions/Ch13.lean}. Có thể quay lại một bài về phép hội
-trong Homework 2 rồi viết thêm phiên bản tactic.
+\texttt{Solutions/Ch13.lean}.
 
 \begin{chaptersummary}
 Đọc giả thiết và mục tiêu trước khi chọn tactic. Khi tactic chia
@@ -96,6 +107,6 @@ xác định trước biểu thức cần đổi và chiều của đẳng thứ
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture13.lean}{ghi chép và mã buổi 13}, ngày 20 tháng 10 năm 2026.
-  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 6.1 và câu 14 để ôn sau Chương~15. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework2.lean}{Homework 2}, các bài phép hội.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 6.1 và câu 14 để ôn sau Chương~15. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework2.lean}{Homework 2}, câu 3.2 về phép hội.
   \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/tactics.html}{chương 5}.
 \end{itemize}

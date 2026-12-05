@@ -96,6 +96,12 @@ ra \(3\).
 \texttt{Bool.true} và \texttt{Bool.false} là tên đầy đủ
 (\emph{fully qualified name}) của hai giá trị.
 
+Ghi chép của buổi học kiểm tra thêm một số tự nhiên viết bằng nhiều
+chữ số. Hai biểu thức dưới đây đều có kiểu \texttt{Nat}. Các giá trị
+của kiểu này không bị giới hạn bởi số chữ số của một từ máy.
+
+\LeanCode{ch01-large-nat}
+
 \subsection{Kiểu cũng có kiểu}
 
 Ta có thể dùng \texttt{\#check} với chính một kiểu như \texttt{Nat}
@@ -217,6 +223,14 @@ Viết lệnh \texttt{\#check} sau \texttt{end Foo} để kiểm tra dự đoán
 Nếu dự đoán sai, hãy viết lại quy tắc Lean dùng để xác định tên đầy đủ.
 \end{exercise}
 
+\begin{exercise}[Đọc và sửa thông báo]
+Dự đoán kết quả của \texttt{\#check (2 + 1)} và
+\texttt{\#eval (2 + 1)}, rồi đối chiếu trong InfoView.
+Thử tạo hai khai báo trùng tên trong cùng không gian tên. Đổi tên
+khai báo thứ hai và kiểm tra rằng có thể gọi cả hai hằng.
+\end{exercise}
+
+\Needspace{9\baselineskip}
 \begin{chaptersummary}
 \begin{itemize}
   \item Dùng \texttt{\#eval} để xem giá trị và \texttt{\#check} để xem kiểu.

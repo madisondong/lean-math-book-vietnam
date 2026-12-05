@@ -18,6 +18,26 @@ theorem Exists.elim {α : Type} {P : α → Prop} {q : Prop}
 end Logic
 -- END: ch11-false-exists
 
+-- BEGIN: ch11-dependent-pairs
+def BoolList (n : Nat) : Type := { l : List Bool // l.length = n }
+
+example : Σ n : Nat, BoolList n := ⟨2, ⟨[true, false], rfl⟩⟩
+
+def toPSigma {A : Type} {P : A → Prop} : { x : A // P x } → Σ' x : A, P x
+  | ⟨x, hx⟩ => ⟨x, hx⟩
+
+def ofPSigma {A : Type} {P : A → Prop} : (Σ' x : A, P x) → { x : A // P x }
+  | ⟨x, hx⟩ => ⟨x, hx⟩
+
+example {A : Type} {P : A → Prop} (u : { x : A // P x }) : ofPSigma (toPSigma u) = u :=
+  match u with
+  | ⟨_, _⟩ => rfl
+
+example {A : Type} {P : A → Prop} (u : Σ' x : A, P x) : toPSigma (ofPSigma u) = u :=
+  match u with
+  | ⟨_, _⟩ => rfl
+-- END: ch11-dependent-pairs
+
 -- BEGIN: ch11-point
 structure Point where
   x : Nat := 0
@@ -35,6 +55,34 @@ def sumFields (p : Point) : Nat :=
 
 theorem liftY_x (p : Point) : (liftY p).x = p.x := rfl
 -- END: ch11-point
+
+-- BEGIN: ch11-point3
+structure Point3 where
+  mkPoint ::
+  x : Nat := 0
+  y : Nat := 0
+  z : Nat := 0
+  deriving Repr
+
+def p6 : Point3 := { y := 2 }
+
+def h : Point → Nat
+  | { x := a, y := b } => a + b
+
+theorem eta_law (p : Point) : p = ⟨p.x, p.y⟩ := rfl
+
+#check Point3.mkPoint
+#eval p6
+
+/-- error: Unknown constant -/
+#guard_msgs (error, drop info, substring := true) in
+#check Point3.mk
+-- END: ch11-point3
+
+structure Rect where
+  width : Nat := 1
+  height : Nat := 1
+  deriving Repr
 
 -- BEGIN: ch11-bundled-group
 namespace Bundled
@@ -75,5 +123,49 @@ theorem left_cancel (G : Group) (a b c : G.carrier)
     _ = c := undo_left G a c
 -- END: ch11-cancel
 
+-- BEGIN: ch11-right-laws
+theorem mul_one (G : Group) (a : G.carrier) : G.mul a G.one = a :=
+  left_cancel G (G.inv a) _ _ ((undo_left G a G.one).trans (G.inv_mul a).symm)
+
+theorem mul_inv (G : Group) (a : G.carrier) : G.mul a (G.inv a) = G.one :=
+  left_cancel G (G.inv a) _ _ ((undo_left G a (G.inv a)).trans (mul_one G (G.inv a)).symm)
+-- END: ch11-right-laws
+
 end Bundled
+
+-- BEGIN: ch11-hierarchy
+namespace Semigroup
+
+structure Semigroup where
+  carrier : Type
+  nonempty : Nonempty carrier
+  mul : carrier → carrier → carrier
+  mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+
+structure Monoid extends Semigroup where
+  one : carrier
+  one_mul : ∀ a, mul one a = a
+  mul_one : ∀ a, mul a one = a
+
+structure Group extends Monoid where
+  inv : carrier → carrier
+  inv_mul : ∀ a, mul (inv a) a = one
+  mul_inv : ∀ a, mul a (inv a) = one
+
+instance : CoeSort Semigroup Type := ⟨Semigroup.carrier⟩
+instance : CoeSort Monoid Type := ⟨fun M => M.carrier⟩
+instance : CoeSort Group Type := ⟨fun G => G.carrier⟩
+
+def IsMonoid (S : Semigroup) : Prop :=
+  ∃ e : S, (∀ a, S.mul e a = a) ∧ (∀ a, S.mul a e = a)
+
+def IsGroup (S : Semigroup) : Prop :=
+  ∃ e : S, (∀ a, S.mul e a = a) ∧ (∀ a, S.mul a e = a) ∧
+    (∀ a, ∃ b, S.mul b a = e ∧ S.mul a b = e)
+
+def IsAbelian (S : Semigroup) : Prop := ∀ a b : S, S.mul a b = S.mul b a
+
+end Semigroup
+-- END: ch11-hierarchy
+
 end LeanBook.Ch11

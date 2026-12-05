@@ -113,6 +113,12 @@ phải nằm trong tập của kết luận. Với ngữ cảnh rỗng, giao đ�
 là \(X\). Ta chỉ cần tìm một phép gán làm điều kiện thất bại
 để chỉ ra một phản mô hình (\emph{countermodel}).
 
+Ghi chép trang 1 còn nêu chiều đầy đủ (\emph{completeness}).
+Với logic mệnh đề trực giác, nếu phép bao hàm đúng cho mọi phép
+gán bằng tập mở trên \(\mathbb R^2\), thì phán đoán suy được.
+Các phản ví dụ dưới đây chỉ cần chiều đúng đắn
+(\emph{soundness}) đã giải thích.
+
 \subsection{Đường tròn và nguyên lý bài trung}
 
 Cho \(U=\{v\in X:\lVert v\rVert<1\}\), với \(\lVert v\rVert\)
@@ -181,13 +187,25 @@ trong tập của giả thiết và ở ngoài tập của kết luận.
 
 \section{Bài tập}
 
-Ba bài đầu dùng \texttt{Exercises/Ch07.lean}. Bài cuối tính
-trực tiếp trên mặt phẳng. Lời giải đều có trong
-\texttt{Solutions/Ch07.lean}.
+Năm bài đầu tương ứng với Homework 3, câu 2.1–2.5. Viết chứng minh
+bằng biểu thức trong \texttt{Exercises/Ch07.lean} rồi đối chiếu
+với \texttt{Solutions/Ch07.lean}. Hai bài cuối tính tập mở trên giấy.
 
 \begin{exercise}[Đưa phép hội vào trong lượng từ]
 Chứng minh \((\forall x:A,\ P(x))\land(\forall x:A,\ Q(x))
 \to\forall x:A,\ P(x)\land Q(x)\).
+\end{exercise}
+
+\begin{exercise}[Chọn một vế tuyển dùng chung]
+Từ \((\forall x:A,\ P(x))\lor(\forall x:A,\ Q(x))\), suy ra
+\(\forall x:A,\ P(x)\lor Q(x)\). Xét vế nào của giả thiết tuyển đã
+được chứng minh.
+\end{exercise}
+
+\begin{exercise}[Đổi thứ tự hai lượng từ]
+Từ \(\exists x:A,\ \forall y:B,\ R(x,y)\), suy ra
+\(\forall y:B,\ \exists x:A,\ R(x,y)\). Giải thích vị trí dùng lại
+cùng một phần tử làm chứng.
 \end{exercise}
 
 \begin{exercise}[Phủ định một mệnh đề tồn tại]
@@ -208,6 +226,62 @@ gán \(U\). Xác định vì sao các điểm trên đường \(y=0\) bị
 bỏ sót khi lấy hợp của \(U\) với \((U^c)^\circ\).
 \end{exercise}
 
+\begin{exercise}[Một biến, nhiều công thức trực giác]
+\label{ex:ch07-investigation}
+Đây là Investigation C của Homework 3. Đặt \(X_0=p\),
+\(X_1=\neg p\), \(X_2=\neg\neg p\) và
+\(X_i=X_{i-1}\to(X_{i-2}\lor X_{i-3})\) nếu \(i\ge3\).
+Chứng minh trong logic cổ điển rằng mọi \(X_i\) với \(i\ge3\)
+tương đương \(\mathrm{True}\). Chứng minh bằng lập luận trực giác
+rằng \(X_i\) suy ra \(X_{i+2}\) với mọi \(i\).
+
+Tính các tập \(X_0,\ldots,X_8\) ở hai phép gán sau. Tìm trong đó
+phản ví dụ cho từng chiều \(X_i\vdash X_{i-2}\), với \(2\le i\le8\).
+\begin{itemize}
+  \item \(A=\{(x,y):x\ne0,\ y>0\}\).
+  \item \(B=\{z:\lVert z\rVert>1,\ \lVert z\rVert\notin D\}\), với
+    \(D=\{1+1/k:k\in\mathbb N,\ k\ge1\}\).
+\end{itemize}
+Mục (h) của đề gốc hỏi thêm về \(X_9\vdash X_7\). Hai phép gán trên
+cho \(X_9=X_7\), nên cần tìm một phép gán khác.
+\end{exercise}
+
+\subsection{Lời giải Investigation C đến \(X_8\)}
+
+Với \(i=3\), vế phải phép kéo theo chứa \(\neg p\lor p\).
+Với \(i=4\), nó là \(\neg\neg p\lor\neg p\), cũng đúng theo
+logic cổ điển. Với \(i\ge5\), một vế tuyển đã đúng theo quy nạp.
+Theo logic trực giác, trường hợp \(i=0\) là \(p\to\neg\neg p\).
+Nếu \(i\ge1\), một chứng minh \(X_i\) cho ngay
+\(X_i\lor X_{i-1}\) trong kết luận của \(X_{i+2}\).
+
+Với phép gán \(A\), đặt \(U=\{y>0\}\), \(L=\{y<0\}\),
+\(V=\{x\ne0\}\), \(O=\{(0,0)\}\). Với phép gán \(B\), đặt
+\(I=\{\lVert z\rVert<1\}\), \(C=\{\lVert z\rVert\in D\}\).
+Ở mỗi vòng tròn trong \(C\), các lân cận đủ nhỏ chỉ gặp vòng
+tròn đó và miền \(B\). Trên vòng tròn bán kính \(1\), mỗi lân cận
+gặp cả \(I\), \(B\) và \(C\).
+\[
+\begin{array}{c|c|c}
+i & p=A & p=B\\\hline
+0&A&B\\
+1&L&I\\
+2&U&B\cup C\\
+3&L\cup V&I\cup B\\
+4&L\cup U&X\\
+5&X&I\cup B\cup C\\
+6&X\setminus O&X\\
+7&X&X\\
+8&X&X
+\end{array}
+\]
+Ở bước \(i=3\) cho \(A\), lấy phần trong của \(U^c\cup L\cup A\).
+Mọi điểm ngoài trục đứng và mọi điểm có \(y<0\) đều là điểm trong.
+Mỗi lân cận của các điểm còn lại chứa điểm trên nửa trục đứng dương,
+trong \(U\) và ngoài \(L\cup A\). Phép gán \(A\) bác bỏ chiều ngược
+ở \(i=2,3,4,5,6,8\). Với \(i=7\), dùng phép gán \(B\) và một
+điểm trên đường tròn bán kính \(1\).
+
 \begin{chaptersummary}
 Chứng minh phổ quát trả về chứng minh cho mỗi đầu vào. Chứng
 minh tồn tại cung cấp một phần tử làm chứng và chứng minh
@@ -216,13 +290,6 @@ bao hàm cho phép kiểm tra một phán đoán bằng ví dụ cụ thể.
 \end{chaptersummary}
 
 \chapterreferences
-\begin{itemize}
-  \item Peter Selinger, \emph{Lean for Mathematics}, buổi 7, ngày
-    29 tháng 9 năm 2026.
-    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.pdf}{Lecture 7, tr.~1–4},
-    bản chép \texttt{Lecture7.md}, và
-    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.lean}{mã Lean về lượng từ}.
-  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework3.lean}{Homework 3},
-    câu 2.1–2.5 về lượng từ. Khảo sát B và C mở rộng phần
-    logic cổ điển và mô hình trực giác.
-\end{itemize}
+Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.pdf}{Lecture 7, tr.~1–4},
+bản chép \texttt{Lecture7.md} và \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.lean}{mã Lean}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework3.lean}{Homework 3}, câu 2.1–2.5 và khảo sát B, C.

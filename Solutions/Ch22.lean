@@ -17,4 +17,9 @@ example : (9 : ℚ) ^ 2 / 2 - 9 / 4 - 1 / 4 = 38 := by norm_num
 -- Hex.main_nine có thêm Hex.dpMax_nine._native.native_decide.ax_1_1.
 -- Kết quả này nói về bản dựng gốc của tác giả.
 
+-- 22.4. Hai ô trên biên thuộc hai thành phần nếu có ô trống nằm
+-- giữa chúng theo thứ tự duyệt biên. Ở vùng A, predA lấy ô bên
+-- trái trên cạnh trên hoặc ô chéo lên phải trên cạnh phải.
+-- equation2_eq dùng LocalPath n B và 1 ≤ n cho chính vùng A.
+
 end Solutions.Ch22

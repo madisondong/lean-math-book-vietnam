@@ -17,6 +17,11 @@ def x := 1 + 2
 #check false
 -- END: types
 
+-- BEGIN: ch01-large-nat
+#check 1
+#check 198726349871632948761293874619287364918273649817243
+-- END: ch01-large-nat
+
 -- BEGIN: type-theory
 #check Nat
 #check Bool

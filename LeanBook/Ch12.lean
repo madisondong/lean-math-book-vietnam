@@ -31,6 +31,10 @@ def mypoint : ColoredPoint where
   color := .red
 
 #check mypoint.toPoint
+theorem left_cancel {G : Type} (GS : GroupStr G) (a b c : G) (h : GS.mul a b = GS.mul a c) :
+    b = c :=
+  let H : Ch11.Bundled.Group := ⟨G, GS.mul, GS.one, GS.inv, GS.mul_assoc, GS.one_mul, GS.inv_mul⟩
+  Ch11.Bundled.left_cancel H a b c h
 -- END: ch12-unbundled
 
 -- BEGIN: ch12-printable
@@ -55,6 +59,13 @@ instance printable_Prod {α β : Type} [pa : Printable α] [pb : Printable β] :
 
 #synth Printable (Nat × Bool)
 #eval Printable.print (3, true)
+#eval Printable.print ((1, 2), (true, (1, false)))
+#check @printWith
+#check @Printable.print
+
+/-- error: failed to synthesize -/
+#guard_msgs (error, substring := true) in
+#synth Printable (List Nat)
 -- END: ch12-printable
 
 -- BEGIN: ch12-monoid
@@ -84,5 +95,20 @@ instance prodMonoid {α β : Type} [mα : Monoid α] [mβ : Monoid β] :
 #synth Monoid (Nat × Nat)
 #eval Monoid.mul ((1, 2) : Nat × Nat) (3, 4)
 -- END: ch12-monoid
+
+-- BEGIN: ch12-monoid-choice
+@[instance_reducible]
+def natMulMonoid : Monoid Nat where
+  mul := Nat.mul
+  one := 1
+  mul_assoc := Nat.mul_assoc
+  one_mul := Nat.one_mul
+  mul_one := Nat.mul_one
+
+local infixl:70 " *** " => Monoid.mul
+
+#eval 2 *** 3
+#eval @Monoid.mul Nat natMulMonoid 2 3
+-- END: ch12-monoid-choice
 
 end LeanBook.Ch12

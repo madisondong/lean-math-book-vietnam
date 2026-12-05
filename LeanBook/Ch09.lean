@@ -41,6 +41,18 @@ theorem length_append {α : Type} (xs ys : L α) :
   | .cons _ tail => congrArg (fun n => n + 1) (length_append tail ys)
 -- END: ch09-lists
 
+-- BEGIN: ch09-binders
+def length_fixed : {α : Type} → L α → Nat
+  | _, .nil => 0
+  | _, .cons _ xs => length_fixed xs + 1
+
+#reduce (fun n : Nat => n + 0)
+#reduce (fun n : Nat => 0 + n)
+
+example (f : Nat → Nat) : (fun x => f x) = f := rfl
+example (p : Nat × Nat) : (p.1, p.2) = p := rfl
+-- END: ch09-binders
+
 -- BEGIN: ch09-notation
 local notation "⟦⟧" => L.nil
 local infixr:67 " ::: " => L.cons

@@ -17,6 +17,10 @@ theorem zero_add' (n : Nat) : 0 + n = n := by
   | zero => rfl
   | succ n ih => exact congrArg Nat.succ ih
 
+theorem zero_add'' : (n : Nat) → 0 + n = n
+  | 0 => rfl
+  | n + 1 => congrArg Nat.succ (zero_add'' n)
+
 example (n : Nat) : n = 0 ∨ ∃ k, n = k + 1 := by
   cases n with
   | zero => exact Or.inl rfl

@@ -1,6 +1,7 @@
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Use
 
 set_option autoImplicit false
 
@@ -24,7 +25,8 @@ def ConvergesTo (s : ℕ → ℝ) (a : ℝ) : Prop :=
 
 theorem convergesTo_const (a : ℝ) : ConvergesTo (fun _ ↦ a) a := by
   intro ε hε
-  refine ⟨0, fun _ _ ↦ ?_⟩
+  use 0
+  intro _ _
   simpa only [sub_self, abs_zero] using hε
 -- END: ch18-definition
 
@@ -46,6 +48,14 @@ theorem convergesTo_add {s t : ℕ → ℝ} {a b : ℝ}
     _ ≤ |s n - a| + |t n - b| := abs_add_le _ _
     _ < ε := by linarith
 -- END: ch18-sum
+
+-- BEGIN: ch18-congruence
+example (s t : ℕ → ℝ) (a b : ℝ) (n : ℕ) :
+    |(s + t) n - (a + b)| = |(s n - a) + (t n - b)| := by
+  rw [Pi.add_apply]
+  congr 1
+  ring
+-- END: ch18-congruence
 
 -- BEGIN: ch18-translation
 theorem convergesTo_add_const {s : ℕ → ℝ} {a : ℝ}

@@ -1,20 +1,21 @@
 import LeanBook.Ch16
+import Mathlib.Tactic.NormNum.Prime
 
 set_option autoImplicit false
 
 namespace Solutions.Ch16
 
 -- 16.1. Đẳng thức đầu là đẳng thức đa thức, đẳng thức sau dùng luật hợp thành.
-example (x : ℝ) : (x - 2) * (x ^ 2 + 2 * x + 4) = x ^ 3 - 8 := by ring
+example (x : ℝ) : (x - 1) * (x ^ 2 + x + 1) = x ^ 3 - 1 := by ring
 example (f : ℕ → ℕ) : id ∘ f = f := by rfl
 
 -- 16.2. Đưa giả thiết về đẳng thức tuyến tính.
-example (x y : ℝ) (hy : y ≠ 0) (hxy : x / y = 2) (hsum : x + y = 9) :
-    y = 3 := by
+example (x y : ℝ) (hy : y ≠ 0) (hxy : x / y = 3) (hsum : x + y = 8) :
+    y = 2 := by
   field_simp [hy] at hxy
   linarith
 
-example (u : ℝ) (h : u ^ 2 ≠ 4) : u ≠ 2 := by
+example (u : ℝ) (h : u ^ 2 ≠ 1) : u ≠ 1 := by
   intro heq
   subst u
   exact h (by norm_num)
@@ -44,6 +45,8 @@ example (x : ℝ) (hx : 2 * x = 6) : x = 3 := by linarith
 example (x y : ℝ) (h : x ≤ y) : x + 1 ≤ y + 1 := by linarith
 
 -- 16.6. Khử mẫu trong đẳng thức phụ trước khi dùng positivity.
+-- Chỉ đưa bình phương không âm cho nlinarith chưa cung cấp quan hệ
+-- x * (1 / x) = 1. Ở bài 16.4, quan hệ tích bằng 1 có sẵn trong giả thiết.
 example (x : ℝ) (hx : 0 < x) : 2 ≤ x + 1 / x := by
   apply sub_nonneg.mp
   have heq : x + 1 / x - 2 = (x - 1) ^ 2 / x := by
@@ -54,5 +57,9 @@ example (x : ℝ) (hx : 0 < x) : 2 ≤ x + 1 / x := by
 
 example (a b c : ℝ) : a * b + b * c + c * a ≤ a ^ 2 + b ^ 2 + c ^ 2 := by
   nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (c - a)]
+
+-- 16.7. `decide` tính thể hiện quyết định mặc định. Mô-đun
+-- NormNum.Prime cho `norm_num` một cách dựng chứng minh số nguyên tố.
+example : Nat.Prime 104729 := by norm_num
 
 end Solutions.Ch16

@@ -22,3 +22,17 @@ end Foo
 
 #check Foo.bar
 #check Foo.Foo.baz
+
+-- 1.4. Lệnh đầu in kiểu Nat của biểu thức. Lệnh sau tính ra 3.
+#check (2 + 1)
+#eval (2 + 1)
+
+namespace Diagnostic
+def n : Nat := 3
+/-- error: `Diagnostic.n` has already been declared -/
+#guard_msgs in
+def n : Nat := 4
+def next : Nat := 4
+#eval n
+#eval next
+end Diagnostic

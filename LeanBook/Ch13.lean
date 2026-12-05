@@ -15,12 +15,17 @@ theorem and_swap2 (p q : Prop) : p ∧ q → q ∧ p := by
   · exact hp
 -- END: ch13-and-swap
 
+-- BEGIN: ch13-proof-term
+set_option pp.proofs true in
+#print and_swap2
+-- END: ch13-proof-term
+
 -- BEGIN: ch13-basic-tactics
 example (p q : Prop) : p → q → p := by
   intros hp _
   assumption
 
-example (p q r : Prop) (hpq : p → q) (hqr : q → r) (hp : p) : r := by
+theorem example2 (p q r : Prop) (hpq : p → q) (hqr : q → r) (hp : p) : r := by
   apply hqr
   exact hpq hp
 

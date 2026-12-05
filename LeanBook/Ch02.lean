@@ -23,6 +23,7 @@ def q : Bool × String := (true, "hello")
 def t : String × String × String := ("x", "y", "z")
 
 #check Nat
+#check String
 #check Bool × String
 #eval q.1
 #eval q.snd
@@ -34,6 +35,8 @@ def f : Nat → Nat := fun x => x + 5
 def mystery : Bool → Bool := fun x => x && false
 
 #check f
+#check Nat.add
+#check Nat.succ
 #eval f 3
 #eval mystery true
 
