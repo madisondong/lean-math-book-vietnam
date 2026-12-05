@@ -8,14 +8,14 @@
 \node[record] (cg) at (0,3.1) {\texttt{CommGroup}};
 \node[record] (g) at (-3,1.55) {\texttt{Group}};
 \node[record] (cm) at (3,1.55) {\texttt{CommMonoid}};
-\node[record] (m) at (0,0) {\texttt{M : Monoid}};
-\node[record] (carrier) at (5,0) {\texttt{M.carrier : Type}};
+\node[record] (m) at (0,0) {\texttt{Monoid}};
+\node[record] (carrier) at (5,0) {\texttt{Type}};
 \draw[projection] (cg) -- node[edge name, above, sloped] {\texttt{toGroup}} (g);
 \draw[projection] (cg) -- node[edge name, above, sloped] {\texttt{toCommMonoid}} (cm);
 \draw[projection] (g) -- node[edge name, below, sloped] {\texttt{toMonoid}} (m);
 \draw[projection] (cm) -- node[edge name, below, sloped] {\texttt{toMonoid}} (m);
-\draw[projection, dashed] (m) -- node[edge name, above] {\texttt{CoeSort}} (carrier);
+\draw[projection, dashed] (m) -- node[edge name, above] {\texttt{M ↦ M.carrier}} (carrier);
 \end{tikzpicture}
-\caption{Hai đường liền cho cùng một \texttt{Monoid}. Đường nét đứt lấy kiểu nền của \texttt{M}.}
+\caption{Hai đường từ \texttt{CommGroup} xuống \texttt{Monoid} cho cùng một kết quả. Mũi tên nét đứt lấy kiểu nền nhờ \texttt{CoeSort}.}
 \label{fig:compact-coercion-diamond}
 \end{figure}

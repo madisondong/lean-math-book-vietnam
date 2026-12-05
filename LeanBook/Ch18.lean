@@ -37,7 +37,8 @@ theorem fixed_threshold_iff {s : ℕ → ℝ} {a : ℝ} {N : ℕ} :
   · intro h n hn
     by_contra hne
     have hpos : 0 < |s n - a| := abs_pos.mpr (sub_ne_zero.mpr hne)
-    exact (lt_irrefl _) (h _ hpos n hn)
+    have hbound := h (|s n - a|) hpos n hn
+    exact (lt_irrefl _) hbound
   · intro h ε hε n hn
     simpa only [h n hn, sub_self, abs_zero] using hε
 -- END: ch18-fixed-threshold

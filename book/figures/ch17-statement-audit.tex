@@ -3,22 +3,26 @@
     inner xsep=7pt, inner ysep=5pt},
   audit arrow/.style={draw=BookTeal, ->, >=latex, semithick},
   audit label/.style={font=\footnotesize, text=BookTeal, inner sep=2pt}]
-  \node[audit box, text width=4.7cm] (compare) at (-2.4,0)
-    {Phát biểu \(S\) đã khớp với câu toán học?};
-  \node[audit box, text width=3.5cm] (revise) at (3.9,0)
-    {Sửa \(S\) rồi đối chiếu lại};
-  \node[audit box, text width=4.7cm] (freeze) at (-2.4,-1.5)
-    {Giữ nguyên phát biểu \(S\)};
-  \node[audit box, text width=3.8cm] (proof) at (-3.7,-2.95)
-    {Có chứng minh \(S\)};
-  \node[audit box, text width=4.4cm] (counterexample) at (2.5,-2.95)
-    {Có phản ví dụ và chứng minh \(\neg S\)};
-  \node[audit box, text width=7.1cm] (axioms) at (-0.6,-4.75)
-    {Kiểm tra chứng minh bằng Lean\par Xem \texttt{\#print axioms} của định lý};
-  \draw[audit arrow] (compare) -- node[audit label, above] {còn lệch} (revise);
-  \draw[audit arrow] (compare) -- node[audit label, right] {đã khớp} (freeze);
+  \node[audit box, text width=4.7cm] (compare) at (-0.6,0)
+    {Phát biểu Lean \(S\) đã diễn đạt đúng bài toán chưa?};
+  \node[audit box, text width=2.4cm] (revise) at (4.7,0)
+    {Sửa phát biểu \(S\)};
+  \node[audit box, text width=4.7cm] (freeze) at (-0.6,-1.55)
+    {Giữ nguyên \(S\) khi thử chứng minh};
+  \node[audit box, text width=3.7cm] (proof) at (-4.65,-3.05)
+    {Có chứng minh cho \(S\)};
+  \node[audit box, text width=3.7cm] (counterexample) at (0,-3.05)
+    {Có phản ví dụ\par Chứng minh \(\neg S\)};
+  \node[audit box, text width=4cm] (pending) at (4.65,-3.05)
+    {Chưa chứng minh hay bác bỏ được\par Ghi lại chỗ còn vướng};
+  \node[audit box, text width=7.1cm] (axioms) at (-2.35,-4.85)
+    {Chạy Lean để kiểm tra chứng minh\par Đọc \texttt{\#print axioms} của định lý};
+  \draw[audit arrow] (compare) -- node[audit label, above] {chưa} (revise);
+  \draw[audit arrow] (revise.north) -- ++(0,0.55) -| (compare.north);
+  \draw[audit arrow] (compare) -- node[audit label, right] {đúng} (freeze);
   \draw[audit arrow] (freeze) -- (proof);
   \draw[audit arrow] (freeze) -- (counterexample);
+  \draw[audit arrow] (freeze) -- (pending);
   \draw[audit arrow] (proof.south) -- (proof.south |- axioms.north);
   \draw[audit arrow] (counterexample.south) -- (counterexample.south |- axioms.north);
 \end{tikzpicture}

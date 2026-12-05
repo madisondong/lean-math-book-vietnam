@@ -41,17 +41,19 @@ ta dùng cấu trúc \Verb|Field|.
 \label{sec:paper-nilpotent-add}
 
 Một phần tử \(x\) gọi là lũy linh (\emph{nilpotent}) nếu
-\(x^m=0\) với một số nguyên dương \(m\).
-Mathlib viết tính chất này là \Verb|IsNilpotent x| và cho phép
-chỉ số mũ bằng \(0\). Hai cách phát biểu tương đương vì từ
-\(x^m=0\) ta luôn có \(x^{m+1}=0\).
+\(x^m=0\) với một số tự nhiên dương \(m\). Mathlib dùng
+\Verb|IsNilpotent x| với số mũ tự nhiên. Ta luôn có thể chọn số
+mũ dương vì nếu \(x^m=0\) thì \(x^{m+1}=x^m x=0\).
 
-Giả sử \(x^m=y^n=0\) với \(m,n>0\). Khi \(xy=yx\), ta triển
-khai \((x+y)^{m+n-1}\) theo công thức nhị thức. Mỗi số hạng
-chứa ít nhất \(m\) thừa số \(x\) hoặc ít nhất \(n\) thừa số \(y\).
-Vì vậy mọi số hạng đều bằng \(0\). Bổ đề
-\Verb|Commute.isNilpotent_add| nhận chứng minh \Verb|Commute x y|.
-Trong vành giao hoán, \Verb|Commute.all x y| cho chứng minh đó.
+Giả sử \(x^m=y^n=0\) với \(m,n>0\). Nhờ \(xy=yx\), ta dùng
+công thức nhị thức cho \((x+y)^{m+n-1}\). Mỗi số hạng chứa
+\(x^i y^j\) với \(i+j=m+n-1\). Nếu \(i<m\) và \(j<n\),
+tổng \(i+j\) chỉ đến \(m+n-2\). Vì vậy ít nhất một trong hai
+lũy thừa \(x^i,y^j\) bằng \(0\), và cả tổng bằng \(0\).
+
+Bổ đề \Verb|Commute.isNilpotent_add| nhận giả thiết
+\Verb|Commute x y|, tức \(xy=yx\). Trong vành giao hoán,
+\Verb|Commute.all x y| cung cấp đúng giả thiết này.
 
 \LeanCode{ch21-nilpotent-add}
 
@@ -60,11 +62,12 @@ Trong vành ma trận \(2\times2\) trên \(\mathbb Z\), lấy
   A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
   B=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
 \]
-Ta có \(A^2=B^2=0\), còn \((A+B)^2=I\). Nếu \((A+B)^k=0\),
-nâng hai vế lên bình phương cho \((A+B)^{2k}=0\), trong khi
-\(((A+B)^2)^k=I\). Vậy tổng của hai phần tử lũy linh có thể
-không lũy linh khi bỏ điều kiện giao hoán. Cách tìm bổ đề qua
-giả thiết \Verb|Commute x y| lấy từ bài 3.9 ở buổi 4.
+Ta có \(A^2=B^2=0\). Hai tích \(AB\) và \(BA\) khác nhau,
+và tổng của chúng là ma trận đơn vị \(I\). Do đó \((A+B)^2=I\)
+và mọi lũy thừa chẵn của \(A+B\) đều bằng \(I\). Nếu có
+\((A+B)^k=0\), bình phương hai vế sẽ cho \((A+B)^{2k}=0\),
+mâu thuẫn. Bài 3.9 ở buổi 4 gợi cách đọc giả thiết
+\Verb|Commute x y| khi tra bổ đề.
 \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{Đề bài buổi 4 của Michail Karatarakis}.
 
 \section{Hạng, số chiều và giả thiết hữu hạn chiều}

@@ -99,22 +99,20 @@ hoặc \texttt{false} vào kiểu kết quả.
 
 \LeanCode{ch03-match}
 
-Hai dòng \texttt{rfl} kiểm tra kết quả của \texttt{f\_fixed}
-trên từng đầu vào.
-
+\Needspace{5\baselineskip}
 Kiểu của \texttt{f\_fixed} còn viết là
 \(\Pi_{x:\texttt{Bool}} T(x)\), gọi là kiểu \(\Pi\)
-(\emph{Pi type}). Ở Hình~\ref{fig:compact-pi}, mỗi
-đầu vào \(x\) xác định một kiểu \(T(x)\). Nhánh
-tương ứng của hàm trả về một giá trị có kiểu đó.
+(\emph{Pi type}). Với mỗi đầu vào \(x\), hàm chọn một
+giá trị trong kiểu \(T(x)\). Hai mũi tên ở
+Hình~\ref{fig:compact-pi} đi tới hai giá trị mà các ví dụ
+\texttt{rfl} vừa kiểm tra.
 
 \begin{figure}[htbp]
   \centering
   \input{figures/compact-pi}
-  \caption{Cùng một hàm \texttt{f\_fixed} trả về chuỗi \texttt{"Hi"}
-    tại \texttt{false} và số \(5\) tại \texttt{true}.
-    Hình vẽ theo ý tưởng trong
-    \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#representation-of-a--type-1}{Lean Compact Course, buổi 3, tr.~17}.}
+  \caption{Hàm \texttt{f\_fixed} chọn một giá trị trong kiểu kết
+    quả ứng với mỗi đầu vào. Phỏng theo
+    \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#representation-of-a--type-1}{Lean Compact Course, Buổi 3, tr.~14, 17}.}
   \label{fig:compact-pi}
 \end{figure}
 

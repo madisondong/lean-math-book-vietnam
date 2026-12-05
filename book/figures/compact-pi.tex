@@ -1,15 +1,19 @@
 \begin{tikzpicture}[
-  output/.style={draw=BookRule, fill=BookTint, rounded corners=2pt,
-    minimum width=43mm, minimum height=13mm, align=center, inner sep=4pt},
+  fiber/.style={draw=BookRule, fill=BookTint, rounded corners=2pt,
+    minimum width=43mm, minimum height=18mm},
+  value/.style={draw=BookTeal, fill=white, rounded corners=2pt,
+    minimum width=13mm, inner sep=3pt, font=\small},
   input/.style={text=BookTeal, font=\small, inner sep=3pt}
 ]
-  \node[output] (strings) at (-2.65,1.7)
-    {\(T(\texttt{false})=\texttt{String}\)\\[2pt]\texttt{"Hi"}};
-  \node[output] (naturals) at (2.65,1.7)
-    {\(T(\texttt{true})=\texttt{Nat}\)\\[2pt]\(5\)};
+  \node[fiber] at (-2.65,1.80) {};
+  \node[fiber] at (2.65,1.80) {};
+  \node at (-2.65,2.28) {\(T(\texttt{false})=\texttt{String}\)};
+  \node at (2.65,2.28) {\(T(\texttt{true})=\texttt{Nat}\)};
+  \node[value] (string) at (-2.65,1.50) {\texttt{"Hi"}};
+  \node[value] (natural) at (2.65,1.50) {\(5\)};
   \node[input] (false) at (-2.65,0) {\texttt{false}};
   \node[input] (true) at (2.65,0) {\texttt{true}};
-  \draw[->,semithick,BookTeal] (false.north) -- (strings.south);
-  \draw[->,semithick,BookTeal] (true.north) -- (naturals.south);
+  \draw[->,semithick,BookTeal] (false.north) -- (string.south);
+  \draw[->,semithick,BookTeal] (true.north) -- (natural.south);
   \node[text=BookTeal, font=\small] at (0,0.72) {\texttt{f\_fixed}};
 \end{tikzpicture}

@@ -22,7 +22,17 @@ end Logic
 def BoolList (n : Nat) : Type := { l : List Bool // l.length = n }
 
 example : Σ n : Nat, BoolList n := ⟨2, ⟨[true, false], rfl⟩⟩
+-- END: ch11-dependent-pairs
 
+-- BEGIN: ch11-sigma-projection
+def pr₂.{u, v} {A : Type u} {B : A → Type v} (p : Sigma B) : B p.1 :=
+  p.2
+
+example (p : Sigma BoolList) : p.2.1.length = p.1 :=
+  (pr₂ p).2
+-- END: ch11-sigma-projection
+
+-- BEGIN: ch11-psigma-subtype
 def toPSigma {A : Type} {P : A → Prop} : { x : A // P x } → Σ' x : A, P x
   | ⟨x, hx⟩ => ⟨x, hx⟩
 
@@ -36,15 +46,7 @@ example {A : Type} {P : A → Prop} (u : { x : A // P x }) : ofPSigma (toPSigma 
 example {A : Type} {P : A → Prop} (u : Σ' x : A, P x) : toPSigma (ofPSigma u) = u :=
   match u with
   | ⟨_, _⟩ => rfl
--- END: ch11-dependent-pairs
-
--- BEGIN: ch11-sigma-projection
-def pr₂.{u, v} {A : Type u} {B : A → Type v} (p : Sigma B) : B p.1 :=
-  p.2
-
-example (p : Sigma BoolList) : p.2.1.length = p.1 :=
-  (pr₂ p).2
--- END: ch11-sigma-projection
+-- END: ch11-psigma-subtype
 
 -- BEGIN: ch11-point
 structure Point where

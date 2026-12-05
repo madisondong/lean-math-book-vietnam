@@ -14,9 +14,9 @@ theorem g1_6 : (pathGraph 4).Adj 1 2 ∧ ¬ (pathGraph 4).Adj 0 2 := by
   decide
 
 open SimpleGraph in
-example : Nonempty ((pathGraph 4).Walk 0 2) := by
+example : ∃ w : (pathGraph 4).Walk 0 2, w.length = 2 ∧ w.support = [0, 1, 2] := by
   have h01 : (pathGraph 4).Adj 0 1 := pathGraph_adj.mpr (Or.inl rfl)
-  exact ⟨.cons h01 (.cons g1_6.1 .nil)⟩
+  exact ⟨.cons h01 (.cons g1_6.1 .nil), rfl, rfl⟩
 -- END: ch22-path-graph
 
 -- BEGIN: ch22-model

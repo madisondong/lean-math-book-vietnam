@@ -21,36 +21,39 @@ chứng để lấy ra và tính toán, ta có thể dùng kiểu con
 kiểu con gồm \(x\) và một chứng minh của \(P(x)\). Phép chiếu
 (\emph{projection}) cho phép lấy \(x\) ra.
 
-Trong một cặp phụ thuộc (\emph{dependent pair})
-\(\Sigma\,x:A,\,B(x)\), kiểu của thành phần thứ hai phụ thuộc
-vào thành phần thứ nhất. Chẳng hạn, ta ghép \(n\) với một danh
-sách \texttt{Bool} dài đúng \(n\). Ký hiệu \texttt{Σ'} còn cho
-phép thành phần thứ hai là một chứng minh. Hai hàm
-\texttt{toPSigma} và \texttt{ofPSigma} chuyển qua lại giữa trường
-hợp này và kiểu con.
+Để tạo một giá trị của kiểu \(\Sigma_{x:A} B(x)\)
+(\emph{Sigma type}), chọn \(x:A\) rồi chọn một giá trị
+trong kiểu \(B(x)\). Ta gọi kết quả là một cặp phụ thuộc
+(\emph{dependent pair}). Với \texttt{BoolList}, ta chọn
+độ dài \(n\) rồi chọn một danh sách \texttt{Bool} dài đúng \(n\).
 \LeanCode{ch11-dependent-pairs}
 
-Để lập một giá trị của kiểu \(\Sigma\) (\emph{Sigma type}),
-ta chọn một chỉ số \(n\), rồi chọn một giá trị ở cột
-tương ứng trong Hình~\ref{fig:compact-sigma}.
-Chẳng hạn, cặp \texttt{p} được chọn có \(n=2\) và danh sách
-\texttt{[true, false]}. Phép chiếu \texttt{p.1} lấy chỉ số \(2\).
-Phép chiếu \texttt{p.2} lấy danh sách kèm chứng minh độ dài,
-nên kết quả có kiểu \texttt{BoolList p.1}. Khai báo
-\texttt{pr₂} dưới đây viết kiểu đó cho một họ kiểu bất kỳ.
+\Needspace{6\baselineskip}
+Hình~\ref{fig:compact-sigma} biểu diễn cặp \texttt{p} có
+độ dài \(2\) và danh sách \texttt{[true, false]}.
+Phép chiếu \texttt{p.1} lấy \(2\). Phép chiếu \texttt{p.2}
+lấy danh sách kèm chứng minh độ dài, nên kết quả có kiểu
+\texttt{BoolList p.1}. Hàm \texttt{pr₂} viết rõ sự phụ
+thuộc này cho một họ kiểu bất kỳ.\footnote{Xem
+\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#relations-between--types-and--types}{Lean Compact Course, Buổi 3, tr.~16}.}
 
 \begin{figure}[htbp]
   \centering
   \input{figures/compact-sigma}
-  \caption{Ba cột đầu của họ \texttt{BoolList}. Hình làm nổi bật
-    một cặp có chỉ số \(2\) và chỉ ghi phần danh sách của mỗi
-    giá trị minh họa.
-    Hình vẽ theo ý tưởng trong
-    \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#representation-of-a--type}{Lean Compact Course, buổi 3, tr.~9–11}.}
+  \caption{Mỗi ô ghi ví dụ về danh sách ở một độ dài. Hình chỉ
+    hiện phần danh sách của cặp \texttt{p}. Mũi tên
+    \texttt{p.1} lấy chỉ số \(2\) của cặp ấy.
+    Phỏng theo
+    \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#representation-of-a--type}{Lean Compact Course, Buổi 3, tr.~9–11}.}
   \label{fig:compact-sigma}
 \end{figure}
 
 \LeanCode{ch11-sigma-projection}
+
+Ký hiệu \texttt{Σ'} cho phép thành phần thứ hai là
+một chứng minh. Hai hàm \texttt{toPSigma} và \texttt{ofPSigma}
+chuyển qua lại giữa trường hợp này và kiểu con.
+\LeanCode{ch11-psigma-subtype}
 
 Khảo sát B của Homework 5 so sánh mức vũ trụ, các phép chiếu và
 điều kiện bằng nhau trong từng trường hợp. Xem Mục~\ref{app:hw5-b}.
@@ -131,24 +134,29 @@ luật giao hoán vào \texttt{Ab}.
 \subsection{Hai đường ép kiểu cho cùng một monoid}
 \label{sec:compact-coercion-diamond}
 
-Một nhóm giao hoán có thể cho ta một monoid theo hai đường.
-Qua \texttt{Group}, ta bỏ luật giao hoán rồi bỏ nghịch đảo.
-Qua \texttt{CommMonoid}, ta bỏ nghịch đảo rồi bỏ luật giao hoán.
-Hình~\ref{fig:compact-coercion-diamond} vẽ các phép chiếu
-(\emph{projections}) của hai đường, với \texttt{Group} và
-\texttt{Monoid} lấy từ đoạn mã trên.
+Từ một nhóm giao hoán, có hai cách lấy monoid bên dưới.
+Qua \texttt{Group}, ta bỏ chứng minh giao hoán trước. Qua
+\texttt{CommMonoid}, ta bỏ phép nghịch đảo và các luật của nó trước.
+Hình~\ref{fig:compact-coercion-diamond} ghi tên các phép chiếu
+trên cả hai đường. Kiểu \texttt{Group} và
+\texttt{Monoid} đã khai báo ở mục trước.
 
 \input{figures/compact_coercion_diamond}
 
 Bốn khai báo \texttt{local instance} cho Lean dùng các phép
-chiếu làm phép ép kiểu \texttt{Coe}.
-Trong đoạn mã, hai hợp thành bằng nhau theo định nghĩa, nên
-\texttt{rfl} đủ để kiểm tra chúng. Khi gọi \texttt{chosenUnit G},
-Lean tự chèn phép ép kiểu để đưa \texttt{G} về monoid mà hàm cần.
-Kiểu kết quả \texttt{M} của hàm lại dùng \texttt{CoeSort} để
-lấy \texttt{M.carrier}, như đường nét đứt trong hình.
+chiếu làm phép ép kiểu \texttt{Coe}. Ví dụ cuối viết rõ từng
+phép chiếu. Hai cách lấy monoid cho kết quả bằng nhau theo
+định nghĩa, nên \texttt{rfl} chứng minh được đẳng thức.
 
 \LeanCode{compact-coercion-diamond}
+
+\Needspace{7\baselineskip}
+Khi gọi \texttt{chosenUnit G}, Lean tự lấy monoid từ \texttt{G}
+để truyền cho hàm. Trong kiểu kết quả của \texttt{chosenUnit},
+\texttt{CoeSort} cho phép viết \texttt{M} thay cho
+\texttt{M.carrier}, như mũi tên nét đứt trong hình.
+
+\LeanCode{compact-coercion-application}
 
 Hai đường ép kiểu đi từ cùng một kiểu đến cùng một kiểu đích
 tạo thành một hình thoi ép kiểu (\emph{coercion diamond}). Khi

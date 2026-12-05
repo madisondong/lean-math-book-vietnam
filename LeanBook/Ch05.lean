@@ -26,11 +26,9 @@ def characteristic_function_of_second_summand {X Y : Type} : X ⊕ Y → Bool
   | .inl _ => false
   | .inr _ => true
 
-example : characteristic_function_of_second_summand
-    (Sum.inl 0 : Nat ⊕ Nat) = false := rfl
-
-example : characteristic_function_of_second_summand
-    (Sum.inr 0 : Nat ⊕ Nat) = true := rfl
+example :
+    let tag := @characteristic_function_of_second_summand Nat Nat
+    (tag (.inl 0), tag (.inr 0)) = (false, true) := rfl
 -- END: ch05-sum-tag
 
 -- BEGIN: ch05-or-tag-restriction

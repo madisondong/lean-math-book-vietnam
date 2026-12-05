@@ -79,23 +79,22 @@ này cho một mục tiêu \(r\) bất kỳ.
 
 \subsection{Khi cần biết dữ liệu đến từ vế nào}
 
-Xét hai giá trị kiểu \texttt{Nat ⊕ Nat} cùng mang số
-\(0\). \texttt{Sum.inl 0} đặt số \(0\) ở vế trái.
-\texttt{Sum.inr 0} đặt số \(0\) ở vế phải.
-Hàm dưới đây trả về \texttt{true} đúng khi giá trị
-đến từ vế phải.
+Trong kiểu tổng (\emph{sum type}) \texttt{Nat ⊕ Nat},
+\texttt{Sum.inl 0} và \texttt{Sum.inr 0} đều chứa số \(0\).
+Hàm dưới đây đọc nhãn đi kèm số đó. Nó trả về \texttt{false}
+cho vế trái và \texttt{true} cho vế phải.
 
 \LeanCode{ch05-sum-tag}
 
-Với chứng minh của \texttt{True ∨ True}, cách so khớp
-hai hàm dựng của \texttt{Or} để trả về \texttt{Bool}
-bị Lean từ chối. Khi xét một phép tuyển bằng
-\texttt{Or.elim}, kết quả phải là chứng minh của một
-mệnh đề. Dòng cuối cho thấy với bất kỳ hàm
-\texttt{readSide} nào nhận một chứng minh như vậy,
-hai cách dựng chứng minh cho cùng kết quả Boolean.
-Chương~\ref{ch:phu-dinh-co-dien} giải thích vì sao
-\texttt{rfl} đủ ở đây.
+\Needspace{7\baselineskip}
+Với \texttt{True ∨ True}, Lean từ chối phép so khớp
+trả về \texttt{Bool}. Phép xét hai trường hợp của
+\texttt{Or} chỉ cho kết quả trong \texttt{Prop}.
+Ví dụ cuối xét một hàm \texttt{readSide} nhận chứng minh
+của \texttt{True ∨ True} và trả về \texttt{Bool}. Dù dùng
+\texttt{Or.inl} hay \texttt{Or.inr} để dựng chứng minh, hàm
+vẫn cho cùng một kết quả. Chương~\ref{ch:phu-dinh-co-dien}
+giải thích vì sao hai cách dựng ấy cho chứng minh bằng nhau.
 
 \LeanCode{ch05-or-tag-restriction}
 

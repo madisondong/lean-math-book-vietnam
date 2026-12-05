@@ -37,14 +37,17 @@ Mathlib của dự án và xem các bổ đề gần đó.
 
 \subsection{Khi tìm không thấy bổ đề}
 
-Trên \(\mathbb R\), hãy thử tìm bổ đề cho \((\sqrt x)^2=x\).
-Nếu chưa có điều kiện về \(x\), mục tiêu này sai tại \(x=-1\).
-Mathlib đặt \(\sqrt{x}=0\) khi \(x<0\), nên hai vế lần lượt
-là \(0\) và \(-1\). Khi đã có \(0\leq x\), bổ đề
-\Verb|Real.sq_sqrt| áp dụng được ngay. Nếu công cụ tìm kiếm
-thất bại, thử kiểm tra các giá trị biên hoặc các giả thiết về dấu.
+Thử dùng \Verb|exact?| để chứng minh \((\sqrt x)^2=x\) với
+\(x\in\mathbb R\). Khi Lean báo chưa giải được mục tiêu, hãy xét
+\(x=-1\). Mathlib quy ước \(\sqrt{x}=0\) khi \(x<0\), nên hai vế
+lần lượt bằng \(0\) và \(-1\). Đoạn mã sau kiểm tra phản ví dụ
+rồi thử lại \Verb|exact?| với giả thiết \(0\leq x\).
 
 \LeanCode{ch17-sqrt-search}
+\LeanOutput{ch17-sqrt-search}
+
+Trong lời giải hoàn chỉnh, có thể thay lệnh dò tìm bằng gợi ý
+\Verb|exact Real.sq_sqrt hx|.
 
 \section{Một nhóm có \texorpdfstring{\(x^2=1\)}{x bình phương bằng 1} với mọi phần tử}
 
@@ -84,43 +87,39 @@ là số lẻ ngay cả khi \(n\) chẵn. \Verb|refine| áp dụng bổ đề v�
 \section{Đọc phát biểu trước khi kiểm tra chứng minh}
 \label{sec:kiem-phat-bieu}
 
-Mọi số tự nhiên dương đều có số liền trước. Trong \Verb|Known| dưới đây,
-giả thiết \(0<n\) bị bỏ sót. Lệnh \Verb|#print Known| cho thấy
-\(n=0\) vẫn nằm trong phạm vi của lượng từ. Nếu giả sử \Verb|Known|
-đúng, ta có số tự nhiên \(m\) thỏa \(m+1=0\). Từ mâu thuẫn ấy,
-\Verb|omega| giải được cả mục tiêu \(2+2=5\).
+Mọi số tự nhiên dương đều có số liền trước. Hãy đọc kết quả của
+\Verb|#print Known|. Lượng từ \(\forall n\) bao gồm cả \(n=0\),
+vì phát biểu thiếu điều kiện \(0<n\). Nếu giả sử \Verb|Known|
+đúng, ta suy ra \(m+1=0\) với một số tự nhiên \(m\). Từ mâu thuẫn
+đó, \Verb|omega| kết thúc được cả chứng minh với mục tiêu \(2+2=5\).
 
 \LeanCode{ch17-predecessor-axioms}
 \LeanOutput{ch17-predecessor-axioms}
 
-Điều kiện \Verb|h : Known| nằm ngay trong chữ ký của \Verb|new_result|.
-Nó là giả thiết của định lý có điều kiện, nên \Verb|#print axioms|
-không liệt kê \Verb|h|. Lệnh này truy ra các tiên đề mà khai báo
-phụ thuộc, kể cả khi chúng nằm trong bổ đề được gọi. Vì vậy, nếu
-kết quả in ra có \Verb|sorryAx|, ta biết có một bước còn bỏ trống
-trong chuỗi phụ thuộc. Các tên như \Verb|propext| hay \Verb|Quot.sound|
-là những tiên đề chuẩn của Lean. Muốn biết định lý đã chứng minh
-đúng câu toán học cần hình thức hóa hay chưa, ta vẫn phải đọc chữ ký
-và những định nghĩa mà nó dùng. Xem thêm cách so sánh các tiên đề
-trong Chương~\ref{ch:lagrange-cauchy}.
+\Verb|#print axioms| liệt kê các tiên đề mà định lý dùng trực tiếp
+hoặc qua những bổ đề khác. Ở đây kết quả chỉ có hai tiên đề chuẩn
+\Verb|propext| và \Verb|Quot.sound|. Giả thiết \Verb|h : Known|
+nằm trong chữ ký của \Verb|new_result|. Muốn biết định lý đang
+chứng minh điều gì, cần đọc chữ ký và mở các định nghĩa như \Verb|Known|.
+Nếu kết quả in thêm \Verb|sorryAx|, hãy lần theo các khai báo đã dùng
+để tìm bước chứng minh còn bỏ trống. Xem Chương~\ref{ch:lagrange-cauchy}.
 
-Trong trường hợp này, ta chứng minh được \Verb|¬ Known|. Khi khôi phục
-điều kiện \(0<n\) trong \Verb|KnownFixed|, chọn \(m=n-1\).
-Giả thiết dương cho phép suy ra \((n-1)+1=n\) trong \(\mathbb N\).
+Ta cũng có thể dùng trường hợp \(n=0\) để chứng minh \Verb|¬ Known|.
+Trong phát biểu đã sửa \Verb|KnownFixed|, từ \(0<n\) ta suy ra
+\((n-1)+1=n\) trong \(\mathbb N\). Vậy chọn \(m=n-1\).
 
 \LeanCode{ch17-predecessor-statements}
 
-Trước khi nhờ người khác hoặc một trợ lý AI viết chứng minh, có thể
-đặt tên cho phát biểu đã duyệt bằng \Verb|def Statement : Prop| như
-ở Mục~\ref{sec:kiem-mau-so}. Giữ nguyên phần định nghĩa khi thử chứng
-minh. Nếu tìm được phản ví dụ, hãy kiểm tra nó đối với chính phát biểu
-đó. Hình~\ref{fig:ch17-statement-audit} cho thấy khi nào quay lại sửa
-phát biểu và khi nào đọc các tiên đề của một khai báo đã được Lean kiểm tra.
+Trước khi nhờ người khác hoặc trợ lý AI viết chứng minh, hãy đối
+chiếu phát biểu Lean với bài toán. Có thể đặt tên cho mệnh đề đã
+đối chiếu bằng \Verb|def Statement : Prop| như ở Mục~\ref{sec:kiem-mau-so}.
+Giữ nguyên định nghĩa khi thử chứng minh. Hình~\ref{fig:ch17-statement-audit}
+cho biết cách xử lý khi có chứng minh, có phản ví dụ hoặc còn vướng.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
   \centering
   \input{figures/ch17-statement-audit}
-  \caption{Các bước đối chiếu một phát biểu và kiểm tra một chứng minh hoặc phản ví dụ.}
+  \caption{Đối chiếu phát biểu Lean và xử lý kết quả thử chứng minh.}
   \label{fig:ch17-statement-audit}
 \end{figure}
 

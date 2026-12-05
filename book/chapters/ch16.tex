@@ -59,28 +59,29 @@ thứ hai, \Verb|field_simp [hy] at h| khử mẫu ngay trong giả thiết
 Ở ví dụ cuối, \Verb|positivity| dùng \(x^2\geq0\) để thấy mẫu
 \(x^2+1\) dương. Tử số dương theo giả thiết.
 
-\subsection{Thử mẫu số bằng không}
+\subsection{Kiểm tra trường hợp mẫu số bằng 0}
 \label{sec:kiem-mau-so}
 
-Trên giấy, khi viết \((a/b)b=a\), ta thường ngầm hiểu \(b\ne0\).
-Trên \(\mathbb Q\) trong Mathlib, phép chia được định nghĩa cho cả
-mẫu số \(0\), với \(a/0=0\). Vậy phát biểu đẳng thức cho mọi
-\(a,b\in\mathbb Q\) có đúng không?
+Khi viết \((a/b)b=a\) trên giấy, ta thường ngầm hiểu \(b\ne0\).
+Với số hữu tỉ, Mathlib quy ước \(a/0=0\). Nếu viết đẳng thức cho
+mọi \(a,b\in\mathbb Q\), phát biểu sẽ bao gồm cả trường hợp \(b=0\).
 
 \LeanCode{ch16-rational-counterexample}
 \LeanOutput{ch16-rational-counterexample}
 
-Lệnh \Verb|#eval| tính vế trái khi \(a=1\) và \(b=0\).
-Để chứng minh \Verb|¬ Statement|, ta giả sử có chứng minh \Verb|h|
-của \Verb|Statement| rồi dùng \Verb|h 1 0|. Kết quả buộc
-\(0=1\), và \Verb|norm_num| chỉ ra mâu thuẫn. Với giả thiết
-\(b\ne0\), bổ đề \Verb|div_mul_cancel₀| cho đúng đẳng thức cần chứng minh.
+Với \(a=1\) và \(b=0\), \Verb|#eval| cho vế trái bằng \(0\),
+còn vế phải bằng \(1\). Để kiểm tra phản ví dụ bằng Lean, ta giả sử
+\Verb|h : Statement| rồi dùng \Verb|h 1 0|. Lệnh \Verb|norm_num|
+rút gọn đẳng thức thu được thành mâu thuẫn \(0=1\).
+
+Khi bổ sung giả thiết \(b\ne0\), ta chứng minh đẳng thức bằng
+bổ đề \Verb|div_mul_cancel₀|.
 
 \LeanCode{ch16-rational-cancellation}
 
-Nhật ký Buổi 3 của BGSMath ghi lại phản ví dụ này. Trợ lý giữ
-nguyên \Verb|Statement| và chứng minh phủ định. Bản có thêm điều
-kiện \(b\ne0\) là một định lý riêng.
+Trong lượt thử ở Buổi 3 của BGSMath, trợ lý AI giữ nguyên
+\Verb|Statement| và chứng minh \Verb|¬ Statement|. Định lý có thêm
+điều kiện \(b\ne0\) lấy từ bài khởi động ở Buổi 2.
 
 \section{Đọc tên bổ đề trong Mathlib}
 

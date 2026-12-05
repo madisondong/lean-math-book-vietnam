@@ -1,25 +1,6 @@
 \chapter{Hình thức hóa một bài báo qua ví dụ Hex}
 \label{ch:hex}
 
-\section{Một cạnh và một hành trình}
-\label{sec:paper-graph-walk}
-
-Hình~\ref{fig:paper-path-graph} vẽ \texttt{pathGraph 4} trên
-các đỉnh \(0,1,2,3\). Viết \texttt{G.Adj u v} khi \(u\) và \(v\)
-kề nhau trong đồ thị \texttt{G}. Bổ đề \texttt{pathGraph\_adj}
-cho biết điều kiện ở đây là hai số ghi trên đỉnh hơn kém nhau đúng
-một đơn vị. Vì thế \(1\) kề \(2\), còn \(0\) muốn đi tới \(2\)
-phải qua \(1\).
-
-\input{figures/path-graph-walk}
-\LeanCode{ch22-path-graph}
-
-Một hành trình (\emph{walk}) từ \(0\) tới \(2\) được ghép bằng hai
-lần dùng \texttt{.cons}, mỗi lần thêm một cạnh ở đầu. Đoạn
-\texttt{.nil} kết thúc ngay tại \(2\). Kiểu của hành trình ghi cả
-hai đầu, nên Lean kiểm tra rằng cạnh trước kết thúc đúng ở nơi
-cạnh sau bắt đầu. Hai đầu có thể nối với nhau dù chúng không kề.
-
 \section{Thế nào là một đường thắng?}
 
 Trong bài báo của Peter Selinger, bàn Hex có \(n\) hàng và \(n\)
@@ -34,6 +15,30 @@ nhiều ô nhất. Số cạnh trên dãy có thể khác số ô. Trên bàn
 \(1\times1\), ô duy nhất chạm cả hai biên, nên dãy có \(0\)
 cạnh và đường thắng có độ dài \(1\).
 
+\subsection{Đếm cạnh và đếm đỉnh trong một hành trình}
+\label{sec:paper-graph-walk}
+
+Trước khi mã hóa bàn Hex, hãy thử trên đồ thị đơn giản ở
+Hình~\ref{fig:paper-path-graph}. Đồ thị \texttt{pathGraph 4}
+có bốn đỉnh, đánh số từ \(0\) đến \(3\). Mệnh đề
+\texttt{G.Adj u v} nói rằng \(u\) và \(v\) kề nhau trong đồ thị
+\texttt{G}. Bổ đề \texttt{pathGraph\_adj} cho biết hai đỉnh kề
+nhau khi và chỉ khi hai số ghi trên chúng hơn kém nhau đúng một
+đơn vị. Đi từ \(0\) qua \(1\) tới \(2\) cần hai cạnh.
+
+\input{figures/path-graph-walk}
+\LeanCode{ch22-path-graph}
+
+\Needspace{5\baselineskip}
+Một hành trình (\emph{walk}) ghi một dãy đỉnh mà hai đỉnh liên
+tiếp luôn kề nhau. Trong mã, bắt đầu với \texttt{.nil} tại đỉnh
+\(2\), rồi dùng \texttt{.cons} để ghép cạnh \(1\!-!2\) và sau
+đó ghép cạnh \(0\!-!1\) vào đầu. Hai chữ \texttt{rfl} kiểm tra
+\texttt{w.length} bằng \(2\) và \texttt{w.support} là danh sách
+ba đỉnh \texttt{[0, 1, 2]}.
+
+\subsection{Mô hình bàn Hex trong Lean}
+
 \LeanCode{ch22-model}
 
 Một ô có hai tọa độ kiểu \texttt{Fin n}. Từ một ô,
@@ -41,10 +46,10 @@ Một ô có hai tọa độ kiểu \texttt{Fin n}. Từ một ô,
 \texttt{SimpleGraph.fromRel} tạo đồ thị vô hướng nên các
 chiều ngược lại cũng là cạnh. Kiểu \texttt{(board n).Walk a b}
 lưu một hành trình từ \(a\) đến \(b\).
-Danh sách \texttt{w.support} ghi các ô hành trình đi qua.
-Điều kiện cuối của \texttt{IsWinningConnection} buộc cả
-danh sách ấy nằm trong \(S\). Ta dùng \texttt{Finset} để
-viết quan hệ tập con và đếm số ô bằng \texttt{S.card}.
+Ở đây, các đỉnh trong \texttt{w.support} là các ô. Điều kiện
+cuối của \texttt{IsWinningConnection} yêu cầu mỗi ô trong danh
+sách thuộc \(S\). Lean lưu \(S\) dưới dạng \texttt{Finset} và
+đếm số ô của tập bằng \texttt{S.card}.
 
 \section{Từ cận trên đến độ dài lớn nhất}
 

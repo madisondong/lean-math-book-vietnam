@@ -154,46 +154,47 @@ Mỗi phần tử lũy đẳng nhưng \(rb=r\ne b=br\).
 \label{sec:compact-prime-irreducible}
 
 Trong một monoid giao hoán, phần tử \(u\) khả nghịch (\emph{unit})
-nếu có \(v\) với \(uv=1\). Phần tử bất khả quy
-(\emph{irreducible element}) là phần tử không khả nghịch mà trong
-mọi cách viết \(p=ab\), ít nhất một thừa số phải khả nghịch.
-Trong monoid không có phần tử \(0\) được chỉ định, gọi \(p\) là
-phần tử nguyên tố (\emph{prime element}) nếu \(p\) không khả
-nghịch và thỏa bổ đề Euclid
+nếu có \(v\) với \(uv=1\). Phần tử \(p\) bất khả quy
+(\emph{irreducible}) nếu nó không khả nghịch và mọi cách viết
+\(p=ab\) đều có ít nhất một thừa số khả nghịch. Với monoid chỉ
+xét phép nhân và đơn vị, phần tử \(p\) là nguyên tố (\emph{prime})
+nếu nó không khả nghịch và thỏa bổ đề Euclid với mọi \(a,b\)
 \[
   p\mid ab \ \Longrightarrow\ p\mid a\ \lor\ p\mid b.
 \]
 Ở đây \(p\mid a\) có nghĩa là \(a=pc\) với một \(c\) trong monoid.
 
-Giả sử monoid còn có luật giản ước và \(p\) là nguyên tố. Để xét
-một phân tích \(p=ab\), dùng bổ đề Euclid vì \(p\mid ab\).
-Nếu \(p\mid a\), viết \(a=pc\). Thay \(p=ab\) cho ta
-\(a\cdot1=a\cdot(bc)\). Giản ước \(a\) để được \(bc=1\), nên
-\(b\) khả nghịch. Nếu \(p\mid b\), dùng tính giao hoán để viết
-\(p=ba\) rồi áp dụng cùng lập luận. Đây là chỗ
-\texttt{unit\_of\_factor\_dvd} được dùng hai lần.
+Giả sử monoid có luật giản ước và \(p\) là nguyên tố. Với một
+phân tích \(p=ab\), ta có \(ab=p\cdot1\), nên bổ đề Euclid cho
+\(p\mid a\) hoặc \(p\mid b\). Nếu \(p\mid a\), viết \(a=pc\).
+Thay \(p=ab\) và dùng luật kết hợp, ta được
+\(a\cdot1=a\cdot(bc)\). Giản ước \(a\) cho \(bc=1\), vậy \(b\)
+khả nghịch. Nếu \(p\mid b\), đổi \(ab\) thành \(ba\) rồi áp dụng
+bổ đề \texttt{unit\_of\_factor\_dvd} để suy ra \(a\) khả nghịch.
 
+\Needspace{5\baselineskip}
 \LeanCode{compact-prime-to-irreducible}
 
 \subsection{Một phản ví dụ cho chiều đảo}
 
-Xét các lũy thừa hình thức \(t^n\) với \(n=0\) hoặc \(n\geq2\).
-Nhân bằng cách cộng số mũ, nên \(t^0\) là đơn vị và phép nhân có
-luật giản ước. Chỉ \(t^0\) khả nghịch vì tổng hai số mũ tự nhiên
-chỉ bằng \(0\) khi cả hai bằng \(0\). Hai số mũ khác \(0\) có
-tổng ít nhất \(4\), nên \(t^2\) bất khả quy.
+Xét các ký hiệu \(t^n\) với \(n=0\) hoặc \(n\geq2\). Hai ký hiệu
+bằng nhau khi cùng số mũ, và ta nhân chúng bằng cách cộng số mũ.
+Vậy \(t^0\) là đơn vị và phép nhân có luật giản ước. Chỉ \(t^0\)
+khả nghịch, vì để hai số mũ tự nhiên có tổng bằng \(0\) thì cả
+hai phải bằng \(0\). Hai số mũ dương có tổng ít nhất \(4\), nên
+mọi phân tích của \(t^2\) đều có thừa số \(t^0\).
 
-Tuy vậy, \(t^2\) chia \(t^3t^3=t^6\), với thương \(t^4\).
-Nó không chia \(t^3\), vì thương khi ấy phải có số mũ \(1\),
-đã bị loại khỏi monoid. Vậy \(t^2\) bác bỏ chiều từ bất khả quy
-đến nguyên tố, ngay cả khi có luật giản ước.
+Ta có \(t^2\mid t^3t^3\) vì \(t^3t^3=t^2t^4\). Trong khi đó,
+\(t^3=t^2t^n\) buộc \(n=1\), một số mũ không có trong monoid
+này. Vậy \(t^2\) bất khả quy nhưng không nguyên tố.
 
 \LeanCode{compact-prime-example-model}
 
-\texttt{AddSubmonoid} giữ tập số mũ cùng phép cộng.
-\texttt{Multiplicative} viết phép cộng ấy bằng ký hiệu nhân.
-Hai định lý dưới đây dùng các bất đẳng thức về số mũ vừa nêu.
-Xem chứng minh đầy đủ trong \path{LeanBook/CompactPrime.lean}.
+Khai báo \texttt{Exponents} chứng minh tập số mũ chứa \(0\) và
+đóng với phép cộng. \texttt{Multiplicative} dùng phép cộng đó
+làm phép nhân cho \texttt{PowerMonoid}. Hai định lý
+\texttt{t2\_irreducible} và \texttt{t2\_not\_prime} dùng các phép
+tính về số mũ vừa nêu. Xem mã trong \path{LeanBook/CompactPrime.lean}.
 
 \LeanCode{compact-prime-counterexample-result}
 

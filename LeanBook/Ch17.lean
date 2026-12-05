@@ -46,8 +46,8 @@ example : ¬ ∀ x : ℝ, Real.sqrt x ^ 2 = x := by
   rw [hroot] at hneg
   norm_num at hneg
 
-example (x : ℝ) (hx : 0 ≤ x) : Real.sqrt x ^ 2 = x :=
-  Real.sq_sqrt hx
+example (x : ℝ) (hx : 0 ≤ x) : Real.sqrt x ^ 2 = x := by
+  exact?
 -- END: ch17-sqrt-search
 
 -- BEGIN: ch17-squares

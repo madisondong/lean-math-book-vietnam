@@ -19,10 +19,12 @@ local instance : Coe CommGroup CommMonoid := ⟨CommGroup.toCommMonoid⟩
 
 example (G : CommGroup) :
     G.toGroup.toMonoid = G.toCommMonoid.toMonoid := rfl
+-- END: compact-coercion-diamond
 
+-- BEGIN: compact-coercion-application
 def chosenUnit (M : Monoid) : M := M.one
 
 example (G : CommGroup) : chosenUnit G = G.one := rfl
--- END: compact-coercion-diamond
+-- END: compact-coercion-application
 
 end LeanBook.CompactCoercions

@@ -34,19 +34,16 @@ trong phép tính sai số.
 
 \subsection{Khi một mốc dùng được cho mọi sai số}
 
-Nếu \(s(n)=a\) với mọi \(n\geq N\), dãy hằng từ chỉ số
-\(N\) trở đi (\emph{eventually constant}). Mốc này dùng được
-cho mọi \(\varepsilon>0\) vì sai số bằng \(0\). Đây là
-lập luận đằng sau bài tập về dãy hằng từ một chỉ số trở
-đi trong Lean Compact Course.
+Bài tập trong Lean Compact Course cho \(s(n)=a\) với
+mọi \(n\geq N\) và yêu cầu chứng minh \(s\) hội tụ.
+Dãy hằng kể từ \(N\) (\emph{eventually constant}) nên
+mốc \(N\) dùng được cho mọi sai số dương, vì sai số bằng \(0\).
 
-Chiều ngược cũng đúng. Giả sử một mốc \(N\) dùng được
-với mọi sai số dương. Với bất kỳ \(n\geq N\), nếu
-\(s(n)\ne a\), chọn chính \(\varepsilon=|s(n)-a|>0\).
-Ước lượng sẽ nói rằng \(|s(n)-a|<|s(n)-a|\), điều không
-thể xảy ra. Như vậy, đổi thứ tự lượng từ ở trên biến
-điều kiện hội tụ thành điều kiện dãy bằng \(a\) từ mốc
-\(N\) trở đi.
+Nếu đã có cùng một mốc \(N\) dùng được cho mọi sai số dương,
+ta cũng suy ra dãy bằng \(a\) từ mốc đó. Thật vậy, với một
+\(n\geq N\), nếu \(s(n)\ne a\), hãy chọn chính
+\(\varepsilon=|s(n)-a|\). Khi đó \(\varepsilon>0\), còn giả thiết
+cho \(\varepsilon<\varepsilon\), mâu thuẫn.
 
 \LeanCode{ch18-fixed-threshold}
 
