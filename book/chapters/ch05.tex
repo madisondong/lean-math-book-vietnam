@@ -142,19 +142,21 @@ kết quả. Trong nhánh biết \(q\), hãy xét phép tuyển thứ hai.
 \begin{exercise}[Đọc cả hai nhãn của kiểu tổng]
 \label{ex:ch05-compact-sum-tags}
 Viết \texttt{characteristic\_function\_of\_first\_summand}
-cho kiểu tổng \(X\oplus Y\), trả về \texttt{true} khi giá
-trị đến từ vế trái. Tạo một giá trị vế phải của
-\texttt{Nat ⊕ List String}. Dùng \texttt{\#eval} để thử
-hàm vừa viết và hàm đọc vế phải trong chương.
+có kiểu \(X\oplus Y\to\texttt{Bool}\). Hàm trả về
+\texttt{true} cho vế trái và \texttt{false} cho vế phải.
+Tạo một giá trị thuộc vế phải của \texttt{Nat ⊕ List String},
+rồi dùng \texttt{\#eval} để thử hàm vừa viết và hàm đọc vế
+phải trong chương.
 \href{https://matematiflo.github.io/LeanCompactCourse/ITP/Lecture1/LeanSyntax.lean}{Lean Compact Course, \texttt{LeanSyntax.lean}, bài 3–4}.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch05-compact-sum-tags}.}
-So khớp mẫu \texttt{.inl} và \texttt{.inr} để đọc nhãn.
-Hàm chỉ cần nhãn nên cả hai mẫu dùng dấu \texttt{\_}
-cho dữ liệu bên trong. Với \texttt{.inr ["Lean"]}, hàm
-đọc vế trái cho \texttt{false}, hàm đọc vế phải cho
-\texttt{true}.
+Dùng hai mẫu \texttt{.inl \_} và \texttt{.inr \_} để
+xét vế trái và vế phải. Dấu \texttt{\_} bỏ qua dữ liệu
+đi kèm. Kiểu của \texttt{rightSample} cho Lean biết
+\texttt{.inr ["Lean"]} là \texttt{Sum.inr} áp dụng vào một
+danh sách chuỗi. Khi thử trên giá trị này, kết quả của
+hai hàm lần lượt là \texttt{false} và \texttt{true}.
 \LeanCode{ch05-compact-sum-tags}
 \LeanOutput{ch05-compact-sum-tags}
 

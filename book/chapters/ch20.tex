@@ -249,8 +249,11 @@ Trong một monoid giao hoán có \(0\) và có \texttt{GCDMonoid},
 chứng minh \texttt{gcd a b} thỏa ba điều kiện. Sau đó chứng minh
 \texttt{Irreducible p} suy ra \texttt{Prime p} bằng cách xét xem
 \(\gcd(p,a)\) có khả nghịch hay không khi \(p\mid ab\).
-Phiên bản này dùng \texttt{GCDMonoid} của Mathlib để làm bài
-về chiều đảo ở \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture5.html#14}{Lean Compact Course, buổi 5, trang 14}.
+Đề gốc xét một monoid giao hoán có luật giản ước và giả sử
+mọi cặp phần tử có ước chung lớn nhất. Bản dùng Mathlib xét
+monoid có \(0\). Lớp \texttt{GCDMonoid} cung cấp \texttt{gcd},
+\texttt{lcm} và luật giản ước thừa số khác \(0\).
+\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture5.html#14}{Lean Compact Course, buổi 5, trang 14}.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:compact-prime-gcd}.}
@@ -261,15 +264,29 @@ cho biết mỗi ước chung chia ước chung lớn nhất.
 \LeanCode{sol-compact-gcd-spec}
 
 \Needspace{7\baselineskip}
-Đặt \(d=\gcd(p,a)\) và giả sử \(p\mid ab\). Nếu \(d\) khả
-nghịch, mọi ước chung của \(p,a\) đều khả nghịch vì chúng chia
-\(d\). Vậy \(p,a\) nguyên tố cùng nhau (\emph{relatively prime}).
-Bổ đề \texttt{IsRelPrime.dvd\_of\_dvd\_mul\_left} cho \(p\mid b\).
-Nếu \(d\) không khả nghịch, từ \(d\mid p\) viết được \(p=dq\).
-Vì \(p\) bất khả quy, \(q\) phải khả nghịch. Do đó \(p\mid d\),
-rồi \(p\mid a\) vì \(d\mid a\). Trong mã, \texttt{hp.dvd\_iff}
-cho quan hệ \texttt{Associated p d}, tức \(p\) và \(d\) sai khác
-một thừa số khả nghịch.
+Đặt \(d=\gcd(p,a)\) và giả sử \(p\mid ab\). Vì \(d\mid p\),
+ta viết \(p=dq\). Phần tử \(d\) khác \(0\) vì nếu \(d=0\)
+thì \(p=dq=0\), trái với \texttt{hp.ne\_zero}.
+
+Nếu \(d\) khả nghịch, mỗi ước chung \(c\) của \(p,a\) cũng
+khả nghịch. Thật vậy, từ \(d=cu\) và \(dv=1\) suy ra
+\(c(uv)=1\). Đây là điều kiện \texttt{IsRelPrime p a}, tức
+\(p,a\) nguyên tố cùng nhau (\emph{relatively prime}). Mã dùng
+\texttt{IsRelPrime.dvd\_of\_dvd\_mul\_left} để suy ra \(p\mid b\).
+
+Có thể thấy bước chia hết này qua ước chung lớn nhất. Từ
+\(p\mid pb\) và \(p\mid ab\), suy ra \(p\mid\gcd(pb,ab)\).
+Bổ đề \texttt{gcd\_mul\_right'} cho biết \(\gcd(pb,ab)\)
+là tích của \(db\) với một thừa số khả nghịch, nên \(p\mid db\).
+Viết \(db=pz=d(qz)\) rồi giản ước \(d\ne0\) để được \(b=qz\).
+Nếu \(v\) là nghịch đảo của \(d\), thì \(pv=dqv=q\), nên
+\(b=p(vz)\). Vậy \(p\mid b\).
+
+Nếu \(d\) không khả nghịch, tính bất khả quy của \(p=dq\) buộc
+\(q\) khả nghịch. Lấy \(q'\) sao cho \(qq'=1\), ta có \(d=pq'\).
+Vậy \(p\mid d\) và \(d\mid a\), suy ra \(p\mid a\). Trong mã,
+\texttt{hp.dvd\_iff} cho \texttt{Associated p d}, tức \(p\) và
+\(d\) sai khác một thừa số khả nghịch.
 
 Khi dựng chứng minh của \texttt{Prime p}, \texttt{hp.ne\_zero}
 và \texttt{hp.not\_isUnit} cho hai điều kiện đầu. Lập luận trên

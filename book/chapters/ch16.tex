@@ -148,23 +148,29 @@ minh bằng bổ đề số học. Nếu gặp giới hạn tài nguyên, ghi th
 
 \begin{exercise}[Nghịch đảo trên khoảng \texorpdfstring{\((0,1)\)}{(0, 1)}]
 \label{ex:ch16-reciprocal}
-Bác bỏ phát biểu
+Xét phát biểu
 \[
   \exists x\in(0,1),\ \forall M\in\mathbb R,\quad M<\frac{1}{x}.
 \]
-Đổi thứ tự hai lượng từ để diễn đạt rằng hàm \(x\mapsto 1/x\)
-không bị chặn trên ở \((0,1)\), rồi chứng minh phát biểu đã sửa.
+Phát biểu này đúng hay sai? Nếu sai, hãy chứng minh phủ định.
+Sau đó, hãy viết và chứng minh mệnh đề diễn đạt rằng hàm
+\(x\mapsto 1/x\) không bị chặn trên ở \((0,1)\).
 \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises2.lean}{BGSMath, Buổi 2, câu 3.4}.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch16-reciprocal}.}
 
-Ở phát biểu đầu, một giá trị \(x\) cố định phải dùng được với mọi \(M\).
-Chọn \(M=1/x\) thì bất đẳng thức trở thành \(1/x<1/x\), mâu thuẫn.
-Trong phát biểu đúng, ta được chọn \(x\) sau khi biết \(M\).
-Đặt \(t=\max(M,0)+2\) và chọn \(x=1/t\). Vì \(t>1\), ta có
-\(0<x<1\). Vì \(t>M\), ta có \(1/x=t>M\).
-Trong Lean, \Verb|div_lt_iff₀| cho phép nhân với mẫu số dương \(t\).
+Giả sử có một \(x\) thỏa bất đẳng thức với mọi \(M\).
+Lấy \(M=1/x\) thì được \(1/x<1/x\), mâu thuẫn.
+Phát biểu đúng cho phép chọn \(x\) theo \(M\).
+\[
+  \forall M\in\mathbb R,\ \exists x\in(0,1),\quad M<\frac{1}{x}.
+\]
+Với mỗi \(M\), đặt \(t=\max(M,0)+2\) và \(x=1/t\). Ta có
+\(t\ge 2\) và \(t\ge M+2\). Vì \(t>0\), ta được \(x>0\) và
+có thể nhân hai vế của \(1/t<1\) với \(t\) để đưa về \(1<t\).
+Cuối cùng \(1/x=t>M\). Bổ đề \Verb|div_lt_iff₀| thực hiện bước
+nhân với mẫu số dương.
 
 \LeanCode{ch16-bgsmath-reciprocal}
 

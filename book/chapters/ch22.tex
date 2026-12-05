@@ -32,8 +32,8 @@ nhau khi và chỉ khi hai số ghi trên chúng hơn kém nhau đúng một
 \Needspace{5\baselineskip}
 Một hành trình (\emph{walk}) ghi một dãy đỉnh mà hai đỉnh liên
 tiếp luôn kề nhau. Trong mã, bắt đầu với \texttt{.nil} tại đỉnh
-\(2\), rồi dùng \texttt{.cons} để ghép cạnh \(1\!-!2\) và sau
-đó ghép cạnh \(0\!-!1\) vào đầu. Hai chữ \texttt{rfl} kiểm tra
+\(2\), rồi dùng \texttt{.cons} để ghép cạnh \(1\!-\!2\) và sau
+đó ghép cạnh \(0\!-\!1\) vào đầu. Hai chữ \texttt{rfl} kiểm tra
 \texttt{w.length} bằng \(2\) và \texttt{w.support} là danh sách
 ba đỉnh \texttt{[0, 1, 2]}.
 
@@ -220,14 +220,19 @@ Phần kiểm tra tính kề lấy từ câu 1.7 trong
 
 \Needspace{18\baselineskip}
 \paragraph{Lời giải bài~\ref{ex:bgsmath-square-walk}.}
-Trên \Verb|Fin 4|, phép cộng lấy phần dư modulo \(4\), nên
-\(3+1=0\). Đây là cạnh khép vòng mà \Verb|pathGraph 4| ở
-Hình~\ref{fig:paper-path-graph} chưa có. Bổ đề
-\Verb|SimpleGraph.fromRel_adj| cho phép tính theo cả hai chiều
-của quan hệ, rồi \Verb|decide| kiểm tra các trường hợp cụ thể.
-Để dựng hành trình, bắt đầu tại \(2\) với \Verb|.nil|, ghép
-cạnh \(3\!-!2\) rồi ghép cạnh \(0\!-!3\). Lean kiểm tra số
-cạnh và danh sách đỉnh bằng cách rút gọn hành trình vừa dựng.
+Theo \Verb|SimpleGraph.fromRel_adj|, hai đỉnh \(i,j\) kề nhau
+đúng khi chúng khác nhau và có \(j=i+1\) hoặc \(i=j+1\).
+Phép cộng trên \Verb|Fin 4| lấy phần dư modulo \(4\), nên
+\(3+1=0\) cho cạnh nối \(0\) với \(3\). Với \(0\) và \(2\),
+cả hai đẳng thức đều sai. Cạnh nối \(3\) với \(2\) có vì
+\(2+1=3\). Sau khi viết lại tính kề bằng các đẳng thức này,
+ta dùng \Verb|decide| để Lean kiểm tra từng phép tính.
+
+Hành trình \Verb|.nil| tại \(2\) có độ dài \(0\) và danh
+sách đỉnh \Verb|[2]|. Lần lượt thêm cạnh nối \(3\) với \(2\)
+rồi cạnh nối \(0\) với \(3\) bằng \Verb|.cons|. Mỗi lần ghép
+thêm một cạnh, độ dài tăng một và đỉnh đầu mới được đưa vào
+đầu danh sách. Hai lần dùng \Verb|rfl| kiểm tra hai kết quả ấy.
 
 \LeanCode{ch22-ex-square}
 

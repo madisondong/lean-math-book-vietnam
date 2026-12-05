@@ -32,7 +32,7 @@ Số trang dưới đây là số thứ tự trang trong tệp PDF nguồn. Số
 | [Chương 21, Khi hai phần tử lũy linh giao hoán](book/chapters/ch21.tex#L40) | Buổi 4, tr. 17–18 và bài 3.9 trong `Exercises4.lean` | Đọc `Commute.isNilpotent_add` để tìm đúng giả thiết cần truyền. Phản ví dụ ma trận 2 × 2 giải thích bằng phép nhân cụ thể vì sao điều kiện giao hoán có ý nghĩa. Phần này nối ví dụ vành giao hoán của chương với cách tra bổ đề tổng quát hơn. |
 | [Chương 22, Đếm cạnh và đếm đỉnh trong một hành trình](book/chapters/ch22.tex#L18) | Buổi 4, tr. 14 và bài 1.6 trong `Exercises4.lean` | Sau khi đọc định nghĩa đường thắng Hex, người đọc thử đếm trên đồ thị bốn đỉnh. Lean kiểm tra hành trình 0, 1, 2 có hai cạnh và cho danh sách ba đỉnh. Hai phép đọc này được dùng ngay trong mô hình bàn Hex. |
 | [Phụ lục A, Dự án 2, Phạm trù, đẳng cấu và hàm tử](book/appendices/projects.tex#L76) | Buổi 4, tr. 19 và bài 4.3, 4.5 trong `Exercises4.lean` | Sơ đồ hai hàng theo dõi từng nguồn và đích. Mã đặt cạnh nhau thứ tự tính `g (f x)` trong phạm trù các kiểu và luật `F.map_comp` tổng quát. Đây là thao tác người đọc cần ngay khi triển khai dự án phạm trù. |
-| [Phụ lục A, Dự án 3, Một dự án mẫu về điểm bất động](book/appendices/projects.tex#L154) | Buổi 4, tr. 6–11 và 21, `Session4.lean`, `MyTheorem.lean` | Một định lý đủ ngắn để làm trọn quy trình. Hai phản ví dụ Lean kiểm tra vai trò của liên tục và của điều kiện gửi khoảng vào chính nó. Hai đồ thị chỉ ra hoành độ chung của giao điểm `f(x) = x` và điểm cắt trục hoành của `g(x) = f(x) - x`. Phần cuối dùng định lý giá trị trung gian trong Mathlib để giải giả thiết `IVT` và in danh sách tiên đề của định lý hoàn chỉnh. |
+| [Phụ lục A, Dự án 3, Một dự án mẫu về điểm bất động](book/appendices/projects.tex#L162) | Buổi 4, tr. 6–11 và 21, `Session4.lean`, `MyTheorem.lean` | Một định lý đủ ngắn để làm trọn quy trình. Hai phản ví dụ Lean kiểm tra vai trò của liên tục và của điều kiện gửi khoảng vào chính nó. Hai đồ thị chỉ ra hoành độ chung của giao điểm `f(x) = x` và điểm cắt trục hoành của `g(x) = f(x) - x`. Phần cuối dùng định lý giá trị trung gian trong Mathlib để giải giả thiết `IVT` và in danh sách tiên đề của định lý hoàn chỉnh. |
 
 ## Nội dung đã đối chiếu và giữ ở vị trí hiện có
 
@@ -55,18 +55,24 @@ Các bài dưới đây có đề trong `Exercises/` và lời giải trong `Sol
 | [Bài 3.4](book/chapters/ch03.tex#L145) | Lean Compact Course, Buổi 3, tr. 15 | Viết `zero-tuple` bằng `List.replicate` và chứng minh danh sách có đúng độ dài của đối số. |
 | [Bài 5.4](book/chapters/ch05.tex#L143) | Lean Compact Course, Buổi 1, `LeanSyntax.lean`, bài 3–4 về kiểu tổng | Viết hàm nhận ra vế trái và thử cả hai hàm đọc nhãn trên cùng một giá trị vế phải. |
 | [Bài 11.7](book/chapters/ch11.tex#L208) | Lean Compact Course, Buổi 3, tr. 18 | Chuyển qua lại giữa kiểu con của danh sách và `Vec` của Chương 10, rồi chứng minh hai phép chuyển là nghịch đảo của nhau. |
-| [Bài 11.8](book/chapters/ch11.tex#L235) | Lean Compact Course, Buổi 4, `AlgebraicStructures.lean`, bài 4 | Dựng lại nửa nhóm từ các trường của monoid và kiểm tra bằng `rfl` với phép chiếu Lean sinh ra. |
+| [Bài 11.8](book/chapters/ch11.tex#L249) | Lean Compact Course, Buổi 4, `AlgebraicStructures.lean`, bài 4 | Dựng lại nửa nhóm từ các trường của monoid và kiểm tra bằng `rfl` với phép chiếu Lean sinh ra. |
 | [Bài 16.8](book/chapters/ch16.tex#L150) | From Paper to Proof, Buổi 2, `Exercises2.lean`, câu 3.4 | Bác bỏ phát biểu sai về `1/x` trên khoảng mở `(0,1)`, đổi thứ tự lượng từ và dựng giá trị làm chứng cho phát biểu đúng. |
 | [Bài 17.5](book/chapters/ch17.tex#L152) | From Paper to Proof, Buổi 3, `Exercises3.lean`, câu 2.7 | Phát hiện hai giả thiết mâu thuẫn trong `a2_7`, chứng minh lại theo đề toán và đọc kết quả `#print axioms`. |
 | [Bài 20.4](book/chapters/ch20.tex#L245) | Lean Compact Course, Buổi 5, tr. 14 | Dùng `GCDMonoid` của Mathlib để chứng minh chiều từ bất khả quy đến nguyên tố, bằng cách xét ước chung lớn nhất. |
 | [Bài 21.7](book/chapters/ch21.tex#L255) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 3.13 và mở rộng từ câu 3.9 | Chọn số mũ làm chứng cho tính lũy linh, rồi tính số mũ của tổng trong trường hợp hai bình phương bằng 0 và hai phần tử giao hoán. |
 | [Bài 22.5](book/chapters/ch22.tex#L211) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 1.7 và phần mở rộng | Kiểm tra cạnh khép vòng trên `Fin 4`, dựng hành trình qua đỉnh 3, rồi kiểm tra số cạnh và danh sách đỉnh. |
 | [Bài A.1](book/appendices/projects.tex#L113) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 4.11 | Dựng ảnh của một đẳng cấu bằng hai cấu xạ và chứng minh hai luật nghịch đảo. |
-| [Bài A.2](book/appendices/projects.tex#L218) | From Paper to Proof, Buổi 4, `MyTheorem.lean`, mục Tests | Thử định lý điểm bất động với hàm hằng bằng 0 và kiểm tra điều gì xảy ra khi loại hai đầu mút. |
+| [Bài A.2](book/appendices/projects.tex#L227) | From Paper to Proof, Buổi 4, `MyTheorem.lean`, mục Tests | Thử định lý điểm bất động với hàm hằng bằng 0 và kiểm tra điều gì xảy ra khi loại hai đầu mút. |
+
+## Rà lại 11 bài tập trong bản 176 trang
+
+- Ở các bài 3.4, 11.8 và 20.4, ghi rõ những điểm đã điều chỉnh khi chọn bài từ Lean Compact Course. Bài `zero-tuple` dùng `List.replicate` cho phần đề gốc dựng bằng đệ quy. Nửa nhóm của sách có thêm trường `nonempty`. Bài chiều đảo dùng `GCDMonoid` của Mathlib trên monoid có 0.
+- Ở các bài 16.8 và 17.5, giữ phát biểu từ From Paper to Proof để người đọc tự nhận ra thứ tự lượng từ sai và các giả thiết không thể cùng đúng. Lời giải nêu phát biểu đã sửa, giải thích từng điều kiện cần dùng và đối chiếu kết quả `#print axioms` với chữ ký định lý.
+- Bổ sung các bước suy luận trong hai chiều chuyển đổi của Bài 11.7, hai trường hợp chia hết của Bài 20.4, phép khai triển ở Bài 21.7 và phép tính các cạnh ở Bài 22.5. Ở Phụ lục A, viết ra cả hai hợp thành của đẳng cấu và chỉ rõ mâu thuẫn khi tìm điểm bất động của hàm hằng bằng 0 trong khoảng mở.
 
 ## Kiểm tra bản dựng
 
 Các hình là mã TikZ nằm trong `book/figures/`. Các đoạn Lean mới nằm trong `LeanBook/`, được đưa vào PDF qua cùng cơ chế trích mã đang dùng cho 24 chương. Hai thư mục tài liệu nguồn dùng để đối chiếu, nên quá trình dựng sách chỉ cần các tệp của dự án sách.
 
 - `make pdf` đã chạy kiểm tra toàn bộ Lean, gồm 2.613 tác vụ thành công với tùy chọn coi cảnh báo là lỗi. Các đoạn mã trong PDF được trích từ tệp Lean đã kiểm tra.
-- Bản PDF LuaLaTeX cuối có 176 trang, đủ 24 chương và 119 bài tập, gồm 108 đề cũ giữ nguyên văn và 11 đề mới có lời giải. [Đọc bản PDF](output/pdf/lean-math-vi.pdf).
+- Bản PDF LuaLaTeX sau khi rà có 177 trang, đủ 24 chương và 119 bài tập. Đã xem lại đề, lời giải và đoạn mã của cả 11 bài được biên tập trên các trang kết xuất. [Đọc bản PDF](output/pdf/lean-math-vi.pdf).

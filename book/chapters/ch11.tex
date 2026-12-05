@@ -206,46 +206,67 @@ theo dùng lại các hình này để suy ra thể hiện \texttt{HasArea}.
 
 \begin{exercise}[Hai cách lưu một danh sách có độ dài cho trước]
 \label{ex:ch11-compact-sized-list}
-Cho một kiểu \(X\) và \(n:\mathbb N\). Viết hai hàm
+Cho một kiểu \(X\) và một số tự nhiên \(n\). Viết hai hàm
 \texttt{toSizedList} và \texttt{toVec} chuyển qua lại giữa
 \texttt{Vec X n} ở chương~\ref{ch:indexed-predicates} và kiểu con
-\texttt{\{xs : List X // xs.length = n\}}. Chứng minh
-hai lần chuyển theo hai chiều đều trả về giá trị ban đầu.
+\texttt{\{xs : List X // xs.length = n\}}. Hãy chứng minh
+rằng chuyển sang kiểu kia rồi chuyển ngược luôn trả lại giá
+trị ban đầu, dù bắt đầu từ kiểu nào.
 \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#subtypes}{Lean Compact Course, Buổi 3, tr.~18}.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch11-compact-sized-list}.}
-Từ một vectơ, ta lấy danh sách và giữ chứng minh độ dài.
-Khi thêm một phần tử vào đầu, \texttt{congrArg Nat.succ}
-tăng hai vế của đẳng thức độ dài lên một. Theo chiều
-ngược lại, nếu danh sách có dạng \texttt{x :: xs} và dài
-\(n+1\), \texttt{Nat.succ.inj} cho biết đuôi \texttt{xs}
-dài \(n\). Ta dựng vectơ cho đuôi rồi đặt \texttt{x} ở đầu.
-Hai trường hợp độ dài mâu thuẫn được loại bằng \texttt{nomatch}.
+Với vectơ rỗng, \texttt{toSizedList} ghép danh sách rỗng
+với chứng minh \texttt{rfl}. Với \texttt{.cons x v}, lời
+gọi đệ quy chuyển đuôi \texttt{v} có độ dài \(k\) thành danh
+sách dài \(k\). Sau khi thêm \texttt{x} vào đầu,
+\texttt{congrArg Nat.succ} cho đẳng thức độ dài \(k+1\).
+
+Theo chiều ngược lại, \texttt{vecOfLength} chuyển danh sách
+rỗng ở độ dài \(0\) thành vectơ rỗng. Danh sách rỗng
+ở độ dài dương và danh sách khác rỗng ở độ dài \(0\)
+đều mâu thuẫn với giả thiết độ dài. Mã dùng \texttt{nomatch}
+cho hai trường hợp đó. Nếu \texttt{x :: xs} dài \(k+1\),
+\texttt{Nat.succ.inj} cho biết đuôi \texttt{xs} dài \(k\).
+Ta dựng vectơ từ đuôi rồi thêm \texttt{x} vào đầu.
 \LeanCode{ch11-compact-sized-list-maps}
 
-Đi từ vectơ, lời gọi đệ quy khôi phục đuôi. Áp dụng
-\texttt{Vec.cons x} vào hai vế để khôi phục cả vectơ.
-Đi từ kiểu con, \texttt{list\_roundtrip} khôi phục phần
-danh sách theo cách tương tự. \texttt{Subtype.ext} dùng
-đẳng thức đó để suy ra đẳng thức giữa hai giá trị của kiểu con.
+Nếu bắt đầu từ vectơ rỗng, chuyển qua danh sách rỗng
+rồi trở lại cho chính vectơ rỗng, nên dùng \texttt{rfl}.
+Với \texttt{.cons x v}, lời gọi đệ quy khôi phục đuôi.
+Áp dụng \texttt{Vec.cons x} vào hai vế để khôi phục cả vectơ.
+
+Nếu bắt đầu từ kiểu con, trước hết \texttt{list\_roundtrip}
+chứng minh đẳng thức giữa hai danh sách. Trường hợp rỗng
+dùng \texttt{rfl}. Ở trường hợp \texttt{x :: xs}, áp dụng
+\texttt{List.cons x} vào đẳng thức của hai đuôi. Khi đã có
+đẳng thức danh sách, hai chứng minh độ dài có cùng một kiểu
+mệnh đề. Bổ đề \texttt{Subtype.ext} cho đẳng thức giữa hai giá
+trị của kiểu con chỉ từ đẳng thức danh sách.
 \LeanCode{ch11-compact-sized-list-inverses}
 
 \begin{exercise}[Tự viết phép chiếu từ monoid xuống nửa nhóm]
 \label{ex:compact-monoid-projection}
-Viết \texttt{customMonoidToSemigroup} để dựng một nửa nhóm
-từ các trường của monoid ở mục cấu trúc đóng gói. Chứng minh
-hàm này bằng phép chiếu \texttt{Monoid.toSemigroup} do Lean
-sinh ra. Đây là bài 4 trong
+Viết hàm \texttt{customMonoidToSemigroup} bằng cách lấy các
+trường cần thiết từ một monoid để dựng nửa nhóm. Dùng các kiểu
+ở mục cấu trúc đóng gói. Chứng minh hai hàm
+\texttt{customMonoidToSemigroup} và \texttt{Monoid.toSemigroup}
+bằng nhau. Đây là bài 4 trong
 \href{https://matematiflo.github.io/Luxembourg2026/PracticeFiles/AlgebraicStructures.lean}{\texttt{AlgebraicStructures.lean} của Lean Compact Course, Buổi 4}.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:compact-monoid-projection}.}
-Kiểu \texttt{Semigroup} của chương có bốn trường. Ta lấy lại
-kiểu nền, chứng minh kiểu đó khác rỗng, phép nhân và luật kết
-hợp. Chiếu xuống nửa nhóm rồi dựng lại bản ghi từ chính bốn
-trường của nó cho cùng một giá trị theo định nghĩa. Vì vậy
-\texttt{rfl} chứng minh được đẳng thức giữa hai hàm.
+Với mỗi monoid \texttt{M}, gọi \texttt{S} là nửa nhóm
+\texttt{M.toSemigroup}. Do \texttt{Monoid} kế thừa
+\texttt{Semigroup}, các trường \texttt{carrier}, \texttt{nonempty},
+\texttt{mul} và \texttt{mul\_assoc} của \texttt{M} đều lấy từ
+\texttt{S}. So với đề gốc, nửa nhóm trong sách có thêm trường
+\texttt{nonempty}, là chứng minh kiểu nền khác rỗng.
+
+Thân hàm ghép lại đúng bốn trường của \texttt{S}. Quy tắc eta
+(\emph{eta rule}) cho cấu trúc cho Lean coi bản ghi vừa ghép
+bằng \texttt{S} theo định nghĩa. Khi rút gọn, hai hàm đều gửi
+\texttt{M} tới \texttt{M.toSemigroup}, nên dùng được \texttt{rfl}.
 
 \LeanCode{sol-compact-monoid-projection}
 

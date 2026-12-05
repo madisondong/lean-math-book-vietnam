@@ -148,27 +148,28 @@ Dùng \(n=2\) và số mũ \(0\) để giải thích vì sao \Verb|Nat.even_pow'
 yêu cầu số mũ khác \(0\).
 \end{exercise}
 
-\begin{exercise}[Hai giả thiết không thể cùng đúng]
+\begin{exercise}[Đối chiếu giả thiết với đề toán]
 \label{ex:ch17-audit-square}
-Đề toán yêu cầu chứng minh \(x^2<x\) với \(x\in\mathbb R\) và
-\(0<x<1\). Khai báo \Verb|a2_7| có thêm \Verb|h3 : 1 < x|.
-Chỉ ra mâu thuẫn, rồi chứng minh định lý với giả thiết của đề và chạy
-\Verb|#print axioms|.
+Với \(x\in\mathbb R\), khai báo \Verb|a2_7| có chứng minh đúng đề
+\(0<x<1\Rightarrow x^2<x\) không? Mã nguồn dùng \Verb|linarith|
+với \Verb|h1 : 0 < x|, \Verb|h2 : x < 1| và \Verb|h3 : 1 < x|.
+Hãy giải thích, sửa nếu cần rồi chạy \Verb|#print axioms|.
 \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises3.lean}{BGSMath, Buổi 3, câu 2.7}.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch17-audit-square}.}
 
 Từ \(x<1\), \Verb|lt_asymm| cho \(\neg(1<x)\), mâu thuẫn với
-\Verb|h3|. Hai giả thiết của đề cùng đúng tại \(x=1/2\).
-Nhân hai vế của \(x<1\) với số dương \(x\) cho
+\Verb|h3|. Mâu thuẫn ấy đủ để \Verb|linarith| kết thúc chứng minh.
+Bỏ \Verb|h3| để trở về hai giả thiết của đề. Cả hai cùng đúng tại
+\(x=1/2\). Nhân hai vế của \(x<1\) với số dương \(x\) được
 \(x\cdot x<x\cdot1\), tức \(x^2<x\).
 
 \LeanCode{ch17-bgsmath-audit-square}
 \LeanOutput{ch17-bgsmath-audit-square}
 
-Kết quả chỉ liệt kê các tiên đề chuẩn của Lean. Giả thiết
-\Verb|h3| đã được bỏ ngay trong phát biểu của \Verb|a2_7|.
+Khi chạy mã gốc, Lean in cùng danh sách tiên đề và báo giả thiết
+\Verb|h1| không được dùng.
 
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture17.lean}{Dalhousie, Lecture 17}.

@@ -114,18 +114,26 @@ và các bài 4.3, 4.5 trong
 Cho hàm tử \(F:C\to D\) và đẳng cấu \(e:X\cong Y\) trong
 \(C\). Dựng đẳng cấu giữa \(F(X)\) và \(F(Y)\). Viết rõ cấu
 xạ theo từng chiều và chứng minh hai đẳng thức hợp thành.
-Đây là câu 4.11 trong
+Đề dựa trên câu 4.11 trong
 \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{bài tập Buổi 4 của From Paper to Proof}.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:bgsmath-map-iso}.}
-Lấy ảnh của cấu xạ thuận và cấu xạ ngược qua \(F\). Theo
-Hình~\ref{fig:paper-functor-composition}, hợp thành hai ảnh
-bằng ảnh của hợp thành. Trong Lean, viết lại theo chiều ngược
-của \Verb|F.map_comp| để gom hai lần lấy ảnh thành một. Hai
-luật của \(e\) đưa hợp thành bên trong về cấu xạ đồng nhất.
-Cuối cùng \Verb|F.map_id| cho cấu xạ đồng nhất ở \(D\).
-Mathlib có sẵn phép dựng này dưới tên \Verb|F.mapIso|.
+Gọi \(u:X\to Y\) là cấu xạ thuận và \(v:Y\to X\) là cấu xạ
+ngược của \(e\). Chọn \(F(u)\) làm cấu xạ từ \(F(X)\) đến
+\(F(Y)\) và \(F(v)\) làm cấu xạ theo chiều ngược lại.
+Tính hai hợp thành theo thứ tự mũi tên trong
+Hình~\ref{fig:paper-functor-composition}.
+\begin{align*}
+  F(u)\gg F(v) &= F(u\gg v) = F(1_X) = 1_{F(X)},\\
+  F(v)\gg F(u) &= F(v\gg u) = F(1_Y) = 1_{F(Y)}.
+\end{align*}
+Dấu \Verb|←| trước \Verb|F.map_comp| đưa phép hợp thành vào
+trong \(F\) ở đẳng thức đầu mỗi dòng. Các trường
+\Verb|e.hom_inv_id| và \Verb|e.inv_hom_id| cho đẳng thức ở
+giữa, rồi \Verb|F.map_id| cho đẳng thức cuối. Đề gốc gợi ý
+dùng phép dựng có sẵn \Verb|F.mapIso|. Đoạn mã dưới đây điền
+từng trường của đẳng cấu để thấy hai phép tính đó.
 
 \LeanCode{project-ex-map-iso}
 
@@ -161,6 +169,7 @@ Trong mã, ta khai báo \(f:\mathbb R\to\mathbb R\) và dùng
 trên đoạn ấy (\texttt{ContinuousOn}) và cần \(f(x)\in[0,1]\)
 với mọi \(x\in[0,1]\) (\texttt{MapsTo}).
 
+\Needspace{7\baselineskip}
 \LeanCode{project-fixed-statement}
 
 Chẳng hạn, \(f(x)=1/4+x/2\) liên tục và gửi \([0,1]\) vào
@@ -225,10 +234,18 @@ trong \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMat
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:bgsmath-fixed-endpoint}.}
-Hàm hằng liên tục, và giá trị \(0\) thuộc \([0,1]\), nên cả
-hai giả thiết đều đúng. Chọn \(c=0\), ta có \(f(c)=c\). Nếu
-chọn \(c\) trong khoảng mở \((0,1)\), điều kiện \(f(c)=c\)
-vẫn buộc \(c=0\), trái với \(0<c\). Ví dụ này cho thấy vì sao
-kết luận của dự án dùng đoạn đóng.
+Hàm hằng liên tục trên mọi tập, nên dùng
+\Verb|continuousOn_const| cho \([0,1]\). Để kiểm tra
+\Verb|MapsTo|, lấy bất kỳ \(x\in[0,1]\). Khi đó
+\(f(x)=0\in[0,1]\), vì \(0\) là đầu mút trái và \(0\le1\).
+Đó cũng là lý do có thể chọn \(c=0\) cho kết luận trên đoạn
+đóng. Đẳng thức \(f(0)=0\) đúng theo định nghĩa của \(f\).
+
+Trong Lean, \Verb|Ioo 0 1| là khoảng mở \((0,1)\). Nếu có
+\Verb|hc : c ∈ Ioo 0 1| thì \Verb|hc.1| cho \(0<c\), từ đó
+\Verb|ne_of_gt hc.1| cho \(c\ne0\). Nhưng \Verb|hfix : f c = c|
+cho \(0=c\) vì \(f(c)=0\). Đổi hai vế của \Verb|hfix| cho
+\(c=0\), mâu thuẫn. Vì vậy điểm bất động có thể nằm ở đầu mút
+như trong ví dụ này.
 
 \LeanCode{project-ex-fixed-endpoint}

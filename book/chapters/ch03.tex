@@ -143,21 +143,27 @@ trường hợp tương ứng.
 
 \begin{exercise}[Danh sách số \(0\) có độ dài cho trước]
 \label{ex:ch03-compact-zero-tuple}
-Tệp bài tập đã khai báo \texttt{Tuples n}, kiểu các danh sách
-số nguyên dài đúng \(n\). Viết hàm
+Trong tệp bài tập, một giá trị của \texttt{Tuples n} gồm
+một danh sách số nguyên và chứng minh danh sách dài \(n\).
+Viết hàm
 \texttt{«zero-tuple» : (n : Nat) → Tuples n} dùng
-\texttt{List.replicate}. Hãy kiểm tra danh sách nhận được
-khi \(n=3\). Phỏng theo
+\texttt{List.replicate} để tạo danh sách gồm \(n\) số \(0\).
+Kiểm tra kết quả khi \(n=3\). Phỏng theo
 \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#an-example-the-zero-tuple-function}{Lean Compact Course, Buổi 3, tr.~15}.
 \end{exercise}
 
 \Needspace{13\baselineskip}
 \paragraph{Lời giải bài~\ref{ex:ch03-compact-zero-tuple}.}
-\texttt{List.replicate n 0} tạo danh sách gồm \(n\) số \(0\).
-Ta ghép danh sách và chứng minh độ dài bằng \texttt{⟨…, …⟩}.
-Bổ đề \texttt{List.length\_replicate} cung cấp chứng minh.
-Phép chiếu \texttt{.1} lấy phần danh sách. Cặp dấu
-\texttt{«…»} cho phép dùng tên \texttt{zero-tuple} có gạch nối.
+Bài gốc dựng hàm bằng đệ quy theo độ dài. Bắt đầu với
+danh sách rỗng khi \(n=0\). Nếu đã có danh sách gồm \(k\) số
+\(0\), thêm \(0\) vào đầu để được danh sách gồm \(k+1\) số \(0\).
+
+Ở đây, \texttt{List.replicate n 0} tạo ngay danh sách cần tìm
+và \texttt{List.length\_replicate} chứng minh độ dài bằng \(n\).
+Ta ghép hai phần bằng \texttt{⟨…, …⟩}. Tại \(n=3\),
+phép chiếu \texttt{.1} lấy phần danh sách, rút gọn thành
+\texttt{[0, 0, 0]}, nên dùng được \texttt{rfl}.
+Dấu \texttt{«…»} cho phép đặt tên có gạch nối.
 \LeanCode{ch03-compact-zero-tuple}
 
 \subsection{Bài luyện theo Homework 1}

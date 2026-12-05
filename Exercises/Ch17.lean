@@ -14,6 +14,7 @@
 -- vì sao không thể bỏ điều kiện số mũ khác 0. Xem ví dụ even_square.
 
 -- 17.5. BGSMath, Exercises3.lean, câu 2.7.
--- Khai báo a2_7 cho x : ℝ, h1 : 0 < x, h2 : x < 1 và h3 : 1 < x.
--- Chứng minh hai giả thiết sau mâu thuẫn. Sau đó chứng minh x^2 < x
--- với h1 và h2. Đọc #print axioms của định lý đã sửa.
+-- Khai báo a2_7 dùng linarith để chứng minh x^2 < x, với x : ℝ
+-- và ba giả thiết h1 : 0 < x, h2 : x < 1, h3 : 1 < x.
+-- Khai báo này có giải đúng đề 0 < x < 1 ⇒ x^2 < x không?
+-- Giải thích, sửa nếu cần và chạy #print axioms.
