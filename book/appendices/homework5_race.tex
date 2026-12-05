@@ -1,0 +1,156 @@
+\section{Homework 5, khảo sát C. Về 1 trong ít bước nhất}
+\label{app:hw5-c}
+
+Xuất phát từ một số tự nhiên dương. Với số hiện tại lớn hơn \(1\),
+ta được trừ \(1\), chia \(2\) nếu chia hết cho \(2\), hoặc chia
+\(3\) nếu chia hết cho \(3\). Đến \(1\) thì dừng. Mỗi phép toán
+tính là một bước, và phép trừ vẫn được phép khi có thể chia.
+Trong tệp \texttt{Solutions/Homework5Race.lean},
+\texttt{Path n k} lưu một lượt chơi từ \(n\) về \(1\) dài đúng
+\(k\) bước. Các hàm dựng thêm bước \emph{đầu tiên} vào một đường
+đi đã biết. \texttt{Shortest n} lưu cả đường đi và chứng minh
+rằng mọi đường đi khác đều dài ít nhất bằng nó.
+\LeanCode{hw5-c-path}
+
+\subsection{C.1–C.2. Dựng đường đi}
+
+Đường bốn bước trong đề là \(10\to5\to4\to2\to1\), có các
+phép lần lượt là chia \(2\), trừ \(1\), chia \(2\), chia \(2\).
+Đường ba bước là \(10\to9\to3\to1\), dùng một phép trừ và hai
+phép chia \(3\). Khi khai báo \texttt{div\_three}, ta có thể
+ghi tường minh thương, chẳng hạn \(3\) với bước \(9\to3\).
+Điều kiện dương trong hai hàm dựng phép chia kiểm tra rằng
+mỗi thương là một trạng thái hợp lệ.
+
+Với số đầu \(m>0\), đặt \(n=m-1\). Ta luôn có đường đi \(n+1\)
+về \(1\) bằng \(n\) phép trừ. Chứng minh bằng quy nạp trên \(n\).
+Khi \(n=0\), dùng \texttt{done}. Khi thêm một đơn vị vào số đầu,
+đặt một bước \texttt{minus\_one} trước đường đi đã có.
+\LeanCode{hw5-c-countdown}
+
+\subsection{C.3–C.4. Tối ưu từ \(2\) và \(4\)}
+
+Không đi bước nào thì số đầu phải là \(1\). Với đúng một bước,
+số sau bước đó phải là \(1\), nên số đầu chỉ có thể là \(2\)
+hoặc \(3\). Đây là hai bổ đề \texttt{zero\_start} và
+\texttt{one\_step\_start}. Mỗi kết luận được suy ra từ việc
+đọc hàm dựng của đường đi.
+\LeanCode{hw5-c-first-small}
+
+Từ \(2\), chia \(2\) về \(1\) trong một bước. Không có
+đường không bước vì \(2\ne1\). Từ \(4\), chia \(2\) hai lần.
+Độ dài \(0\) đòi số đầu là \(1\), còn độ dài \(1\) đòi số đầu
+là \(2\) hoặc \(3\). Vì thế mọi đường từ \(4\) dài ít nhất hai bước.
+\LeanCode{hw5-c-small}
+
+\subsection{C.5. Hai bước chỉ có thể bắt đầu ở \(3,4,6,9\)}
+
+Sau bước đầu, phần đường đi còn lại dài đúng một bước. Nó
+bắt đầu tại \(2\) hoặc \(3\). Đảo phép trừ, phép chia \(2\)
+và phép chia \(3\) cho bảng sau.
+\[
+\begin{array}{c|ccc}
+\text{Số sau bước đầu}&\text{Trước phép trừ}&
+  \text{Trước phép chia }2&\text{Trước phép chia }3\\\hline
+2&3&4&6\\
+3&4&6&9
+\end{array}
+\]
+Mỗi số trong tập kết quả thực sự có một đường hai bước.
+Chẳng hạn, chọn \(3\to2\to1\), \(4\to2\to1\),
+\(6\to2\to1\) và \(9\to3\to1\).
+Số \(10\) vắng mặt trong cả ba danh sách ứng với độ dài
+\(0\), \(1\) và \(2\). Đường ba bước \texttt{playTen}
+do đó đạt tối ưu.
+\LeanCode{hw5-c-ten}
+
+\subsection{C.6. Một phản ví dụ khác cho quy tắc tham lam}
+
+Quy tắc tham lam ưu tiên chia \(3\), sau đó chia \(2\), rồi
+mới trừ \(1\). Từ \(11\), bước đầu bắt buộc là \(11\to10\)
+vì \(11\bmod2=1\) và \(11\bmod3=2\). Theo quy tắc tham lam,
+phần sau là \(10\to5\to4\to2\to1\), nên tổng cộng có năm
+bước. Dùng đường tối ưu của \(10\) thì được
+\(11\to10\to9\to3\to1\), dài bốn bước. Mọi đường từ \(11\)
+phải qua \(10\) ngay sau bước đầu và cần ít nhất ba bước
+nữa, theo C.5.
+
+Bổ đề thêm \texttt{firstMoves} tách một đường dài \(k+1\)
+thành một đường đuôi dài \(k\) và một phép đi đầu tiên hợp lệ.
+Trong hai nhánh chia, bổ đề diễn đạt cả điều kiện chia hết và
+chỉ số chính xác của đường đuôi. C.6 dùng bổ đề để loại hai
+nhánh này ở \(11\).
+\LeanCode{hw5-c-first}
+\LeanCode{hw5-c-eleven}
+
+\subsection{Thử thách C.6. Quy tắc cho bước đầu tối ưu}
+
+Với \(n\ge2\), gọi \(S(n)\) là tập những số có thể tới bằng
+đúng một bước.
+\[
+S(n)=\{n-1\}
+\cup\{n/2:\ 2\mid n\}
+\cup\{n/3:\ 3\mid n\}.
+\]
+Các thương trong bảng đều là số nguyên. Mọi phần tử \(m\) của
+\(S(n)\) thỏa \(1\le m<n\), và \(S(n)\) luôn có phần tử \(n-1\).
+Gọi \(d(n)\) là độ dài ngắn nhất. Công thức Bellman là
+\[
+ d(1)=0,\qquad
+ d(n)=1+\min_{m\in S(n)}d(m)\quad(n\ge2).
+\]
+Dùng quy nạp mạnh để chứng minh đồng thời công thức và sự
+đạt cận. Tại \(n=1\), đường rỗng đạt cận \(0\). Giả sử đã
+có đường tối ưu cho mọi số dương nhỏ hơn \(n\). Mỗi đường
+từ \(n\) bắt đầu bằng bước tới một \(m\in S(n)\). Phần đuôi
+dài ít nhất \(d(m)\) theo giả thiết quy nạp, nên tổng độ
+dài ít nhất bằng vế phải. Chọn một \(m\) đạt giá trị nhỏ nhất
+trong tập hữu hạn \(S(n)\), rồi ghép bước \(n\to m\) với
+đường tối ưu đã biết tại \(m\). Đường ghép đạt đúng cận.
+
+Quy tắc là tính các độ dài theo thứ tự tăng dần rồi chọn
+bước có \(d(m)\) nhỏ nhất. Nếu bằng nhau, ta có thể ưu tiên
+trừ \(1\), rồi chia \(2\), rồi chia \(3\). Mọi lựa chọn đạt
+giá trị nhỏ nhất đều cho một đường ngắn nhất khi tiếp tục
+theo cùng quy tắc. Quy tắc này cần biết độ dài tại các số
+nhỏ hơn và chứng minh trên cho biết vì sao dữ liệu đó đủ.
+
+Mã Lean dựng trực tiếp một giá trị \texttt{Shortest n}.
+\texttt{Candidate} lưu đường ghép hợp lệ và độ dài.
+\texttt{prefer} giữ ứng viên có độ dài nhỏ hơn, giữ ứng viên
+cũ khi hòa, và bỏ qua nhánh chia không hợp lệ. Hai bổ đề
+về \texttt{prefer} cho cận so với mỗi ứng viên.
+\LeanCode{hw5-c-minimum}
+
+Trong \texttt{solveSuccessors}, đối số \texttt{previous}
+cung cấp các chứng nhận tối ưu ở số nhỏ hơn \(n\). Ba nhánh
+chứng minh của nó xét đúng ba khả năng từ \texttt{firstMoves}.
+Ví dụ, với một đường bắt đầu bằng phép chia \(2\), kết quả
+\texttt{prefer} dài không quá ứng viên của phép chia \(2\).
+Ứng viên này dài \(1+d(n/2)\), và \texttt{next.optimal}
+chặn \(d(n/2)\) bởi độ dài của đường đuôi đã cho.
+\LeanCode{hw5-c-successors}
+\LeanCode{hw5-c-bellman}
+
+\subsection{Phép thử hữu hạn có thể chạy lại}
+
+Tệp Lean còn có cách tính bằng bảng \texttt{costTable}. Sau
+khi điền \(d(1)=0\), mỗi hàng lấy đúng các cột nhỏ hơn hàng
+đang tính. \texttt{greedyRow} cũng dùng bảng, nhưng chỉ nhìn
+cột mà quy tắc tham lam đã chọn. Đoạn lệnh dưới đây lần lượt
+in cặp độ dài tối ưu và tham lam từ \(10\) và \(11\), so
+sánh hai bảng với các hàm tương ứng ở \(1\) đến \(100\), rồi
+đếm số trường hợp ở \(1\) đến \(10\,000\).
+\LeanCode{hw5-c-checks}
+\LeanOutput{hw5-c-checks}
+
+Bộ ba cuối đếm lần lượt số điểm mà bảng tối ưu cho ít bước
+hơn, bằng, hoặc nhiều bước hơn bảng tham lam. Chạy
+\texttt{lake env lean Solutions/Homework5Race.lean} để kiểm
+tra lại. Các số đếm mô tả phạm vi đã thử. Kết luận quy tắc
+Bellman đạt tối ưu cho mọi số đầu dương đến từ quy nạp và
+trường \texttt{Shortest.optimal} đã được Lean kiểm tra.
+Ngoài các phép chạy, \texttt{shortest\_length\_unique} chứng
+minh hai chứng nhận tối ưu cho cùng số đầu có cùng độ dài.
+Dùng bổ đề này, Lean đối chiếu chính xác độ dài từ thuật toán
+với các chứng nhận đã dựng bằng tay ở \(1,2,10,11\).

@@ -1,0 +1,350 @@
+\section{Homework 4, khảo sát A. Tính ngoại diên của hàm}
+\label{app:hw4-a}
+
+Một đẳng thức \(f=g\) có thể được chứng minh sau khi so sánh
+cách viết của hai hạng hoặc sau khi chứng minh hai hàm cho cùng
+giá trị tại mọi đối số. Cách thứ nhất dùng \emph{đẳng thức theo
+định nghĩa} (\emph{definitional equality}). Nhân Lean nhận ra đẳng
+thức này qua các quy tắc như mở định nghĩa, tính toán và quy
+tắc \(\eta\). Cách thứ hai dùng \emph{tính ngoại diên của hàm}
+(\emph{function extensionality}) để chuyển các đẳng thức từng
+điểm thành một hạng chứng minh cho \(f=g\).
+
+\subsection{A. Ba cặp hàm}
+
+Với cặp đầu, phép cộng \texttt{Nat} rút gọn theo đối số thứ hai.
+Do đó \(n+0\) rút gọn thành \(n\), kể cả khi \(n\) là biến.
+Hai lệnh \texttt{\#reduce} in \texttt{fun n => n} và
+\texttt{fun a => a}. Tên \(n\) và \(a\) đều là biến bị ràng
+buộc bởi \texttt{fun}, nên việc đổi tên này giữ nguyên hạng.
+
+\LeanCode{hw4-a-defeq}
+\LeanOutput{hw4-a-defeq}
+
+Với cặp kế tiếp, \(1+x\) và \(x+1\) cộng theo hai thứ tự.
+Vế thứ nhất có đối số thứ hai là biến, còn vế thứ hai có
+đối số thứ hai cố định bằng \(1\). \texttt{rfl} báo
+\texttt{Type mismatch} ở đẳng thức giữa hai hàm. Định lý
+\texttt{one\_add} chứng minh từng đẳng thức từ tính giao hoán.
+\texttt{funext one\_add} dùng tất cả các đẳng thức đó để
+chứng minh hai hàm bằng nhau.
+
+\LeanCode{hw4-a-one-add}
+
+Với \texttt{double}, ta chứng minh trước mệnh đề
+\(D(n): \operatorname{double}(n)=2n\) bằng quy nạp
+(\emph{induction}) theo \(n\). Tại \(0\), hai vế rút gọn về \(0\).
+Ở bước kế tiếp, định nghĩa đệ quy cho
+\(\operatorname{double}(n+1)=\operatorname{double}(n)+2\).
+Áp dụng hàm \(k\mapsto k+2\) vào hai vế của giả thiết quy nạp
+cho \(\operatorname{double}(n)+2=2n+2\). Luật
+\texttt{Nat.mul\_succ} cho \(2(n+1)=2n+2\). Ta dùng luật
+theo chiều ngược. Sau cùng, \texttt{funext} cho đẳng thức
+giữa \texttt{double} và hàm nhân hai.
+
+\LeanCode{hw4-a-double}
+
+\subsection{B. Thử dừng ở các định lý đẳng thức}
+
+Một thử nghiệm là dùng \texttt{Eq.subst} để thay
+\(1+x\) bằng \(x+1\) sau khi đã chọn \(x\). Chọn vị từ
+\(P(y)\) là \((1+x)+0=y+0\). Phản xạ cho \(P(1+x)\).
+Thay thế theo \texttt{one\_add x} cho \(P(x+1)\).
+Cũng có thể dùng \texttt{congrArg} với hàm \(y\mapsto y+0\)
+để được cùng kết luận. Trong ví dụ \texttt{double}, phép
+quy nạp đã cho \texttt{double\_eq\_two\_mul} mà chưa dùng
+tính ngoại diên.
+
+\LeanCode{hw4-a-without-funext}
+
+Các bước trên cho \(\forall x,\ f(x)=g(x)\) trong cả hai ví dụ.
+Đưa \texttt{one\_add} vào đích \(f=g\) báo sai kiểu.
+\texttt{Eq.trans} nối đẳng thức cùng kiểu. Ta đang có đẳng thức
+trong \texttt{Nat}, còn đích là đẳng thức giữa hai hàm.
+
+\subsection{C. Hai chiều của đẳng thức từng điểm}
+
+Với \(f,g:A\to B\), đặt \(f\sim g\) khi
+\(\forall x:A,\ f(x)=g(x)\). Chiều thuận của
+\(f=g\leftrightarrow f\sim g\) dùng \texttt{congrFun}.
+Với \(x\) cố định, ánh xạ \(k\mapsto k(x)\) gửi đẳng thức
+giữa hai hàm thành đẳng thức giữa hai kết quả. Chiều
+ngược là \texttt{funext}.
+
+\LeanCode{hw4-a-eqext}
+
+Câu 7.2 về \texttt{curry} và \texttt{uncurry} có các chứng
+minh từng điểm bằng \texttt{rfl}. Với cách định nghĩa qua
+phép chiếu ở dưới, câu 7.3 và cả hai đẳng thức hợp thành ở
+câu 7.4 cũng chứng minh được bằng \texttt{rfl}.
+Thật vậy, mở định nghĩa đưa \texttt{uncurry (curry f)}
+về \(p\mapsto f(p.1,p.2)\). Với quy tắc \(\eta\) cho cặp,
+\((p.1,p.2)\) là \(p\) theo định nghĩa. Quy tắc \(\eta\)
+cho hàm đưa \(p\mapsto f(p)\) về \(f\). Vòng đi-về còn
+lại đưa về \(a\mapsto b\mapsto g(a)(b)\), rồi dùng
+\(\eta\) hai lần. Các phép hợp thành rút gọn tiếp về
+hàm đồng nhất.
+
+\LeanCode{hw4-a-curry}
+
+Vì vậy, bỏ \texttt{funext} vẫn giữ được toàn bộ kết quả
+của câu 7 đối với hai định nghĩa này. Nếu chỉ biết một
+mệnh đề từng điểm về hai hàm tùy ý, cách suy diễn trực
+tiếp ở phần B dừng tại mệnh đề đó. Quy tắc \(\eta\) giúp
+ở đây vì thân hàm có dạng cụ thể vừa phân tích.
+
+\subsection{D. Tính ngoại diên từ kiểu thương}
+
+Xét một máy có thể chạy vô hạn và hàm tính được
+\(s:\mathbb N\to\mathbb N\) như sau. Trên đầu vào \(n\),
+mô phỏng máy trong \(n\) bước rồi trả \(1\) nếu máy đã
+dừng, \(0\) nếu máy chưa dừng. Hàm \(s\) trùng hàm hằng
+\(0\) tại mọi đầu vào đúng khi máy không bao giờ dừng.
+Do đó, một thuật toán luôn dừng để quyết định đẳng thức
+từng điểm của mọi cặp hàm tính được sẽ giải được bài
+toán dừng. Lập luận này giải thích vì sao không thể xem
+so sánh từng điểm nói chung như một phép kiểm tra hữu
+hạn. Thử nghiệm với \texttt{one\_add} cho thấy sự khác
+biệt cụ thể trong Lean.
+
+\LeanCode{hw4-a-dependencies}
+\LeanOutput{hw4-a-dependencies}
+
+\texttt{funext} là định lý, với phụ thuộc
+\texttt{Quot.sound}. Định lý hai chiều
+\texttt{eq\_iff\_eqExt} có cùng phụ thuộc vì dùng
+\texttt{funext} ở chiều ngược. \texttt{congrFun} dùng
+đẳng thức đã cho nên danh sách tiên đề của nó rỗng.
+
+Tiên đề \texttt{Quot.sound} nói rằng nếu \(r(a,b)\) thì
+hai phần tử biểu diễn bởi \(a,b\) bằng nhau trong kiểu
+thương \texttt{Quot r}. Ta có thể tự làm phần thử thách
+của đề bài với quan hệ \(r(f,g)\) là đẳng thức từng
+điểm. Công thức dưới đây còn dùng được cho hàm phụ thuộc
+\(f,g:(x:A)\to B(x)\).
+
+Với mỗi \(x\), phép lấy giá trị \(k\mapsto k(x)\) cho
+cùng kết quả trên hai đại diện có quan hệ \(r\). Vì thế
+\texttt{Quot.lift} định nghĩa được phép lấy giá trị trên
+lớp thương. Gọi hàm thu được là \texttt{evalClass}.
+Theo quy tắc tính toán của \texttt{Quot.lift},
+\(\mathrm{evalClass}([k])(x)\) rút gọn thành \(k(x)\),
+trong đó \([k]\) là lớp có đại diện \(k\). Từ
+\([f]=[g]\) do \texttt{Quot.sound}, áp dụng
+\texttt{congrArg evalClass}. Hai đầu của chuỗi rút gọn
+về \(f\) và \(g\) theo phản xạ và quy tắc \(\eta\).
+
+\LeanCode{hw4-a-quotient}
+\LeanOutput{hw4-a-quotient}
+
+\subsection{E. Ba nguyên lý và các giả định}
+
+\LeanCode{hw4-a-three-principles}
+\LeanOutput{hw4-a-three-principles}
+
+Xét theo cách Lean cung cấp kết quả, ta có ba trường hợp.
+\begin{itemize}
+  \item \emph{Tính không phân biệt chứng minh}
+    (\emph{proof irrelevance}) thuộc đẳng thức theo định nghĩa.
+    Với \(h_1,h_2:p\), hai hạng có cùng kiểu mệnh đề \(p\),
+    nên \texttt{rfl} đủ.
+  \item Tính ngoại diên của hàm là một định lý dựa trên tiên
+    đề \texttt{Quot.sound} và quy tắc tính toán của kiểu thương.
+  \item \emph{Tính ngoại diên của mệnh đề}
+    (\emph{propositional extensionality}) được Lean cung cấp
+    trực tiếp qua tiên đề \texttt{propext}.
+\end{itemize}
+Hai trường hợp cuối dùng hai tiên đề khác nhau. Cách liệt kê
+này phân loại chúng theo nguồn gốc trong Lean. Tính không phân
+biệt chứng minh so sánh hai chứng minh của một mệnh đề đã
+cố định. Còn \texttt{propext} so sánh hai mệnh đề. Điều kiện
+tương ứng với “đồng ý tại mọi đối số” là \(p\leftrightarrow q\).
+Một chiều chuyển bất kỳ chứng minh nào của \(p\) thành
+chứng minh của \(q\), chiều kia chuyển ngược lại.
+
+Đối chiếu. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4, khảo sát A và câu 7}.
+\href{https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/}{Theorem Proving in Lean 4, mục về tiên đề và tính toán}.
+
+\section{Homework 4, khảo sát B. Đẳng thức và đẳng cấu}
+\label{app:hw4-b}
+
+Với \(f:A\to B\), một \emph{nghịch đảo hai phía}
+(\emph{two-sided inverse}) là \(g:B\to A\) sao cho
+\(g\circ f=\mathrm{id}_A\) và \(f\circ g=\mathrm{id}_B\).
+\texttt{isIso f} nói rằng có một nghịch đảo như vậy.
+\texttt{isomorphic A B} nói rằng có ít nhất một ánh xạ
+\(f:A\to B\) thỏa \texttt{isIso}. Cả hai định nghĩa dưới
+đây cho kết quả trong \texttt{Prop}.
+
+\LeanCode{hw4-b-definition}
+
+\subsection{A. Các luật của đẳng cấu}
+
+Hàm đồng nhất có nghịch đảo là chính nó. Cho
+\(f:A\to B\) và \(g:B\to C\) có nghịch đảo lần lượt là
+\(f'\) và \(g'\). Nghịch đảo của \(g\circ f\) là
+\(f'\circ g'\). Khi hợp theo thứ tự thứ nhất, \(g'\) khử
+\(g\) tại \(f(x)\), sau đó \(f'\) khử \(f\) tại \(x\).
+Theo thứ tự thứ hai, \(f\) khử \(f'\) tại \(g'(z)\)
+trước, rồi \(g\) khử \(g'\) tại \(z\). Trong Lean,
+\texttt{congrFun} lấy từng đẳng thức tại đối số cần dùng.
+\texttt{funext} nối chứng minh từng điểm thành hai luật
+hợp thành.
+
+\LeanCode{hw4-b-compose}
+
+Tính phản xạ lấy hàm đồng nhất. Tính đối xứng đổi vai trò
+của ánh xạ và nghịch đảo, đồng thời đổi thứ tự hai luật
+hợp thành. Tính bắc cầu lấy hợp hai ánh xạ và dùng
+\texttt{isIso\_comp}.
+
+\LeanCode{hw4-b-equivalence}
+
+Hai ví dụ đã xây dựng được là
+\[
+  (A\times B\to C)\cong (A\to B\to C),
+  \qquad
+  (A\times B)\times C\cong A\times(B\times C).
+\]
+Ở đây ký hiệu \(\cong\) viết tắt cho
+\texttt{isomorphic}. Ví dụ đầu dùng \texttt{curry},
+\texttt{uncurry} và hai đẳng thức hợp thành ở khảo sát A.
+Ví dụ hai đổi ngoặc của bộ ba. Mỗi lần đi-về giữ đúng
+ba thành phần. Quy tắc \(\eta\) cho kiểu tích khôi phục
+cặp ban đầu.
+
+\LeanCode{hw4-b-examples}
+
+\subsection{B. Từ đẳng thức suy ra đẳng cấu}
+
+Giả sử \(h:A=B\). Tính phản xạ cho
+\(\texttt{isomorphic}\ A\ A\). Áp dụng phép thay thế
+đẳng thức cho vị từ \(X\mapsto\texttt{isomorphic}\ A\ X\)
+và \(h\), ta thu được \(\texttt{isomorphic}\ A\ B\).
+
+\LeanCode{hw4-b-idtoiso}
+
+\subsection{C. Hai kiểu gồm hai phần tử}
+
+\texttt{Two} có hai hàm dựng \texttt{a}, \texttt{b}.
+\texttt{Two'} có hai hàm dựng \texttt{x}, \texttt{y}.
+Ghép \texttt{a} với \texttt{x} và \texttt{b} với
+\texttt{y}. Xét hai trường hợp ở mỗi đầu vào chứng minh
+được hai luật nghịch đảo từng điểm.
+
+\LeanCode{hw4-b-two}
+
+Hai thử nghiệm tiếp theo ghi lại chẩn đoán do Lean sinh.
+\texttt{rfl} thất bại vì hai tên kiểu trỏ tới hai khai
+báo quy nạp khác nhau, và phép rút gọn hiện có không
+đồng nhất chúng. Để thử phủ định, thêm
+\texttt{h : Two = Two'} và gọi \texttt{contradiction}.
+Chẩn đoán cho thấy mục tiêu vẫn là \texttt{False} với
+giả thiết \(h\). Luật phân biệt hàm dựng bên trong
+\texttt{Two} có thể dùng để bác bỏ \(\texttt{Two.a}=
+\texttt{Two.b}\). Hai vế của \(h\) là các kiểu, nên
+luật đó chưa cho cách khử \(h\).
+
+\LeanCode{hw4-b-attempts}
+
+Ta đã chứng minh hai kiểu đẳng cấu và kiểm tra rằng
+\texttt{rfl} không đồng nhất chúng. \texttt{funext} so
+sánh hai hàm cùng kiểu, còn \texttt{propext} nhận hai
+mệnh đề. Hai kiểu dữ liệu ở đây nằm trong \texttt{Type}.
+Để bác bỏ đẳng thức bằng thế, có thể tìm một vị từ
+\(P\) đúng ở \texttt{Two} và sai ở \texttt{Two'}. Bổ
+đề cuối đoạn mã phát biểu chính xác bước suy diễn này.
+Các tính chất như có phần tử hay có đúng hai phần tử
+đều giống nhau nên không cho một \(P\) như vậy.
+Hai chẩn đoán chỉ cho biết hai cách chứng minh đã
+thử thất bại. Một kết quả về tính độc lập của đẳng
+thức này cần lập luận riêng về hệ tiên đề.
+
+\subsection{D. Thử giả thiết \texorpdfstring{\texttt{ua}}{ua}}
+
+Giả thiết của đề bài nói rằng với mọi \(X,Y:\texttt{Type}\),
+\(\texttt{isomorphic}\ X\ Y\leftrightarrow (X=Y)\).
+Ở đây \texttt{ua} là tham số của hai kết quả cần nó.
+Lấy chiều thuận và áp dụng cho
+\texttt{two\_isomorphic} cho \(h:\texttt{Two}=\texttt{Two'}\).
+Để thử vận chuyển, chọn \(P(X)\) là mệnh đề \(X\) có hai
+phần tử khác nhau. Chứng minh \(P(\texttt{Two})\)
+bằng \texttt{Two.a}, \texttt{Two.b} và định lý phân
+biệt hàm dựng. Phép \texttt{Eq.subst} với \(h\) cho
+\(P(\texttt{Two'})\).
+
+\LeanCode{hw4-b-transport}
+
+Hai chứng minh của \(A=B\) bằng nhau theo phản xạ.
+\texttt{Two} có ít nhất hai tự đẳng cấu. Ánh xạ đồng
+nhất giữ nguyên \texttt{a}, còn \texttt{swapTwo} gửi
+\texttt{a} tới \texttt{b}. \texttt{swapTwo} tự là nghịch
+đảo của nó và khác ánh xạ đồng nhất theo giá trị tại
+\texttt{a}.
+
+\LeanCode{hw4-b-self-iso}
+
+Hai tự đẳng cấu là hai dữ liệu khác nhau. Sau khi đưa
+vào \texttt{isomorphic Two Two}, mỗi dữ liệu chỉ cho
+một chứng minh của cùng mệnh đề tồn tại. Hai chứng
+minh đó đã bằng nhau theo tính không phân biệt
+chứng minh. Vì thế, \texttt{ua} có thể được áp dụng
+cho mệnh đề tồn tại ấy mà không cần giữ thông tin về
+tự đẳng cấu đã chọn. Phân tích này loại trừ lập luận
+mâu thuẫn vừa thử. Tính nhất quán của hệ mở rộng là
+một câu hỏi riêng. Trong lý thuyết kiểu đồng luân
+(\emph{Homotopy Type Theory}, HoTT), tính đơn trị
+liên hệ kiểu đẳng thức với kiểu chứa dữ liệu của
+các tương đương. Giả thiết của bài dùng một mệnh
+đề tồn tại trong Lean.
+
+\subsection{E. Trường hợp hai mệnh đề}
+
+Nếu \(A,B:\texttt{Prop}\) và có đẳng cấu \(A\cong B\),
+ta lấy ánh xạ thuận \(A\to B\) và ánh xạ ngược \(B\to A\)
+để chứng minh \(A\leftrightarrow B\). \texttt{propext}
+suy \(A=B\). Ngược lại, \texttt{idtoiso} cho đẳng cấu
+từ đẳng thức. Đoạn mã cũng chứng minh trực tiếp rằng
+\(A\leftrightarrow B\) cho một đẳng cấu. Hai hợp thành
+được so với hàm đồng nhất bằng \texttt{rfl}, vì hai
+vế của mỗi đẳng thức cùng chứng minh một mệnh đề kéo theo.
+
+\LeanCode{hw4-b-prop}
+
+\subsection{F. Tách nghịch đảo trái và nghịch đảo phải}
+
+\texttt{isEquiv f} cho riêng một nghịch đảo trái \(g\)
+và một nghịch đảo phải \(h\). Một nghịch đảo hai phía
+làm được cả hai vai trò. Để đi chiều ngược, giả sử
+\(g\circ f=\mathrm{id}_A\) và \(f\circ h=\mathrm{id}_B\).
+Chuỗi sau có kiểu \(B\to A\) ở mỗi vế.
+\[
+\begin{aligned}
+  g &= g\circ\mathrm{id}_B\\
+    &= g\circ(f\circ h)\\
+    &= (g\circ f)\circ h\\
+    &= \mathrm{id}_A\circ h\\
+    &= h.
+\end{aligned}
+\]
+Thay \(h\) bằng \(g\) trong \(f\circ h=\mathrm{id}_B\)
+cho luật nghịch đảo phải của \(g\). Đây cùng là lập
+luận ở câu 3.6. Phép toán kết hợp là hợp thành và
+đơn vị được lấy tại đúng miền nguồn hoặc miền đích.
+Hai bước thay thế được viết bằng \texttt{congrArg}.
+
+\LeanCode{hw4-b-iso-equiv}
+
+Trong Lean, hai kết luận \texttt{isIso f} và
+\texttt{isEquiv f} đều chỉ khẳng định sự tồn tại.
+Trong HoTT, nếu dùng kiểu dữ liệu gồm một nghịch đảo
+và hai chứng minh đi kèm, các chứng minh đó cũng là
+dữ liệu. Kiểu này có thể có nhiều phần tử khác nhau.
+Kiểu gồm riêng một nghịch đảo trái và một nghịch đảo
+phải là một mệnh đề theo nghĩa HoTT. Hai kiểu dữ liệu
+vẫn cho phép dựng ánh xạ qua lại, nhưng nói chung
+chúng không tương đương với nhau.
+
+Đối chiếu. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4, khảo sát B và câu 3.6}.
+\href{https://hott.github.io/book/hott-a4-15-ge428abf.pdf}{Homotopy Type Theory, mục 4.1–4.3}.
+\href{https://www.cs.uoregon.edu/research/summerschool/summer23/_lectures/Introduction_to_HoTT_Notes.pdf}{Ghi chép nhập môn HoTT của OPLSS, mục 4.1}.

@@ -1,0 +1,152 @@
+\section{Homework 5, khảo sát B. Cặp phụ thuộc}
+\label{app:hw5-b}
+
+Trong cặp phụ thuộc (dependent pair) \(\langle x,y\rangle\), kiểu
+của \(y\) có thể thay đổi theo \(x\). Đề bài so sánh bốn cách
+biểu diễn cặp này. Ta dựng giá trị, thử phép chiếu, rồi xét khi
+nào hai cặp bằng nhau.
+
+\subsection{B.1. Dựng cặp và xác định vũ trụ}
+
+Ba ví dụ đầu lấy \(n=3\). Lean rút gọn \(3+3\) về \(6\), nên
+\Verb|rfl| chứng minh đẳng thức. Trong ví dụ thứ tư, thành phần
+thứ nhất là kiểu \Verb|Nat|, còn \Verb|3| thuộc kiểu vừa chọn.
+Ở ví dụ cuối, \Verb|BoolList 2| là kiểu con của \Verb|List Bool|
+gồm các danh sách có độ dài \(2\). Cặp ngoài lưu độ dài, còn
+cặp trong lưu danh sách cùng chứng cứ về độ dài.
+
+\LeanCode{hw5b-witnesses}
+\LeanCode{hw5b-universes}
+\LeanOutput{hw5b-universes}
+
+Bốn kết quả đầu lần lượt thuộc \Verb|Prop|, \Verb|Type|,
+\Verb|Type| và \Verb|Type 1|. Kết quả cuối thuộc \Verb|Type|.
+Lý do trường hợp \Verb|Σ A : Type, A| lên một bậc là miền
+của thành phần thứ nhất chính là \Verb|Type|, mà
+\Verb|Type : Type 1|.
+
+Với \Verb|Σ|, họ kiểu có dạng \Verb|B : A → Type v|. Với
+\Verb|Σ'|, họ có dạng \Verb|B : A → Sort v|. Cả hai nhận họ
+trả về kiểu trong \Verb|Type| hoặc \Verb|Type 1|. Ví dụ,
+họ hằng trả về \Verb|Nat| có giá trị trong \Verb|Type|,
+còn họ hằng trả về \Verb|Type| có giá trị trong \Verb|Type 1|.
+Họ mệnh đề \Verb|fun n => n + n = 6| dùng được với \Verb|Σ'|.
+Lean từ chối nó với \Verb|Σ|. Ta vẫn viết được \Verb|Σ _ : Nat, Prop|
+vì \Verb|Prop : Type|. Thành phần thứ hai lúc đó là một mệnh đề
+như \Verb|True|, khác với thành phần là chứng minh của mệnh đề ấy.
+
+\LeanCode{hw5b-families}
+\LeanOutput{hw5b-families}
+
+\subsection{B.2. Hai hàm đổi biểu diễn}
+
+Hai phép đổi trong Chương~\ref{ch:structures} giữ nguyên phần
+tử \(x\) và chứng cứ \(P(x)\), rồi dùng hàm dựng của kiểu đích.
+Để kiểm tra hợp thành, tách đầu vào theo hàm dựng của nó.
+Áp dụng hai phép đổi liên tiếp đưa \(\langle x,h_x\rangle\) về
+chính \(\langle x,h_x\rangle\) theo định nghĩa.
+
+\LeanCode{ch11-dependent-pairs}
+\LeanCode{hw5b-inverses}
+
+\subsection{B.3. Tồn tại và phép chọn}
+
+Từ một phần tử của kiểu con, lấy giá trị \Verb|a.val| và chứng
+cứ \Verb|a.property| để dựng \Verb|Exists.intro|. Theo chiều
+ngược lại, phép khớp mẫu (pattern matching) trực tiếp trên
+\Verb|h : ∃ x, P x| báo lỗi
+\texttt{recursor Exists.casesOn can only eliminate into Prop}.
+Kết luận định dựng là một kiểu con trong \Verb|Type|. Bộ khử
+(eliminator) của \Verb|Exists| chỉ cho dùng các trường của nó khi
+kết luận thuộc \Verb|Prop|.
+
+\Verb|Classical.choose h| chọn một \(x\) thỏa \(P(x)\) và
+\Verb|Classical.choose_spec h| chứng minh tính chất đó. Dùng
+hai hạng này để tạo kiểu con. \Verb|#print axioms| cho thấy
+\Verb|ofExists| dùng \Verb|Classical.choice|. Khai báo mang
+\Verb|noncomputable| vì phép chọn này không cung cấp thuật toán
+tính phần tử.
+
+\LeanCode{hw5b-exists}
+\LeanOutput{hw5b-exists}
+
+\subsection{B.4. Có thể lấy lại phần tử làm chứng ban đầu không?}
+
+Hai hạng \(\langle0,\mathrm{trivial}\rangle\) và
+\(\langle1,\mathrm{trivial}\rangle\) đều chứng minh cùng mệnh đề
+\(\exists n:\mathbb N,\ \mathrm{True}\). Theo tính không phân biệt
+chứng minh (proof irrelevance), chúng bằng nhau theo định nghĩa.
+Nếu một hàm \(w\) có thể trả lại đúng số đã đưa vào mỗi hạng ấy,
+áp dụng \Verb|congrArg w| cho đẳng thức này sẽ cho \(0=1\).
+Điều đó mâu thuẫn với \Verb|Nat.zero_ne_one|. Phép chọn ở B.3
+chỉ bảo đảm kết quả thỏa mệnh đề, nên không vướng yêu cầu khôi
+phục số ban đầu.
+
+\LeanCode{hw5b-no-witness}
+
+\subsection{B.5. Thành phần thứ nhất quyết định được gì?}
+
+Với kiểu con, một đẳng thức giữa hai giá trị đầu cho phép
+coi hai chứng cứ thuộc cùng mệnh đề. Tính không phân biệt chứng minh
+cho chúng bằng nhau. \Verb|Subtype.ext| thực hiện đúng bước đó.
+
+Với \Verb|Σ n : Nat, BoolList n|, thành phần thứ hai chứa dữ
+liệu danh sách. Hai cặp trong đề cùng có thành phần đầu là
+\(2\). Nếu chúng bằng nhau, áp dụng hàm lấy danh sách sẽ cho
+\Verb|[true, false] = [false, true]|, trái với phép so sánh
+trên danh sách Boolean.
+
+\LeanCode{hw5b-extensionality}
+
+\subsection{B.6. Bảng tổng hợp}
+
+Với họ kiểu tổng quát, để so sánh thành phần thứ hai, ta có
+thể vận chuyển (transport) dọc theo đẳng thức của thành phần
+đầu. Mã dưới đây dùng đẳng thức dị kiểu (heterogeneous
+equality) \Verb|HEq| cùng với đẳng thức của hai thành phần đầu.
+Nếu họ chỉ trả về mệnh đề, \Verb|psigma_proof_ext| cho thấy
+chỉ cần đẳng thức của hai thành phần đầu.
+
+\LeanCode{hw5b-equality}
+
+Các ký hiệu \(u,v\) trong bảng là mức vũ trụ (universe level).
+Giá trị của kiểu \Verb|Exists| là chứng minh. Ba kiểu còn lại
+đều cho phép chiếu cả hai trường. Với kiểu con và với \Verb|Σ'|
+có họ trả về mệnh đề, trường thứ hai chiếu ra là chứng minh.
+
+\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\noindent
+\begin{tabular}{@{}p{0.287\linewidth}p{0.185\linewidth}p{0.108\linewidth}p{0.30\linewidth}@{}}
+\textbf{Kiểu và vũ trụ} & \textbf{Trường thứ hai} &
+\textbf{Chiếu} & \textbf{Điều kiện bằng nhau}\\
+\hline
+\(\exists x:A,\ P(x)\)\newline \Verb|Prop| &
+Chứng minh \(P(x)\) &
+Không &
+\raggedright Hai chứng minh của cùng mệnh đề bằng nhau.\tabularnewline
+\Verb|Subtype P|\newline \(\mathrm{Sort}(\max(1,u))\) &
+Chứng minh \(P(x)\) &
+Cả hai &
+\raggedright Hai giá trị đầu bằng nhau.\tabularnewline
+\Verb|Sigma B|\newline \(\mathrm{Type}(\max(u,v))\) &
+\raggedright Giá trị trong \(B(x):\mathrm{Type}(v)\) &
+Cả hai &
+\raggedright Hai giá trị đầu bằng nhau. Hai giá trị sau bằng nhau sau khi vận chuyển.\tabularnewline
+\Verb|PSigma B|\newline \(\mathrm{Sort}(\max(1,u,v))\) &
+\raggedright Giá trị trong \(B(x):\mathrm{Sort}(v)\) &
+Cả hai &
+\raggedright Điều kiện như \Verb|Sigma|. Nếu \(B(x)\) là mệnh đề, chỉ cần hai giá trị đầu bằng nhau.\tabularnewline
+\end{tabular}
+\endgroup
+
+Ở dòng kiểu con và \Verb|PSigma|, miền \(A\) thuộc
+\(\mathrm{Sort}(u)\). Ở dòng \Verb|Sigma|, \(A\) thuộc
+\(\mathrm{Type}(u)\). Các chữ ký sau cho phép đối chiếu trực
+tiếp cả trường hợp miền là một mệnh đề.
+
+\LeanCode{hw5b-signatures}
+\LeanOutput{hw5b-signatures}

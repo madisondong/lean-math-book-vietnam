@@ -22,7 +22,7 @@ Quy tắc đang viết cho phép dùng chứng cứ tồn tại để chứng mi
 chứng để lấy ra và tính toán, ta có thể lưu nó trong một cấu trúc
 thuộc \texttt{Type}, kèm trường chứng cứ nếu bài toán cần.
 
-\paragraph{Cặp phụ thuộc.}
+\paragraph{Cặp phụ thuộc (dependent pair).}
 Investigation B của Homework 5 đặt bốn kiểu cạnh nhau.
 \(\exists x:A,\ P(x)\) thuộc \texttt{Prop}. Với kiểu con
 (\emph{subtype}) \texttt{\{x : A // P x\}}, ta có một giá trị
@@ -34,6 +34,8 @@ họ kiểu như \(P:A\to\texttt{Prop}\). Hai hàm
 \texttt{toPSigma} và \texttt{ofPSigma} minh họa cách đi qua lại
 giữa kiểu con và cặp phụ thuộc có thành phần thứ hai là chứng cứ.
 \LeanCode{ch11-dependent-pairs}
+Xem Mục~\ref{app:hw5-b} để so sánh mức vũ trụ, phép chiếu và
+điều kiện bằng nhau của bốn loại cặp.
 
 \section{Điểm và phép chiếu}
 
@@ -163,6 +165,6 @@ kiểu nền, phép toán và các luật cùng nằm trong một giá trị.
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture11.lean}{ghi chép và mã buổi 11}, ngày 13 tháng 10 năm 2026.
-  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, câu 1.4–1.8, phần 5–6 và một ví dụ từ Investigation B. Các khảo sát A và C lần lượt dùng hình học liên thuộc và trò chơi về số bước. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 1–5 và 13–16. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.1–24.2.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, câu 1.4–1.8 và phần 5–6. Xem lời giải khảo sát về hình học liên thuộc ở Mục~\ref{app:hw5-a} và cặp phụ thuộc ở Mục~\ref{app:hw5-b}. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 1–5 và 13–16. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.1–24.2.
   \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/structures_and_records.html}{chương 9}.
 \end{itemize}

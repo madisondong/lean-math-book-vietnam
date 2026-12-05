@@ -13,7 +13,7 @@ make check
 
 - `LeanBook/ChNN.lean` chứa ví dụ của chương.
 - `Exercises/ChNN.lean` chứa đề bài và mã để bắt đầu.
-- `Solutions/ChNN.lean` chứa lời giải Lean.
+- `Solutions/ChNN.lean` chứa lời giải Lean theo chương. Các tệp `Solutions/Homework*.lean` đi kèm phụ lục khảo sát Homework 4–5.
 - `Demos/` chứa phần thực hành về tính toán. `lake exe collatz_bench` chạy phép so sánh trên cùng cận và số lượt với hai bộ kiểm tra Collatz.
 
 `make check` kiểm tra các mô-đun của sách và bản demo với cảnh báo Lean được tính thành lỗi. Các mệnh đề kiểm tra Collatz đều có cận hữu hạn. Ví dụ native ghi rõ tiên đề bổ sung trong kết quả `#print axioms`.
