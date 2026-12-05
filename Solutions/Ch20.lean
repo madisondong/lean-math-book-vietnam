@@ -1,4 +1,5 @@
 import LeanBook.Ch20
+import LeanBook.CompactPrime
 import Mathlib.GroupTheory.PGroup
 import Mathlib.Tactic.Group
 
@@ -71,5 +72,32 @@ theorem squares_cubes_commute {G : Type*} [Group G]
   have ab := ((hc a b).mul_right (mixed b⁻¹ a).symm).mul_left
     ((mixed a⁻¹ b).mul_right (hs a⁻¹ b⁻¹))
   exact (decompose a).symm ▸ (decompose b).symm ▸ ab
+
+-- BEGIN: sol-compact-gcd-spec
+structure isGCD {R : Type*} [CommMonoid R] (a b d : R) : Prop where
+  dvd_left : d ∣ a
+  dvd_right : d ∣ b
+  dvd_of_common : ∀ {c}, c ∣ a → c ∣ b → c ∣ d
+
+theorem gcd_spec {R : Type*} [CommMonoidWithZero R] [GCDMonoid R]
+    (a b : R) : isGCD a b (gcd a b) :=
+  ⟨gcd_dvd_left a b, gcd_dvd_right a b, fun ha hb => dvd_gcd ha hb⟩
+-- END: sol-compact-gcd-spec
+
+-- BEGIN: sol-compact-prime-from-gcd
+theorem prime_of_irreducible_using_gcd {R : Type*}
+    [CommMonoidWithZero R] [GCDMonoid R] {p : R} (hp : Irreducible p) :
+    Prime p := by
+  refine ⟨hp.ne_zero, hp.not_isUnit, ?_⟩
+  intro a b hab
+  have hd := gcd_spec p a
+  by_cases hu : IsUnit (gcd p a)
+  · have hrel : IsRelPrime p a := by
+      intro c hcp hca
+      exact isUnit_of_dvd_unit (hd.dvd_of_common hcp hca) hu
+    exact Or.inr (hrel.dvd_of_dvd_mul_left hab)
+  · have hAssoc := (hp.dvd_iff.mp hd.dvd_left).resolve_left hu
+    exact Or.inl (hAssoc.dvd.trans hd.dvd_right)
+-- END: sol-compact-prime-from-gcd
 
 end Solutions.Ch20

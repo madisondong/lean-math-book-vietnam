@@ -147,4 +147,13 @@ end Church
 
 end Homework1
 
+-- BEGIN: ch03-compact-zero-tuple
+def Tuples (n : Nat) : Type := { xs : List Int // xs.length = n }
+
+def «zero-tuple» (n : Nat) : Tuples n :=
+  ⟨List.replicate n 0, List.length_replicate⟩
+
+example : («zero-tuple» 3).1 = [0, 0, 0] := rfl
+-- END: ch03-compact-zero-tuple
+
 end Solutions.Ch03

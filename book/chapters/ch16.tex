@@ -146,6 +146,28 @@ So sánh phép rút gọn thể hiện \Verb|Decidable| với cách dựng chứ
 minh bằng bổ đề số học. Nếu gặp giới hạn tài nguyên, ghi thông báo Lean.
 \end{exercise}
 
+\begin{exercise}[Nghịch đảo trên khoảng \texorpdfstring{\((0,1)\)}{(0, 1)}]
+\label{ex:ch16-reciprocal}
+Bác bỏ phát biểu
+\[
+  \exists x\in(0,1),\ \forall M\in\mathbb R,\quad M<\frac{1}{x}.
+\]
+Đổi thứ tự hai lượng từ để diễn đạt rằng hàm \(x\mapsto 1/x\)
+không bị chặn trên ở \((0,1)\), rồi chứng minh phát biểu đã sửa.
+\href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises2.lean}{BGSMath, Buổi 2, câu 3.4}.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch16-reciprocal}.}
+
+Ở phát biểu đầu, một giá trị \(x\) cố định phải dùng được với mọi \(M\).
+Chọn \(M=1/x\) thì bất đẳng thức trở thành \(1/x<1/x\), mâu thuẫn.
+Trong phát biểu đúng, ta được chọn \(x\) sau khi biết \(M\).
+Đặt \(t=\max(M,0)+2\) và chọn \(x=1/t\). Vì \(t>1\), ta có
+\(0<x<1\). Vì \(t>M\), ta có \(1/x=t>M\).
+Trong Lean, \Verb|div_lt_iff₀| cho phép nhân với mẫu số dương \(t\).
+
+\LeanCode{ch16-bgsmath-reciprocal}
+
 Dự án 1 của khóa học có ba đề tài về hệ suy diễn mệnh đề, cách
 biểu diễn số nhị phân và thuật toán sắp xếp.
 \href{https://www.mathstat.dal.ca/~selinger/4680/\#projects}{Lịch dự án Dalhousie}.

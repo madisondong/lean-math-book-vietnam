@@ -30,3 +30,8 @@
 
 -- 16.7. Homework 7, câu 13. Thử decide với Nat.Prime 104729.
 -- Tìm chứng minh bằng norm_num và giải thích cách hai tactic xử lý mục tiêu.
+
+-- 16.8. BGSMath, Exercises2.lean, câu 3.4.
+-- Bác bỏ ∃ x ∈ Set.Ioo (0 : ℝ) 1, ∀ M : ℝ, M < 1 / x.
+-- Đổi thứ tự hai lượng từ để diễn đạt 1/x không bị chặn trên ở (0, 1).
+-- Chứng minh phát biểu đã sửa, với x là nghịch đảo của max M 0 + 2.

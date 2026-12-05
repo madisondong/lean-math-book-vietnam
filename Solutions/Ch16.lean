@@ -62,4 +62,27 @@ example (a b c : ℝ) : a * b + b * c + c * a ≤ a ^ 2 + b ^ 2 + c ^ 2 := by
 -- NormNum.Prime cho `norm_num` một cách dựng chứng minh số nguyên tố.
 example : Nat.Prime 104729 := by norm_num
 
+-- 16.8. BGSMath, Exercises2.lean, câu 3.4.
+-- BEGIN: ch16-bgsmath-reciprocal
+theorem not_fixed_reciprocal :
+    ¬ ∃ x ∈ Set.Ioo (0 : ℝ) 1, ∀ M : ℝ, M < 1 / x := by
+  rintro ⟨x, _, h⟩
+  exact lt_irrefl (1 / x) (h (1 / x))
+
+theorem reciprocal_unbounded :
+    ∀ M : ℝ, ∃ x ∈ Set.Ioo (0 : ℝ) 1, M < 1 / x := by
+  intro M
+  let t : ℝ := max M 0 + 2
+  have ht : 1 < t := by
+    dsimp [t]
+    linarith [le_max_right M (0 : ℝ)]
+  have ht0 : 0 < t := lt_trans zero_lt_one ht
+  have hMt : M < t := by
+    dsimp [t]
+    linarith [le_max_left M (0 : ℝ)]
+  refine ⟨1 / t, ⟨one_div_pos.mpr ht0, ?_⟩, ?_⟩
+  · exact (div_lt_iff₀ ht0).mpr (by simpa only [one_mul] using ht)
+  · simpa only [one_div_one_div] using hMt
+-- END: ch16-bgsmath-reciprocal
+
 end Solutions.Ch16

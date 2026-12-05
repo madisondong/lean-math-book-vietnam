@@ -41,4 +41,9 @@ def Result : Bool → Type := fun b => if b then Nat else Bool
 -- rồi giải thích cách truyền hàm trong cexp.
 -- C.8. Xét cách viết tương ứng khi cố định α = Nat.
 
+-- 3.4. Lean Compact Course, buổi 3, tr. 15.
+-- Viết «zero-tuple» : (n : Nat) → Tuples n dùng List.replicate
+-- và List.length_replicate. Kiểm tra danh sách nhận được tại n = 3.
+def Tuples (n : Nat) : Type := { xs : List Int // xs.length = n }
+
 end Exercises.Ch03

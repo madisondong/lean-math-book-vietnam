@@ -1,3 +1,5 @@
+import LeanBook.Ch05
+
 /-! Lời giải Chương 5. -/
 
 namespace Solutions.Ch05
@@ -92,5 +94,18 @@ def duplicateBool (a : Bool) : Bool × Bool := (a, a)
 -- một chứng minh mỗi chiều, nên hai ánh xạ dữ liệu không cần ngược nhau.
 
 end Homework2
+
+-- BEGIN: ch05-compact-sum-tags
+open LeanBook.Ch05 (characteristic_function_of_second_summand)
+
+def characteristic_function_of_first_summand {X Y : Type} : X ⊕ Y → Bool
+  | .inl _ => true
+  | .inr _ => false
+
+def rightSample : Nat ⊕ List String := .inr ["Lean"]
+
+#eval (characteristic_function_of_first_summand rightSample,
+  characteristic_function_of_second_summand rightSample)
+-- END: ch05-compact-sum-tags
 
 end Solutions.Ch05

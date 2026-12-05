@@ -118,4 +118,15 @@ theorem extreme_value (a b : ℝ) (hab : a ≤ b)
   exact ⟨x, fun y ↦ hx (Set.mem_univ y)⟩
 -- END: ch21-hw8-maximum
 
+-- BEGIN: ch21-ex-nilpotent-square
+theorem c3_13 {R : Type*} [Ring R] (x : R) (hx : x ^ 2 = 0) :
+    IsNilpotent x :=
+  ⟨2, hx⟩
+
+theorem cube_add_eq_zero {R : Type*} [Ring R] {x y : R}
+    (hxy : Commute x y) (hx : x ^ 2 = 0) (hy : y ^ 2 = 0) :
+    (x + y) ^ 3 = 0 :=
+  hxy.add_pow_add_eq_zero_of_pow_eq_zero hx hy
+-- END: ch21-ex-nilpotent-square
+
 end Solutions.Ch21

@@ -251,6 +251,24 @@ compact cho chính kiểu con, còn \(a\) làm chứng đoạn không rỗng.
 
 \LeanCode{ch21-hw8-maximum}
 
+\begin{exercise}[Từ bình phương bằng \(0\) đến lũy linh]
+\label{ex:bgsmath-nilpotent-square}
+Cho \(x,y\) trong một vành. Từ \(x^2=0\), hãy chứng minh
+\Verb|IsNilpotent x|. Nếu thêm \(y^2=0\) và \(xy=yx\), hãy
+dùng lập luận nhị thức trong Mục~\ref{sec:paper-nilpotent-add}
+để tìm một số mũ dương \(k\) sao cho \((x+y)^k=0\).
+Phần đầu là câu 3.13. Phần sau mở rộng câu 3.9 trong
+\href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{bài tập Buổi 4 của From Paper to Proof}.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:bgsmath-nilpotent-square}.}
+Để chứng minh \(x\) lũy linh, chọn số mũ \(2\) và dùng ngay
+giả thiết \(x^2=0\). Khi \(x,y\) giao hoán, mọi số hạng trong
+khai triển \((x+y)^3\) đều chứa \(x^2\) hoặc \(y^2\), nên
+tổng bằng \(0\). Trong mã, bổ đề dùng \(2+2-1=3\) làm số mũ.
+
+\LeanCode{ch21-ex-nilpotent-square}
+
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture21.lean}{Dalhousie, Lecture 21}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.

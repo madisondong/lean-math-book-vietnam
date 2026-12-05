@@ -22,4 +22,18 @@ example : (9 : ℚ) ^ 2 / 2 - 9 / 4 - 1 / 4 = 38 := by norm_num
 -- trái trên cạnh trên hoặc ô chéo lên phải trên cạnh phải.
 -- equation2_eq dùng LocalPath n B và 1 ≤ n cho chính vùng A.
 
+-- BEGIN: ch22-ex-square
+def square : SimpleGraph (Fin 4) := SimpleGraph.fromRel fun i j => j = i + 1
+
+theorem g1_7 : square.Adj 0 3 ∧ ¬ square.Adj 0 2 := by
+  simp only [square, SimpleGraph.fromRel_adj]
+  decide
+
+example : ∃ w : square.Walk 0 2, w.length = 2 ∧ w.support = [0, 3, 2] := by
+  have h32 : square.Adj 3 2 := by
+    simp only [square, SimpleGraph.fromRel_adj]
+    decide
+  exact ⟨.cons g1_7.1 (.cons h32 .nil), rfl, rfl⟩
+-- END: ch22-ex-square
+
 end Solutions.Ch22

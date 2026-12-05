@@ -141,6 +141,25 @@ bằng hai mẫu. Hãy cho hàm trả về \(0\) và \texttt{false} ở hai
 trường hợp tương ứng.
 \end{exercise}
 
+\begin{exercise}[Danh sách số \(0\) có độ dài cho trước]
+\label{ex:ch03-compact-zero-tuple}
+Tệp bài tập đã khai báo \texttt{Tuples n}, kiểu các danh sách
+số nguyên dài đúng \(n\). Viết hàm
+\texttt{«zero-tuple» : (n : Nat) → Tuples n} dùng
+\texttt{List.replicate}. Hãy kiểm tra danh sách nhận được
+khi \(n=3\). Phỏng theo
+\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#an-example-the-zero-tuple-function}{Lean Compact Course, Buổi 3, tr.~15}.
+\end{exercise}
+
+\Needspace{13\baselineskip}
+\paragraph{Lời giải bài~\ref{ex:ch03-compact-zero-tuple}.}
+\texttt{List.replicate n 0} tạo danh sách gồm \(n\) số \(0\).
+Ta ghép danh sách và chứng minh độ dài bằng \texttt{⟨…, …⟩}.
+Bổ đề \texttt{List.length\_replicate} cung cấp chứng minh.
+Phép chiếu \texttt{.1} lấy phần danh sách. Cặp dấu
+\texttt{«…»} cho phép dùng tên \texttt{zero-tuple} có gạch nối.
+\LeanCode{ch03-compact-zero-tuple}
+
 \subsection{Bài luyện theo Homework 1}
 
 Các câu 6.1–6.6 luyện hàm đa hình, đối số ẩn và cách ghi kiểu

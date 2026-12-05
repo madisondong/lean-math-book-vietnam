@@ -207,6 +207,30 @@ và \texttt{equation2\_eq} trong \texttt{RegionA.lean}, rồi ghi
 đúng miền áp dụng của đẳng thức.
 \end{exercise}
 
+\begin{exercise}[Đi qua cạnh khép vòng]
+\label{ex:bgsmath-square-walk}
+Trên \Verb|Fin 4|, dùng \Verb|SimpleGraph.fromRel| với quan hệ
+\(j=i+1\) để dựng đồ thị \Verb|square|. Kiểm tra rằng \(0\) kề
+\(3\), còn \(0\) và \(2\) không kề nhau. Sau đó dựng một hành
+trình từ \(0\) qua \(3\) tới \(2\). Chứng minh hành trình có
+hai cạnh và danh sách đỉnh là \Verb|[0, 3, 2]|.
+Phần kiểm tra tính kề lấy từ câu 1.7 trong
+\href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{bài tập Buổi 4 của From Paper to Proof}.
+\end{exercise}
+
+\Needspace{18\baselineskip}
+\paragraph{Lời giải bài~\ref{ex:bgsmath-square-walk}.}
+Trên \Verb|Fin 4|, phép cộng lấy phần dư modulo \(4\), nên
+\(3+1=0\). Đây là cạnh khép vòng mà \Verb|pathGraph 4| ở
+Hình~\ref{fig:paper-path-graph} chưa có. Bổ đề
+\Verb|SimpleGraph.fromRel_adj| cho phép tính theo cả hai chiều
+của quan hệ, rồi \Verb|decide| kiểm tra các trường hợp cụ thể.
+Để dựng hành trình, bắt đầu tại \(2\) với \Verb|.nil|, ghép
+cạnh \(3\!-!2\) rồi ghép cạnh \(0\!-!3\). Lean kiểm tra số
+cạnh và danh sách đỉnh bằng cách rút gọn hành trình vừa dựng.
+
+\LeanCode{ch22-ex-square}
+
 \chapterreferences Peter Selinger, \href{https://arxiv.org/abs/2408.05601}{Longest winning paths in Hex}. Xem \href{https://www.mathstat.dal.ca/~selinger/4680/Lecture22.html}{Buổi 22 và bản ghi} cùng \href{https://www.mathstat.dal.ca/~selinger/4680/files/hex-path-lean-README.html}{README, phạm vi, giấy phép và mã gốc}.
 Ví dụ đồ thị đường đi phát triển từ
 \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{bài 1.6, buổi 4 của Michail Karatarakis}.

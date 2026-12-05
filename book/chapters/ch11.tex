@@ -204,6 +204,51 @@ Viết \texttt{Rect.area} bằng mẫu tên trường. Chương tiếp
 theo dùng lại các hình này để suy ra thể hiện \texttt{HasArea}.
 \end{exercise}
 
+\begin{exercise}[Hai cách lưu một danh sách có độ dài cho trước]
+\label{ex:ch11-compact-sized-list}
+Cho một kiểu \(X\) và \(n:\mathbb N\). Viết hai hàm
+\texttt{toSizedList} và \texttt{toVec} chuyển qua lại giữa
+\texttt{Vec X n} ở chương~\ref{ch:indexed-predicates} và kiểu con
+\texttt{\{xs : List X // xs.length = n\}}. Chứng minh
+hai lần chuyển theo hai chiều đều trả về giá trị ban đầu.
+\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#subtypes}{Lean Compact Course, Buổi 3, tr.~18}.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch11-compact-sized-list}.}
+Từ một vectơ, ta lấy danh sách và giữ chứng minh độ dài.
+Khi thêm một phần tử vào đầu, \texttt{congrArg Nat.succ}
+tăng hai vế của đẳng thức độ dài lên một. Theo chiều
+ngược lại, nếu danh sách có dạng \texttt{x :: xs} và dài
+\(n+1\), \texttt{Nat.succ.inj} cho biết đuôi \texttt{xs}
+dài \(n\). Ta dựng vectơ cho đuôi rồi đặt \texttt{x} ở đầu.
+Hai trường hợp độ dài mâu thuẫn được loại bằng \texttt{nomatch}.
+\LeanCode{ch11-compact-sized-list-maps}
+
+Đi từ vectơ, lời gọi đệ quy khôi phục đuôi. Áp dụng
+\texttt{Vec.cons x} vào hai vế để khôi phục cả vectơ.
+Đi từ kiểu con, \texttt{list\_roundtrip} khôi phục phần
+danh sách theo cách tương tự. \texttt{Subtype.ext} dùng
+đẳng thức đó để suy ra đẳng thức giữa hai giá trị của kiểu con.
+\LeanCode{ch11-compact-sized-list-inverses}
+
+\begin{exercise}[Tự viết phép chiếu từ monoid xuống nửa nhóm]
+\label{ex:compact-monoid-projection}
+Viết \texttt{customMonoidToSemigroup} để dựng một nửa nhóm
+từ các trường của monoid ở mục cấu trúc đóng gói. Chứng minh
+hàm này bằng phép chiếu \texttt{Monoid.toSemigroup} do Lean
+sinh ra. Đây là bài 4 trong
+\href{https://matematiflo.github.io/Luxembourg2026/PracticeFiles/AlgebraicStructures.lean}{\texttt{AlgebraicStructures.lean} của Lean Compact Course, Buổi 4}.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:compact-monoid-projection}.}
+Kiểu \texttt{Semigroup} của chương có bốn trường. Ta lấy lại
+kiểu nền, chứng minh kiểu đó khác rỗng, phép nhân và luật kết
+hợp. Chiếu xuống nửa nhóm rồi dựng lại bản ghi từ chính bốn
+trường của nó cho cùng một giá trị theo định nghĩa. Vì vậy
+\texttt{rfl} chứng minh được đẳng thức giữa hai hàm.
+
+\LeanCode{sol-compact-monoid-projection}
+
 Viết mã trong \texttt{Exercises/Ch11.lean} và đối chiếu với
 \texttt{Solutions/Ch11.lean}.
 

@@ -1,3 +1,5 @@
+import LeanBook.Ch05
+
 /-! Bài tập Chương 5. Viết phần trả lời sau mỗi đề. -/
 
 namespace Exercises.Ch05
@@ -35,5 +37,11 @@ namespace Exercises.Ch05
 -- Khảo sát C. Dịch curry, uncurry và swapPair sang phép hội.
 -- Chứng minh A ∧ A ↔ A rồi so sánh hai lần đi-về giữa Bool × Bool
 -- và Bool khi giữ lại thành phần thứ nhất.
+
+-- 5.4. Lean Compact Course, LeanSyntax.lean, bài 3–4.
+-- Viết characteristic_function_of_first_summand :
+-- {X Y : Type} → X ⊕ Y → Bool; trả true cho nhánh trái.
+-- Tạo một giá trị nhánh phải của Nat ⊕ List String. Chạy #eval
+-- với hàm vừa viết và LeanBook.Ch05.characteristic_function_of_second_summand.
 
 end Exercises.Ch05

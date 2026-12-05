@@ -109,6 +109,26 @@ viết một tương đương phạm trù, hãy ghi nguồn và đích của t�
 và các bài 4.3, 4.5 trong
 \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{buổi 4 của Michail Karatarakis}.
 
+\begin{exercise}[Ảnh của một đẳng cấu qua hàm tử]
+\label{ex:bgsmath-map-iso}
+Cho hàm tử \(F:C\to D\) và đẳng cấu \(e:X\cong Y\) trong
+\(C\). Dựng đẳng cấu giữa \(F(X)\) và \(F(Y)\). Viết rõ cấu
+xạ theo từng chiều và chứng minh hai đẳng thức hợp thành.
+Đây là câu 4.11 trong
+\href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{bài tập Buổi 4 của From Paper to Proof}.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:bgsmath-map-iso}.}
+Lấy ảnh của cấu xạ thuận và cấu xạ ngược qua \(F\). Theo
+Hình~\ref{fig:paper-functor-composition}, hợp thành hai ảnh
+bằng ảnh của hợp thành. Trong Lean, viết lại theo chiều ngược
+của \Verb|F.map_comp| để gom hai lần lấy ảnh thành một. Hai
+luật của \(e\) đưa hợp thành bên trong về cấu xạ đồng nhất.
+Cuối cùng \Verb|F.map_id| cho cấu xạ đồng nhất ở \(D\).
+Mathlib có sẵn phép dựng này dưới tên \Verb|F.mapIso|.
+
+\LeanCode{project-ex-map-iso}
+
 \subsection{Số thực từ dãy Cauchy hữu tỉ}
 
 Bắt đầu bằng kiểu các dãy Cauchy trong \(\mathbb Q\). Hai dãy tương đương khi hiệu tiến về \(0\). Chứng minh tính phản xạ, đối xứng và bắc cầu trước khi lập kiểu thương. Với phép nhân trên thương, chứng minh thay đại diện vẫn cho cùng lớp tương đương.
@@ -192,3 +212,23 @@ kiện đầu mút vẫn cho ta một điểm bất động trong trường hợ
 Lời giải dựa trên ví dụ mở đầu
 \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Session4.lean}{buổi 4 của Michail Karatarakis}.
 Mã của sách nằm trong \texttt{LeanBook/FixedPoint.lean}.
+
+\Needspace{23\baselineskip}
+\begin{exercise}[Điểm bất động ở đầu mút]
+\label{ex:bgsmath-fixed-endpoint}
+Lấy hàm \(f:\mathbb R\to\mathbb R\) bằng \(0\) tại mọi điểm.
+Kiểm tra hai giả thiết của \Verb|Statement| và tìm điểm bất
+động trong \([0,1]\). Hàm này có điểm bất động nào trong
+\((0,1)\) không? Thử phát biểu và chứng minh cả hai kết luận
+trong Lean. Bài này vận dụng mục kiểm tra trường hợp riêng
+trong \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/MyTheorem.lean}{\texttt{MyTheorem.lean} của From Paper to Proof}.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:bgsmath-fixed-endpoint}.}
+Hàm hằng liên tục, và giá trị \(0\) thuộc \([0,1]\), nên cả
+hai giả thiết đều đúng. Chọn \(c=0\), ta có \(f(c)=c\). Nếu
+chọn \(c\) trong khoảng mở \((0,1)\), điều kiện \(f(c)=c\)
+vẫn buộc \(c=0\), trái với \(0<c\). Ví dụ này cho thấy vì sao
+kết luận của dự án dùng đoạn đóng.
+
+\LeanCode{project-ex-fixed-endpoint}

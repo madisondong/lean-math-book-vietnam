@@ -19,3 +19,8 @@
 --
 -- Homework 8, câu 3b: với a ≤ b, chứng minh một hàm liên tục
 -- f : Set.Icc a b → ℝ có điểm đạt giá trị lớn nhất.
+--
+-- Buổi 4 BGSMath, câu 3.13 và mở rộng từ câu 3.9:
+-- a) Viết c3_13: từ hx : x ^ 2 = 0, chứng minh IsNilpotent x.
+-- b) Nếu hxy : Commute x y và x ^ 2 = y ^ 2 = 0, chứng minh
+--    (x + y) ^ 3 = 0. Tìm bổ đề có số mũ m + n - 1.

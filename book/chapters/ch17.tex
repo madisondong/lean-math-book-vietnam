@@ -148,6 +148,28 @@ Dùng \(n=2\) và số mũ \(0\) để giải thích vì sao \Verb|Nat.even_pow'
 yêu cầu số mũ khác \(0\).
 \end{exercise}
 
+\begin{exercise}[Hai giả thiết không thể cùng đúng]
+\label{ex:ch17-audit-square}
+Đề toán yêu cầu chứng minh \(x^2<x\) với \(x\in\mathbb R\) và
+\(0<x<1\). Khai báo \Verb|a2_7| có thêm \Verb|h3 : 1 < x|.
+Chỉ ra mâu thuẫn, rồi chứng minh định lý với giả thiết của đề và chạy
+\Verb|#print axioms|.
+\href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises3.lean}{BGSMath, Buổi 3, câu 2.7}.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch17-audit-square}.}
+
+Từ \(x<1\), \Verb|lt_asymm| cho \(\neg(1<x)\), mâu thuẫn với
+\Verb|h3|. Hai giả thiết của đề cùng đúng tại \(x=1/2\).
+Nhân hai vế của \(x<1\) với số dương \(x\) cho
+\(x\cdot x<x\cdot1\), tức \(x^2<x\).
+
+\LeanCode{ch17-bgsmath-audit-square}
+\LeanOutput{ch17-bgsmath-audit-square}
+
+Kết quả chỉ liệt kê các tiên đề chuẩn của Lean. Giả thiết
+\Verb|h3| đã được bỏ ngay trong phát biểu của \Verb|a2_7|.
+
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture17.lean}{Dalhousie, Lecture 17}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/\#reading}{Lịch đọc, MIL chương 1–3}.

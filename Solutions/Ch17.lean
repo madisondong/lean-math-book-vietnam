@@ -38,4 +38,15 @@ example (n : ℕ) : (∑ i ∈ Finset.range n, 2 * i) = n * (n - 1) := by
 example : Even (2 : ℕ) ∧ ¬ Even ((2 : ℕ) ^ 0) := by
   simp [Nat.even_iff]
 
+-- 17.5. BGSMath, Exercises3.lean, câu 2.7.
+-- BEGIN: ch17-bgsmath-audit-square
+theorem impossible_hypotheses (x : ℝ) (h2 : x < 1) (h3 : 1 < x) : False :=
+  lt_asymm h2 h3
+
+theorem a2_7 (x : ℝ) (h1 : 0 < x) (h2 : x < 1) : x ^ 2 < x := by
+  simpa only [pow_two, mul_one] using mul_lt_mul_of_pos_left h2 h1
+
+#print axioms a2_7
+-- END: ch17-bgsmath-audit-square
+
 end Solutions.Ch17

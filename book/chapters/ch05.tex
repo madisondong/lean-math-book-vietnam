@@ -139,6 +139,25 @@ bằng \texttt{Or.elim}. Trong nhánh đã biết \(p\), hãy dựng luôn
 kết quả. Trong nhánh biết \(q\), hãy xét phép tuyển thứ hai.
 \end{exercise}
 
+\begin{exercise}[Đọc cả hai nhãn của kiểu tổng]
+\label{ex:ch05-compact-sum-tags}
+Viết \texttt{characteristic\_function\_of\_first\_summand}
+cho kiểu tổng \(X\oplus Y\), trả về \texttt{true} khi giá
+trị đến từ vế trái. Tạo một giá trị vế phải của
+\texttt{Nat ⊕ List String}. Dùng \texttt{\#eval} để thử
+hàm vừa viết và hàm đọc vế phải trong chương.
+\href{https://matematiflo.github.io/LeanCompactCourse/ITP/Lecture1/LeanSyntax.lean}{Lean Compact Course, \texttt{LeanSyntax.lean}, bài 3–4}.
+\end{exercise}
+
+\paragraph{Lời giải bài~\ref{ex:ch05-compact-sum-tags}.}
+So khớp mẫu \texttt{.inl} và \texttt{.inr} để đọc nhãn.
+Hàm chỉ cần nhãn nên cả hai mẫu dùng dấu \texttt{\_}
+cho dữ liệu bên trong. Với \texttt{.inr ["Lean"]}, hàm
+đọc vế trái cho \texttt{false}, hàm đọc vế phải cho
+\texttt{true}.
+\LeanCode{ch05-compact-sum-tags}
+\LeanOutput{ch05-compact-sum-tags}
+
 \subsection{Bài luyện theo Homework 2}
 
 Các câu 3.1–3.5 trở lại năm luật của mô hình \texttt{Proof}
@@ -151,6 +170,7 @@ bằng \texttt{variable}. Nếu một giả thiết chỉ xuất hiện
 trong thân chứng minh, hãy đưa nó vào phát biểu để người
 đọc thấy điều kiện của kết luận.
 
+\Needspace{7\baselineskip}
 Khảo sát C nối các phép đổi chỗ, đổi ngoặc và currying với
 phép hội. Chẳng hạn \(A\land A\leftrightarrow A\) có hai chiều
 dùng phép chiếu và phép lặp. Với dữ liệu Boolean, đi từ

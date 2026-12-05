@@ -1,3 +1,4 @@
+import LeanBook.Ch10
 import LeanBook.Ch11
 
 namespace Exercises.Ch11
@@ -27,5 +28,16 @@ open LeanBook.Ch11
 -- 11.8. Homework 7, câu 24.1–24.2. Trên Rect, khai báo unitSquare
 -- 1 × 1, wide kích thước 5 × 1 và tall lấy từ wide với chiều cao 7.
 -- Chỉ điền trường cần thiết, rồi viết Rect.area bằng mẫu tên trường.
+
+-- Lean Compact Course, buổi 3, tr. 18.
+-- Dùng LeanBook.Ch10.Vec. Viết toSizedList và toVec giữa
+-- Vec X n và SizedList X n. Chứng minh hai hàm ngược nhau.
+-- Hãy xét cả những trường hợp độ dài trái với dạng của danh sách.
+abbrev SizedList (X : Type) (n : Nat) := { xs : List X // xs.length = n }
+
+-- Lean Compact Course, buổi 4, AlgebraicStructures.lean, bài 4.
+-- Dùng các kiểu trong LeanBook.Ch11.Semigroup. Viết
+-- customMonoidToSemigroup : Monoid → Semigroup bằng bốn trường của nửa nhóm.
+-- Chứng minh customMonoidToSemigroup = Monoid.toSemigroup.
 
 end Exercises.Ch11

@@ -1,4 +1,5 @@
 import LeanBook.Ch20
+import LeanBook.CompactPrime
 
 -- Bài tập Chương 20.
 --
@@ -13,3 +14,8 @@ import LeanBook.Ch20
 -- và các lập phương đôi một giao hoán. Chứng minh nhóm giao hoán.
 -- Một hướng là xét giao hoán tử của u = x² và v = y³, rồi chứng minh
 -- giao hoán tử đó ở tâm, có bình phương và lập phương bằng đơn vị.
+--
+-- 20.4. Lean Compact Course, buổi 5, tr. 14. Định nghĩa isGCD a b d
+-- bằng ba điều kiện chia hết. Với [CommMonoidWithZero R] [GCDMonoid R],
+-- chứng minh gcd a b thỏa isGCD. Sau đó chứng minh Irreducible p → Prime p
+-- bằng cách xét IsUnit (gcd p a) khi p ∣ a * b.

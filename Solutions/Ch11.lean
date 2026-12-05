@@ -1,3 +1,4 @@
+import LeanBook.Ch10
 import LeanBook.Ch11
 
 namespace Solutions.Ch11
@@ -9,6 +10,51 @@ def verticalPoint : Point := { y := 5 }
 example : sumFields verticalPoint = 5 := rfl
 
 theorem liftY_y (p : Point) : (liftY p).y = p.y + 1 := rfl
+
+namespace CompactSizedList
+-- BEGIN: ch11-compact-sized-list-maps
+open LeanBook.Ch10 (Vec)
+
+abbrev SizedList (X : Type) (n : Nat) :=
+  { xs : List X // xs.length = n }
+
+def toSizedList {X : Type} : {n : Nat} → Vec X n → SizedList X n
+  | _, .nil => ⟨[], rfl⟩
+  | _, .cons x v =>
+      let tail := toSizedList v
+      ⟨x :: tail.val, congrArg Nat.succ tail.property⟩
+
+def vecOfLength {X : Type} :
+    (xs : List X) → (n : Nat) → xs.length = n → Vec X n
+  | [], 0, _ => .nil
+  | [], _ + 1, h => nomatch h
+  | _ :: _, 0, h => nomatch h
+  | x :: xs, n + 1, h => .cons x (vecOfLength xs n (Nat.succ.inj h))
+
+def toVec {X : Type} {n : Nat} (xs : SizedList X n) : Vec X n :=
+  vecOfLength xs.val n xs.property
+-- END: ch11-compact-sized-list-maps
+
+-- BEGIN: ch11-compact-sized-list-inverses
+theorem toVec_toSizedList {X : Type} :
+    {n : Nat} → (v : Vec X n) → toVec (toSizedList v) = v
+  | _, .nil => rfl
+  | _, .cons x v => congrArg (Vec.cons x) (toVec_toSizedList v)
+
+private theorem list_roundtrip {X : Type} :
+    (xs : List X) → (n : Nat) → (h : xs.length = n) →
+      (toSizedList (vecOfLength xs n h)).val = xs
+  | [], 0, _ => rfl
+  | [], _ + 1, h => nomatch h
+  | _ :: _, 0, h => nomatch h
+  | x :: xs, n + 1, h =>
+      congrArg (List.cons x) (list_roundtrip xs n (Nat.succ.inj h))
+
+theorem toSizedList_toVec {X : Type} {n : Nat} (xs : SizedList X n) :
+    toSizedList (toVec xs) = xs :=
+  Subtype.ext (list_roundtrip xs.val n xs.property)
+-- END: ch11-compact-sized-list-inverses
+end CompactSizedList
 
 def trivialGroup : Bundled.Group where
   carrier := Unit
@@ -156,5 +202,22 @@ def Rect.area : Rect → Nat
   | { width := w, height := h } => w * h
 
 example : Rect.area tall = 35 := rfl
+
+namespace CompactStructures
+
+-- BEGIN: sol-compact-monoid-projection
+open LeanBook.Ch11.Semigroup (Monoid Semigroup)
+
+def customMonoidToSemigroup (M : Monoid) : Semigroup where
+  carrier := M.carrier
+  nonempty := M.nonempty
+  mul := M.mul
+  mul_assoc := M.mul_assoc
+
+theorem customMonoidToSemigroup_eq :
+    customMonoidToSemigroup = Monoid.toSemigroup := rfl
+-- END: sol-compact-monoid-projection
+
+end CompactStructures
 
 end Solutions.Ch11
