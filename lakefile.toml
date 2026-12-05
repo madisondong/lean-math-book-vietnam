@@ -1,0 +1,16 @@
+name = "LeanBook"
+version = "0.1.0"
+defaultTargets = ["LeanBook", "Exercises", "Solutions"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "LeanBook"
+globs = ["LeanBook.Ch01"]
+
+[[lean_lib]]
+name = "Exercises"
+globs = ["Exercises.Ch01"]
+
+[[lean_lib]]
+name = "Solutions"
+globs = ["Solutions.Ch01"]

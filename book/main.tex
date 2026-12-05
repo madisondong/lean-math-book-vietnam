@@ -1,0 +1,27 @@
+\documentclass[a4paper,12pt,oneside,openany]{book}
+\usepackage{leanbook}
+
+\newcommand{\BookTitle}{Hình thức hóa toán học với Lean 4}
+\hypersetup{
+  pdftitle={\BookTitle},
+  pdfsubject={Giáo trình nhập môn Lean 4},
+  pdfkeywords={Lean 4, hình thức hóa, toán học}
+}
+
+\begin{document}
+\frontmatter
+\thispagestyle{empty}
+
+\vspace*{18mm}
+{\sffamily\bfseries\color{BookTeal}\fontsize{33}{39}\selectfont
+  Hình thức hóa toán học\par
+  với Lean 4\par}
+\vspace{8mm}
+{\color{BookTeal}\rule{28mm}{1.4pt}\par}
+\vspace{14mm}
+
+\BookContents
+
+\mainmatter
+\input{chapters/ch01}
+\end{document}

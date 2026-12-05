@@ -1,0 +1,158 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{leanbook}[2026/12/05 Vietnamese Lean textbook layout]
+
+\RequirePackage{fontspec}
+\RequirePackage[vietnamese]{babel}
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\RequirePackage{microtype}
+\RequirePackage[left=30mm,right=25mm,top=27mm,bottom=25mm,headheight=16pt]{geometry}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{needspace}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{fvextra}
+\RequirePackage[unicode]{hyperref}
+
+\setmainfont{LibertinusSerif}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold,
+  ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic
+]
+\setsansfont{LibertinusSans}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  BoldFont=*-Bold,
+  ItalicFont=*-Italic
+]
+\setmathfont{LibertinusMath-Regular.otf}
+
+% Keep the main face monospaced. The fallbacks cover Lean symbols absent in it.
+\directlua{luaotfload.add_fallback("leanbook-mono", {
+  "file:FreeMono.otf:mode=node;",
+  "file:STIXTwoMath-Regular.otf:mode=node;"
+})}
+\setmonofont{NotoSansMono-Regular.ttf}[
+  BoldFont=NotoSansMono-Bold.ttf,
+  Scale=MatchLowercase,
+  Renderer=Node,
+  RawFeature={fallback=leanbook-mono}
+]
+
+\definecolor{BookTeal}{HTML}{175954}
+\definecolor{BookRule}{HTML}{B5C5C3}
+\definecolor{BookTint}{HTML}{EFF6F5}
+\definecolor{BookCode}{HTML}{F4F6F6}
+
+\linespread{1.13}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=0pt}
+
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{BookTeal}}
+  {\large\chaptername\ \thechapter}
+  {7pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{6pt}{18pt}
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{BookTeal}}
+  {\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{17pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}
+  {\sffamily\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 2pt}{3pt}
+
+\hypersetup{colorlinks=true,linkcolor=BookTeal,urlcolor=BookTeal,citecolor=BookTeal}
+\setcounter{tocdepth}{1}
+\newcommand{\BookContents}{%
+  \section*{\contentsname}%
+  \pdfbookmark[0]{\contentsname}{book-contents}%
+  \@starttoc{toc}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\sffamily\color{BookTeal}\leftmark}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[R]{\small\sffamily\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\tcbset{
+  book box/.style={
+    enhanced,breakable,sharp corners,
+    colback=BookTint,colbacktitle=BookTint,coltitle=BookTeal,colframe=BookRule,
+    fonttitle=\sffamily\bfseries,
+    boxrule=0.35pt,leftrule=1.45pt,titlerule=0pt,
+    boxsep=0pt,left=3mm,right=3mm,top=1mm,bottom=2mm,
+    toptitle=1.8mm,bottomtitle=0pt,before skip=8pt,after skip=8pt,
+    before upper={\setlength{\parskip}{4pt}}
+  },
+  book listing/.style={
+    book box,colback=BookCode,colbacktitle=BookCode,
+    top=2mm,bottom=2mm,before upper={}
+  }
+}
+
+\newcounter{chapterstatement}[section]
+\renewcommand{\thechapterstatement}{\thesection.\arabic{chapterstatement}}
+\newcounter{exercise}[chapter]
+\renewcommand{\theexercise}{\thechapter.\arabic{exercise}}
+
+\newcommand{\LeanBookBoxSubtitle}[1]{\IfValueT{#1}{\enspace\mdseries #1}}
+
+\newtcolorbox{chaptergoals}[1][]{book box,title={Mục tiêu của chương},#1}
+\newtcolorbox{chaptersummary}[1][]{book box,title={Tóm tắt chương},#1}
+
+\NewDocumentEnvironment{definition}{o}{%
+  \refstepcounter{chapterstatement}%
+  \begin{tcolorbox}[book box,
+    title={Định nghĩa~\thechapterstatement\LeanBookBoxSubtitle{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{examplebox}{o}{%
+  \refstepcounter{chapterstatement}%
+  \begin{tcolorbox}[book box,colback=white,colbacktitle=white,
+    title={Ví dụ~\thechapterstatement\LeanBookBoxSubtitle{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{remark}{o}{%
+  \refstepcounter{chapterstatement}%
+  \begin{tcolorbox}[book box,colback=white,colbacktitle=white,
+    title={Nhận xét~\thechapterstatement\LeanBookBoxSubtitle{#1}}]%
+}{\end{tcolorbox}}
+
+\NewDocumentEnvironment{exercise}{o}{%
+  \refstepcounter{exercise}%
+  \begin{tcolorbox}[book box,colback=white,colbacktitle=white,
+    title={Bài tập~\theexercise\LeanBookBoxSubtitle{#1}}]%
+}{\end{tcolorbox}}
+
+\newcommand{\LeanBookListing}[1]{%
+  \VerbatimInput[
+    fontsize=\small,baselinestretch=1.05,tabsize=2,
+    breaklines=true,breakanywhere=true,breaksymbolleft={}
+  ]{#1}%
+}
+
+\newcommand{\LeanCode}[1]{%
+  \begin{tcolorbox}[book listing]
+  \LeanBookListing{generated/#1.lean}%
+  \end{tcolorbox}%
+}
+
+\newcommand{\LeanOutput}[1]{%
+  \begin{tcolorbox}[book listing,title={Kết quả}]
+  \LeanBookListing{generated/#1.txt}%
+  \end{tcolorbox}%
+}
