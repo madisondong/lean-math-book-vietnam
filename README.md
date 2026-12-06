@@ -20,7 +20,7 @@ make check
 
 Để làm theo Chương 25, bắt đầu từ [tệp chương](LeanBook/Ch25.lean) rồi lần theo dòng `import` tới [tệp Nota2](LeanBook/Ch25/Nota2.lean) chứa định lý. Dựng mô-đun bằng `lake build +LeanBook.Ch25`.
 
-Để thử năm yêu cầu ở Chương 26, làm theo [hướng dẫn từ một bản clone sạch](book/practice/ch26/README.md). Hướng dẫn có hai tệp khởi đầu, đầu ra của từng lượt và lệnh dựng lại chứng minh. Chạy `lake build +LeanBook.Ch26 +Solutions.Ch26` để dựng [ví dụ của sách](LeanBook/Ch26.lean) và [lời giải bài tập](Solutions/Ch26.lean).
+Chạy `make check-ch26` để dựng lại và kiểm tra bộ đầu ra của cả năm lượt Chương 26. [Hướng dẫn từ một bản clone sạch](book/practice/ch26/README.md) ghi các công cụ cần cài, cách đọc kết quả tự động và cách tự gửi từng yêu cầu. Chạy `lake build +LeanBook.Ch26 +Solutions.Ch26` để dựng [ví dụ của sách](LeanBook/Ch26.lean) và [lời giải bài tập](Solutions/Ch26.lean).
 
 ## Dựng PDF
 

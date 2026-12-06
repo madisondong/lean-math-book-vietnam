@@ -2,25 +2,38 @@
 
 Bài thực hành bắt đầu bằng [bản thảo `paper.tex`](paper.tex) và [chứng minh một chiều `Draft.lean`](Draft.lean). Bảy tệp trong [`outputs/`](outputs/) là bản đối chiếu đã biên tập từ một lượt chạy. Mỗi thư mục đánh số theo lượt tạo tệp. [Chương 26 trong PDF](../../../output/pdf/lean-math-vi.pdf#page=209) · [Nội dung các yêu cầu trong mã LaTeX](../../chapters/ch26.tex).
 
-## Chuẩn bị từ một bản clone sạch
+## Dựng và kiểm tra bộ mẫu từ một bản clone sạch
 
-Dùng một thư mục mới. Cần Git, [elan](https://lean-lang.org/install/) và kết nối mạng để lấy các gói đã chốt. Các lệnh dùng cú pháp shell trên macOS, Linux hoặc WSL. Dùng `rg` (ripgrep) nếu muốn chạy lệnh tra định nghĩa trong chương.
+Cần Git, [elan](https://lean-lang.org/install/), Python 3, `make`, LuaLaTeX, `latexmk` và các gói LaTeX `babel-vietnamese`, `amssymb`, `amsthm`. Lần đầu cần kết nối mạng để lấy phiên bản Lean và các gói phụ thuộc đã chốt. Chạy các lệnh sau trong shell trên macOS, Linux hoặc WSL.
 
 ```sh
 git clone --branch dev --single-branch https://github.com/madisondong/lean-math-book-vietnam.git
 cd lean-math-book-vietnam
-lean --version
+make check-ch26
+```
+
+Lệnh lấy bộ đệm Mathlib cho `Mathlib.Data.Set.Image`, rồi dựng lại bộ mẫu đã lưu theo thứ tự năm lượt.
+
+1. Dựng `Showcase.lean` và kiểm tra phát biểu về ảnh của giao.
+2. Kiểm tra hai chữ ký Mathlib và phản ví dụ trên `Bool` trong `AUDIT.md`.
+3. Đối chiếu nhãn và nội dung định lý với `paper.tex`, kiểm tra bản thiết kế và dựng `refactored.tex` thành PDF riêng.
+4. Dựng `Proof.lean` để kiểm tra chứng minh và khai báo đối chiếu với phát biểu.
+5. Đối chiếu chữ ký và danh sách tiên đề với `CHECK.md`, rà `sorry` và `admit`, rồi kiểm tra nội dung các tệp trước và sau lượt rà.
+
+Lệnh báo lỗi bằng mã thoát khác `0`. Mỗi lần chạy tạo một thư mục có tên dạng `build/ch26-check-*` và in đường dẫn để bạn mở các tệp, nhật ký và `refactored.pdf`. Bạn có thể chạy lại trong cùng bản clone, kể cả khi đang làm bài trong `LeanBook/Ch26/Practice/`.
+
+## Gửi lần lượt năm yêu cầu
+
+Để tự gửi các yêu cầu trong sách, chạy từ gốc kho và dùng một thư mục `Practice` mới cho bài làm.
+
+```sh
 lake exe cache get Mathlib.Data.Set.Image
 mkdir LeanBook/Ch26/Practice &&
   cp book/practice/ch26/paper.tex book/practice/ch26/Draft.lean \
     LeanBook/Ch26/Practice/
 ```
 
-`lean --version` sẽ báo Lean 4.33.0 theo `lean-toolchain`. Lệnh lấy bộ đệm tải các tệp cần để dựng bài thực hành về ảnh của giao. Sau khi chuẩn bị, chọn một trong hai cách dưới đây. Mỗi cách bắt đầu với thư mục thực hành chỉ có `paper.tex` và `Draft.lean`. Nếu muốn thử cả hai, lưu kết quả của cách thứ nhất trước khi đặt lại thư mục. Các lệnh đều chạy từ gốc kho.
-
-## Gửi lần lượt năm yêu cầu
-
-Mở gốc kho cho công cụ có thể đọc tệp, viết mã và chạy lệnh. Gửi từng yêu cầu như in trong sách, rồi mở tệp vừa tạo trong `LeanBook/Ch26/Practice/` trước khi gửi yêu cầu tiếp theo. Dùng bảng dưới đây để tìm bản đối chiếu và biết lượt sau cần gì.
+Dùng `rg` (ripgrep) nếu muốn chạy lệnh tra định nghĩa trong chương. Mở gốc kho cho công cụ có thể đọc tệp, viết mã và chạy lệnh. Gửi từng yêu cầu như in trong sách, rồi mở tệp vừa tạo trong `LeanBook/Ch26/Practice/` trước khi gửi yêu cầu tiếp theo. Dùng bảng dưới đây để tìm bản đối chiếu và biết lượt sau cần gì.
 
 | Lượt | Tệp hay kết quả cần có | Bản đối chiếu |
 | --- | --- | --- |
@@ -32,29 +45,6 @@ Mở gốc kho cho công cụ có thể đọc tệp, viết mã và chạy lệ
 
 Khi đọc `Proof.lean` cùng bản in, hãy đối chiếu bước dùng đơn ánh. Bản lưu thế `z` bằng `x` với `subst z`. Mã in trong sách gọi hai phần tử là `a`, `b` và dùng `hab.symm ▸ hb` để chuyển chứng minh `b ∈ t` thành `a ∈ t`. Cả hai khai báo kiểm tra đều có kiểu `ImageInterStatement α β`.
 
-## Dựng lại bộ đầu ra đã lưu
-
-Chép các tệp cần cho bốn lượt đầu theo thứ tự. Sau mỗi lượt, dùng bảng trên để đối chiếu. `RESPONSE.md` và `CHECK.md` là bản ghi để đọc tại chỗ.
-
-```sh
-ch26_practice=LeanBook/Ch26/Practice
-ch26_outputs=book/practice/ch26/outputs
-
-# Lượt 1
-cp "$ch26_outputs/01/Showcase.lean" "$ch26_practice/"
-lake build +LeanBook.Ch26.Practice.Showcase
-
-# Lượt 2
-cp "$ch26_outputs/02/AUDIT.md" "$ch26_practice/"
-
-# Lượt 3
-cp "$ch26_outputs/03/refactored.tex" "$ch26_outputs/03/BLUEPRINT.md" "$ch26_practice/"
-
-# Lượt 4
-cp "$ch26_outputs/04/Proof.lean" "$ch26_practice/"
-lake build +LeanBook.Ch26.Practice.Proof
-```
-
-Ở lượt 2, có thể chạy khối lệnh trong [bản rà soát](outputs/02/AUDIT.md) để kiểm tra hai chữ ký Mathlib và phản ví dụ. Ở lượt 5, chạy khối lệnh trong [biên bản kiểm tra](outputs/05/CHECK.md). Khối lệnh dựng và chạy lại chứng minh, rà `sorry` và `admit`, rồi kiểm tra các tệp có đổi sau lượt rà hay không. Lean sẽ in kiểu `ImageInterStatement α β` của `image_inter_eq_matches_showcase` và danh sách tiên đề `[propext, Quot.sound]`.
+Ở lượt 2, có thể chạy khối lệnh trong [bản rà soát](outputs/02/AUDIT.md) để kiểm tra hai chữ ký Mathlib và phản ví dụ. Ở lượt 5, dùng [biên bản kiểm tra](outputs/05/CHECK.md) để đối chiếu kiểu `ImageInterStatement α β` của `image_inter_eq_matches_showcase` và danh sách tiên đề `[propext, Quot.sound]`.
 
 Để kiểm tra toàn sách, lấy đầy đủ bộ đệm bằng `lake exe cache get`, rồi làm theo [các lệnh kiểm tra Lean và dựng PDF](../../../README.md#dựng-pdf).

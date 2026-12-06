@@ -16,7 +16,7 @@ Hai bổ đề nằm trong `Mathlib/Data/Set/Image.lean` của phiên bản đã
 
 Lấy `f` là hàm hằng `true`, `s = {true}` và `t = {false}`. Giao `s ∩ t` rỗng nên ảnh của nó rỗng. Hai ảnh `f '' s` và `f '' t` đều bằng `{true}`, nên giao của chúng chứa `true`. Chiều ngược vì thế sai với hàm này.
 
-Sau khi lấy bộ đệm Mathlib theo hướng dẫn, chạy khối sau từ gốc kho. Hai dòng `#check` in chữ ký của các bổ đề. Phần `example` chứng minh hai vế khác nhau bằng cách loại khả năng `true` thuộc ảnh của giao. Lean đọc mã từ đầu vào chuẩn. Trong thư mục thực hành, đầu ra của lượt này là tệp `AUDIT.md`.
+Sau khi lấy bộ đệm Mathlib theo hướng dẫn, chạy khối sau từ gốc kho. Hai dòng `#check` đầu in chữ ký của các bổ đề. Định lý bên dưới chứng minh hai vế khác nhau bằng cách loại khả năng `true` thuộc ảnh của giao. Dòng cuối in phát biểu của phản ví dụ. Lean đọc mã từ đầu vào chuẩn. Trong thư mục thực hành, đầu ra của lượt này là tệp `AUDIT.md`.
 
 ```sh
 lake env lean -DwarningAsError=true --stdin <<'LEAN'
@@ -27,7 +27,7 @@ import Mathlib.Data.Set.Image
 
 private def constTrue (_ : Bool) : Bool := true
 
-example :
+theorem const_true_image_inter_ne :
     constTrue '' (({true} : Set Bool) ∩ {false}) ≠
       constTrue '' {true} ∩ constTrue '' {false} := by
   intro h
@@ -38,5 +38,7 @@ example :
   have hxt : x = true := hx.1
   have hxf : x = false := hx.2
   exact Bool.noConfusion (hxt.symm.trans hxf)
+
+#check const_true_image_inter_ne
 LEAN
 ```

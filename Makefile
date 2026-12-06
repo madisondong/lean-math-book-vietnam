@@ -1,7 +1,11 @@
-.PHONY: pdf check
+.PHONY: pdf check check-ch26
 
 check:
 	lake build LeanBook Exercises Solutions Demos
+
+check-ch26:
+	lake exe cache get Mathlib.Data.Set.Image
+	lake env python3 book/practice/ch26/check.py
 
 pdf: check
 	lake env python3 book/extract_snippets.py
