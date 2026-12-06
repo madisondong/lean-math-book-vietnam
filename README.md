@@ -18,6 +18,10 @@ make check
 
 `make check` kiểm tra các mô-đun của sách và bản demo với cảnh báo Lean được tính thành lỗi. Các mệnh đề kiểm tra Collatz đều có cận hữu hạn. Ví dụ native ghi rõ tiên đề bổ sung trong kết quả `#print axioms`.
 
+Để làm theo Chương 25, bắt đầu từ [tệp chương](LeanBook/Ch25.lean) rồi lần theo dòng `import` tới [tệp Nota2](LeanBook/Ch25/Nota2.lean) chứa định lý. Dựng mô-đun bằng `lake build +LeanBook.Ch25`.
+
+Ở Chương 26, đọc [phát biểu về ảnh của giao](LeanBook/Ch26/Showcase.lean) trước, rồi xem [bản nháp, phản ví dụ và chứng minh đã kiểm tra](LeanBook/Ch26.lean). Chạy `lake build +LeanBook.Ch26 +Solutions.Ch26` để dựng ví dụ và [lời giải bài tập](Solutions/Ch26.lean).
+
 ## Dựng PDF
 
 Cần Python 3 và TeX Live có LuaLaTeX, `latexmk`, `babel-vietnamese`, `fvextra`, `tcolorbox`, cùng các phông Libertinus, Noto Sans Mono, FreeMono và STIX Two Math. Có thể dùng bản TeX Live đầy đủ.

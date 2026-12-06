@@ -1,4 +1,4 @@
-import Mathlib.Data.Set.Image
+import LeanBook.Ch26.Showcase
 
 namespace LeanBook.Ch26
 
@@ -35,6 +35,15 @@ theorem image_inter_eq_of_injective {α β : Type*}
   have hat : a ∈ t := hab.symm ▸ hb
   exact ⟨a, ⟨ha, hat⟩, hay⟩
 -- END: ch26-image-correct
+
+-- BEGIN: ch26-checked-delivery
+theorem image_inter_eq_matches_showcase (α β : Type*) :
+    ImageInterStatement α β :=
+  fun f hf s t => image_inter_eq_of_injective f hf s t
+
+#check image_inter_eq_matches_showcase
+#print axioms image_inter_eq_matches_showcase
+-- END: ch26-checked-delivery
 
 -- BEGIN: ch26-axioms
 #print axioms image_inter_subset_draft

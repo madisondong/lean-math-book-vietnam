@@ -79,12 +79,12 @@ Các bài dưới đây có đề trong `Exercises/` và lời giải trong `Sol
 ## Lời mở đầu và hai chương mới
 
 - [Lời mở đầu](book/frontmatter/preface.tex) giải thích cách Lean kiểm tra một chứng minh và hướng dẫn đọc sách cùng các tệp thực hành. [Hướng dẫn alphaXiv](https://www.alphaxiv.org/guides/lean) · [Bài Nature của Kaia Glickman](https://www.nature.com/articles/d41586-026-03876-5)
-- [Chương 25](book/chapters/ch25.tex) đối chiếu dự án `quadern` với kho mã của sách, rồi dùng một định lý trong `Nota2.lean` để thử việc nhập mô-đun và đọc kết quả dựng. [Bài viết của Joaquim Puig](https://web.mat.upc.edu/joaquim.puig/posts/anatomia_dun_projecte_en_lean/)
-- [Chương 26](book/chapters/ch26.tex) dùng công thức ảnh của giao để minh họa vì sao một phát biểu Lean đã có chứng minh vẫn cần được đối chiếu với đề toán. Phần tiếp theo áp dụng cách làm này vào việc chuẩn bị, hình thức hóa và kiểm tra một bài báo. [Hướng dẫn của Liehr, Muñoz-Lahoz và Taylor](https://functionalanalysismadrid.com/lean_guide.pdf)
+- [Chương 25](book/chapters/ch25.tex) theo An từ lúc mở kho mã đến khi dựng lại định lý trong `Nota2.lean`. Hai lỗi nhập mô-đun giúp phân biệt nơi khai báo định lý với nơi Lake lưu tệp đã biên dịch. Dự án `quadern` cho thấy một cách khác để chọn mô-đun khi dựng thư viện. [Bài viết của Joaquim Puig](https://web.mat.upc.edu/joaquim.puig/posts/anatomia_dun_projecte_en_lean/)
+- [Chương 26](book/chapters/ch26.tex) tiếp câu chuyện bằng định lý về ảnh của giao. Năm yêu cầu mẫu dẫn từ bản thảo đến phát biểu Lean, bản rà soát, lập luận đầy đủ, chứng minh và kết quả kiểm tra. Hai mô-đun Lean cho phép người đọc dựng lại bước đối chiếu giữa phát biểu và chứng minh. [Hướng dẫn của Liehr, Muñoz-Lahoz và Taylor](https://functionalanalysismadrid.com/lean_guide.pdf)
 
 ## Kiểm tra bản dựng
 
 Các hình là mã TikZ nằm trong `book/figures/`. Mã minh họa trong `LeanBook/` và mã lời giải trong `Solutions/` đều được trích trực tiếp vào PDF. Hai thư mục tài liệu nguồn dùng để đối chiếu, nên quá trình dựng sách chỉ cần các tệp của dự án sách.
 
-- `make check` hoàn tất 2.620 tác vụ với tùy chọn coi cảnh báo là lỗi. Mã và kết quả Lean in trong PDF được trích từ các tệp của dự án.
-- Bản PDF LuaLaTeX có 250 trang, gồm lời mở đầu, 26 chương và 124 bài tập. Số thứ tự của 108 bài cũ và 11 bài bổ sung được giữ nguyên. Hai chương mới có thêm năm bài. [Đọc cả cuốn](output/pdf/lean-math-vi.pdf). [Đọc riêng Chương 1](output/pdf/chuong-01.pdf).
+- `make check` hoàn tất 2.621 tác vụ với tùy chọn coi cảnh báo là lỗi. Mã và kết quả Lean in trong PDF được trích từ các tệp của dự án.
+- Bản PDF LuaLaTeX có 253 trang, gồm lời mở đầu, 26 chương và 124 bài tập. Hai chương cuối nằm ở trang PDF 202–216 và có năm bài tập kèm lời giải. [Đọc cả cuốn](output/pdf/lean-math-vi.pdf). [Đọc riêng Chương 1](output/pdf/chuong-01.pdf).
