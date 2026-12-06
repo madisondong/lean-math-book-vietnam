@@ -1,89 +1,112 @@
 \chapter{Tự động hình thức hóa}
 \label{ch:tu-dong-hinh-thuc-hoa}
 
-Trong một dự án tự động hình thức hóa (\emph{autoformalization}),
-ta dùng mô hình ngôn ngữ lớn (\emph{large language model}, LLM)
-để đề xuất phát biểu, tìm bổ đề hoặc viết chứng minh Lean. Người
-làm toán vẫn cần đọc phát biểu hình thức và đối chiếu nó với bài
-toán. Chương này thực hành việc đối chiếu ấy trên một định lý về
-ảnh của tập hợp, rồi áp dụng cùng cách làm cho một bài báo.
+Khi tự động hình thức hóa (\emph{autoformalization}), ta có thể dùng
+mô hình ngôn ngữ lớn (\emph{large language model}, LLM) để đề xuất
+phát biểu, tìm bổ đề hoặc viết chứng minh Lean. Người viết đối
+chiếu phát biểu Lean với bài toán. Ta sẽ thực hành trên một định lý
+về ảnh của tập hợp, rồi áp dụng cùng cách làm cho bản thảo một bài báo.
 
 \begin{chaptergoals}
-Sau chương này, bạn có thể phát hiện một bản dịch Lean đã đổi giả
-thiết hoặc kết luận, chia chứng minh thành các bước giao được cho
-công cụ và kiểm tra đúng định lý trong bản dựng.
+Sau chương này, bạn có thể nhận ra giả thiết hoặc kết luận đã đổi
+trong bản dịch Lean, chia chứng minh thành những bước có thể kiểm
+tra riêng và xác nhận bản dựng chứa đúng định lý cần kiểm tra.
 \end{chaptergoals}
 
 \section{Chốt phát biểu trước khi tìm chứng minh}
 \label{sec:ch26-formal-statement}
 
-Hãy bắt đầu bằng câu hỏi toán học. Ta đang xét những kiểu nào?
-Đối tượng nào thay đổi, giả thiết nào giữ nguyên, và kết luận
-là một chiều hay một tương đương? Nếu một ký hiệu có nghĩa nhờ
-một định nghĩa, hãy mở cả định nghĩa đó. Một tệp chỉ để đối chiếu
-phát biểu có thể khai báo mệnh đề bằng \texttt{def} hoặc dùng
-\texttt{\#check}. Ta có thể kiểm tra kiểu trước khi viết chứng minh.
+Đọc đề toán cùng các định nghĩa mà nó dùng. Xác định kiểu của
+từng đối tượng, lượng từ, giả thiết và kết luận, kể cả chiều của
+phép kéo theo. Để đặt tên cho mệnh đề, viết
+\Verb|def Statement : Prop :=| rồi điền mệnh đề ở vế phải.
+Dùng \texttt{\#check} để kiểm tra biểu thức có kiểu \texttt{Prop}.
+Sau đó mở định nghĩa và đọc lại nội dung để đối chiếu với đề toán.
 
-Mục 3.4 của tài liệu tham khảo so sánh hai cách diễn đạt cùng một
-định lý về cơ sở Schauder cho một họ toán tử unita
-(\emph{unitary operators}). Cả hai đều yêu cầu không gian Hilbert
-đầy đủ và họ toán tử liên tục mạnh.
-Cách biên tập gom các giả thiết liên quan với nhau, chẳng hạn đặt
-tính liên tục của \(t\mapsto U_t x\) với mọi \(x\) cùng luật nhóm
-vào một mệnh đề có tên. Nhờ vậy người đọc có thể đối chiếu định lý
-với phát biểu trong bài báo mà vẫn tra được nội dung từng điều kiện.
+Mục~3.4 của tài liệu tham khảo đặt cạnh nhau bản do LLM viết và
+bản nhóm tác giả biên tập cho một định lý về cơ sở Schauder.
+Trong cả hai bản, \(H\) là không gian Hilbert phức, khả ly và vô
+hạn chiều, còn \(U\) là nhóm một tham số gồm các toán tử unita
+(\emph{unitary operators}) liên tục mạnh. Bản biên tập gộp tính
+đầy đủ vào \Verb|ComplexHilbertSpace|. Nó đặt luật nhóm và tính
+liên tục của \(t\mapsto U_t x\) với mọi \(x\) trong cùng mệnh đề
+\Verb|IsStronglyContinuousGroup| và dùng \Verb|SchauderBasis|
+có sẵn trong Mathlib. Trên không gian đầy đủ ở đây, điều kiện
+mỗi vectơ có khai triển duy nhất hội tụ theo chuẩn kéo theo tính
+liên tục của các phiếm hàm hệ số trong cơ sở Schauder. Trong kết
+luận, \Verb|Injective t| cho biết các thời điểm \(t_n\) đôi một
+khác nhau.
 
-Khi nhờ một công cụ đề xuất bản dịch, ta có thể đưa đúng đoạn đề
-toán và yêu cầu nó chỉ ra vai trò của từng giả thiết trước khi
-tìm chứng minh.
+Khi nhờ một công cụ đề xuất bản dịch, hãy đưa cả đề toán và
+các định nghĩa liên quan. Có thể giao riêng bước viết phát biểu.
 
 \begin{quote}
 Hãy viết phát biểu Lean tương ứng với định lý đã chọn. Với mỗi
 kiểu, lượng từ và giả thiết, chỉ ra chỗ tương ứng trong đề toán.
-Nêu các định nghĩa Mathlib mà bạn đã tra và những khái niệm còn
-phải định nghĩa. Dừng sau khi kiểm tra kiểu của phát biểu.
+Nêu các khai báo đã tìm thấy trong Mathlib và những khái niệm
+còn phải định nghĩa. Dừng sau khi kiểm tra kiểu của phát biểu.
 \end{quote}
 
-\section{Một bản dịch có chứng minh nhưng thiếu ý của đề}
+\section{Đối chiếu phát biểu về ảnh của giao}
 \label{sec:ch26-image}
 
+Ví dụ này được biên soạn cho chương dựa trên cách luyện đọc
+phát biểu Lean ở mục~3.2, tr.~2–3, của tài liệu tham khảo.
 Cho hàm đơn ánh \(f:\alpha\to\beta\) và hai tập
 \(s,t\subseteq\alpha\). Ta muốn chứng minh
 \[
   f(s\cap t)=f(s)\cap f(t).
 \]
-Trong Lean, \Verb|f '' s| là ảnh của \(s\), gồm các \(y\)
-có một \(x\in s\) sao cho \(f(x)=y\). Giả sử bản nháp bỏ
-giả thiết đơn ánh và chỉ viết bao hàm từ trái sang phải.
-Bao hàm đó đúng với mọi hàm. Từ \(x\in s\cap t\), cùng một
-\(x\) làm chứng rằng \(f(x)\) thuộc cả hai ảnh.
+Trong Lean, \Verb|f '' s| là ảnh của \(s\) qua \(f\). Một
+phần tử \(y\) thuộc ảnh này khi có \(x\in s\) sao cho \(f(x)=y\).
+Giả sử bản dịch bỏ giả thiết đơn ánh và đổi đẳng thức thành
+phép bao hàm từ trái sang phải. Phép bao hàm đó đúng với mọi
+hàm. Lấy \(y\in f(s\cap t)\), rồi lấy \(x\in s\cap t\) sao
+cho \(f(x)=y\). Vì \(x\) thuộc cả \(s\) lẫn \(t\), ta dùng
+chính \(x\) để chứng minh \(y\) thuộc cả hai ảnh.
 
 \LeanCode{ch26-image-draft}
 
-Để kiểm tra chiều còn thiếu, lấy \(s=\{\mathrm{true}\}\),
-\(t=\{\mathrm{false}\}\) và hàm hằng \(f(x)=\mathrm{true}\).
-Hai tập ban đầu rời nhau, nên ảnh của giao rỗng. Cả hai ảnh
-đều chứa \(\mathrm{true}\), nên giao của chúng có phần tử.
-Trong Lean, nếu hai tập ảnh bằng nhau, ta chuyển được điểm
-\texttt{true} sang vế trái và thu được một \(x\) phải bằng
-cả \texttt{true} và \texttt{false}. Đó là mâu thuẫn.
+Chiều bao hàm ngược có thể sai với một hàm bất kỳ. Trên
+\texttt{Bool}, lấy \(s=\{\mathrm{true}\}\),
+\(t=\{\mathrm{false}\}\) và hàm hằng \Verb|constTrue| gửi
+cả hai giá trị về \texttt{true}. Hai tập \(s,t\) rời nhau
+nên ảnh của giao rỗng. Trong khi đó, \texttt{true} thuộc
+\(f(s)\) nhờ đầu vào \texttt{true} và thuộc \(f(t)\) nhờ
+đầu vào \texttt{false}.
+
+Trong đoạn Lean sau, giả sử có đẳng thức \texttt{h}. Lệnh
+\Verb|rw [← h] at hy| đổi giả thiết \texttt{hy} thành
+\(\mathrm{true}\in f(s\cap t)\). Từ đó, \texttt{obtain}
+lấy một \(x\) thuộc cả hai tập. Ghép \(x=\mathrm{true}\)
+với \(x=\mathrm{false}\) cho
+\(\mathrm{true}=\mathrm{false}\). Bổ đề \Verb|Bool.noConfusion|
+loại đẳng thức giữa hai giá trị này.
 
 \LeanCode{ch26-image-counterexample}
 
-Trở lại đề ban đầu với giả thiết \(f\) đơn ánh. Một điểm
-\(y\in f(s)\cap f(t)\) cho hai phần tử làm chứng
-\(a\in s\) và \(b\in t\) với \(f(a)=y=f(b)\). Đơn ánh
-cho \(a=b\), nên \(a\) thuộc cả hai tập. Dùng \(a\) làm
-chứng cho \(y\in f(s\cap t)\). Ghép chiều này với bao hàm
-đã chứng minh để được đẳng thức.
+Với giả thiết \(f\) đơn ánh, lấy \(y\in f(s)\cap f(t)\).
+Từ hai điều kiện thuộc ảnh, ta có \(a\in s\), \(b\in t\)
+cùng hai đẳng thức \(f(a)=y\) và \(f(b)=y\). Suy ra
+\(f(a)=f(b)\), rồi dùng tính đơn ánh để được \(a=b\).
+Thay \(b\) bằng \(a\) trong \(b\in t\) cho \(a\in t\).
+Vậy \(a\in s\cap t\) và \(f(a)=y\), tức \(y\in f(s\cap t)\).
+Bổ đề \Verb|Set.Subset.antisymm| ghép hai chiều bao hàm
+thành đẳng thức. Dòng \Verb|hab.symm ▸ hb| chuyển chứng minh
+\(b\in t\) thành chứng minh \(a\in t\).
 
+\Needspace{10\baselineskip}
 \LeanCode{ch26-image-correct}
 
-Hai định lý đều biên dịch được. Lệnh \texttt{\#print axioms}
-cho biết bản bao hàm không dùng tiên đề nào, còn đẳng thức
-dùng các tiên đề chuẩn \texttt{propext} và \texttt{Quot.sound}.
-Muốn biết định lý nào giải đúng bài toán, hãy đọc chữ ký và
-kiểm tra xem có đủ giả thiết đơn ánh và kết luận đẳng thức hay chưa.
+Mathlib đã có \Verb|Set.image_inter_subset| và
+\Verb|Set.image_inter|. Hai chứng minh ở đây tách rõ chiều
+nào cần giả thiết đơn ánh để ta dễ đối chiếu từng phát biểu.
+Lệnh \texttt{\#print axioms} cho biết chứng minh bao hàm
+không phụ thuộc tiên đề nào. Chứng minh đẳng thức dùng
+\texttt{propext} và \texttt{Quot.sound} qua
+\Verb|Set.Subset.antisymm|. Cả hai chứng minh đều qua
+kiểm tra của Lean. Đối chiếu chữ ký với đề toán cho thấy
+chỉ phát biểu thứ hai giữ đủ giả thiết và kết luận.
 
 \LeanCode{ch26-axioms}
 \LeanOutput{ch26-axioms}
@@ -91,66 +114,64 @@ kiểm tra xem có đủ giả thiết đơn ánh và kết luận đẳng thứ
 \section{Chuẩn bị bản thảo và kiểm tra phụ thuộc}
 \label{sec:ch26-paper-preparation}
 
-Với một bài báo, bắt đầu từ định lý cần hình thức hóa.
-Chẳng hạn, giữ bản LaTeX ở \texttt{paper.tex}, gắn nhãn
-\texttt{thm:main}, rồi đặt phát biểu Lean tương ứng trong
-\texttt{Showcase.lean} để tiện đối chiếu. Nếu bản thảo chia
-nhiều tệp, giữ cả các tệp nguồn đi kèm, kể cả tệp
+Chọn định lý cần hình thức hóa. Chẳng hạn, gắn nhãn
+\texttt{thm:main} trong \texttt{paper.tex} và đặt phát biểu Lean
+tương ứng trong \texttt{Showcase.lean} để tiện đối chiếu. Nếu
+bản thảo chia nhiều tệp, giữ cả các tệp nguồn đi kèm, kể cả
 \texttt{.bib} nếu có.
-Trong chứng minh, nêu rõ kết quả được dùng ở mỗi chỗ dẫn
-nguồn, kể cả những bổ đề tác giả ngầm dùng. Giữ trích dẫn
-để người đọc tra được nguồn của kết quả.
 
-Rà từng định nghĩa, bổ đề và điều kiện áp dụng với đúng
-phiên bản Mathlib của dự án. Dùng \texttt{\#check} để đọc
-chữ ký của khai báo tìm được, rồi đối chiếu các giả thiết
-với chỗ dùng trong bài báo. Ghi trong \texttt{AUDIT.md}
-mục nào dùng lại được, mục nào cần một bổ đề nối hai cách
-biểu diễn, và mục nào cần chứng minh riêng. Bản thảo làm
-việc nên nêu đủ lập luận cho những bước dự án phải tự chứng
-minh. Nếu còn một bước chưa giải quyết, ghi đúng phát biểu
-cần chứng minh và những gì đã biết ở bước đó. Đây là hai lượt
-rà soát trong tài liệu của Liehr, Muñoz-Lahoz và Taylor,
-mục~4.4.1–4.4.2, tr.~15–16.
+Lượt đầu, đọc chứng minh trong bài báo và ghi từng kết quả được
+dùng, kể cả những bổ đề tác giả ngầm áp dụng. Viết đủ lập luận
+cho các bước dự án phải tự chứng minh. Giữ trích dẫn để người
+đọc tra được nguồn. Với một bước còn bỏ ngỏ, ghi phát biểu cần
+chứng minh và những gì đã biết tại bước đó.
+
+Lượt sau, kiểm tra các định nghĩa và bổ đề theo phiên bản Mathlib
+đã chốt cho dự án. Dùng \texttt{\#check} để đọc chữ ký của khai báo
+tìm được và đối chiếu điều kiện áp dụng với chỗ dùng trong bài báo.
+Ghi vào \texttt{AUDIT.md} những kết quả có thể áp dụng trực tiếp,
+những chỗ cần nối hai cách biểu diễn và những bổ đề còn phải
+chứng minh. Hai lượt này tương ứng mục~4.4.1–4.4.2, tr.~15–16
+của tài liệu.
 
 \section{Chia chứng minh thành các bước có thể kiểm tra}
 \label{sec:ch26-paper-blueprint}
 
-Từ kết quả rà soát, viết lại chứng minh bằng lời trong
-\texttt{refactored.tex}. Tách bước có nhiều ý thành các
-bổ đề có phát biểu, giả thiết và chứng minh riêng. Có thể
-đổi cách chứng minh để dùng một kết quả sẵn có trong Mathlib,
-đồng thời giữ nguyên giả thiết và kết luận của định lý đích.
-Nếu phát hiện bài báo cần sửa phát biểu, ghi rõ chỗ cần sửa
-để tác giả đối chiếu trước khi tiếp tục.
+Dựa vào kết quả rà soát, viết lại chứng minh đầy đủ trong
+\texttt{refactored.tex}. Tách các đoạn dài thành những bổ đề
+có giả thiết, kết luận và chứng minh riêng. Có thể đổi đường
+chứng minh để dùng kết quả sẵn có trong Mathlib, đồng thời giữ
+nguyên phát biểu của \texttt{thm:main}. Nếu phát hiện lỗi ngay
+trong phát biểu, ghi rõ đề xuất sửa để tác giả kiểm tra trước
+khi dùng phát biểu mới.
 
 Trong bản thiết kế chứng minh (\emph{blueprint}), chẳng hạn
-\texttt{BLUEPRINT.md}, mỗi bổ đề có một chỗ trong mã Lean,
-một danh sách các kết quả nó cần và một lập luận đủ chi tiết
-để viết chứng minh. Đọc lại các mũi tên phụ thuộc từ định lý
-chính về các bổ đề. Xếp sao cho kết quả được dùng đứng trước
-bước cần nó, rồi chia tệp theo nhóm. Nếu lần theo các mũi tên
-mà trở về điểm xuất phát, hãy sửa vòng phụ thuộc trước khi viết
-mã. Xem mục~4.4.3–4.4.4, tr.~16–17.
+\texttt{BLUEPRINT.md}, ghi nhãn bổ đề trong bản thảo, tên dự
+kiến trong Lean, tệp sẽ chứa nó, những kết quả nó dùng và các
+bước lập luận. Lần ngược từ định lý chính để xác nhận rằng mỗi
+bước dựa vào giả thiết hoặc kết quả đã ghi. Sửa mọi vòng phụ
+thuộc rồi xếp các bổ đề theo thứ tự
+chứng minh. Nhờ một người khác đọc lại từ đầu xem các bước đã
+đủ để suy ra định lý chưa. Xem mục~4.4.3–4.4.4, tr.~16–17.
 
-Khi chuyển sang Lean, dựng lần lượt các tệp định nghĩa và
-bổ đề đã sẵn sàng, rồi nối chúng lại ở mô-đun chứa định lý
-chính. Với một bước bị kẹt, ghi mục tiêu con, các giả thiết
-đang có và đoạn chứng minh bằng lời dự định dùng. Từ đó
-xác định cần bổ sung bổ đề hay sửa bản thiết kế. Khi Lean
-chạm giới hạn tính toán (\emph{heartbeat limit}), có thể
-chia chứng minh thành các bổ đề ngắn để tìm bước tốn công.
-Với dự án dài, ghi lần dựng thành công gần nhất, phát biểu
-đầu tiên còn dang dở và bước dự kiến tiếp theo. Dành lượt
-rà kỹ cho phát biểu và các bước toán khó. Có thể giao cho
-công cụ nhẹ hơn những bổ đề đã có lập luận rõ.
-Xem mục~4.4.5, tr.~17, và mục~4.11–4.13, tr.~19–21.
+Khi chuyển sang Lean, có thể kiểm tra trước các định nghĩa,
+kiểu của các phát biểu trung gian và các lệnh \texttt{import}
+cần dùng. Tiếp đó, chứng minh theo thứ tự phụ thuộc. Dựng từng
+nhóm bổ đề rồi dựng mô-đun chứa định lý chính. Với một bước
+bị kẹt, ghi mục tiêu con, các giả thiết đang có và đoạn lập
+luận dự định dùng. Từ đó xét xem cần bổ sung bổ đề hay đổi
+cách chứng minh. Khi Lean chạm giới hạn tính toán
+(\emph{heartbeat limit}), chia chứng minh thành các bổ đề ngắn
+để tìm bước tốn công. Với dự án dài, ghi lần dựng thành công
+gần nhất, phát biểu đầu tiên còn dang dở và bước tiếp theo.
+Xem mục~4.3, tr.~13–14, mục~4.4.5, tr.~17, và mục~4.11–4.12,
+tr.~19–20.
 
 \section{Kiểm tra và trình bày kết quả}
 \label{sec:ch26-paper-checks}
 
-Sáu phép kiểm tra sau giúp người đọc theo dõi kết quả
-từ phát biểu trong bài báo đến mã có thể dựng lại.
+Khi đã có chứng minh Lean, hãy đọc lại khai báo đã chứng minh
+và thử dựng lại dự án.
 
 \begin{enumerate}
   \item Đọc phát biểu Lean cùng phát biểu trong bài báo.
@@ -159,91 +180,109 @@ từ phát biểu trong bài báo đến mã có thể dựng lại.
   \item Mở các định nghĩa riêng của dự án. Kiểm tra chúng
     có cùng nghĩa với thuật ngữ của bài báo, kể cả ở
     những trường hợp biên liên quan đến định lý.
-  \item Dùng \texttt{lake build} với đích chứa định lý cần
-    kiểm chứng. Xem kết quả dựng để biết đúng các mô-đun
-    liên quan đã qua kiểm tra.
+  \item Dùng \texttt{lake build} cho đích chứa định lý cần kiểm
+    chứng. Xem các mô-đun đã dựng cùng mọi lỗi và cảnh báo.
   \item Rà các chỗ còn dùng \texttt{sorry} hoặc \texttt{admit}.
     Hoàn tất các chứng minh thuộc phạm vi công bố. Với mã
     đang làm dở, ghi rõ phần đã kiểm tra được.
   \item Dùng \texttt{\#print axioms} cho định lý đích để đọc
-    các phụ thuộc theo cả đường gián tiếp. Mục~4.5 nêu
-    \texttt{propext}, \texttt{Quot.sound} và
-    \texttt{Classical.choice} là ba tiên đề Lean mà quy trình
-    này cho phép dùng. Chứng minh có thể chỉ cần một tập con
-    của ba tiên đề ấy. Nếu còn phụ thuộc khác, kể cả
-    \texttt{sorryAx}, cần truy chỗ phát sinh trước khi công bố.
-  \item Dựng lại từ đúng mã phiên bản (\emph{commit}) đã ghi,
+    các tiên đề mà nó dùng trực tiếp hoặc qua khai báo khác.
+    Danh sách có thể rỗng. Các tiên đề được phép theo mục~4.5 là
+    \texttt{propext}, \texttt{Quot.sound} và \texttt{Classical.choice}.
+    Nếu thấy \texttt{sorryAx} hoặc tên khác, lần theo các khai báo
+    đã dùng để tìm nguyên nhân.
+  \item Dựng lại từ đúng mã commit đã ghi,
     cùng \texttt{lean-toolchain} và \texttt{lake-manifest.json}.
     Để người đọc lặp lại, ghi lệnh dựng, tên định lý và
     chỗ tìm phát biểu trong \texttt{README.md}.
 \end{enumerate}
 
-Khi trình bày kết quả, dẫn từ định lý trong bài báo đến khai
-báo trong \texttt{Showcase.lean}, kèm giải thích các định nghĩa
-mới và những chỗ lời giải Lean đi theo một đường chứng minh
-khác. Nhờ vậy người đọc biết chính xác phát biểu nào đã được
-kiểm tra và cách kiểm tra lại. Mục~4.10 minh họa cách lưu
-kết quả qua Palomar, kèm mã phiên bản và thông tin về phạm
-vi đã rà soát. Xem mục~4.5–4.10, tr.~18–19.
+Tài liệu mô tả chương trình đối chiếu (\emph{comparator}) nhận
+một tệp phát biểu và một tệp chứng minh. Nó kiểm tra chứng minh
+ứng với đúng phát biểu Lean làm chuẩn và được nhân Lean chấp
+nhận. Việc đối chiếu phát biểu ấy với bài báo vẫn do người đọc
+mã thực hiện. Xem mục~3.4.3, tr.~10.
+
+Khi trình bày kết quả, dẫn từ định lý trong bài báo đến khai báo
+trong \texttt{Showcase.lean}. Giải thích các định nghĩa mới và
+chỉ ra những chỗ chứng minh Lean dùng lập luận khác bản thảo.
+Ví dụ nộp lên Palomar ở mục~4.10 dùng mã commit đầy đủ.
+\texttt{Challenge.lean} nêu phát biểu, \texttt{Solution.lean}
+chứa chứng minh và \texttt{comparator.json} chỉ rõ khai báo cần
+kiểm tra. Tệp \texttt{formalization.yaml} ghi người thực hiện,
+cách dùng AI, các bước đã rà và những khác biệt đã biết so với
+bài báo. Xem mục~4.5–4.10, tr.~18–19.
 
 \section{Khi mã cần dùng lại}
 \label{sec:ch26-paper-library}
 
-Một dự án kèm bài báo có thể bắt đầu từ các bổ đề cần cho
-định lý đích. Khi chuyển thành thư viện dùng chung, cần xét
-thêm các bài toán sẽ dùng lại định nghĩa ấy. Tách bổ đề tổng
-quát khỏi phần riêng của bài báo, dùng cách đặt tên của
-Mathlib và viết chú thích tài liệu (\emph{docstring}) cho
-biết định nghĩa hoặc bổ đề có vai trò gì trong lý thuyết.
-Khi cập nhật phụ thuộc, kiểm tra lại các tệp dùng thư viện.
-Xem mục~5, tr.~21–22.
+Khi đưa mã của một bài báo vào thư viện dùng chung, hãy xem
+các định nghĩa sẽ được dùng trong những bài toán nào. Đặt
+các bổ đề tổng quát ở nơi người khác dễ tìm và dùng cách đặt
+tên của Mathlib. Chú thích tài liệu (\emph{docstring}) ở đầu
+tệp nên nêu tệp xây dựng phần nào của lý thuyết. Với một định
+nghĩa hoặc định lý quan trọng, giải thích vai trò của nó trong
+phần ấy. Khi đổi phiên bản phụ thuộc, dựng lại thư viện và các
+mô-đun dùng nó. Xem mục~5, tr.~21–22.
 
 \section{Bài tập}
 
-\begin{exercise}[Điều kiện thừa trong công thức nghịch ảnh]
+\begin{exercise}[Giả thiết thừa trong công thức nghịch ảnh]
 \label{ex:ch26-preimage}
-Một bản dịch công thức
-\(f^{-1}(u\cap v)=f^{-1}(u)\cap f^{-1}(v)\) yêu cầu \(f\)
-đơn ánh. Hãy viết công thức cho mọi hàm \(f:\alpha\to\beta\)
-và mọi \(u,v\subseteq\beta\). Kiểm tra công thức với hàm
-hằng \Verb|constTrue| và chứng minh hàm hằng đó không đơn ánh.
+Một bản dịch công thức nghịch ảnh (\emph{preimage})
+\(f^{-1}(u\cap v)=f^{-1}(u)\cap f^{-1}(v)\) giả sử \(f\)
+đơn ánh. Hãy bỏ giả thiết này và chứng minh công thức trong Lean
+với mọi hàm \(f:\alpha\to\beta\) và mọi \(u,v\subseteq\beta\).
+Áp dụng công thức cho hàm hằng \Verb|constTrue| với mọi
+\(u,v\subseteq\mathrm{Bool}\) và chứng minh hàm này không đơn ánh.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch26-preimage}.}
-Một \(x\) thuộc vế trái đúng khi \(f(x)\in u\cap v\).
-Khai triển phép giao cho hai điều kiện \(f(x)\in u\) và
-\(f(x)\in v\), chính là điều kiện thuộc vế phải. Trong Lean,
-hai vế rút gọn về cùng một tập nên dùng được \texttt{rfl}.
-Với \Verb|constTrue|, hai đầu vào \texttt{true}, \texttt{false}
-có cùng ảnh. Nếu hàm đơn ánh thì hai đầu vào ấy bằng nhau, mâu
-thuẫn với việc chúng là hai hàm dựng khác nhau của \texttt{Bool}.
+Ký hiệu Lean \Verb|f ⁻¹' u| chỉ nghịch ảnh của \(u\). Điều
+kiện \(x\) thuộc vế trái là \(f(x)\in u\cap v\). Khai triển
+giao cho \(f(x)\in u\) và \(f(x)\in v\). Vế phải yêu cầu
+\(x\in f^{-1}(u)\) và \(x\in f^{-1}(v)\), cũng là hai điều
+kiện ấy. Khai triển định nghĩa trong Lean cho cùng một hàm
+\Verb|fun x => f x ∈ u ∧ f x ∈ v| ở hai vế. Vì vậy, phép
+phản xạ \texttt{rfl} đủ để chứng minh đẳng thức. Bổ đề
+tương ứng trong Mathlib là \Verb|Set.preimage_inter|.
 
+Hàm \Verb|constTrue| gửi cả \texttt{true} lẫn
+\texttt{false} về cùng một giá trị. Nếu hàm đơn ánh thì
+hai đầu vào ấy phải bằng nhau.
+\Verb|Bool.noConfusion| bác bỏ đẳng thức đó. Để kiểm tra
+công thức cho hàm này, lấy \(u,v\) bất kỳ rồi áp dụng
+\Verb|preimage_inter_eq| cho \Verb|constTrue|.
+
+\Needspace{13\baselineskip}
 \LeanCode{ch26-ex-1-solution}
 
 \Needspace{24\baselineskip}
 \begin{exercise}[Tìm lại giả thiết từ kết luận]
 \label{ex:ch26-image-characterization}
-Giả sử \(f(s\cap t)=f(s)\cap f(t)\) với mọi
-\(s,t\subseteq\alpha\). Chứng minh \(f\) đơn ánh bằng cách
-lấy \(s=\{a\}\), \(t=\{b\}\) khi \(f(a)=f(b)\).
-Viết kết quả dưới dạng một tương đương.
+Cho hàm \(f:\alpha\to\beta\). Chứng minh \(f\) đơn ánh
+khi và chỉ khi \(f(s\cap t)=f(s)\cap f(t)\) với mọi
+\(s,t\subseteq\alpha\). Để suy ra tính đơn ánh, xét hai
+tập \(s=\{a\}\) và \(t=\{b\}\) khi \(f(a)=f(b)\).
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch26-image-characterization}.}
-Chiều thuận là định lý đã chứng minh trong chương. Với
-chiều ngược, nếu \(f(a)=f(b)\) thì điểm \(f(a)\) thuộc
-cả hai ảnh \(f(\{a\})\) và \(f(\{b\})\). Theo giả thiết,
-điểm đó thuộc ảnh của giao, nên có một \(z\) thuộc đồng
-thời \(\{a\}\) và \(\{b\}\). Do đó \(a=z=b\).
-Ta vừa chứng minh \(f(a)=f(b)\) kéo theo \(a=b\), tức
-\(f\) đơn ánh.
+Chiều thuận dùng định lý ở mục~\ref{sec:ch26-image}.
+Ở chiều ngược, cho
+\(a,b:\alpha\) thỏa \(f(a)=f(b)\). Điểm \(f(a)\) thuộc
+\(f(\{a\})\) nhờ đầu vào \(a\), và thuộc \(f(\{b\})\) nhờ
+đầu vào \(b\) vì \(f(b)=f(a)\).
+
+Áp dụng đẳng thức đã giả sử cho hai tập \(\{a\}\), \(\{b\}\)
+để suy ra \(f(a)\in f(\{a\}\cap\{b\})\). Vậy có \(z\) thuộc
+cả hai tập. Hai điều kiện thuộc tập cho \(z=a\) và \(z=b\),
+suy ra \(a=b\). Mã đặt tên hai đầu vào là \texttt{x}, \texttt{y}
+và dùng \Verb|rw [← h {x} {y}] at hmem| để áp dụng đẳng thức.
 
 \LeanCode{ch26-ex-2-solution}
 
 \chapterreferences
-\begin{itemize}
-  \item Lukas Liehr, David Muñoz-Lahoz và Mitchell A. Taylor,
-    \href{https://functionalanalysismadrid.com/lean_guide.pdf}{\emph{A Beginner's Guide on How to Autoformalize Mathematics in Lean}},
-    ngày 20 tháng 11 năm 2026, mục 3–5.
-  \item \href{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}{Tài liệu Lean về kiểm tra chứng minh}.
-\end{itemize}
+Lukas Liehr, David Muñoz-Lahoz và Mitchell A. Taylor,
+\href{https://functionalanalysismadrid.com/lean_guide.pdf}{\emph{A Beginner's Guide on How to Autoformalize Mathematics in Lean}},
+mục~3.2, 3.4 và 4–5.
+\href{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}{Kiểm tra chứng minh trong Lean}.

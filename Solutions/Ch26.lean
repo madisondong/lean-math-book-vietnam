@@ -15,8 +15,8 @@ example :
         constTrue ⁻¹' u ∩ constTrue ⁻¹' v := by
   constructor
   · intro hf
-    have h : true = false := hf rfl
-    exact Bool.noConfusion h
+    have hsame : constTrue true = constTrue false := rfl
+    exact Bool.noConfusion (hf hsame)
   · intro u v
     exact preimage_inter_eq constTrue u v
 -- END: ch26-ex-1-solution
@@ -29,10 +29,10 @@ theorem injective_iff_preserves_intersections {α β : Type*} (f : α → β) :
   · intro hf s t
     exact image_inter_eq_of_injective f hf s t
   · intro h x y hxy
-    have hz : f x ∈ f '' ({x} : Set α) ∩ f '' ({y} : Set α) :=
+    have hmem : f x ∈ f '' ({x} : Set α) ∩ f '' ({y} : Set α) :=
       ⟨⟨x, rfl, rfl⟩, ⟨y, rfl, hxy.symm⟩⟩
-    rw [← h {x} {y}] at hz
-    obtain ⟨z, hz, _⟩ := hz
+    rw [← h {x} {y}] at hmem
+    obtain ⟨z, hz, _⟩ := hmem
     have hzx : z = x := hz.1
     have hzy : z = y := hz.2
     exact hzx.symm.trans hzy
