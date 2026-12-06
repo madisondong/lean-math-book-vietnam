@@ -12,9 +12,10 @@ muốn biết chính xác Lean đã chứng minh mệnh đề nào.
 \label{sec:ch26-formal-statement}
 
 An giữ hai tệp nhận được trong thư mục thực hành
-\nolinkurl{LeanBook/Ch26/Practice/}. Để làm theo, mở một bản
-sao của kho sách, lấy bộ đệm Mathlib như ở
-Chương~\ref{ch:phan-tich-du-an}, rồi chạy từ gốc kho.
+\nolinkurl{LeanBook/Ch26/Practice/}. Hãy chuẩn bị bản sao mới
+và lấy bộ đệm Mathlib theo
+\href{https://github.com/madisondong/lean-math-book-vietnam/blob/dev/book/practice/ch26/README.md}{hướng dẫn thực hành},
+rồi chép hai tệp từ gốc kho nếu chưa làm bước này.
 
 \begin{Verbatim}[fontsize=\small,samepage=true]
 mkdir LeanBook/Ch26/Practice &&
@@ -22,12 +23,13 @@ mkdir LeanBook/Ch26/Practice &&
     LeanBook/Ch26/Practice/
 \end{Verbatim}
 
-Gửi từng yêu cầu (\emph{prompt}) dưới đây cho công cụ có
-quyền đọc và chạy lệnh trong bản sao ấy. Giữ các tệp mà mỗi
-lượt tạo ra để lượt sau dùng tiếp. Trong tự động hình thức
-hóa (\emph{autoformalization}), mô hình ngôn ngữ lớn
-(\emph{large language model}, LLM) có thể thử viết mã, còn
-An đối chiếu phát biểu và đọc kết quả kiểm tra qua từng lượt.
+Gửi các yêu cầu (\emph{prompt}) theo thứ tự cho công cụ có
+quyền đọc tệp và chạy lệnh. Sau mỗi lượt, mở thư mục cùng số
+trong \nolinkurl{book/practice/ch26/outputs/} để đối chiếu,
+rồi dùng các tệp vừa tạo cho lượt tiếp theo. Khi tự động
+hình thức hóa (\emph{autoformalization}), mô hình ngôn ngữ lớn
+(\emph{large language model}, LLM) có thể thử viết mã. An đọc
+lại phát biểu và kiểm tra kết quả từng lượt.
 
 Trong \texttt{paper.tex}, \(f(s)\) là ảnh của \(s\), tức tập
 các giá trị \(f(x)\) với \(x\in s\). Lean viết \Verb|f '' s|.
@@ -232,10 +234,10 @@ Ghi rõ lệnh nào đã chạy và lỗi nào còn gặp.
 \end{Verbatim}
 
 Lệnh thứ hai in lại hai kết quả ngay cả khi Lake dùng bản
-biên dịch sẵn. Trong thư mục thực hành, tên đầy đủ bắt đầu
-bằng \nolinkurl{LeanBook.Ch26.Practice}. Mã lời giải của
-sách dùng không gian tên \texttt{LeanBook.Ch26} và in cùng
-kiểu mệnh đề, cùng danh sách tiên đề.
+biên dịch sẵn. Bản ghi \nolinkurl{outputs/05/CHECK.md} lưu
+chữ ký và tiên đề in từ thư mục thực hành. Mã lời giải dưới
+đây dùng không gian tên \texttt{LeanBook.Ch26} của sách,
+với cùng mệnh đề và danh sách tiên đề.
 
 \LeanCode{ch26-checked-delivery}
 \LeanOutput{ch26-checked-delivery}

@@ -84,7 +84,7 @@ Các bài dưới đây có đề trong `Exercises/` và lời giải trong `Sol
 
 ## Thử lại các yêu cầu mẫu ở Chương 25–26
 
-Lần thử theo bản PDF 253 trang cho thấy lượt kiểm tra Chương 26 gọi cả đích lời giải của sách lẫn khai báo `image_inter_eq_matches_showcase`. Bản sao thực hành chưa có đích lời giải, và lượt viết mã trước đó chưa giao tạo khai báo này. Bản sửa dùng [bản thảo](book/practice/ch26/paper.tex) và [mã khởi đầu](book/practice/ch26/Draft.lean) trong một thư mục riêng và ghi tên tệp cần lưu ở mỗi lượt. [Cách chuẩn bị bản sao](README.md#đọc-và-kiểm-tra-mã).
+Lần thử theo bản PDF 253 trang cho thấy lượt kiểm tra Chương 26 gọi cả đích lời giải của sách lẫn khai báo `image_inter_eq_matches_showcase`. Bản sao thực hành chưa có đích lời giải, và lượt viết mã trước đó chưa giao tạo khai báo này. Bản sửa dùng [bản thảo](book/practice/ch26/paper.tex) và [mã khởi đầu](book/practice/ch26/Draft.lean) trong một thư mục riêng và ghi tên tệp cần lưu ở mỗi lượt. [Hướng dẫn từ bản clone sạch](book/practice/ch26/README.md).
 
 | Yêu cầu | Kết quả khi thử |
 | --- | --- |
@@ -94,6 +94,10 @@ Lần thử theo bản PDF 253 trang cho thấy lượt kiểm tra Chương 26 g
 | Chương 26, lượt 3 | Tạo `refactored.tex` và `BLUEPRINT.md`. Phần định lý, kể cả nhãn, giữ nguyên trong bản viết lại. |
 | Chương 26, lượt 4 | Bản thiết kế do lượt 3 tạo chia công việc thành bốn bước. Lượt 4 dùng đủ các bước đó để dựng `Proof.lean` và khai báo nối chứng minh với phát biểu. |
 | Chương 26, lượt 5 | Chạy lại `Proof.lean` với cảnh báo được tính thành lỗi. Lean in kiểu `ImageInterStatement α β` và danh sách tiên đề `[propext, Quot.sound]`. Các tệp thực hành giữ nguyên sau lượt rà. |
+
+[Bộ tệp đối chiếu Chương 26](book/practice/ch26/outputs/) lưu phát biểu, bản rà soát, bản thảo viết lại, sơ đồ chứng minh, mã Lean và biên bản kiểm tra. Các thư mục đánh số theo lượt chỉ chứa tệp mới của lượt đó. Lượt 5 lưu kết quả thực hiện ở `CHECK.md`, bên ngoài thư mục thực hành.
+
+Đã thử hai cách trong hướng dẫn trên một bản clone của bản chuẩn bị đẩy lên `dev`. Lake tạo `.lake` từ đầu, tải các gói đã chốt và giải nén mô-đun cần thiết từ bộ đệm Mathlib của máy. Khi gửi lại năm yêu cầu, Lean dựng thành công `Proof.lean` do lượt 4 tạo. Sau khi đặt lại thư mục thực hành về hai tệp khởi đầu, chạy nguyên khối lệnh dựng lại bộ mẫu cũng thành công. Cả hai lần đều in kiểu `ImageInterStatement α β` và tiên đề `[propext, Quot.sound]`.
 
 ## Kiểm tra bản dựng
 
