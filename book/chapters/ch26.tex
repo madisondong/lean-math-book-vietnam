@@ -1,327 +1,288 @@
 \chapter{Tự động hình thức hóa}
 \label{ch:tu-dong-hinh-thuc-hoa}
 
-Sau khi chạy lại định lý trong \texttt{Nota2}, An nhận được một
-việc mới. Một người trong nhóm muốn dùng công thức ảnh của giao
-trong một chứng minh dài hơn. Người ấy gửi cả phát biểu trên giấy
-và một đoạn Lean đã chạy được. Khi đọc đến kết luận, An nhận ra
-một chỗ cần xem lại. Bài toán trên giấy có dấu bằng. Mã Lean
-có dấu bao hàm.
+An vừa tìm lại được chứng minh trong \texttt{Nota2} thì nhận
+hai tệp từ một người trong nhóm. Tệp \texttt{paper.tex} là
+bản thảo về ảnh của giao hai tập hợp. Tệp \texttt{Draft.lean}
+là đoạn Lean người ấy đã dựng thành công. Nhóm muốn dùng kết
+quả này trong một chứng minh dài hơn. Trước khi đưa vào, An
+muốn biết chính xác Lean đã chứng minh mệnh đề nào.
 
-Trong quá trình tự động hình thức hóa (\emph{autoformalization}),
-mô hình ngôn ngữ lớn (\emph{large language model}, LLM) có thể viết
-phát biểu, tra bổ đề hoặc thử chứng minh. Ta sẽ theo An qua từng
-lần gửi yêu cầu (\emph{prompt}) cho mô hình và xem An dựa vào đâu
-để nhận kết quả. Nếu muốn thử các yêu cầu mẫu, hãy dùng một bản
-sao riêng. Lấy đoạn bản thảo ở mục~\ref{sec:ch26-formal-statement}
-và mã chứng minh bao hàm ở mục~\ref{sec:ch26-image} làm điểm
-bắt đầu. Mã trong kho sách là lời giải hoàn chỉnh để dựng và
-đối chiếu sau khi làm thử.
-
-\section{An giữ một bản phát biểu để đối chiếu}
+\section{An tách phát biểu ra khỏi chứng minh}
 \label{sec:ch26-formal-statement}
 
-Trước hết, An quay lại đoạn LaTeX của người gửi. Trong một dự án
-kèm bài báo, đoạn này nằm trong \texttt{paper.tex} và có nhãn để
-người khác tìm lại. Với ví dụ nhỏ của chương, đoạn cần gửi cùng
-prompt có thể viết như sau.
+An giữ hai tệp nhận được trong thư mục thực hành
+\nolinkurl{LeanBook/Ch26/Practice/}. Để làm theo, mở một bản
+sao của kho sách, lấy bộ đệm Mathlib như ở
+Chương~\ref{ch:phan-tich-du-an}, rồi chạy từ gốc kho.
 
-\begin{Verbatim}[fontsize=\small]
-\begin{theorem}\label{thm:image_inter}
-Cho $f:\alpha\to\beta$ đơn ánh. Với mọi $s,t\subseteq\alpha$,
-ta có $f(s\cap t)=f(s)\cap f(t)$.
-\end{theorem}
-\begin{proof}
-Chiều thuận dùng cùng một phần tử của $s\cap t$.
-Chiều ngược dùng tính đơn ánh của $f$.
-\end{proof}
+\begin{Verbatim}[fontsize=\small,samepage=true]
+mkdir LeanBook/Ch26/Practice &&
+  cp book/practice/ch26/paper.tex book/practice/ch26/Draft.lean \
+    LeanBook/Ch26/Practice/
 \end{Verbatim}
 
-An muốn một tệp Lean để đọc riêng phát biểu. Tệp đó sẽ được dùng
-làm chuẩn khi kiểm tra chứng minh ở cuối chương.
+Gửi từng yêu cầu (\emph{prompt}) dưới đây cho công cụ có
+quyền đọc và chạy lệnh trong bản sao ấy. Giữ các tệp mà mỗi
+lượt tạo ra để lượt sau dùng tiếp. Trong tự động hình thức
+hóa (\emph{autoformalization}), mô hình ngôn ngữ lớn
+(\emph{large language model}, LLM) có thể thử viết mã, còn
+An đối chiếu phát biểu và đọc kết quả kiểm tra qua từng lượt.
 
+Trong \texttt{paper.tex}, \(f(s)\) là ảnh của \(s\), tức tập
+các giá trị \(f(x)\) với \(x\in s\). Lean viết \Verb|f '' s|.
+Nhãn \nolinkurl{thm:image_inter} chỉ đúng đoạn An cần đọc.
+
+\VerbatimInput[fontsize=\small,samepage=true,firstline=11,lastline=18]{practice/ch26/paper.tex}
+
+An nhờ viết riêng phát biểu để có một mệnh đề cố định mà
+các lượt sau có thể đối chiếu.
+
+\Needspace{12\baselineskip}
 \textbf{Yêu cầu 1. Viết phát biểu.}
 
-\begin{Verbatim}[fontsize=\small]
-Đọc định lý thm:image_inter ở đoạn LaTeX tôi gửi.
-Viết một def ImageInterStatement (α β : Type*) : Prop
-trong LeanBook/Ch26/Showcase.lean. Giữ giả thiết f đơn ánh,
-hai tập s, t tùy ý và dấu bằng. Giải thích từng điều kiện
-trong mã ứng với chỗ nào trong đề. Chỉ dựng tệp phát biểu.
+\begin{Verbatim}[fontsize=\small,samepage=true]
+Ở gốc kho, đọc thm:image_inter trong paper.tex
+ở LeanBook/Ch26/Practice/. Tạo Showcase.lean tại đó,
+trong namespace LeanBook.Ch26.Practice. Nhập
+Mathlib.Data.Set.Image và khai báo
+def ImageInterStatement (α β : Type*) : Prop.
+Giữ giả thiết đơn ánh, hai tập tùy ý và dấu bằng.
+Chạy lake build +LeanBook.Ch26.Practice.Showcase.
+Giải thích giả thiết và kết luận ứng với đâu trong đề.
 \end{Verbatim}
 
-An mở \nolinkurl{LeanBook/Ch26/Showcase.lean}. Dòng đầu nhập
-\nolinkurl{Mathlib.Data.Set.Image}, mô-đun cung cấp ký hiệu
-\Verb|f '' s| cho ảnh của tập \(s\). Trong phát biểu, An tìm
-hai kiểu \(\alpha,\beta\), hàm \(f:\alpha\to\beta\) và hai tập
-\Verb|s t : Set α|. An đối chiếu giả thiết đơn ánh và dấu bằng
-với đề toán trước khi đọc tiếp.
+An mở \texttt{Showcase.lean} và đối chiếu bốn chỗ. Hàm
+\Verb|f : α → β| có đúng miền nguồn và miền đích. Giả thiết
+\Verb|Function.Injective f| yêu cầu \(f\) đơn ánh. Hai tập
+\Verb|s t : Set α| được lấy tùy ý. Sau cùng là dấu bằng giữa
+hai tập ảnh. Lệnh dựng xác nhận Lean đọc được mệnh đề.
+Việc An đọc từng phần xác nhận mệnh đề ấy khớp với đề.
+
+Dưới đây là cùng phát biểu trong mã lời giải của sách. Khi
+thực hành, dùng không gian tên \nolinkurl{LeanBook.Ch26.Practice}.
 
 \LeanCode{ch26-showcase}
-
-An chạy lệnh dưới đây để Lean kiểm tra riêng tệp phát biểu.
-
-\begin{Verbatim}[fontsize=\small]
-lake build +LeanBook.Ch26.Showcase
-\end{Verbatim}
-
-Lean xác nhận \Verb|ImageInterStatement α β| có kiểu \texttt{Prop}.
-Để biết phát biểu có khớp với đề toán, An phải đọc cả kiểu, lượng
-từ, giả thiết và kết luận như vừa làm. Tài liệu nguồn minh họa
-bước này bằng một định lý về cơ sở Schauder trên không gian
-Hilbert phức, khả ly và vô hạn chiều. Trong phát biểu Lean,
-\Verb|IsStronglyContinuousGroup| gộp luật nhóm với tính liên
-tục của \(t\mapsto U_t x\) cho mỗi \(x\), và \Verb|Injective t|
-diễn đạt việc các thời điểm \(t_n\) đôi một khác nhau. Người đọc
-còn có thể mở \Verb|SchauderBasis| trong Mathlib để xem kiểu này
-bao gồm những dữ liệu gì. Xem mục 3.4, tr.~6–10 của tài liệu.
 
 \section{Đoạn mã cũ chứng minh điều gì?}
 \label{sec:ch26-image}
 
-Có bản phát biểu để so, An đọc lại đoạn mã người gửi. Dòng
-\Verb|image_inter_subset_draft| chỉ nói ảnh của giao nằm trong
-giao của hai ảnh. Điều này đúng với mọi hàm. Nếu
-\(y\in f(s\cap t)\), có \(x\in s\cap t\) sao cho \(f(x)=y\).
-Cùng một \(x\) làm chứng rằng \(y\) thuộc \(f(s)\) và \(f(t)\).
-Trong mã, mẫu \Verb|⟨x, hx, hxy⟩| lấy ra \(x\), điều kiện
-\(x\in s\cap t\) và đẳng thức \(f(x)=y\).
+Giờ An đặt \texttt{Draft.lean} cạnh \texttt{Showcase.lean}.
+Tên \Verb|image_inter_subset_draft| dẫn đến một mệnh đề với
+dấu bao hàm. Mã cho thấy vì sao chiều này đúng với mọi hàm.
+Nếu \(y\in f(s\cap t)\), mẫu \Verb|⟨x, hx, hxy⟩| lấy ra
+\(x\), điều kiện \(x\in s\cap t\) và đẳng thức \(f(x)=y\).
+Cùng một \(x\) làm chứng cho cả \(y\in f(s)\) và \(y\in f(t)\).
 
 \LeanCode{ch26-image-draft}
 
-An thử đổi dấu bao hàm trong bản nháp thành dấu bằng và tự hỏi
-điều gì xảy ra với một hàm hằng. Trên \texttt{Bool}, lấy
-\(s=\{\mathrm{true}\}\), \(t=\{\mathrm{false}\}\) và đặt
-\(f(x)=\mathrm{true}\) cho cả hai đầu vào. Giao \(s\cap t\)
-rỗng, nên ảnh của nó rỗng. Nhưng mỗi tập \(f(s)\) và \(f(t)\)
-đều chứa \(\mathrm{true}\). Vậy chiều bao hàm ngược sai với hàm
-này. Nếu bỏ giả thiết đơn ánh rồi giữ dấu bằng, An sẽ được một
-mệnh đề sai.
+An muốn biết giả thiết đơn ánh sẽ cần ở đâu. Trên \texttt{Bool},
+lấy \(s=\{\mathrm{true}\}\), \(t=\{\mathrm{false}\}\) và đặt
+\(f(x)=\mathrm{true}\) với mọi \(x\). Hai tập đầu vào rời nhau,
+nên ảnh của giao rỗng. Giao của hai ảnh vẫn chứa
+\(\mathrm{true}\). Vậy chiều bao hàm ngược sai với hàm hằng này.
 
-Trong chứng minh Lean, \Verb|hy| ghi rằng \texttt{true} thuộc
-giao hai ảnh. Giả sử hai vế bằng nhau qua \Verb|h|, lệnh
-\Verb|rw [← h] at hy| đưa \texttt{true} về ảnh của giao. Khi
-đó phải có một \(x\) bằng cả \texttt{true} lẫn \texttt{false}.
+Đoạn mã dưới đây kiểm tra phản ví dụ. Giả sử hai vế bằng
+nhau qua \Verb|h|. Dòng \Verb|rw [← h] at hy| chuyển mệnh đề
+``\texttt{true} thuộc giao hai ảnh'' thành
+``\texttt{true} thuộc ảnh của giao''. Khi ấy phải có
+một \(x\) bằng cả \texttt{true} lẫn \texttt{false}.
 \Verb|Bool.noConfusion| suy ra mâu thuẫn.
 
 \Needspace{13\baselineskip}
 \LeanCode{ch26-image-counterexample}
 
-Đến đây An dùng được một phần của đoạn mã cũ. Chiều bao hàm nó
-chứng minh sẽ trở thành bước đầu của chứng minh đẳng thức.
-
 \section{An ghi lại bổ đề đã có và bước còn thiếu}
 \label{sec:ch26-paper-preparation}
 
-An đưa cho mô hình đoạn có nhãn \nolinkurl{thm:image_inter}
-để đọc đề toán và \texttt{Showcase.lean} để xem cách nhóm viết
-phát biểu trong Lean. An tìm hai bổ đề về ảnh của giao ngay
-trong bản Mathlib của dự án.
+An có một chiều đã chứng minh và một chiều cần đơn ánh.
+Trước khi viết thêm mã, An muốn biết Mathlib trong dự án
+đã có kết quả nào. An tìm hai khai báo trong cùng tệp nguồn.
 
-\begin{Verbatim}[fontsize=\small]
+\begin{Verbatim}[fontsize=\small,samepage=true]
 rg -n '^theorem image_inter(_subset)? ' \
   .lake/packages/mathlib/Mathlib/Data/Set/Image.lean
 \end{Verbatim}
 
-\textbf{Yêu cầu 2. Đọc bản nháp và tra bổ đề.}
-
-\begin{Verbatim}[fontsize=\small]
-So image_inter_subset_draft trong LeanBook/Ch26.lean
-với ImageInterStatement trong Showcase.lean.
-Ghi vào AUDIT.md giả thiết và kết luận của từng khai báo.
-Tra Set.image_inter_subset và Set.image_inter trong Mathlib
-của dự án. Nêu chiều nào dùng được, phần nào còn phải làm.
-Nếu nghi dấu bằng sai khi bỏ đơn ánh, thử hàm hằng trên Bool.
-Ở lượt này, chỉ trả bản ghi, chưa sửa chứng minh Lean.
-\end{Verbatim}
-
-\Needspace{8\baselineskip}
-An giữ lại những nhận xét quyết định cách viết chứng minh.
+\Needspace{13\baselineskip}
+\textbf{Yêu cầu 2. Ghi kết quả rà soát.}
 
 \begin{Verbatim}[fontsize=\small,samepage=true]
-AUDIT.md
-- Giữ Function.Injective f và đích là đẳng thức.
-- Set.image_inter_subset cho chiều từ trái sang phải.
-- Set.image_inter cho cả đẳng thức khi f đơn ánh.
-- Trên Bool, hàm hằng cho hai ảnh đều chứa true, trong khi
-  giao của hai tập ban đầu rỗng.
-- Cần viết rõ chiều ngược để thấy chỗ dùng đơn ánh.
+Dùng thư mục LeanBook/Ch26/Practice/. Đọc paper.tex,
+Showcase.lean và Draft.lean. So giả thiết và kết luận của
+image_inter_subset_draft với ImageInterStatement.
+Tra Set.image_inter_subset và Set.image_inter trong
+bản Mathlib của kho. Kiểm tra ví dụ trên Bool với hàm
+hằng true và hai tập {true}, {false}.
+Lưu kết quả vào AUDIT.md trong thư mục thực hành.
+Ghi chiều đã có và bước còn thiếu. Chỉ viết AUDIT.md.
 \end{Verbatim}
 
-Ở một bài báo dài, \texttt{AUDIT.md} cũng là nơi ghi những
-kết quả phải tự chứng minh vì chưa tìm thấy trong phiên bản
-Mathlib đang dùng. An ghi tên khai báo tìm được cùng điều kiện
-áp dụng, để tới lúc viết mã không phải dò lại bằng phỏng đoán.
-Hai lượt đọc chứng minh và dò thư viện này tương ứng các mục
-4.4.1–4.4.2 trong tài liệu nguồn.
+\Needspace{9\baselineskip}
+An mở \texttt{AUDIT.md} và đọc được những ý sau.
 
-Với ví dụ này, An đã có thể dùng thẳng \Verb|Set.image_inter|.
-Nhóm muốn in lời giải để người mới thấy giả thiết đơn ánh được
-dùng ở đúng bước nào. Vì vậy An giữ chứng minh trực tiếp, dựa
-vào bao hàm đã có và tự chứng minh chiều còn lại.
+\begin{Verbatim}[fontsize=\small,samepage=true]
+- Draft.lean chứng minh bao hàm thuận với mọi hàm.
+- Showcase.lean yêu cầu đẳng thức khi f đơn ánh.
+- Set.image_inter_subset cho bao hàm thuận.
+- Set.image_inter cho đẳng thức với giả thiết đơn ánh.
+- Trên Bool, giao đầu vào rỗng, giao hai ảnh chứa true.
+- Viết rõ chiều ngược để thấy chỗ dùng đơn ánh.
+\end{Verbatim}
 
-\section{Từ chứng minh trên giấy đến kế hoạch viết Lean}
+Bổ đề \Verb|Set.image_inter| đủ để kết thúc bài toán ngay.
+An muốn người đọc thấy giả thiết đơn ánh được dùng ở bước
+nào. Từ dòng cuối của bản rà soát, An chọn giữ bao hàm trong
+\texttt{Draft.lean} và viết rõ chiều ngược.
+
+\section{Từ lập luận trên giấy đến mã Lean}
 \label{sec:ch26-paper-blueprint}
 
-Trong \texttt{paper.tex}, dòng ``chiều ngược dùng tính đơn ánh''
-bỏ qua bước tìm hai phần tử có cùng ảnh. An dùng bản rà soát để
-yêu cầu viết đủ bước ấy và chỉ ra nơi mỗi bước sẽ đi vào mã.
+Trong \texttt{paper.tex}, câu \emph{chiều ngược dùng tính đơn ánh}
+bỏ qua việc tìm hai phần tử có cùng ảnh. An giữ bản thảo để
+đối chiếu, rồi nhờ viết lại chứng minh trong
+\texttt{refactored.tex}. Bản thiết kế (\emph{blueprint})
+ghi mỗi bước sẽ nằm ở khai báo nào trong Lean.
 
-\textbf{Yêu cầu 3. Bổ sung lập luận và lập kế hoạch viết mã.}
-
-\begin{Verbatim}[fontsize=\small]
-Đọc chứng minh phác thảo trong paper.tex và bản ghi AUDIT.md.
-Viết đủ chiều ngược trong refactored.tex. Với một y thuộc
-giao hai ảnh, hãy chỉ ra hai phần tử có cùng ảnh và giải
-thích vì sao một phần tử thuộc cả s lẫn t.
-Trong BLUEPRINT.md, ghi bổ đề dùng cho chiều thuận, tên
-định lý sẽ chứa chiều ngược, và cách nối định lý ấy với
-phát biểu trong Showcase.lean. Chưa sửa các tệp Lean.
-\end{Verbatim}
-
-An đọc đoạn bổ sung trong \texttt{refactored.tex} để kiểm
-tra lập luận trước khi chuyển sang Lean.
-
-Với \(y\in f(s)\cap f(t)\), An có hai phần tử làm chứng
-\(a\in s\) và \(b\in t\), với \(f(a)=y=f(b)\). Vì \(f\)
-đơn ánh, suy ra \(a=b\). Thay \(b\) bằng \(a\) trong
-\(b\in t\), ta được \(a\in s\cap t\). Phần tử \(a\) làm
-chứng cho \(y\in f(s\cap t)\). Ghép hai chiều bao hàm cho
-đẳng thức.
-
-Khi chuyển phần lập luận ấy sang Lean, An dùng một bản thiết
-kế chứng minh (\emph{blueprint}). \texttt{BLUEPRINT.md} ghi
-mỗi bước sẽ nằm ở khai báo nào, tệp nào và cần kết quả nào
-trước đó. \texttt{refactored.tex} dành cho người đọc muốn kiểm
-tra lý lẽ toán học. \texttt{BLUEPRINT.md} giúp người viết mã
-tìm đúng nơi để bắt đầu. Với ví dụ ngắn này, phần bố trí vào
-mã có thể ghi như sau.
+\Needspace{14\baselineskip}
+\textbf{Yêu cầu 3. Viết đủ chứng minh và lên bố cục mã.}
 
 \begin{Verbatim}[fontsize=\small,samepage=true]
-BLUEPRINT.md
-1. Dùng image_inter_subset_draft cho bao hàm thuận.
-2. Trong image_inter_eq_of_injective, lấy hai chứng cứ
-   thuộc ảnh, dùng đơn ánh, rồi dựng chứng cứ thuộc ảnh
-   của giao. Ghép hai chiều bằng Set.Subset.antisymm.
-3. Dùng định lý vừa chứng minh để chứng minh
-   ImageInterStatement α β từ Showcase.lean.
+Trong LeanBook/Ch26/Practice/, đọc paper.tex, AUDIT.md
+và Showcase.lean. Tạo refactored.tex từ paper.tex.
+Giữ nhãn và phát biểu. Viết đủ cả hai chiều, chỉ rõ
+hai phần tử có cùng ảnh ở chiều ngược và chỗ dùng đơn ánh.
+Tạo BLUEPRINT.md cùng thư mục. Chỉ ra cách dùng Draft.lean
+để viết image_inter_eq_of_injective trong Proof.lean
+và cách dùng định lý đó để chứng minh ImageInterStatement
+bằng khai báo image_inter_eq_matches_showcase.
+Chỉ tạo refactored.tex và BLUEPRINT.md.
 \end{Verbatim}
 
-\textbf{Yêu cầu 4. Viết và kiểm tra chứng minh.}
+An đọc lại chiều ngược trong \texttt{refactored.tex}. Cho
+\(y\in f(s)\cap f(t)\). Có \(a\in s\) và \(b\in t\) sao cho
+\(f(a)=y=f(b)\). Từ tính đơn ánh suy ra \(a=b\). Thay \(b\)
+bằng \(a\) trong \(b\in t\) cho \(a\in t\). Vậy \(a\) thuộc
+\(s\cap t\) và \(f(a)=y\), nên \(y\in f(s\cap t)\).
+Cùng với chiều thuận, lập luận này cho đẳng thức.
 
-\begin{Verbatim}[fontsize=\small]
-Giữ nguyên ImageInterStatement trong Showcase.lean.
-Trong LeanBook/Ch26.lean, chứng minh
-image_inter_eq_of_injective theo hai bước đầu của BLUEPRINT.md.
-Dùng image_inter_subset_draft cho chiều thuận. Ở chiều
-ngược, cho thấy f a = f b, dùng tính đơn ánh để có a = b,
-rồi lấy a làm chứng cứ. Chạy lake build +LeanBook.Ch26.
-Nếu còn lỗi, ghi mục tiêu Lean và các giả thiết đang có
-ở bước đầu tiên chưa làm được.
+\Needspace{10\baselineskip}
+An mở \texttt{BLUEPRINT.md} để biết cách chuyển lập luận này
+sang \texttt{Proof.lean}.
+
+\begin{Verbatim}[fontsize=\small,samepage=true]
+1. Nhập Draft và Showcase trong Proof.lean.
+2. Viết image_inter_eq_of_injective. Dùng
+   image_inter_subset_draft cho chiều thuận. Ở chiều
+   ngược, lấy a, b, dùng đơn ánh rồi lấy a làm chứng.
+   Ghép hai chiều bằng Set.Subset.antisymm.
+3. Viết image_inter_eq_matches_showcase bằng cách áp
+   dụng định lý ở bước 2 cho ImageInterStatement α β.
 \end{Verbatim}
 
-An đọc lại đoạn chứng minh. Bổ đề \Verb|Set.Subset.antisymm|
-ghép hai chiều bao hàm. Ngay dòng \Verb|apply|, An đã đưa vào
-chứng minh của chiều thuận, nên mục tiêu còn lại là chiều ngược.
-Ở đó, \Verb|hay.trans hby.symm| cho \(f(a)=f(b)\), \Verb|hf|
-trả về \(a=b\), và \Verb|hab.symm ▸ hb| chuyển chứng minh \(b\in t\) thành
-\(a\in t\). Dòng cuối đưa vào cả phần tử \(a\) lẫn các chứng
-minh cần thiết.
+\Needspace{15\baselineskip}
+\textbf{Yêu cầu 4. Viết mã theo bản thiết kế.}
+
+\begin{Verbatim}[fontsize=\small,samepage=true]
+Dùng LeanBook/Ch26/Practice/. Đọc BLUEPRINT.md,
+refactored.tex, Draft.lean và Showcase.lean. Tạo Proof.lean
+trong cùng thư mục và namespace LeanBook.Ch26.Practice.
+Nhập hai mô-đun Draft và Showcase. Làm theo các bước trong
+BLUEPRINT.md. Giữ nguyên Draft.lean và Showcase.lean.
+Thêm #check và #print axioms cho
+image_inter_eq_matches_showcase ở cuối namespace.
+Từ gốc kho, chạy lake build +LeanBook.Ch26.Practice.Proof.
+Nếu kẹt, ghi mục tiêu Lean và các giả thiết tại bước đó.
+\end{Verbatim}
+
+An đọc định lý mới theo đúng thứ tự trong bản thiết kế.
+Dòng \Verb|apply| đưa chiều thuận cho
+\Verb|Set.Subset.antisymm|, nên Lean còn mục tiêu là chiều
+ngược. Dòng \Verb|hay.trans hby.symm| cho \(f(a)=f(b)\).
+Áp dụng \Verb|hf| cho đẳng thức này, An có \(a=b\), rồi dùng
+\Verb|hab.symm ▸ hb| để chuyển \(b\in t\) thành \(a\in t\).
+Dòng cuối đưa \(a\) cùng chứng cứ \(a\in s\cap t\) và \(f(a)=y\).
 
 \Needspace{10\baselineskip}
 \LeanCode{ch26-image-correct}
 
-Với chứng minh nhiều tệp, An xếp các bổ đề theo thứ tự sử dụng.
-Nếu công cụ mắc ở một mục tiêu con, An đọc mục tiêu cùng các
-giả thiết và bước tương ứng trong bản thiết kế. Sau một lần
-dựng còn dang dở, An ghi lệnh gần nhất đã chạy thành công và
-bổ đề đầu tiên cần làm tiếp. Xem mục 4.4.3–4.4.5 và 4.11–4.12
-của tài liệu nguồn.
-
-\section{An kiểm tra đúng mệnh đề trước khi giao lại}
+\section{An chạy lại phép kiểm tra trước khi giao mã}
 \label{sec:ch26-paper-checks}
 
-An dùng định lý vừa viết làm chứng minh cho phát biểu trong
-\texttt{Showcase.lean}. Khai báo mới, mang tên
-\nolinkurl{image_inter_eq_matches_showcase}, có kiểu
-\Verb|ImageInterStatement α β|. Khi kiểm tra thân khai báo,
-Lean xác nhận định lý vừa viết chứng minh được mệnh đề đã chốt.
+\texttt{Proof.lean} còn có
+\nolinkurl{image_inter_eq_matches_showcase}. Thân khai báo áp
+dụng định lý vừa viết để chứng minh chính mệnh đề
+\Verb|ImageInterStatement α β| trong \texttt{Showcase.lean}.
+An muốn đọc chữ ký và tiên đề của khai báo ấy từ kết quả Lean.
 
-\Needspace{12\baselineskip}
-\textbf{Yêu cầu 5. Rà bản giao.}
+\Needspace{17\baselineskip}
+\textbf{Yêu cầu 5. Kiểm tra bản giao.}
 
-\begin{Verbatim}[fontsize=\small]
-Chạy lake build +LeanBook.Ch26 +Solutions.Ch26.
-Chạy lại tệp để in các dòng kiểm tra, kể cả khi đã dựng:
-lake env lean -DwarningAsError=true LeanBook/Ch26.lean
-Kiểm tra image_inter_eq_matches_showcase có kiểu
-ImageInterStatement α β đã ghi trong Showcase.lean.
-Ghi lệnh đã chạy, kết quả #print axioms của chính định lý
-đó và các lỗi nếu có. Chỉ ra chỗ trong đề LaTeX ứng với
-Function.Injective f và dấu bằng để người đọc đối chiếu.
+\begin{Verbatim}[fontsize=\small,samepage=true]
+Đọc paper.tex, Showcase.lean và Proof.lean trong
+LeanBook/Ch26/Practice/. Giữ nguyên các tệp. Từ gốc kho,
+chạy lake build +LeanBook.Ch26.Practice.Proof, rồi chạy:
+lake env lean -DwarningAsError=true \
+  LeanBook/Ch26/Practice/Proof.lean
+Chép kết quả #check và #print axioms của
+image_inter_eq_matches_showcase. Rà sorry và admit trong
+ba tệp Lean thực hành. Chỉ ra trong đề thm:image_inter
+chỗ tương ứng với Function.Injective f và dấu bằng.
+Ghi rõ lệnh nào đã chạy và lỗi nào còn gặp.
 \end{Verbatim}
+
+Lệnh thứ hai in lại hai kết quả ngay cả khi Lake dùng bản
+biên dịch sẵn. Trong thư mục thực hành, tên đầy đủ bắt đầu
+bằng \nolinkurl{LeanBook.Ch26.Practice}. Mã lời giải của
+sách dùng không gian tên \texttt{LeanBook.Ch26} và in cùng
+kiểu mệnh đề, cùng danh sách tiên đề.
 
 \LeanCode{ch26-checked-delivery}
 \LeanOutput{ch26-checked-delivery}
 
-Lean liệt kê \texttt{propext} và \texttt{Quot.sound}, hai tiên
-đề chuẩn được dùng trong chứng minh đẳng thức tập hợp. Kiểm tra
-cả bản nháp là một phép thử có ích. Nó qua được Lean và không
-phụ thuộc tiên đề nào, nhưng đối chiếu chữ ký cho thấy nó chỉ
-chứng minh bao hàm.
+\texttt{propext} và \texttt{Quot.sound} là hai tiên đề chuẩn
+mà chứng minh tập hợp này dùng. An cũng kiểm tra đoạn mã
+đã nhận lúc đầu. Lean in danh sách tiên đề rỗng. Chữ ký vẫn
+cho biết mã ấy chỉ chứng minh một bao hàm.
 
 \LeanCode{ch26-axioms}
 \LeanOutput{ch26-axioms}
 
-Khi kiểm tra một dự án dài hơn, An dựng đúng đích chứa định lý
-cần giao, xem cảnh báo, rà các chỗ còn \texttt{sorry} hoặc
-\texttt{admit}, rồi in tiên đề của định lý đó. Tài liệu nguồn
-dùng ba tiên đề chuẩn \texttt{propext}, \texttt{Quot.sound} và
-\texttt{Classical.choice} để đối chiếu. Nếu thấy \texttt{sorryAx}
-hoặc một tiên đề khác, An lần theo các khai báo mà định lý sử
-dụng để tìm nguồn. Tài liệu cũng mô tả
-chương trình đối chiếu (\emph{comparator}) dùng phát biểu Lean
-làm chuẩn và kiểm tra chứng minh tương ứng. Ở đây, khai báo
-\Verb|image_inter_eq_matches_showcase| kiểm tra phép nối cụ thể
-giữa hai tệp trong phạm vi ví dụ. Việc so với
-\texttt{paper.tex} vẫn do người đọc thực hiện.
-
-\section{Người nhận sẽ mở tệp nào trước?}
+\Needspace{8\baselineskip}
+\section{An giao lại phát biểu và chứng minh}
 \label{sec:ch26-paper-library}
 
-An giao mã cùng một ghi chú ngắn như phần đọc dự án đã làm ở
-Chương~\ref{ch:phan-tich-du-an}. Người nhận mở
-\texttt{README.md} để biết cần dựng đích nào, mở
-\texttt{Showcase.lean} để đọc phát biểu, rồi mở
-\texttt{LeanBook/Ch26.lean} để xem chứng minh. Trong kho sách,
-lệnh kiểm tra riêng ví dụ và lời giải là
+An gửi đề toán có nhãn \nolinkurl{thm:image_inter}, phát biểu
+trong \texttt{Showcase.lean} và chứng minh trong \texttt{Proof.lean}.
+Ghi chú kèm mã commit và lệnh dựng như ở
+Chương~\ref{ch:phan-tich-du-an}. Người nhận có thể dựng lại
+rồi đọc chiều bao hàm ngược trong \texttt{refactored.tex}.
 
-\begin{Verbatim}[fontsize=\small]
+Trong kho sách, lời giải tương ứng ở \texttt{LeanBook/Ch26.lean}.
+Lệnh dưới đây dựng ví dụ ấy cùng lời giải hai bài cuối chương.
+
+\begin{Verbatim}[fontsize=\small,samepage=true]
 lake build +LeanBook.Ch26 +Solutions.Ch26
 \end{Verbatim}
 
-Nếu gửi một bản chốt để người khác kiểm tra lại, An ghi mã
-commit và giữ các tệp phiên bản đã đọc ở Chương~\ref{ch:phan-tich-du-an}.
-Với hồ sơ nộp Palomar, tài liệu nguồn minh họa cách ghi phát
-biểu trong \texttt{Challenge.lean} và chứng minh trong
-\texttt{Solution.lean}. Tệp \texttt{comparator.json} chỉ rõ
-khai báo cần kiểm tra. Tệp \texttt{formalization.yaml} ghi
-ai tham gia, AI được dùng vào việc gì và những điểm đã rà
-so với bài báo. Xem mục 4.5 và 4.10, tr.~18–19.
+\paragraph{Khi làm với một bài báo.}
+Trong ví dụ về cơ sở Schauder, \texttt{Showcase.lean} dùng
+\nolinkurl{IsStronglyContinuousGroup} của dự án và
+\nolinkurl{SchauderBasis} của Mathlib. Nếu chứng minh dài bị
+kẹt, ghi lại mục tiêu, các giả thiết và lệnh dựng gần nhất
+đã qua (mục 3.4, 4.4 và 4.11--4.12).
 
-Nếu người nhận muốn đưa một bổ đề vào thư viện dùng chung,
-họ còn phải xét các bài toán khác sẽ dùng nó. Chẳng hạn, công
-thức ảnh giao đã có chỗ trong Mathlib. Mã của chương giữ nó
-trong một ví dụ giảng dạy, cùng bản nháp và phản ví dụ. Với
-một bổ đề mới có thể dùng lại, cần chọn tệp và tên dễ tìm,
-ghi vai trò của nó trong chú thích tài liệu (\emph{docstring})
-và dựng lại những mô-đun sử dụng khi phiên bản phụ thuộc đổi.
-Xem mục 5 của tài liệu nguồn.
+Với Palomar, chương trình đối chiếu (\emph{comparator}) kiểm
+tra chứng minh theo phát biểu Lean đã chốt. Hồ sơ chỉ khai báo
+cần kiểm, commit và phạm vi rà soát. Tác giả đối chiếu thêm với
+định lý trên giấy (mục 4.5 và 4.10). Mục 5 bàn cách đặt tên,
+chọn tệp và viết chú thích cho bổ đề dùng chung.
 
-Trước khi rời bài toán, An thử hai biến thể. Bài 26.1 đổi
-ảnh thành nghịch ảnh để xem giả thiết đơn ánh còn có vai trò
-hay không. Bài 26.2 đi ngược lại và tìm tính đơn ánh từ đẳng
-thức về ảnh.
+Trước khi rời bài toán, An thử hai biến thể.
+Bài~\ref{ex:ch26-preimage} đổi ảnh thành nghịch ảnh để xem
+có còn cần giả thiết đơn ánh hay không.
+Bài~\ref{ex:ch26-image-characterization} suy ngược tính đơn ánh
+từ đẳng thức về ảnh.
 
 \section{Bài tập}
 

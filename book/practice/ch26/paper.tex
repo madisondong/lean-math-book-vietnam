@@ -1,0 +1,20 @@
+\documentclass[12pt]{article}
+\usepackage[vietnamese]{babel}
+\usepackage{amssymb,amsthm}
+\newtheorem{theorem}{Định lý}
+
+\begin{document}
+
+Với \(f:\alpha\to\beta\) và \(s\subseteq\alpha\), ký hiệu
+\(f(s)=\{f(x)\mid x\in s\}\) chỉ ảnh của \(s\) qua \(f\).
+
+\begin{theorem}\label{thm:image_inter}
+Cho $f:\alpha\to\beta$ đơn ánh. Với mọi $s,t\subseteq\alpha$,
+ta có $f(s\cap t)=f(s)\cap f(t)$.
+\end{theorem}
+\begin{proof}[Phác thảo chứng minh]
+Chiều thuận dùng cùng một phần tử của $s\cap t$.
+Chiều ngược dùng tính đơn ánh của $f$.
+\end{proof}
+
+\end{document}

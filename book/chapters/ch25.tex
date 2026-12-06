@@ -1,12 +1,12 @@
 \chapter{Phân tích một dự án Lean}
 \label{ch:phan-tich-du-an}
 
-An nhận một bản sao của kho mã \texttt{LeanBook} và hai việc cần
-làm. Trước hết, An phải kiểm tra lại chứng minh trong \texttt{Nota2}
-rằng mỗi số tự nhiên đều có một số tự nhiên lớn hơn. Sau đó, An sẽ
-dùng chính dự án này để hình thức hóa một định lý về ảnh của giao
-hai tập hợp. Nếu bước đầu gặp lỗi, An cần biết lỗi nằm ở bản Lean,
-ở khâu dựng dự án hay ở dòng nhập mô-đun trước khi bắt tay vào định lý mới.
+Trước khi hình thức hóa định lý về ảnh của giao hai tập hợp, An
+muốn chắc rằng bản sao của kho \texttt{LeanBook} trên máy mình
+dựng được. An chọn một định lý ngắn có sẵn trong \texttt{Nota2}
+làm phép thử. Định lý nói rằng mỗi số tự nhiên đều có một số tự
+nhiên lớn hơn. Nếu phép thử báo lỗi, An cần biết phải xem lại bản
+Lean, lệnh dựng hay dòng nhập mô-đun.
 
 \begin{chaptergoals}
 Sau chương này, bạn có thể lần từ tên một định lý đến tệp khai báo,
@@ -31,9 +31,9 @@ make check
 
 Lệnh đầu chạy chương trình \texttt{cache} của Mathlib để lấy các
 tệp biên dịch sẵn, nếu có. Lệnh sau dựng các thư viện ví dụ, bài
-tập, lời giải và bản trình diễn của sách. An sẽ dựng riêng mô-đun
-cần kiểm tra trước. Để biết bản Lean mà các lệnh đó sẽ dùng, An
-chạy \Verb|cat lean-toolchain| và đọc được dòng sau.
+tập, lời giải và bản trình diễn của sách. Trước khi dựng mô-đun
+\texttt{Nota2}, An chạy \Verb|cat lean-toolchain|
+để xem dự án cần bản Lean nào.
 
 \begin{Verbatim}[fontsize=\small]
 leanprover/lean4:v4.33.0
@@ -95,6 +95,7 @@ An chạy lệnh dưới đây. Dấu \texttt{+} đứng trước tên chọn m�
 mô-đun làm đích dựng (\emph{build target}). Lake dựng mô-đun
 của chương cùng \texttt{Nota2} mà nó nhập.
 
+\Needspace{6\baselineskip}
 \begin{Verbatim}[fontsize=\small]
 lake build +LeanBook.Ch25
 \end{Verbatim}
@@ -108,8 +109,10 @@ trên, An chạy \Verb|lake env lean LeanBook/Ch25.lean| sau khi dựng.
 
 \section{Từ một mô-đun đến cả thư viện}
 
-Sau lần dựng thử, An muốn biết lệnh dựng cả thư viện chọn những tệp
-nào. Gói (\emph{package}) trong \texttt{lakefile.toml} có tên
+An đã dựng được \texttt{Nota2} qua tệp nhập nó. Khi thêm tệp cho
+định lý mới, An có phải viết thêm một dòng \texttt{import} chỉ
+để Lake dựng tệp ấy không? Câu trả lời nằm trong cấu hình. Gói
+(\emph{package}) trong \texttt{lakefile.toml} có tên
 \texttt{LeanBook}. Gói khai báo nhiều thư viện Lean
 (\emph{Lean libraries}), trong đó có một thư viện cũng mang tên
 \texttt{LeanBook}. An tìm thấy mục cấu hình sau.
@@ -130,8 +133,9 @@ mô-đun nó nhập. Với \Verb|lake build|, Lake chọn \texttt{LeanBook},
 \texttt{Exercises} và \texttt{Solutions} theo \texttt{defaultTargets}.
 Lệnh \Verb|make check| trong README còn chọn thêm \texttt{Demos}.
 
-Đây là chỗ kho sách khác với dự án mẫu của Joaquim Puig, nơi có
-định lý An vừa dựng. Puig tạo gói \texttt{quadern} bằng
+Trong dự án mẫu của Joaquim Puig, định lý ấy nằm ở chỗ khác.
+Cách bố trí của Puig cho thấy vì sao có dự án phải thêm dòng
+\texttt{import} khi muốn dựng cả thư viện. Puig tạo gói \texttt{quadern} bằng
 \Verb|lake new quadern math|. Mẫu \texttt{math} chọn thư viện
 \texttt{Quadern} làm đích mặc định. Tệp \texttt{Quadern.lean} là
 mô-đun tập hợp (\emph{umbrella module}) của thư viện. Ban đầu tệp
@@ -162,9 +166,10 @@ Với tùy chọn \Verb|--offline|, lệnh trên chỉ tạo khung dự án.
 \section{Dùng định lý trong một tệp thử}
 \label{sec:project-build-cache}
 
-Để dùng định lý từ tệp khác, An tạo \texttt{CheckNota2.lean} ở thư
-mục gốc. Ban đầu An chỉ chép dòng \texttt{\#check} trong đoạn mã
-dưới đây rồi chạy lệnh kiểm tra.
+An muốn biết một tệp mới dùng lại định lý đã dựng bằng cách nào.
+An tạo \texttt{CheckNota2.lean} ở thư mục gốc. Ban đầu An chỉ
+chép dòng \texttt{\#check} trong đoạn mã dưới đây rồi chạy lệnh
+kiểm tra.
 
 \begin{Verbatim}[fontsize=\small]
 lake env lean CheckNota2.lean
@@ -220,6 +225,7 @@ ghi lại chuỗi yêu cầu này cùng vài phụ thuộc khác.
 
 \input{figures/ch25-project-dependencies}
 
+\Needspace{6\baselineskip}
 \texttt{mathlib} là phụ thuộc trực tiếp (\emph{direct dependency})
 của kho sách và mục của nó ghi \texttt{inherited: false}.
 \texttt{importGraph} và \texttt{Cli} đến qua các gói khác. Chúng
@@ -271,43 +277,47 @@ trên bản sao mới. Với GitHub Actions, quy trình nằm trong
 \texttt{.github/workflows/}.
 
 \section{Nhờ công cụ đọc kho mã}
+\label{sec:ch25-read-repo}
 
-Trước khi chuyển sang định lý mới, An muốn có một bản ghi ngắn về
-phiên bản, đường nhập mô-đun và lệnh dựng. Nếu nhờ một công cụ hỗ
-trợ đọc kho mã, An có thể giao việc sau.
+An sắp chuyển sang định lý mới. An muốn đồng đội có một ghi chú đủ
+để lặp lại phép thử, nên gửi yêu cầu sau cho công cụ đọc kho mã.
 
-\begin{quote}
-\raggedright
-Hãy đọc \texttt{README.md}, \texttt{lean-toolchain},
-\texttt{lakefile.toml}, \texttt{lake-manifest.json},
-\texttt{LeanBook/Ch25.lean} và \nolinkurl{LeanBook/Ch25/Nota2.lean}.
-Nếu các gói đã được tải, đọc thêm
-\nolinkurl{.lake/packages/mathlib/lakefile.lean} và
-\nolinkurl{.lake/packages/importGraph/lakefile.toml}.
-Tìm bản Lean được chốt, tệp khai báo \nolinkurl{propietat_arquimediana},
-đường nhập từ tệp chương và commit đã chốt của \texttt{Cli}.
-Chỉ đọc tệp và chạy lệnh kiểm tra không ghi vào kho mã. Trả lời
-theo mẫu \emph{kết luận, tệp hoặc dòng làm căn cứ, lệnh đã chạy
-và kết quả}. Ghi riêng lệnh dựng đề xuất. Nếu chưa chạy lệnh hoặc
-thiếu tệp, nêu đúng phần còn thiếu.
-\end{quote}
-
-Ví dụ, câu trả lời ghi ``Bản \texttt{Cli} đã lấy về khớp với commit
-trong trường \texttt{rev} của mục \texttt{Cli} ở
-\texttt{lake-manifest.json}'' và kèm lệnh đã chạy cùng kết quả.
-
-\begin{Verbatim}[fontsize=\small]
-git -C .lake/packages/Cli rev-parse HEAD
-6130a47896ce867c6a4a55373441e59e565bad0f
+\begin{Verbatim}[fontsize=\small,samepage=true]
+Làm việc ở thư mục gốc của dự án. Đọc README.md,
+lean-toolchain, lakefile.toml, lake-manifest.json,
+LeanBook/Ch25.lean và LeanBook/Ch25/Nota2.lean.
+Ghi bản Lean được chốt. Nếu đã cài bộ công cụ đó,
+hãy đối chiếu với lean --version. Lần theo dòng import
+từ tệp chương đến nơi khai báo propietat_arquimediana.
+Lấy commit của Cli từ manifest. Nếu thư mục gói đã có
+dữ liệu Git (.git), so commit cục bộ với bản đã chốt.
+Với từng kết luận, ghi tệp làm căn cứ và kết quả lệnh
+nếu có chạy. Nếu thiếu tệp, ghi mục chưa kiểm tra được.
+Kết thúc bằng lệnh dựng đề xuất. Chỉ đọc và tra cứu.
+Không sửa tệp, tải gói hay chạy lệnh dựng.
 \end{Verbatim}
 
-Nếu công cụ đề xuất \Verb|lake build +LeanBook.Ch25|, An vẫn cần
-chạy lệnh trong bản sao của mình để xác nhận bản dựng.
+Trên bản sao đã cài Lean và tải các gói, An nhận được bản ghi
+sau, trong đó mỗi lệnh tra cứu đi kèm kết quả.
 
-An đã kiểm tra được định lý cũ và biết cách dựng riêng một mô-đun.
-Trong Chương~\ref{ch:tu-dong-hinh-thuc-hoa}, An sẽ dùng thư viện
-đã chốt ở đây để phát biểu định lý về ảnh của giao hai tập hợp
-qua một hàm đơn ánh.
+\begin{Verbatim}[fontsize=\small,samepage=true]
+lean --version
+  Phiên bản 4.33.0, khớp lean-toolchain:1.
+rg -n '^import' LeanBook/Ch25.lean
+  LeanBook/Ch25.lean:2 nhập LeanBook.Ch25.Nota2.
+rg -n '^theorem propietat_arquimediana' LeanBook
+  Định lý ở LeanBook/Ch25/Nota2.lean:11.
+git -C .lake/packages/Cli rev-parse HEAD
+  6130a47896ce867c6a4a55373441e59e565bad0f
+  Khớp trường rev của Cli trong lake-manifest.json.
+Lệnh dựng đề xuất (chưa chạy): lake build +LeanBook.Ch25
+\end{Verbatim}
+
+Đồng đội có thể đối chiếu dòng nhập và commit ngay trong bản sao
+của mình, rồi chạy lệnh dựng để kiểm tra kết quả. An mang theo
+cấu hình Lean và Mathlib đã kiểm tra khi chuyển sang phần thực hành ở
+Chương~\ref{ch:tu-dong-hinh-thuc-hoa}. Việc đầu tiên ở đó là đối chiếu
+phát biểu về ảnh của giao với đoạn mã được gửi kèm.
 
 \section{Bài tập}
 

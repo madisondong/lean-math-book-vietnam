@@ -20,7 +20,15 @@ make check
 
 Để làm theo Chương 25, bắt đầu từ [tệp chương](LeanBook/Ch25.lean) rồi lần theo dòng `import` tới [tệp Nota2](LeanBook/Ch25/Nota2.lean) chứa định lý. Dựng mô-đun bằng `lake build +LeanBook.Ch25`.
 
-Ở Chương 26, đọc [phát biểu về ảnh của giao](LeanBook/Ch26/Showcase.lean) trước, rồi xem [bản nháp, phản ví dụ và chứng minh đã kiểm tra](LeanBook/Ch26.lean). Chạy `lake build +LeanBook.Ch26 +Solutions.Ch26` để dựng ví dụ và [lời giải bài tập](Solutions/Ch26.lean).
+Để thử năm yêu cầu ở Chương 26, dùng một bản sao của kho và chạy lệnh dưới đây từ thư mục gốc sau khi lấy cache Mathlib. Thư mục thực hành bắt đầu với [bản thảo LaTeX](book/practice/ch26/paper.tex) và [chứng minh Lean một chiều](book/practice/ch26/Draft.lean). Mở thư mục gốc cho công cụ đọc và gửi từng yêu cầu trong sách theo thứ tự.
+
+```sh
+mkdir LeanBook/Ch26/Practice &&
+  cp book/practice/ch26/paper.tex book/practice/ch26/Draft.lean \
+    LeanBook/Ch26/Practice/
+```
+
+Sau khi làm thử, đối chiếu với [phát biểu](LeanBook/Ch26/Showcase.lean) và [chứng minh của sách](LeanBook/Ch26.lean). Chạy `lake build +LeanBook.Ch26 +Solutions.Ch26` để dựng ví dụ và [lời giải bài tập](Solutions/Ch26.lean).
 
 ## Dựng PDF
 

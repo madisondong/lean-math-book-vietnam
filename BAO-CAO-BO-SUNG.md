@@ -82,6 +82,19 @@ Các bài dưới đây có đề trong `Exercises/` và lời giải trong `Sol
 - [Chương 25](book/chapters/ch25.tex) theo An từ lúc mở kho mã đến khi dựng lại định lý trong `Nota2.lean`. Hai lỗi nhập mô-đun giúp phân biệt nơi khai báo định lý với nơi Lake lưu tệp đã biên dịch. Dự án `quadern` cho thấy một cách khác để chọn mô-đun khi dựng thư viện. [Bài viết của Joaquim Puig](https://web.mat.upc.edu/joaquim.puig/posts/anatomia_dun_projecte_en_lean/)
 - [Chương 26](book/chapters/ch26.tex) tiếp câu chuyện bằng định lý về ảnh của giao. Năm yêu cầu mẫu dẫn từ bản thảo đến phát biểu Lean, bản rà soát, lập luận đầy đủ, chứng minh và kết quả kiểm tra. Hai mô-đun Lean cho phép người đọc dựng lại bước đối chiếu giữa phát biểu và chứng minh. [Hướng dẫn của Liehr, Muñoz-Lahoz và Taylor](https://functionalanalysismadrid.com/lean_guide.pdf)
 
+## Thử lại các yêu cầu mẫu ở Chương 25–26
+
+Lần thử theo bản PDF 253 trang cho thấy lượt kiểm tra Chương 26 gọi cả đích lời giải của sách lẫn khai báo `image_inter_eq_matches_showcase`. Bản sao thực hành chưa có đích lời giải, và lượt viết mã trước đó chưa giao tạo khai báo này. Bản sửa dùng [bản thảo](book/practice/ch26/paper.tex) và [mã khởi đầu](book/practice/ch26/Draft.lean) trong một thư mục riêng và ghi tên tệp cần lưu ở mỗi lượt. [Cách chuẩn bị bản sao](README.md#đọc-và-kiểm-tra-mã).
+
+| Yêu cầu | Kết quả khi thử |
+| --- | --- |
+| Chương 25 | `lean --version` khớp 4.33.0. Dòng nhập dẫn từ tệp chương đến `Nota2.lean`, và commit `Cli` khớp trường `rev` trong manifest. |
+| Chương 26, lượt 1 | Tạo và dựng riêng `Showcase.lean`. Phát biểu giữ tính đơn ánh và đẳng thức về ảnh. |
+| Chương 26, lượt 2 | Lưu `AUDIT.md`. Kiểm tra chữ ký hai bổ đề Mathlib và cho Lean kiểm tra phản ví dụ hàm hằng trên `Bool`. |
+| Chương 26, lượt 3 | Tạo `refactored.tex` và `BLUEPRINT.md`. Phần định lý, kể cả nhãn, giữ nguyên trong bản viết lại. |
+| Chương 26, lượt 4 | Bản thiết kế do lượt 3 tạo chia công việc thành bốn bước. Lượt 4 dùng đủ các bước đó để dựng `Proof.lean` và khai báo nối chứng minh với phát biểu. |
+| Chương 26, lượt 5 | Chạy lại `Proof.lean` với cảnh báo được tính thành lỗi. Lean in kiểu `ImageInterStatement α β` và danh sách tiên đề `[propext, Quot.sound]`. Các tệp thực hành giữ nguyên sau lượt rà. |
+
 ## Kiểm tra bản dựng
 
 Các hình là mã TikZ nằm trong `book/figures/`. Mã minh họa trong `LeanBook/` và mã lời giải trong `Solutions/` đều được trích trực tiếp vào PDF. Hai thư mục tài liệu nguồn dùng để đối chiếu, nên quá trình dựng sách chỉ cần các tệp của dự án sách.
