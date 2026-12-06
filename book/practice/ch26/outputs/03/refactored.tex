@@ -5,23 +5,23 @@
 
 \begin{document}
 
-Với \(f:\alpha\to\beta\) và \(s\subseteq\alpha\), ký hiệu
-\(f(s)=\{f(x)\mid x\in s\}\) chỉ ảnh của \(s\) qua \(f\).
+Cho \(f:\alpha\to\beta\) và \(s\subseteq\alpha\). Ta viết
+\(f(s)=\{f(x)\mid x\in s\}\) cho ảnh của \(s\) qua \(f\).
 
 \begin{theorem}\label{thm:image_inter}
 Cho $f:\alpha\to\beta$ đơn ánh. Với mọi $s,t\subseteq\alpha$,
 ta có $f(s\cap t)=f(s)\cap f(t)$.
 \end{theorem}
 \begin{proof}
-Lấy $y\in f(s\cap t)$. Khi đó có $x\in s\cap t$ sao cho $f(x)=y$.
-Vì $x\in s$ và $x\in t$, phần tử $x$ cho thấy $y$ thuộc cả $f(s)$
-và $f(t)$. Do đó $f(s\cap t)\subseteq f(s)\cap f(t)$.
+\emph{Chiều thuận.} Cho $y\in f(s\cap t)$ và lấy $x\in s\cap t$
+sao cho $f(x)=y$. Vì $x\in s$, ta có $y\in f(s)$. Cũng phần tử $x$
+cho $y\in f(t)$ vì $x\in t$. Vậy $f(s\cap t)\subseteq f(s)\cap f(t)$.
 
-Ngược lại, lấy $y\in f(s)\cap f(t)$. Chọn $x\in s$ và $z\in t$
-sao cho $f(x)=y$ và $f(z)=y$. Ta có $f(x)=f(z)$, nên tính đơn ánh
-của $f$ cho $x=z$. Từ $z\in t$ suy ra $x\in t$, do đó $x\in s\cap t$.
-Vì $f(x)=y$, ta có $y\in f(s\cap t)$, chứng minh chiều bao hàm ngược.
-Hai chiều bao hàm cho đẳng thức cần chứng minh.
+\emph{Chiều ngược.} Cho $y\in f(s)\cap f(t)$. Lấy $x\in s$ sao
+cho $f(x)=y$ và $z\in t$ sao cho $f(z)=y$. Hai phần tử này có cùng
+ảnh, nên tính đơn ánh của $f$ cho $x=z$. Thay $z$ bằng $x$ trong
+$z\in t$, ta được $x\in t$. Vậy $x\in s\cap t$ và $f(x)=y$, nên
+$y\in f(s\cap t)$. Hai chiều bao hàm cho đẳng thức cần chứng minh.
 \end{proof}
 
 \end{document}

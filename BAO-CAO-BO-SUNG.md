@@ -99,6 +99,8 @@ Lần thử theo bản PDF 253 trang cho thấy lượt kiểm tra Chương 26 g
 
 Đã thử hai cách trong hướng dẫn trên một bản clone của bản chuẩn bị đẩy lên `dev`. Lake tạo `.lake` từ đầu, tải các gói đã chốt và giải nén mô-đun cần thiết từ bộ đệm Mathlib của máy. Khi gửi lại năm yêu cầu, Lean dựng thành công `Proof.lean` do lượt 4 tạo. Sau khi đặt lại thư mục thực hành về hai tệp khởi đầu, chạy nguyên khối lệnh dựng lại bộ mẫu cũng thành công. Cả hai lần đều in kiểu `ImageInterStatement α β` và tiên đề `[propext, Quot.sound]`.
 
+Lần rà tiếp theo đối chiếu cả bảy tệp với năm yêu cầu trên các trang PDF 210–214. Bản rà soát có lệnh kiểm tra phản ví dụ trên `Bool`. Bản thiết kế dùng đúng tên giả thiết trong `Proof.lean`, và sách chỉ ra chỗ `subst z` tương ứng với phép chuyển chứng minh thuộc tập trong bản in. Trong một clone mới, các lệnh của hướng dẫn dựng thành công cả hai mô-đun thực hành. Khối lệnh ở lượt 5 in đúng chữ ký và tiên đề, rà ba tệp Lean và cho cùng kết quả `cksum` trước và sau.
+
 ## Kiểm tra bản dựng
 
 Các hình là mã TikZ nằm trong `book/figures/`. Mã minh họa trong `LeanBook/` và mã lời giải trong `Solutions/` đều được trích trực tiếp vào PDF. Hai thư mục tài liệu nguồn dùng để đối chiếu, nên quá trình dựng sách chỉ cần các tệp của dự án sách.

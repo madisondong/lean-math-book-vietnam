@@ -133,9 +133,8 @@ An mở \texttt{AUDIT.md} và đọc được những ý sau.
 \end{Verbatim}
 
 Bổ đề \Verb|Set.image_inter| đủ để kết thúc bài toán ngay.
-An muốn người đọc thấy giả thiết đơn ánh được dùng ở bước
-nào. Từ dòng cuối của bản rà soát, An chọn giữ bao hàm trong
-\texttt{Draft.lean} và viết rõ chiều ngược.
+An chọn dùng lại bao hàm trong \texttt{Draft.lean} và viết rõ
+chiều ngược để người đọc thấy chỗ dùng giả thiết đơn ánh.
 
 \section{Từ lập luận trên giấy đến mã Lean}
 \label{sec:ch26-paper-blueprint}
@@ -162,24 +161,23 @@ Chỉ tạo refactored.tex và BLUEPRINT.md.
 \end{Verbatim}
 
 An đọc lại chiều ngược trong \texttt{refactored.tex}. Cho
-\(y\in f(s)\cap f(t)\). Có \(a\in s\) và \(b\in t\) sao cho
-\(f(a)=y=f(b)\). Từ tính đơn ánh suy ra \(a=b\). Thay \(b\)
-bằng \(a\) trong \(b\in t\) cho \(a\in t\). Vậy \(a\) thuộc
-\(s\cap t\) và \(f(a)=y\), nên \(y\in f(s\cap t)\).
+\(y\in f(s)\cap f(t)\). Có \(x\in s\) và \(z\in t\) sao cho
+\(f(x)=y=f(z)\). Từ tính đơn ánh suy ra \(x=z\). Thay \(z\)
+bằng \(x\) trong \(z\in t\) cho \(x\in t\). Vậy \(x\) thuộc
+\(s\cap t\) và \(f(x)=y\), nên \(y\in f(s\cap t)\).
 Cùng với chiều thuận, lập luận này cho đẳng thức.
 
 \Needspace{10\baselineskip}
-An mở \texttt{BLUEPRINT.md} để biết cách chuyển lập luận này
-sang \texttt{Proof.lean}.
+Theo \texttt{BLUEPRINT.md}, \texttt{Proof.lean} nhập hai
+mô-đun \texttt{Draft} và \texttt{Showcase} rồi làm bốn bước.
 
 \begin{Verbatim}[fontsize=\small,samepage=true]
-1. Nhập Draft và Showcase trong Proof.lean.
-2. Viết image_inter_eq_of_injective. Dùng
-   image_inter_subset_draft cho chiều thuận. Ở chiều
-   ngược, lấy a, b, dùng đơn ánh rồi lấy a làm chứng.
-   Ghép hai chiều bằng Set.Subset.antisymm.
-3. Viết image_inter_eq_matches_showcase bằng cách áp
-   dụng định lý ở bước 2 cho ImageInterStatement α β.
+1. Khai báo image_inter_eq_of_injective trong Proof.lean.
+2. Với chiều thuận, dùng image_inter_subset_draft.
+3. Ở chiều ngược, dùng đơn ánh cho x = z rồi thay z
+   bằng x. Ghép hai chiều bằng Set.Subset.antisymm.
+4. Dùng định lý mới cho image_inter_eq_matches_showcase,
+   có kiểu ImageInterStatement α β.
 \end{Verbatim}
 
 \Needspace{15\baselineskip}
@@ -197,13 +195,13 @@ Từ gốc kho, chạy lake build +LeanBook.Ch26.Practice.Proof.
 Nếu kẹt, ghi mục tiêu Lean và các giả thiết tại bước đó.
 \end{Verbatim}
 
-An đọc định lý mới theo đúng thứ tự trong bản thiết kế.
-Dòng \Verb|apply| đưa chiều thuận cho
-\Verb|Set.Subset.antisymm|, nên Lean còn mục tiêu là chiều
-ngược. Dòng \Verb|hay.trans hby.symm| cho \(f(a)=f(b)\).
-Áp dụng \Verb|hf| cho đẳng thức này, An có \(a=b\), rồi dùng
-\Verb|hab.symm ▸ hb| để chuyển \(b\in t\) thành \(a\in t\).
-Dòng cuối đưa \(a\) cùng chứng cứ \(a\in s\cap t\) và \(f(a)=y\).
+Trong \nolinkurl{outputs/04/Proof.lean}, \Verb|refine| điền
+chứng minh chiều thuận và để lại mục tiêu cho chiều ngược.
+Sau khi có \(x=z\), \Verb|subst z| thay \(z\) bằng \(x\), nên
+\(z\in t\) cho \(x\in t\). Mã in dưới đây gọi hai phần tử
+là \(a,b\) và dùng \Verb|hab.symm ▸ hb| để chuyển chứng minh
+\(b\in t\) thành \(a\in t\). Cả hai lấy phần tử đã chọn từ
+\(s\) làm chứng cho \(y\in f(s\cap t)\).
 
 \Needspace{10\baselineskip}
 \LeanCode{ch26-image-correct}
@@ -233,11 +231,11 @@ chỗ tương ứng với Function.Injective f và dấu bằng.
 Ghi rõ lệnh nào đã chạy và lỗi nào còn gặp.
 \end{Verbatim}
 
-Lệnh thứ hai in lại hai kết quả ngay cả khi Lake dùng bản
-biên dịch sẵn. Bản ghi \nolinkurl{outputs/05/CHECK.md} lưu
-chữ ký và tiên đề in từ thư mục thực hành. Mã lời giải dưới
-đây dùng không gian tên \texttt{LeanBook.Ch26} của sách,
-với cùng mệnh đề và danh sách tiên đề.
+Lệnh thứ hai in lại chữ ký và tiên đề ngay cả khi Lake dùng
+bản biên dịch sẵn. Bản ghi \nolinkurl{outputs/05/CHECK.md}
+có cả lệnh rà ba tệp Lean và kiểm tra nội dung trước và sau.
+Mã dưới đây dùng không gian tên \texttt{LeanBook.Ch26} của
+sách, với cùng mệnh đề và danh sách tiên đề.
 
 \LeanCode{ch26-checked-delivery}
 \LeanOutput{ch26-checked-delivery}
