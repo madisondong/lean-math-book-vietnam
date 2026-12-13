@@ -1,14 +1,20 @@
 \chapter{Dừng sớm khi kiểm tra Collatz}
 \label{ch:collatz-fast}
 
-\section{Từ 13 về 10 là đủ khi đã biết đường từ 10}
+\section{Vì sao có thể dừng ở 10 khi xuất phát từ 13?}
 
-Từ \(13\), dãy Collatz đi lần lượt qua \(40,20,10\).
-Nếu đã chứng minh rằng dãy đi từ \(10\) tới \(1\), ta có
-thể dừng phép kiểm tra ở \(10\). Ba bước vừa tính ghép
-được với đoạn đã biết. Ý tưởng này áp dụng cho mọi \(n\).
-Kiểm tra theo thứ tự tăng dần thì khi đến \(n\), ta đã biết
-kết quả cho mọi số dương nhỏ hơn \(n\).
+Ở Bài~\ref{ex:ch23-old-2}, ta đã tính chín bước để đi từ \(13\)
+đến \(1\). Bây giờ hãy kiểm tra các số theo thứ tự tăng dần.
+Khi đến lượt \(13\), ta đã biết mọi số từ \(1\) đến \(12\)
+đều dẫn tới \(1\). Liệu ta có cần tính lại cả chín bước?
+
+\input{figures/ch24-descent}
+
+Sau ba bước, ta gặp \(10\). Vì \(10\) đã được xét, chỉ cần
+ghép ba bước đầu với chứng minh của \Verb|Collatz 10| là đủ.
+Hình~\ref{fig:ch24-descent} còn cho thấy một điểm dễ nhầm.
+Trên đoạn đã biết, dãy lại tăng lên \(16\). Ta chỉ cần dãy
+\emph{có lúc} xuống dưới \(13\), dù sau đó nó tăng đến đâu.
 
 \LeanCode{ch24-checker}
 
@@ -23,19 +29,26 @@ cần gọi \texttt{below}.
 
 \section{Vì sao có thể ghép với đoạn đã biết?}
 
-Giả thiết \texttt{hsmall} cho chứng minh của mọi số dương
-dưới ngưỡng \(n\). Nếu số hiện tại \(m<n\), ta dùng ngay
-chứng minh đó. Nếu \(m\ge n\), \texttt{step\_pos} cho biết
-số sau một bước vẫn dương. Ta dùng giả thiết quy nạp cho số
-mới rồi dùng \texttt{step\_sound} để lùi lại một bước.
+Đặt \(n=13\) trong \texttt{below\_sound}. Qua bốn lượt kiểm tra,
+giá trị hiện tại \(m\) lần lượt là \(13,40,20,10\), còn ngưỡng
+\(n\) giữ nguyên. Tại \(m=10\), ta dùng giả thiết \texttt{hsmall}
+với hai điều kiện \(0<10\) và \(10<13\). Bổ đề \texttt{step\_sound}
+đưa ta từ chứng minh cho \(10\) về chứng minh cho \(20\), rồi
+cho \(40\) và cuối cùng cho \(13\).
+
+Trong trường hợp tổng quát, ta quy nạp theo số lượt và để \(m\)
+thay đổi. Nếu còn lượt và \(m<n\), ta dùng ngay \texttt{hsmall}.
+Nếu \(m\ge n\), ta cần \texttt{step\_pos} để biết số kế tiếp vẫn
+dương trước khi áp dụng giả thiết quy nạp cho nó.
 
 \LeanCode{ch24-below}
 
 Vì sao phải giữ giả thiết \(m>0\)? Phép thử
 \texttt{below 2 1 0} trả \texttt{true} vì \(0<2\), trong khi
 \texttt{Collatz.pos} ở chương trước loại \(0\).
-Với \(27\), số đầu tiên nhỏ hơn chính nó là \(23\), sau
-\(96\) bước. Ta cần \(97\) lượt để nhận ra \(23\).
+Nếu bắt đầu từ \(27\), phải sau \(96\) bước dãy mới lần đầu
+xuống dưới \(27\). Giá trị khi đó là \(23\), nên ta cần \(97\)
+lượt để nhận ra \(23\).
 
 \LeanCode{ch24-descent-27}
 
@@ -54,21 +67,25 @@ Ta quy nạp theo số lượng cần xét và để số đầu đoạn thay
 đổi. Nếu hàm trả \texttt{true}, sau \texttt{count} lần
 kiểm tra ta có chứng minh cho mọi số dương nhỏ hơn
 \(n+\texttt{count}\). Với \texttt{checkFast}, số đầu đoạn
-là \(2\) và chỉ có \(1\) trong bất biến ban đầu. Trong
-\(\mathbb N\), từ \(0<j\le N\) suy ra \(j<2+(N-1)\).
-Vì vậy, kết quả bao gồm đúng các số cần thiết để chứng minh
-\texttt{CollatzUpTo N}.
+là \(2\) và chỉ có \(1\) trong bất biến ban đầu. Với \(N\ge1\),
+ta có \(2+(N-1)=N+1\), nên \(0<j<2+(N-1)\) chính là
+\(0<j\le N\). Với \(N=0\), không có số dương nào cần xét.
+Trong cả hai trường hợp ta đều thu được \texttt{CollatzUpTo N}.
 
 \LeanCode{ch24-final}
 \LeanOutput{ch24-final}
 
 \section{So sánh thời gian chạy và đọc các tiên đề}
 
-Trong phép đo của buổi học, hai bộ kiểm tra chạy bằng
-trình thông dịch, cùng cận \(10^5\) và \(1000\) lượt.
-Cả hai trả \texttt{true}. Máy của buổi học chạy
-\texttt{checkNaive} trong khoảng \(10{,}8\) giây và
-\texttt{checkFast} trong khoảng \(0{,}4\) giây.
+Có hai thay đổi có thể rút ngắn thời gian chạy. Ta có thể tính
+ít bước hơn hoặc chạy cùng phép tính bằng mã máy. Để đo riêng
+tác dụng của việc dừng sớm, trước hết hãy giữ nguyên cách chạy.
+
+Trong phép đo ghi ở \path{CollatzCheck/Lecture24.lean}, cả hai
+hàm đều chạy bằng trình thông dịch với cận \(10^5\) và \(1000\)
+lượt cho mỗi số. Cả hai trả về \texttt{true}. Trên máy dùng
+trong buổi học, \texttt{checkNaive} mất khoảng \(10{,}8\) giây,
+còn \texttt{checkFast} mất khoảng \(0{,}4\) giây.
 
 Tệp chạy thử của khóa học còn kiểm tra đến \(10^9\) bằng
 mã máy, với \(1000\) lượt cho mỗi số. Buổi học ghi
@@ -87,6 +104,11 @@ biên dịch và số lần lặp.
 
 \LeanCode{ch24-native}
 \LeanOutput{ch24-native}
+
+Khi chạy lại trên máy khác, nếu lệnh dựng thất bại trước cả
+khi bộ kiểm tra bắt đầu tính, ta cần biết tệp nào chứa định lý,
+nó nhập những mô-đun nào và dự án dùng phiên bản Lean nào.
+Đó là những câu hỏi mở đầu Chương~\ref{ch:phan-tich-du-an}.
 
 \section{Bài tập}
 
@@ -164,4 +186,4 @@ cho một số lớn hơn, phải tăng cận và kiểm tra lại phép tính.
 \chapterreferences
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/CollatzCheck/Lecture24.lean}{Lecture 24, bộ kiểm tra}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/Demo/Lecture24.lean}{Lecture 24, tệp chạy thử}.
-\href{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}{Kiểm tra chứng minh trong tài liệu Lean}.
+\href{https://lean-lang.org/doc/reference/4.33.0/ValidatingProofs/}{Kiểm tra chứng minh trong tài liệu Lean}.

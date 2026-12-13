@@ -1,5 +1,15 @@
 \documentclass[a4paper,12pt,oneside,openany]{book}
+\ifdefined\ChapterOneOnly
+  \usepackage{xr}
+\fi
 \usepackage{leanbook}
+
+\ifdefined\ChapterOneOnly
+  \externaldocument[full-]{../build/tex/lean-math-vi}
+  \newcommand{\BookRef}[1]{\ref*{full-#1}}
+\else
+  \newcommand{\BookRef}[1]{\ref{#1}}
+\fi
 
 \newcommand{\BookTitle}{Hình thức hóa toán học với Lean 4}
 \hypersetup{
@@ -21,6 +31,13 @@
 \vspace{14mm}
 
 \BookContents
+\ifdefined\ChapterOneOnly
+\bigskip
+Các dẫn chiếu đến chương khác và phụ lục theo số thứ tự trong
+\href{https://github.com/madisondong/lean-math-book-vietnam/blob/dev/output/pdf/lean-math-vi.pdf}{bản toàn sách}.
+\mainmatter
+\input{chapters/ch01}
+\else
 \input{frontmatter/preface}
 
 \mainmatter
@@ -62,4 +79,7 @@
 \input{appendices/projects}
 \input{appendices/reference}
 \input{appendices/investigations}
+\backmatter
+\input{backmatter/figures}
+\fi
 \end{document}

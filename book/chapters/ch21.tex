@@ -3,19 +3,30 @@
 
 \section{Vì sao thương theo iđêan tối đại là một trường?}
 
-Ở Chương~\ref{ch:lagrange-cauchy}, ta dùng \(I\ne\top\) để
-nói \(I\) là iđêan riêng. Một iđêan riêng \(M\) gọi là
-\emph{tối đại} nếu iđêan duy nhất chứa nghiêm ngặt \(M\) là
-chính vành \(R\). Mathlib có sẵn hai kết quả thường đi cùng nhau.
-Mỗi iđêan riêng nằm trong một iđêan tối đại, và lấy thương theo
-iđêan tối đại thì được một trường.
+Trong \(\mathbb Z/5\mathbb Z\), mọi lớp khác \(0\) đều có
+nghịch đảo. Trong \(\mathbb Z/6\mathbb Z\), hai lớp khác \(0\)
+là \([2]\) và \([3]\) lại có tích bằng \(0\). Sự khác biệt
+này có thể thấy ngay trong \(\mathbb Z\). Ta có
+\(6\mathbb Z\subsetneq2\mathbb Z\subsetneq\mathbb Z\).
+Giữa \(5\mathbb Z\) và \(\mathbb Z\) không có iđêan trung gian. Thật vậy, một
+iđêan chứa \(5\) và một số nguyên \(a\) không chia hết cho \(5\)
+cũng chứa \(1\), vì \(1\) là một tổ hợp tuyến tính nguyên của
+\(5\) và \(a\).
+
+Tổng quát, cho \(R\) là một vành giao hoán có đơn vị. Một
+iđêan riêng \(M\) là \emph{iđêan tối đại} (\emph{maximal ideal})
+nếu iđêan duy nhất chứa nghiêm ngặt \(M\) là chính \(R\).
+Trong mã dưới đây, định lý đầu cho phép mở rộng một iđêan riêng
+thành một iđêan tối đại. Định lý thứ hai cho biết vành thương
+theo iđêan tối đại là một trường.
 
 \LeanCode{ch21-ideals}
 
 Để thấy vì sao iđêan tối đại tồn tại, xét một họ không rỗng các
 iđêan riêng mà hai phần tử bất kỳ đều so sánh được theo quan hệ
-bao hàm. Hợp của họ này là một iđêan. Khi cộng hai phần tử thuộc
-hợp, ta luôn tìm được một iđêan trong họ chứa cả hai.
+bao hàm. Hợp của họ này là một iđêan. Thật vậy, nếu \(x,y\) thuộc hợp thì có hai iđêan trong họ
+lần lượt chứa \(x,y\). Iđêan lớn hơn theo quan hệ bao hàm chứa
+cả hai nên chứa \(x-y\). Nó cũng chứa \(rx\) với mọi \(r\in R\).
 Hợp không thể chứa \(1\) vì từng iđêan riêng đều thiếu \(1\).
 Vậy họ đã cho có một cận trên là iđêan riêng.
 
@@ -45,7 +56,8 @@ Một phần tử \(x\) gọi là lũy linh (\emph{nilpotent}) nếu
 \Verb|IsNilpotent x| với số mũ tự nhiên. Ta luôn có thể chọn số
 mũ dương vì nếu \(x^m=0\) thì \(x^{m+1}=x^m x=0\).
 
-Giả sử \(x^m=y^n=0\) với \(m,n>0\). Nhờ \(xy=yx\), ta dùng
+Nếu \(x,y\) đều lũy linh, tổng của chúng có lũy linh không?
+Trước hết, giả sử \(x^m=y^n=0\) với \(m,n>0\). Nếu \(xy=yx\), ta dùng
 công thức nhị thức cho \((x+y)^{m+n-1}\). Mỗi số hạng chứa
 \(x^i y^j\) với \(i+j=m+n-1\). Nếu \(i<m\) và \(j<n\),
 tổng \(i+j\) chỉ đến \(m+n-2\). Vì vậy ít nhất một trong hai
@@ -77,7 +89,11 @@ là không gian vectơ trên trường \(K\). Với ánh xạ tuyến tính
 (\emph{linear map}) \Verb|f : V →ₗ[K] W|, \Verb|f.ker| là không
 gian con của \(V\) và \Verb|f.range| là không gian con của \(W\).
 Nếu \(V\) hữu hạn chiều, mở rộng một cơ sở của hạt nhân thành
-cơ sở của \(V\). Ảnh của các vectơ vừa thêm là một cơ sở của ảnh.
+cơ sở của \(V\). Ảnh của các vectơ vừa thêm sinh ra \(\operatorname{im}f\)
+vì các vectơ của cơ sở cũ đều có ảnh bằng \(0\). Chúng độc lập
+tuyến tính vì nếu một tổ hợp các vectơ mới có ảnh bằng \(0\),
+tổ hợp đó thuộc hạt nhân, nên viết được theo các vectơ cũ.
+Tính độc lập của cơ sở mở rộng buộc mọi hệ số bằng \(0\).
 Đếm hai phần của cơ sở cho
 \[
 \dim(\operatorname{im} f)+\dim(\ker f)=\dim V.
@@ -90,20 +106,29 @@ với hạt nhân bằng \(0\). Theo công thức trên, điều này tương đ
 với ảnh có cùng số chiều với \(V\). Một không gian con có cùng số
 chiều với \(V\) thì bằng \(V\), nên \(f\) toàn ánh.
 
-Vì sao cần hữu hạn chiều? Xét phép dịch trái trên dãy số hữu tỉ
+Vì sao cần hữu hạn chiều? Xét không gian các dãy số hữu tỉ.
+Các dãy có đúng một số hạng bằng \(1\) và mọi số hạng còn lại
+bằng \(0\) lập thành một họ vô hạn độc lập tuyến tính. Trên
+không gian ấy, xét phép dịch trái
 \[
-  (x_0,x_1,x_2,\ldots)\longmapsto(x_1,x_2,x_3,\ldots)
+  (x_0,x_1,x_2,\ldots)\longmapsto(x_1,x_2,x_3,\ldots).
 \]
-là toàn ánh vì có thể thêm một tọa độ đầu vào bất kỳ. Nó không
-đơn ánh vì gửi \((1,0,0,\ldots)\) và dãy \(0\) về cùng một dãy.
+Muốn tìm một nghịch ảnh của dãy \(y\), ta chỉ cần thêm một số
+hữu tỉ vào đầu dãy. Như vậy phép dịch là toàn ánh. Thêm \(0\)
+hay thêm \(1\) đều cho một nghịch ảnh của \(y\), nên phép dịch
+không đơn ánh.
 
 \LeanCode{ch21-shift}
 
 \section{Đồng dư và vành các lớp dư}
 
-Viết \Verb|a ≡ b [ZMOD n]| để nói hai số nguyên \(a,b\) đồng dư
-modulo \(n\).
+Ta có thể diễn đạt \(17\equiv 2\pmod 5\) bằng đẳng thức
+\([17]=[2]\) trong \(\mathbb Z/5\mathbb Z\). Dạng thứ nhất
+thuận tiện khi đề bài nói về số nguyên, còn dạng thứ hai cho
+phép dùng các định lý về vành hoặc trường.
 
+Với \(a,b\in\mathbb Z\) và \(n\in\mathbb N\), ký hiệu
+\Verb|a ≡ b [ZMOD n]| diễn đạt \(a\equiv b\pmod n\).
 Bổ đề \Verb|ZMod.intCast_eq_intCast_iff| cho phép
 đổi mệnh đề này thành đẳng thức giữa hai lớp của \Verb|ZMod n|.
 Sau khi đổi, dùng \Verb|push_cast| để chuyển phép ép kiểu vào
@@ -127,16 +152,19 @@ hai vế tự động bằng nhau. Với \(n=0\), \Verb|ZMod 0| là \(\mathbb Z\
 và biểu thức bên trái dấu bằng là \(0!=1\), khác \(-1\).
 Phát biểu \Verb|wilson| lấy giả thiết nguyên tố qua
 \Verb|Fact|, còn \Verb|wilson_iff| chứa cả chiều nhận biết.
-Mathlib có bổ đề về tập các số nguyên
-tố vô hạn, từ đó lấy được số nguyên tố lớn hơn một cận bất kỳ.
-Mệnh đề cuối dùng cùng thư viện để biểu diễn số nguyên tố
-\(p\equiv1\pmod4\) thành tổng hai bình phương.
+
+Trong \Verb|exists_prime_gt|, ta dùng một tính chất riêng của
+\(\mathbb N\). Một tập con bị chặn trên bởi \(n\) nằm trong
+\(\{0,\dots,n\}\), nên hữu hạn. Tập các số nguyên tố vô hạn,
+do đó phải có số nguyên tố lớn hơn \(n\). Định lý cuối minh họa
+một kết quả khác của Fermat. Mỗi số nguyên tố \(p\equiv1\pmod4\)
+là tổng hai bình phương, chẳng hạn \(13=2^2+3^2\).
 
 \LeanCode{ch21-wilson}
 
 \section{Tập hữu hạn và nguyên lý Dirichlet}
 
-Ba dòng dưới đây làm ba việc khác nhau. Dòng đầu lọc những số
+Dòng đầu lọc những số
 chia hết cho \(3\) trong \(0,\ldots,9\) rồi đếm tập
 \(\{0,3,6,9\}\). Dòng thứ hai đếm cả kiểu \Verb|Fin 6|.
 Dòng cuối cộng sáu số từ \(0\) đến \(5\) và được \(15\).
@@ -154,14 +182,19 @@ phần tử, nên \Verb|Fintype.exists_ne_map_eq_of_card_lt| cho hai
 
 \section{Quy ước ảnh hưởng đến phát biểu}
 
-Homework 8 yêu cầu so sánh miền, lượng từ và hai chiều của
-mệnh đề trước khi chạy Lean. Trong bốn phát biểu 2a–2d, câu
-2b đã đúng. Ảnh \(f(K)\) của tập compact \(K\) qua hàm liên tục
-là compact, viết bằng \Verb|hK.image hf|. Câu 2a thiếu chiều toàn
-ánh kéo theo đơn ánh. Câu 2c thêm tính nguyên tố và loại \(n=1\)
-dù giả thiết Bézout áp dụng cho mọi \(n\ge1\). Câu 2d thay cấp
-của phần tử bằng cấp nhóm nguồn. Xem Chương~\ref{ch:nhom-con}
-cho câu 2d và trường hợp kiểu vô hạn ở câu 2f.
+Trước khi đọc một chứng minh, thử dịch ngược phát biểu Lean ra
+tiếng Việt. Trong các câu 2a–2d của Homework 8, chỉ câu 2b
+khớp trọn vẹn với đề. Đó là mệnh đề về ảnh của tập compact
+qua hàm liên tục ở Bài~\ref{ex:ch21-old-4}. Ở câu 2a, bản Lean
+bỏ mất chiều toàn ánh suy ra đơn ánh. Câu 2c lại yêu cầu \(n\)
+nguyên tố và \(n\ge 2\), trong khi điều kiện \(n\ge1\) và
+\(\gcd(k,n)=1\) đã đủ. Câu 2d thay cấp của phần tử bằng cấp của
+nhóm nguồn như ta đã thấy ở Bài~\ref{ex:ch19-old-2}.
+
+Trong bốn câu kế tiếp, ngay cả khi công thức trông giống hệt
+đề, ta vẫn phải xem Mathlib quy ước thế nào ở những trường hợp
+đặc biệt. Bài~\ref{ex:ch19-old-3} đã xét \Verb|Nat.card| trên
+nhóm vô hạn ở câu 2f. Ta còn ba trường hợp sau.
 
 \subsection{Phép trừ trên số tự nhiên}
 
@@ -329,7 +362,7 @@ Tại \(0\), hàm gián đoạn nên \Verb|deriv| trả \(0\) theo quy
 kết luận hàm hằng. Khi có thêm giả thiết khả vi, định lý giá trị
 trung bình cho mỗi đoạn \([x,y]\) với \(x<y\) một điểm \(c\)
 sao cho \(f(y)-f(x)=(y-x)f'(c)=0\). Nếu \(y<x\), đổi chỗ
-hai điểm. Khi \(x=y\), đẳng thức hiển nhiên. Lean dùng bổ đề
+hai điểm. Khi \(x=y\), hai vế đều là \(f(x)\). Lean dùng bổ đề
 \Verb|is_const_of_deriv_eq_zero| cho lập luận này.
 
 \LeanCode{ch21-hw8-deriv}
@@ -412,5 +445,8 @@ Lean rút gọn số mũ thành \(3\).
 \LeanCode{ch21-ex-nilpotent-square}
 
 \chapterreferences
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture21.lean}{Dalhousie, Lecture 21}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture21.lean}{ghi chép và mã buổi 21}, ngày 24 tháng 11 năm 2026.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}, các câu 2a–2c, 2e, 2g–2h và 3b.
+  \item Michail Karatarakis, \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{bài tập đại số giao hoán, buổi 4 của BGSMath}.
+\end{itemize}

@@ -1,0 +1,32 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[font=\small,
+     stone/.style={circle,fill=BookTeal,inner sep=0pt,minimum size=9mm,text=white},
+     route/.style={draw=BookTeal,line width=1.9pt,line join=round}]
+    \foreach \panel in {0,1} {
+      \begin{scope}[xshift=\panel*6.85cm]
+        \foreach \row in {0,1,2} {
+          \foreach \col in {0,1,2} {
+            \coordinate (p\panel\row\col) at
+              ({1.35*(\col+\row/2)},{-1.35*sqrt(3)*\row/2});
+            \begin{scope}[shift={(p\panel\row\col)}]
+              \draw[BookRule,semithick,fill=BookTint]
+                (30:{1.35/sqrt(3)}) \foreach \a in {90,150,...,330}
+                { -- (\a:{1.35/sqrt(3)}) } -- cycle;
+            \end{scope}
+          }
+        }
+      \end{scope}
+    }
+    \draw[route] (p001) -- (p011) -- (p021);
+    \draw[route] (p100) -- (p110) -- (p111) -- (p112) -- (p122);
+    \foreach \p/\r/\c in {0/0/1,0/1/1,0/2/1,1/0/0,1/1/0,1/1/1,1/1/2,1/2/2}
+      \node[stone] at (p\p\r\c) {\(\r,\c\)};
+    \node at (2.025,-3.56) {Ba ô, hai cạnh};
+    \node at (8.875,-3.56) {Năm ô, bốn cạnh};
+  \end{tikzpicture}
+  \caption{Hai đường thắng trên bàn \(3\times3\). Mỗi quân ghi
+  số hàng rồi đến số cột. Ở cả hai hình, bỏ bất kỳ quân nào
+  cũng làm đứt đường nối từ hàng trên xuống hàng dưới.}
+  \label{fig:ch22-hex-minimal}
+\end{figure}

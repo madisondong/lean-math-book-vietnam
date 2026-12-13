@@ -2,48 +2,51 @@
 \addcontentsline{toc}{chapter}{Lời mở đầu}
 \chaptermark{Lời mở đầu}
 
-Khi đọc một chứng minh trên giấy, ta thường tự điền được vài
-bước mà người viết đã lược đi. Khi viết cho Lean kiểm tra, ta
-còn phải nói rõ mỗi đối tượng thuộc kiểu nào, có những giả
-thiết gì và cần đi đến kết luận nào. Chẳng hạn, Lean tính
-\(1-2\) bằng \(0\) trên số tự nhiên, còn trên số nguyên thì
-kết quả là \(-1\). Đọc kỹ kiểu của biểu thức là một phần của
-việc đọc phát biểu toán học.
+“Mình chứng minh được rồi!” Một người bạn gửi cho An lời nhắn
+ấy kèm theo một tệp Lean. An chạy thử, thấy Lean không báo lỗi.
+Đọc kỹ lại, An nhận ra một chỗ lạ. Ở chỗ đề bài viết \(=\),
+người bạn lại viết \(\subseteq\). Hóa ra bạn ấy mới chứng minh
+được một chiều. Liệu có thể dùng lại lập luận ấy cho chiều kia?
 
-Lean 4 là một ngôn ngữ lập trình và một công cụ trợ giúp
-chứng minh (\emph{proof assistant}) dựa trên lý thuyết kiểu
-phụ thuộc (\emph{dependent type theory}). Trong Lean, một
-mệnh đề có thể được đọc như kiểu của các chứng minh cho
-mệnh đề ấy. Khi ta viết các lệnh chứng minh (\emph{tactic}),
-bộ diễn giải (\emph{elaborator}) dùng chúng để dựng một hạng
-chứng minh (\emph{proof term}). Nhân Lean (\emph{kernel})
-kiểm tra hạng đó có đúng kiểu của mệnh đề đã phát biểu hay không.
-Thư viện Mathlib do cộng đồng phát triển cung cấp các định
-nghĩa và định lý để ta dùng lại trong những chứng minh mới.
+Ở Chương~\ref{ch:tu-dong-hinh-thuc-hoa}, ta sẽ cùng An đi tìm
+câu trả lời. Ngay trong buổi học đầu tiên, bạn đã có thể thử
+một việc tương tự với phép trừ. Tính \(1-2\) trong tập số tự
+nhiên, Lean cho \(0\). Đổi sang số nguyên, bạn nhận được \(-1\).
+Khi đọc một công thức trong Lean, ta còn phải đọc xem mỗi ký
+hiệu trong đó đang chỉ đối tượng nào.
 
-Một chứng minh do công cụ AI gợi ý cũng được kiểm tra theo
-cách ấy. Người viết vẫn phải đối chiếu phát biểu trong Lean
-với đề toán, đọc các tiên đề (\emph{axiom}) mà chứng minh
-dựa vào và giải thích vì sao lập luận đi tới kết luận. Có
-khi ta chạy được mã trước khi hiểu bước nào làm nên lời
-giải. Vì vậy, các ví dụ trong sách đặt phần giải thích
-bằng lời bên cạnh đoạn Lean để người đọc theo dõi cả hai.
+Lean 4 vừa là ngôn ngữ lập trình vừa là công cụ trợ giúp chứng minh
+(\emph{proof assistant}). Cơ sở của Lean là lý thuyết kiểu phụ thuộc
+(\emph{dependent type theory}). Một mệnh đề cũng là một kiểu.
+Muốn chứng minh mệnh đề ấy, ta cần dựng một hạng có kiểu đó,
+gọi là \emph{hạng chứng minh} (\emph{proof term}). Ta có thể viết
+trực tiếp hạng này hoặc dùng các lệnh chứng minh (\emph{tactic}).
+Trong trường hợp thứ hai, bộ diễn giải (\emph{elaborator}) thực hiện
+các lệnh để dựng hạng chứng minh. Nhân Lean (\emph{kernel}) kiểm
+tra xem hạng thu được có đúng kiểu mà ta đã khai báo hay không.
 
-Cuốn sách dành cho sinh viên và người tự học đã quen đọc
-chứng minh toán học, kể cả khi mới bắt đầu với Lean. Trong
-26 chương, ta đi từ kiểu, hàm và logic đến quy nạp, cách
-tra bổ đề trong Mathlib và các bài toán về hội tụ, nhóm,
-đường thắng trong trò Hex và kiểm tra Collatz trên một
-miền hữu hạn. Hai chương cuối phân tích một dự án Lean
-và thực hành tự động hình thức hóa. Hãy mở tệp ví dụ cùng với chương đang đọc,
-thử bài trong \texttt{Exercises/} rồi đối chiếu lời giải
-trong sách và mã ở \texttt{Solutions/}. Phụ lục~\ref{app:reference}
-hướng dẫn cài đặt và chỉ cách tìm các tệp theo số chương.
+Chẳng hạn, nếu đề yêu cầu chứng minh hai tập bằng nhau, ta có
+thể dùng một định lý trong thư viện Mathlib để tách việc ấy
+thành hai bài toán về quan hệ bao hàm. Người bạn đã giải xong
+bài toán thứ nhất. An chỉ còn phải xét chiều ngược lại.
+Cách đọc này cũng có ích khi người gợi ý lời giải là một công cụ
+trí tuệ nhân tạo (\emph{artificial intelligence}, AI).
+
+Cuốn sách dành cho những ai đã quen đọc chứng minh toán học và
+muốn tự viết chứng minh trong Lean. Khi gặp một đoạn mã, bạn hãy
+thử đoán xem sau mỗi dòng còn điều gì phải chứng minh, rồi mở
+tệp ví dụ để kiểm tra. Với bài tập, hãy thử viết lời giải của
+mình trước khi đọc phần giải thích và mã đi kèm.
+Phụ lục~\ref{app:reference} chỉ cách cài Lean, tìm tệp của từng
+chương và tra lại đề gốc. Nếu muốn làm một dự án nhỏ, bạn có thể
+bắt đầu từ bài sắp xếp danh sách ở Phụ lục~\ref{app:projects} sau
+khi học xong phần quy nạp.
 
 \smallskip
 \textbf{Đọc thêm.}
 \href{https://www.alphaxiv.org/guides/lean}{Saanvi Skanda Subramanian,
-\emph{A Guide to Lean and Verifiable Mathematics}, alphaXiv}.
+\emph{A Guide to Lean and Verifiable Mathematics}, alphaXiv}
+giải thích cách Lean kiểm tra một chứng minh.
 \href{https://www.nature.com/articles/d41586-026-03876-5}{Kaia Glickman,
 \emph{What is Lean? A guide to the software verifying AI maths breakthroughs},
-Nature}.
+Nature} kể về công việc của các nhà toán học khi kiểm tra lời giải do AI đề xuất.

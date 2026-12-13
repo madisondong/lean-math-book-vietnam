@@ -12,13 +12,20 @@ Sau chương này, bạn có thể
 
 \section{Với mọi}
 
+Với mỗi số tự nhiên \(n\), ta có \(n=n\). Còn đẳng thức
+\(n+n=4\) thì chỉ cần tìm một \(n\) thích hợp là đã chứng
+minh được rằng phương trình có nghiệm. Hai yêu cầu “với mọi”
+và “tồn tại” dẫn đến hai cách viết chứng minh khác nhau.
+
 Một \emph{vị từ} (\emph{predicate}) \(P:A\to\texttt{Prop}\)
 gán cho mỗi \(x:A\) một mệnh đề \(P(x)\).
 \emph{Lượng từ phổ quát} (\emph{universal quantifier})
 \(\forall\) đọc là “với mọi”. Muốn chứng minh
 \(\forall x:A,\ P(x)\), hãy viết một hàm nhận \(x\)
 bất kỳ và trả về chứng minh của \(P(x)\). Kiểu của hàm
-là \texttt{(x : A) → P x}, như ở chương~3.
+là \texttt{(x : A) → P x}. Đây chính là kiểu hàm phụ thuộc
+ở Chương~\ref{ch:kieu-ham-phu-thuoc}, với \(P(x)\) là một
+mệnh đề.
 
 \LeanCode{ch07-forall}
 
@@ -49,21 +56,37 @@ Nếu \(b\) là \texttt{false}, chọn vế còn lại. Đây là
 
 \section{Thứ tự lượng từ}
 
-Cho quan hệ \(R:A\to B\to\texttt{Prop}\).
-\(\exists x:A,\ \forall y:B,\ R(x,y)\) cho một \(x\)
-dùng chung với mọi \(y\). Do đó cũng chứng minh được
-\(\forall y:B,\ \exists x:A,\ R(x,y)\), bằng cách dùng
-lại \(x\) ấy.
+Cho quan hệ \(R:A\to B\to\texttt{Prop}\). Hãy so sánh
+\[
+  \exists x:A,\ \forall y:B,\ R(x,y)
+  \qquad\text{và}\qquad
+  \forall y:B,\ \exists x:A,\ R(x,y).
+\]
+Trong mệnh đề thứ nhất, ta phải chọn \(x\) trước khi biết
+\(y\). Trong mệnh đề thứ hai, ta được biết \(y\) rồi mới chọn
+\(x\). Nếu đã có một \(x\) dùng được với mọi \(y\), ta cứ
+chọn lại \(x\) ấy mỗi lần nhận \(y\). Đó là cách suy từ mệnh
+đề thứ nhất ra mệnh đề thứ hai.
 
 \LeanCode{ch07-order}
 
-Chiều ngược thất bại ngay trên \texttt{Bool}. Với mỗi \(b\),
-ta chọn \(a=b\). Nhưng một \(a\) dùng chung sẽ phải bằng
-cả \texttt{false} lẫn \texttt{true}. Nối hai đẳng thức
-cho \texttt{false = true}, mâu thuẫn theo
-\texttt{Bool.noConfusion}.
+Chiều ngược lại sai ngay trên \texttt{Bool}. Lấy quan hệ
+\(a=b\). Với mỗi \(b\), ta chọn \(a=b\). Giả sử có một \(a\)
+dùng chung. Từ \texttt{h false} và \texttt{h true} ta được
+\(a=\texttt{false}\) và \(a=\texttt{true}\). Đảo chiều đẳng
+thức đầu rồi ghép với đẳng thức sau cho
+\(\texttt{false}=a=\texttt{true}\).
+Hai giá trị này khác nhau, nên \texttt{Bool.noConfusion}
+cho ta mâu thuẫn.
 
 \section{Mô hình tập mở cho logic trực giác}
+
+Trở lại câu hỏi ở Chương~\ref{ch:phu-dinh-co-dien}. Ta đã
+dùng nguyên lý bài trung để suy \(\neg p\lor\neg q\) từ
+\(\neg(p\land q)\). Liệu có thể bỏ bước ấy? Thử mọi cách
+gán đúng, sai cho \(p,q\) cũng chưa trả lời được câu hỏi,
+vì khi đó ta đã làm việc trong logic cổ điển. Thay vào đó,
+hãy biểu diễn mỗi mệnh đề bằng một tập mở trên mặt phẳng.
 
 Đặt \(X=\mathbb R^2\). Một \emph{tập mở} (\emph{open set})
 chứa một đĩa mở quanh mỗi điểm của nó. Với \(S\subseteq X\),
@@ -87,7 +110,8 @@ p\to q & (U^c\cup V)^\circ\\
 \end{array}
 \]
 
-Gọi \(W\) là giao các tập mở của những giả thiết đang xét.
+Gọi \(W\) là giao các tập mở ứng với các giả thiết đang xét.
+Vì chỉ có hữu hạn giả thiết nên \(W\) mở.
 Thêm giả thiết \(p\) rồi suy ra \(q\) nghĩa là
 \(W\cap U\subseteq V\). Điều đó tương đương với
 \(W\subseteq U^c\cup V\). Vì \(W\) mở, ta có thể thay
@@ -118,32 +142,26 @@ Mọi lân cận của một điểm trên đường tròn đơn vị đều c�
 đĩa. Vì vậy phần trong của phần bù chỉ gồm miền ngoài,
 \((U^c)^\circ=\{v\in X:\lVert v\rVert>1\}\).
 
-\begin{center}
-\setlength{\unitlength}{1mm}
-\begin{picture}(80,29)
-  \put(29,14){\color{BookTint}\circle*{23}}
-  \put(29,26){\circle*{0.8}}
-  \put(23,24.4){\circle*{0.8}}
-  \put(18.6,20){\circle*{0.8}}
-  \put(17,14){\circle*{0.8}}
-  \put(18.6,8){\circle*{0.8}}
-  \put(23,3.6){\circle*{0.8}}
-  \put(29,2){\circle*{0.8}}
-  \put(35,3.6){\circle*{0.8}}
-  \put(39.4,8){\circle*{0.8}}
-  \put(41,14){\circle*{0.8}}
-  \put(39.4,20){\circle*{0.8}}
-  \put(35,24.4){\circle*{0.8}}
-  \put(29,14){\makebox(0,0){\(U\)}}
-  \put(52,14){\((U^c)^\circ\)}
-\end{picture}
-\par
-\emph{Đường tròn chấm nằm ngoài cả hai tập mở.}
-\end{center}
+Hình~\ref{fig:ch07-boundary} cho thấy điều gì xảy ra tại
+điểm \(a=(1,0)\). Ta có \(a\notin U\). Nhưng để thuộc
+\((U^c)^\circ\), điểm \(a\) còn cần một đĩa mở tâm \(a\)
+nằm trọn trong \(U^c\). Không có đĩa như thế, dù ta chọn
+bán kính nhỏ đến đâu.
 
-Hợp của hai miền bỏ sót đường tròn. Vì thế
-\(p\lor\neg p\) không cho cả \(X\) trong phép gán này.
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch07-boundary}
+  \caption{Ba miền tô màu lần lượt biểu diễn \(p\), \(\neg p\)
+    và \(p\lor\neg p\). Nét đứt đánh dấu đường tròn bị loại.
+    Phỏng theo \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.pdf\#page=2}{ghi chép buổi 7, tr.~2}.}
+  \label{fig:ch07-boundary}
+\end{figure}
 
+Hợp \(U\cup(U^c)^\circ\) bỏ sót cả đường tròn, nên khác
+\(X\). Theo tính đúng đắn, không thể chứng minh \(p\lor\neg p\)
+cho mọi \(p\) trong logic mệnh đề trực giác.
+
+\Needspace{7\baselineskip}
 \subsection{Một điểm bị bỏ đi và phủ định kép}
 
 Gán \(U=X\setminus\{0\}\) cho \(p\), với \(0\) là gốc
@@ -156,10 +174,14 @@ Gốc tọa độ thuộc \(X\) nhưng không thuộc \(U\), nên
 
 Gán \(U=\{(x,y):x<0\}\) cho \(p\) và
 \(V=\{(x,y):x>0\}\) cho \(q\). Vì \(U\cap V=\varnothing\),
-tập của \(\neg(p\land q)\) là cả mặt phẳng. Tập của
-\(\neg p\) là \(V\), còn tập của \(\neg q\) là \(U\).
-Hợp \(U\cup V\) bỏ sót đường \(x=0\). Do đó điều kiện
-bao hàm của \(\neg(p\land q)\vdash\neg p\lor\neg q\) sai.
+tập ứng với \(\neg(p\land q)\) là cả mặt phẳng. Phần bù
+của \(U\) là nửa mặt phẳng \(x\ge 0\). Lấy phần trong,
+ta bỏ đường \(x=0\) và còn lại \(V\). Tương tự,
+\((V^c)^\circ=U\). Vậy \(\neg p\lor\neg q\) ứng với
+\(V\cup U\), thiếu cả trục tung. Chẳng hạn, gốc tọa độ
+thuộc tập ứng với giả thiết nhưng không thuộc tập ứng với
+kết luận. Đây là phản ví dụ ta cần cho chiều này của luật
+De Morgan trong logic trực giác.
 
 \subsection{Luật Peirce}
 
@@ -314,7 +336,9 @@ thì chọn ngay vế trái của \(X_i\lor X_{i-1}\), là kết quả
 cần trả về trong \(X_{i+2}\).
 \LeanCode{ch07-old-7-solution}
 
-Để tính các tập mở, với \(i\ge3\) ta lấy phần trong
+Từ đây ta dùng cùng ký hiệu \(X_i\) cho công thức và tập
+mở biểu diễn công thức ấy. Để tính \(X_i\) với \(i\ge3\),
+ta lấy phần trong
 của \(X_{i-1}^c\cup X_{i-2}\cup X_{i-3}\).
 Với phép gán \(A\), đặt \(U=\{y>0\}\), \(L=\{y<0\}\),
 \(V=\{x\ne0\}\), \(O=\{(0,0)\}\). Với phép gán \(B\), đặt
@@ -335,7 +359,11 @@ i & p=A & p=B\\\hline
 \end{array}
 \]
 
-Với \(A\), tập \(\overline A\) là nửa mặt phẳng \(y\ge0\).
+Ký hiệu \(\overline A\) chỉ \emph{bao đóng} (\emph{closure})
+của \(A\), gồm những điểm mà mọi đĩa mở quanh chúng đều
+gặp \(A\). Do đó \((A^c)^\circ=X\setminus\overline A\).
+
+Ở cột thứ nhất, \(\overline A\) là nửa mặt phẳng \(y\ge0\).
 Do đó \(X_1=L\) và \(X_2=U\). Để tính \(X_3\), tập
 \(U^c\cup L\cup A\) có phần trong \(L\cup V\). Các điểm trên
 trục đứng với \(y\ge0\) không nằm trong phần trong vì mọi lân cận
@@ -367,8 +395,14 @@ Trong cả hai cột \(X_7=X\), nên \(X_9\) cũng bằng \(X\)
 vì vế tuyển của nó chứa \(X_7\).
 
 \paragraph{Mục (h) của đề gốc.}
-Ta dựng một không gian tô pô hữu hạn để bác bỏ
-\(X_9\vdash X_7\). Các điểm là \(0,\ldots,9\). Với mỗi
+Cả hai cột của bảng đều không phân biệt được \(X_9\) với
+\(X_7\). Ta sẽ giải bài toán theo hai bước. Trước hết, ta
+tìm một điểm thuộc \(X_9\) và nằm ngoài \(X_7\) trong một
+mô hình hữu hạn, nơi ta có thể liệt kê hết các lân cận cần xét.
+Sau đó, ta đưa phản ví dụ ấy về mặt phẳng bằng cách lấy
+nghịch ảnh.
+
+Xét không gian gồm mười điểm \(0,\ldots,9\). Với mỗi
 điểm \(i\), đặt
 \[
   N(i)=\{i\}\cup\{j:0\le j,\ j+2\le i\}.
@@ -451,6 +485,13 @@ tại \(6\) trong mô hình hữu hạn, còn phép dựng \(W\)
 dùng lập luận trên giấy.
 
 \chapterreferences
-Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.pdf}{Lecture 7, tr.~1–4},
-bản chép \texttt{Lecture7.md} và \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.lean}{mã Lean}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework3.lean}{Homework 3}, câu 2.1–2.5 và khảo sát B, C.
+\begin{itemize}
+  \item Peter Selinger, \emph{Lean for Mathematics}, buổi 7, ngày
+    29 tháng 9 năm 2026.
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.pdf}{Ghi chép PDF, tr.~1–4}
+    về mô hình tập mở và
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.lean}{mã Lean về lượng từ}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework3.lean}{Homework 3},
+    các câu 2.1–2.5, khảo sát B về các nguyên lý cổ điển và
+    khảo sát C về dãy công thức \(X_i\).
+\end{itemize}

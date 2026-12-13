@@ -13,26 +13,37 @@ Sau chương này, bạn có thể
 
 \section{Dùng chung tham số}
 
-Nếu nhiều khai báo dùng hai kiểu \(\alpha,\beta\), ta có thể
-ghi chúng một lần bằng \texttt{variable} trong một
-\texttt{section}.
+Hàm \texttt{first} lấy ra một thành phần của cặp, còn
+\texttt{makepair} ghép hai thành phần thành một cặp. Cả
+hai hàm đều cần biết kiểu \(\alpha,\beta\) của các thành phần.
+Ta có thể khai báo hai tham số ấy một lần bằng \texttt{variable}
+trong một khối \texttt{section}. Nếu định nghĩa thêm hàm đồng
+nhất \texttt{identity} ngay trong khối này, liệu chữ ký của nó
+có cả \(\alpha\) lẫn \(\beta\) không?
 
 \LeanCode{ch04-variables}
 \LeanOutput{ch04-variables}
 
-Lean thêm cả \(\alpha,\beta\) vào chữ ký của \texttt{first},
+So sánh hai dòng \texttt{\#check} sau \texttt{end}.
+Chữ ký của \texttt{first} có cả \(\alpha\) và \(\beta\),
 vì đối số \texttt{p} có kiểu \(\alpha\times\beta\).
-\texttt{identity} chỉ cần \(\alpha\). Sau \texttt{end}, ta
-vẫn gọi được các hàm đã khai báo. Trong
-\texttt{first (makepair true 4)}, Lean suy ra hai kiểu là
-\texttt{Bool} và \texttt{Nat}. Tên biến \(\alpha\) đứng riêng
-thì đã hết phạm vi.
+Còn \texttt{identity} chỉ dùng \(\alpha\), nên Lean không
+đưa \(\beta\) vào chữ ký.
+
+Khi ra khỏi khối, ta vẫn gọi được các hàm đã khai báo.
+Chẳng hạn, trong \texttt{first (makepair true 4)}, Lean suy ra
+hai kiểu là \texttt{Bool} và \texttt{Nat}. Riêng lệnh
+\texttt{\#check α} báo lỗi vì tên \(\alpha\) chỉ có hiệu lực
+trong khối vừa đóng.
 
 \texttt{set\_option autoImplicit false} yêu cầu khai báo
 các tham số xuất hiện trong chữ ký. Lệnh này giúp phát
 hiện khi ta viết nhầm tên một tham số.
 
 \section{Mức vũ trụ}
+
+Ta đã biết \(3:\texttt{Nat}\) và \(\texttt{Nat}:\texttt{Type}\).
+Nếu hỏi tiếp kiểu của \texttt{Type} thì Lean sẽ trả lời thế nào?
 
 \begin{definition}[Vũ trụ kiểu]
 Một \emph{vũ trụ kiểu} (\emph{type universe}) là một kiểu có
@@ -53,9 +64,16 @@ Do đó cả kiểu hàm nằm ở mức \texttt{Type 1}. Trong
 \texttt{identityU}, \(u\) là tham số vũ trụ. Lean có thể
 suy mức \(u\) từ kiểu ta truyền.
 
-Nếu cho phép hệ kiểu đang xét dùng một vũ trụ chứa chính
-nó, ta có thể suy ra mâu thuẫn. Đây là nghịch lý Girard.
-Chương~5 trình bày vũ trụ mệnh đề \texttt{Prop}.
+Vì sao phải phân mức? Nếu cho phép viết
+\(\texttt{Type}:\texttt{Type}\) trong một lý thuyết kiểu phụ
+thuộc có các quy tắc như ở đây, ta có thể suy ra mâu thuẫn.
+Đó là nghịch lý Girard. Lean đặt \texttt{Type} ở mức
+\texttt{Type 1} để tránh vòng lặp ấy.
+
+Ta đã dùng kiểu để mô tả đầu vào và kết quả của một hàm.
+Sang Chương~\ref{ch:menh-de-la-kieu}, ta còn dùng kiểu để
+mô tả điều cần chứng minh. Trước hết, hãy xem một chứng minh
+trên giấy gồm những bước nào.
 
 \section{Phán đoán, ngữ cảnh và cây suy diễn}
 
@@ -65,7 +83,7 @@ Với hai mệnh đề \(p,q\), phép hội (\emph{conjunction})
 \(\neg p\) đọc là “không \(p\)”, còn \(p\to q\) đọc là
 “nếu \(p\) thì \(q\)”.
 
-Trong phán đoán (\emph{judgement}) \(\Gamma\vdash B\),
+Trong phán đoán (\emph{judgment}) \(\Gamma\vdash B\),
 vế trái \(\Gamma\) ghi các biến cùng kiểu của chúng và
 các giả thiết đang có. Ta gọi đó là ngữ cảnh
 (\emph{context}). Vế phải \(B\) là kết luận cần suy ra.
@@ -73,9 +91,11 @@ Chẳng hạn, \(p\land q\vdash p\) nói rằng từ giả thiết
 \(p\land q\) ta suy được \(p\).
 
 Trong một \emph{quy tắc suy diễn} (\emph{inference rule}),
-các phán đoán đã biết nằm trên vạch ngang, kết luận nằm
-dưới vạch. \(I\) chỉ bước dựng một mệnh đề ghép và \(E\)
-chỉ bước dùng mệnh đề ấy. Với quy tắc giả thiết (GT),
+các tiền đề nằm trên vạch ngang, kết luận nằm dưới vạch.
+Chữ \(I\) chỉ quy tắc đưa vào (\emph{introduction}), tức cách
+chứng minh một mệnh đề ghép. Chữ \(E\) chỉ quy tắc loại bỏ
+(\emph{elimination}), tức cách dùng mệnh đề ấy để suy ra
+một kết luận khác. Với quy tắc giả thiết (GT),
 \(A_i\) đã có trong \(\Gamma\).
 \[
 \begin{array}{ccc}
@@ -89,10 +109,13 @@ chỉ bước dùng mệnh đề ấy. Với quy tắc giả thiết (GT),
 \end{array}
 \]
 
-Trong cây dưới đây, \(\Delta\) chỉ chứa giả thiết \(p\land q\).
-Đọc từ trên xuống, ta thấy nhánh trái lấy \(q\), nhánh phải lấy \(p\).
-Ghép hai kết quả được \(q\land p\). Bước cuối đưa giả thiết
-vào vế trái của phép kéo theo.
+Ta muốn chứng minh \(p\land q\to q\land p\). Đọc cây suy diễn
+(\emph{derivation tree}) dưới đây từ dưới lên, ta thấy quy tắc
+\((\to I)\) cho phép tạm giả sử \(p\land q\). Gọi \(\Delta\)
+là ngữ cảnh chỉ gồm giả thiết ấy. Mục tiêu \(q\land p\)
+tách thành hai nhánh theo quy tắc \((\land I)\). Ở nhánh
+trái, ta lấy \(q\) bằng \((\land E_2)\). Ở nhánh phải,
+ta lấy \(p\) bằng \((\land E_1)\).
 \[
 \dfrac{
   \dfrac{
@@ -103,17 +126,21 @@ vào vế trái của phép kéo theo.
 }{\vdash p\land q\to q\land p}\;(\to I)
 \]
 
-Để xem Lean đang cần chứng minh gì, ta dùng
-\texttt{intro h} để đưa giả thiết vào ngữ cảnh, rồi in
-\emph{trạng thái mục tiêu} (\emph{goal state}) bằng
-\texttt{trace\_state}. Chương~13 giải thích cách dùng
-\texttt{by} và các lệnh trong ví dụ.
+Đọc ngược lại từ trên xuống, ta ghép \(q\) với \(p\),
+rồi bỏ giả thiết tạm để kết luận \(p\land q\to q\land p\).
+Hãy dừng lại ở dòng \(\Delta\vdash q\land p\) và so sánh
+với những gì Lean in ra sau hai lệnh \texttt{intro h}
+và \texttt{trace\_state}.
 
 \LeanCode{ch04-goal}
 \LeanOutput{ch04-goal}
 
-Các dòng trước dấu \texttt{⊢} ghi hai mệnh đề \(p,q\)
-và giả thiết \texttt{h : p ∧ q}. Sau dấu đó là mục tiêu \(q\land p\).
+Đây là \emph{trạng thái mục tiêu} (\emph{goal state}) sau
+khi lệnh \texttt{intro h} đưa giả thiết vào ngữ cảnh. Trước
+dấu \texttt{⊢}, Lean ghi hai mệnh đề \(p,q\) và giả thiết
+\texttt{h : p ∧ q}. Sau dấu đó là mục tiêu \(q\land p\).
+Chương~\ref{ch:basic-tactics} sẽ giải thích các lệnh trong
+khối \texttt{by}.
 
 \section{Biểu diễn các luật trong Lean}
 
@@ -125,19 +152,24 @@ báo bằng một \emph{tiên đề} (\emph{axiom}). Chẳng hạn,
 
 \LeanCode{ch04-axiom-model}
 
-\texttt{my\_theorem} làm theo cây suy diễn. Ta lấy hai
-vế của phép hội, đổi thứ tự rồi ghép lại. Mô hình
-\texttt{LogicModel} dùng các quy tắc giả định, nên
-\texttt{my\_theorem} được đánh dấu \texttt{noncomputable}.
-Lệnh \texttt{\#print axioms} liệt kê các tiên đề mà
-khai báo phụ thuộc vào.
+Trong \texttt{my\_theorem}, ta lấy hai vế của phép hội,
+đổi thứ tự rồi ghép lại, đúng như trong cây suy diễn.
+Ở đây, \texttt{Proof p} thuộc \texttt{Type} và các tiên đề
+chỉ cho biết kiểu của những phép toán trên nó. Lean không có
+mã để thực hiện các phép toán ấy, nên ta đánh dấu định nghĩa
+bằng \texttt{noncomputable}. Muốn biết định nghĩa thực sự
+dùng những tiên đề nào, hãy đọc kết quả \texttt{\#print axioms}.
 
 \LeanCode{ch04-native}
 \LeanOutput{ch04-native}
 
-\texttt{and\_swap} dùng các quy tắc sẵn có của \texttt{And}.
-Kết quả in cho thấy chứng minh này không cần tiên đề nào.
-Chương~5 giải thích kiểu của \texttt{fun h => ...}.
+Danh sách đầu tiên không có \texttt{imp\_elim}. Ta đã khai báo
+quy tắc này nhưng không dùng đến nó trong cây suy diễn.
+Ở dòng cuối, Lean cho biết \texttt{and\_swap} không phụ thuộc
+vào tiên đề nào. Cả hai chứng minh đều lấy \(q\), lấy \(p\) rồi
+ghép lại. Vì sao ở chứng minh thứ hai ta có thể bỏ
+cả \texttt{Proof} lẫn \texttt{imp\_intro}? Câu trả lời nằm ở
+cách Lean biểu diễn mệnh đề.
 
 \begin{remark}[Đa hình và phạm vi của một bài tập]
 Homework 1 câu 6.8 hỏi liệu có hàm kiểu
@@ -213,26 +245,28 @@ Homework 1 câu 2.3 liên hệ nghịch lý Girard với lập luận
 Burali–Forti về tập mọi số thứ tự. Câu 6.7 yêu cầu dự đoán
 mức vũ trụ của các kiểu hàm. Khảo sát B thử mã hóa \texttt{Nat},
 \texttt{Bool}, \texttt{String} và các kiểu hàm dựng từ chúng.
-Tệp giải đưa một kiểu mã nhỏ và hàm giải mã.
+Trong tệp lời giải, \texttt{Code} mô tả các kiểu này và
+\texttt{interp} biến mỗi mã thành kiểu tương ứng.
 
 Homework 2 câu 1.1–1.5 thử nhiều cách đưa tham số vào
-chữ ký. Các câu 2.1–2.7 đưa lại những luật trên cây suy diễn
-vào mô hình \texttt{Proof}. Câu cuối giải thích vì sao mỗi
-nhánh của phép tuyển phải dẫn đến cùng kết luận. Luật
-giả định \texttt{Proof (A ∨ B) → Proof A}, khi áp dụng cho
-\(A=\mathrm{False}\) và \(B=\mathrm{True}\), cho phép suy
-\(\mathrm{False}\) từ phép tuyển dựng ở bên phải. Tệp giải
-đặt luật sai ở vị trí một giả thiết tường minh.
+chữ ký. Các câu 2.1–2.7 yêu cầu diễn đạt các quy tắc suy diễn
+trong mô hình \texttt{Proof}. Câu cuối giải thích vì sao mỗi
+nhánh của phép tuyển phải dẫn đến cùng kết luận. Giả sử ta được dùng
+luật \texttt{Proof (A ∨ B) → Proof A} với mọi \(A,B\).
+Từ \(\mathrm{True}\), ta suy ra \(\mathrm{False}\lor\mathrm{True}\).
+Áp dụng luật vừa giả sử sẽ cho \(\mathrm{False}\).
+Trong lời giải, ta chỉ giả sử luật sai này khi chứng minh
+\texttt{everything}.
 Khảo sát A bổ sung quy tắc xác định mức của kiểu hàm.
 
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \emph{Lean for Mathematics}, buổi 4, ngày
-    17 tháng 9 năm 2026. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture4.pdf}{Lecture 4, tr.~1–3},
-    bản chép \texttt{Lecture4.md}, và
+    17 tháng 9 năm 2026. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture4.pdf}{Lecture 4, tr.~1–3}
+    và
     \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture4.lean}{mã Lean của buổi học}.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework1.lean}{Homework 1},
-    câu 2.3, 6.7–6.8 và
+    các câu 2.3, 6.7–6.8, khảo sát B về cách mã hóa kiểu, cùng
     \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework2.lean}{Homework 2},
     câu 1.1–1.5, 2.1–2.7 và khảo sát A.
   \item Carlo Angiuli và Daniel Gratzer, \emph{Principles of Dependent

@@ -13,6 +13,11 @@ Sau chương này, bạn có thể
 
 \section{Đẳng thức kiểm tra được bằng tính toán}
 
+Ở Chương~\ref{ch:lam-quen}, ta đã dùng \texttt{rfl} để
+chứng minh \(1+2=3\). Bây giờ thay hai số cụ thể bằng \(n\)
+và \(0\). Vì sao \texttt{rfl} chứng minh được \(n+0=n\),
+nhưng lại không chứng minh được \(0+n=n\) với \(n\) bất kỳ?
+
 Với \(a\) và \(b\) cùng kiểu, \(a=b\) là một mệnh đề.
 \texttt{Eq.refl a} chứng minh \(a=a\) bằng tính phản xạ
 (\emph{reflexivity}). Lean cũng chấp nhận chứng minh này khi
@@ -23,9 +28,14 @@ hai vế có cùng dạng sau khi rút gọn. Ta nói chúng
 \LeanOutput{ch08-types}
 
 Dòng \texttt{\#check @Eq} cho thấy cả hai vế đều có kiểu
-\(\alpha\). Lean báo lỗi ở \texttt{true = 2} vì không có số \(2\)
-kiểu \texttt{Bool}. Còn ở \texttt{true = True}, Lean ép vế trái
-sang \texttt{Prop}, tức đọc \texttt{true} thành mệnh đề
+\(\alpha\). Hãy đọc kỹ kết quả \texttt{2 = 3 : Prop}.
+Lean xác nhận \(2=3\) là một mệnh đề. Muốn khẳng định
+đẳng thức này đúng, ta còn phải đưa ra một chứng minh,
+mà ở đây \(2\) và \(3\) lại khác nhau.
+
+Lean báo lỗi ở \texttt{true = 2} vì không có số \(2\)
+kiểu \texttt{Bool}. Còn ở \texttt{true = True}, Lean thực hiện
+phép ép kiểu (\emph{coercion}) từ \texttt{Bool} sang \texttt{Prop}, tức đọc \texttt{true} thành mệnh đề
 \texttt{true = true}. Hai vế của đẳng thức ngoài khi đó đều là mệnh đề.
 
 \LeanCode{ch08-reflexivity}
@@ -58,10 +68,17 @@ Luật Leibniz cho phép thay thế theo đẳng thức
 
 \LeanCode{ch08-substitution}
 
-Trong \texttt{my\_symm}, chọn \(P(x)\) là \(x=a\). Từ \(a=a\)
-và \(a=b\), \texttt{Eq.subst} cho \(P(b)\), tức \(b=a\).
-Để chứng minh \(f(a)=f(b)\), ta chọn \(P(x)\) là \(f(a)=f(x)\).
-Lần này, ta thay đối số của hàm ở vế phải.
+Trong \texttt{my\_symm}, ta có \(a=b\) và muốn chứng minh
+\(b=a\). Hãy nhìn đích \(b=a\), thay \(b\) bằng một biến
+\(x\) và giữ nguyên \(a\) ở vế phải. Ta được vị từ \(P(x)\)
+là \(x=a\). Bây giờ \(P(a)\) là \(a=a\), đúng theo tính
+phản xạ. Dùng \texttt{Eq.subst} với \(a=b\) sẽ cho \(P(b)\),
+tức \(b=a\).
+
+Để chứng minh \(f(a)=f(b)\), ta lại nhìn xem \(b\) xuất
+hiện ở đâu trong đích. Lần này, ta giữ nguyên vế trái và
+chọn \(P(x)\) là \(f(a)=f(x)\). Hạng \texttt{Eq.refl (f a)}
+chứng minh \(P(a)\).
 
 Nếu \texttt{h : a = b} và \texttt{ha : P a}, ta cũng có thể
 viết \texttt{h ▸ ha} để chứng minh \texttt{P b}. Lean dựa vào
@@ -82,6 +99,10 @@ trái. Dòng sau dùng luật phân phối. Dấu \texttt{\_} đầu dòng
 thay cho vế phải của dòng trước.
 
 \section{Một kiểu số tự nhiên}
+
+Ta trở lại câu hỏi về phép cộng ở đầu chương. Để thấy rõ
+vai trò của số hạng thứ hai, ta sẽ tự định nghĩa số tự nhiên
+và phép cộng trên các số ấy.
 
 Một \emph{kiểu quy nạp} (\emph{inductive type}) cho biết cách
 tạo giá trị qua các hàm dựng (\emph{constructors}). Kiểu
@@ -117,8 +138,22 @@ làm đối số nhỏ đi theo cấu trúc. Đây là \emph{đệ quy cấu tr�
 
 \section{Bài tập}
 
-Viết lời giải trong \texttt{Exercises/Ch08.lean}. Tệp
-\texttt{Solutions/Ch08.lean} đưa một cách viết cho mỗi bài.
+Tệp \texttt{Exercises/Ch08.lean} chia nhỏ một số bài dài
+để bạn có thể làm từng phần. Dùng bảng sau để tìm đúng phần
+trong tệp, rồi đối chiếu với \texttt{Solutions/Ch08.lean}.
+\begin{center}
+\small
+\begin{tabular}{ccl}
+\textbf{Bài trong sách} & \textbf{Mục trong tệp} & \textbf{Nội dung}\\
+\hline
+\ref{ex:ch08-old-1} & 8.1 & Biến đổi một tổng\\
+\ref{ex:ch08-old-2} & 8.4–8.6 & Hạng chứng minh, thay thế và \texttt{calc}\\
+\ref{ex:ch08-old-3} & 8.7–8.8 & Cú pháp và chu kỳ đèn tín hiệu\\
+\ref{ex:ch08-old-4} & 8.9–8.10 & Đổi cách truyền đối số và luật Leibniz\\
+\ref{ex:ch08-old-5} & 8.2 & Tính bắc cầu\\
+\ref{ex:ch08-old-6} & 8.3 & Đổi hướng hai lần
+\end{tabular}
+\end{center}
 
 \begin{exercise}[Một chuỗi biến đổi của phép cộng]
 \label{ex:ch08-old-1}
@@ -127,6 +162,7 @@ Dùng \texttt{calc} chứng minh \(a+b+c=a+(c+b)\) với
 đổi thứ tự hai số ở trong ngoặc.
 \end{exercise}
 
+\Needspace{11\baselineskip}
 \paragraph{Lời giải bài~\ref{ex:ch08-old-1}.}
 Dùng \texttt{Nat.add\_assoc} để đưa \(b+c\) vào trong ngoặc.
 Sau đó áp dụng \texttt{Nat.add\_comm b c} dưới phép cộng với \(a\).
@@ -137,7 +173,7 @@ thay chỗ trống ở vế phải từ \(b+c\) sang \(c+b\).
 
 \begin{exercise}[Đối chiếu các câu 1.1–3.6 của Homework 4]
 \label{ex:ch08-old-2}
-Tệp bài tập giữ từng số câu. Viết hạng chứng minh cho nhóm 1,
+Các số câu dưới đây theo đề Homework 4. Viết hạng chứng minh cho nhóm 1,
 dùng \texttt{Eq.subst} với \texttt{motive} tường minh cho nhóm 2,
 và viết từng phép biến đổi của nhóm 3 bằng \texttt{calc}.
 Trong câu 2.4, chọn \(a\) làm phần tử làm chứng cho chiều từ
@@ -145,10 +181,17 @@ Trong câu 2.4, chọn \(a\) làm phần tử làm chứng cho chiều từ
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch08-old-2}.}
-Ở nhóm 1, nối các đẳng thức bằng \texttt{.trans} và dùng
-\texttt{congrArg} khi chỉ cần đổi một phần của biểu thức. Ở câu
-1.6, đổi cách đặt ngoặc để đưa \(a,b\) thành hai thừa số đứng cạnh
-nhau, rồi đổi thứ tự và đặt ngoặc lại. Ở câu 1.8, đổi \(c+b\)
+Ở nhóm 1, dùng \texttt{.trans} để nối các đẳng thức. Nếu
+có \(x=y\), ta dùng \texttt{congrArg f} để suy ra
+\(f(x)=f(y)\). Chẳng hạn, ở câu 1.5, từ \(a+b=b+a\)
+ta cần suy ra \((a+b)+c=(b+a)+c\), nên chọn
+\(f(t)=t+c\). Ở câu 1.6, đổi cách đặt ngoặc để \(a,b\)
+đứng cạnh nhau, rồi đổi thứ tự hai thừa số và đặt ngoặc lại.
+
+Ở câu 1.7, vì sao lời giải lại dùng \texttt{Nat.one\_mul a}?
+Khi khai triển lũy thừa theo số mũ, \(a^2\) trở thành
+\((1\cdot a)\cdot a\). Thay \(1\cdot a\) bằng \(a\) là đủ.
+Ở câu 1.8, đổi \(c+b\)
 thành \(b+c\) để khử \(c\) ở bên phải. Câu 1.9 chọn \(n=c\).
 Câu 1.10 lấy trường hợp \(n=0\) để suy ra \(a=b\), rồi dùng giao
 hoán cho chiều ngược lại.
@@ -167,8 +210,13 @@ của \(P(a)\).
 
 Ở 3.1 và 3.2, áp dụng \texttt{congrArg} cho hàm lần lượt là
 \(t\mapsto t+1\) và \(t\mapsto 2t-1\). Câu 3.3 phân phối phép nhân
-rồi gom các số hạng. Câu 3.4 viết \(3x=x+2x=x+y\). Câu 3.5 áp dụng
-quy tắc tăng của \(f\) tại \(2,1,0\) để đưa \(f(3)\) về \(f(0)+6\).
+rồi gom các số hạng. Câu 3.4 dùng \(y=2x\) theo chiều ngược
+để viết \(3x=x+2x=x+y=10\). Lưu ý rằng đề bài chỉ yêu cầu
+suy ra đẳng thức ấy từ hai giả thiết. Thực ra không có cặp số
+tự nhiên nào thỏa cả hai, vì \(10\) không chia hết cho \(3\).
+
+Câu 3.5 dùng \(f(n+1)=f(n)+2\) lần lượt tại \(n=2,1,0\)
+để đưa \(f(3)\) về \(f(0)+6=7\).
 Câu 3.6 tính cùng một tích \(m(a,m(b,c))\) theo hai cách, thay
 \(m(b,c)=e\) hoặc dùng kết hợp rồi thay \(m(a,b)=e\).
 
@@ -176,10 +224,15 @@ Câu 3.6 tính cùng một tích \(m(a,m(b,c))\) theo hai cách, thay
 
 \begin{exercise}[Cú pháp khác và tín hiệu tuần hoàn]
 \label{ex:ch08-old-3}
-Làm các câu 5.1–5.5 và 6.1–6.4 trong tệp bài tập. Ví dụ
-\texttt{Signal} có chu kỳ ba bước. Khi dùng định lý
-\texttt{three\_steps} với lượng từ tồn tại, vận chuyển chứng cứ
-qua đẳng thức và giữ nguyên phần tử làm chứng.
+Làm các câu 5.1–5.5 và 6.1–6.4 trong tệp bài tập. Định nghĩa
+\texttt{next} trên kiểu \texttt{Signal} sao cho đèn chuyển từ
+đỏ sang xanh, từ xanh sang vàng, rồi từ vàng về đỏ. Chứng minh
+\texttt{three\_steps} cho mọi tín hiệu \(s\). Với một vị từ \(P\)
+trên \texttt{Signal}, dùng kết quả đó để chứng minh
+\[
+  (\exists s,\ P(\texttt{next}(\texttt{next}(\texttt{next}(s)))))
+  \leftrightarrow(\exists s,\ P(s)).
+\]
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch08-old-3}.}
@@ -193,29 +246,45 @@ cộng bên phải với \(c\).
 
 \LeanCode{ch08-old-3-solution}
 
-Với tín hiệu cụ thể \texttt{red}, Lean tính hết chu kỳ, nên
-\texttt{rfl} là đủ. Với tín hiệu \texttt{s} bất kỳ, xét ba hàm dựng.
-Giữ nguyên phần tử làm chứng \texttt{s} ở cả hai chiều.
-Chiều thuận dùng \texttt{three\_steps s} để chuyển chứng minh
-từ tín hiệu sau ba bước về \texttt{s}. Chiều ngược dùng đẳng
-thức đối xứng để chuyển theo hướng kia.
+Bắt đầu từ \texttt{red}, Lean tính được cả ba bước,
+nên \texttt{rfl} là đủ. Khi chưa biết \texttt{s}, ta phải
+xét từng trường hợp \texttt{red}, \texttt{amber}, \texttt{green}.
+Mỗi trường hợp đều trở về tín hiệu ban đầu sau ba bước.
+
+Ký hiệu \(t\) là tín hiệu thu được sau ba bước từ \(s\).
+Định lý \texttt{three\_steps s} cho \(t=s\). Ở chiều thuận,
+ta có \(P(t)\), nên thay \(t\) bằng \(s\) để được \(P(s)\).
+Ở chiều ngược, ta có \(P(s)\), nên dùng đẳng thức đối xứng
+\(s=t\). Trong cả hai chiều, ta vẫn chọn \(s\) làm phần tử
+làm chứng.
 
 \LeanCode{ch08-old-3-signals}
 
 \begin{exercise}[Hai chiều của luật Leibniz, bài nối tiếp]
 \label{ex:ch08-old-4}
-Các câu 7.1–7.4 và 9.1–9.6 có đề và lời giải trong tệp Lean.
+Trong các câu 7.1–7.4, viết hai hàm \texttt{curry} và
+\texttt{uncurry} để chuyển qua lại giữa \(A\times B\to C\)
+và \(A\to B\to C\). Chứng minh rằng hai phép chuyển ấy
+ngược nhau.
+
+Các câu 9.1–9.6 xét một cách nhận biết hai phần tử bằng
+nhau. Giả sử với mọi vị từ \(P\) trên \(A\), ta đều có
+\(P(a)\to P(b)\). Chứng minh rằng \(a=b\) rồi xét chiều
+ngược lại.
 Ở câu 9.1, xét vị từ \(P(t)\) có nghĩa \(a=t\).
 Ở câu 9.5, một vị từ chỉ nhận giá trị \(\mathrm{True}\) đủ
 chứng tỏ giả thiết về một vị từ đã chọn không xác định được
 đẳng thức. Câu 9.6 xây dựng các quy tắc cho một quan hệ riêng
-từ phép thay thế và phản xạ. Phần 8 về rút gọn thuộc Chương~9.
+từ phép thay thế và phản xạ. Phần 8 về rút gọn thuộc
+Chương~\ref{ch:recursion}.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch08-old-4}.}
 Các câu 7.1–7.2 đổi cách truyền đối số giữa một cặp và hai đối số
 riêng. Chẳng hạn, \texttt{uncurry (curry f) p} rút gọn về
-\texttt{f (p.1, p.2)}, rồi quy tắc eta cho tích trả lại \texttt{f p}.
+\texttt{f (p.1, p.2)}, rồi quy tắc eta (\emph{eta rule})
+cho kiểu tích cho phép thay \texttt{(p.1, p.2)} bằng chính
+\texttt{p}.
 Phép đi ngược \texttt{curry (uncurry g) x y} chiếu cặp \texttt{(x, y)}
 để trả lại \texttt{g x y}. Dùng \texttt{funext} ở 7.3 để chuyển từ
 đẳng thức tại từng đối số
@@ -285,7 +354,7 @@ Trước một đẳng thức, hãy thử rút gọn hai vế. Nếu cần dùng
 \begin{itemize}
   \item Peter Selinger, \emph{Lean for Mathematics}, buổi 8, ngày
     1 tháng 10 năm 2026.
-    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture8.lean}{Mã và ghi chép Lecture 8}
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture8.lean}{Mã Lean kèm chú giải}
     về đẳng thức, phép thay thế, \texttt{calc} và kiểu \texttt{N}.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4},
     câu 1.1–1.10, 2.1–2.4, 3.1–3.6, 5.1–7.4 và 9.1–9.6.

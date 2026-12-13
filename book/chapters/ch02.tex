@@ -12,18 +12,25 @@ Sau chương này, bạn có thể
 
 \section{Đặt tên và tìm tên}
 
-Chương~1 đặt hai hằng trùng tên ngắn vào hai không gian tên khác
-nhau. Ở đây, ta dùng \texttt{open Example} để viết \texttt{x + y}
-thay cho \texttt{Example.x + Example.y}. Ta cũng có thể khai báo
-\texttt{Example.v} bằng tên có dấu chấm ở ngoài khối.
+Ở Chương~\ref{ch:lam-quen}, ta đã dùng \texttt{Example1.x} để
+gọi hằng \texttt{x} sau khi ra khỏi khối \texttt{Example1}.
+Giả sử bây giờ ta có hai hằng \texttt{Example.x} và
+\texttt{Example.y}. Có cách nào viết gọn tổng của chúng
+thành \texttt{x + y} mà vẫn giữ nguyên hai tên đầy đủ?
 
 \LeanCode{ch02-names}
 \LeanOutput{ch02-names}
 
-Lệnh \texttt{open Example} có hiệu lực đến hết \texttt{section}.
-Đây là \emph{phạm vi cục bộ} (\emph{local scope}) của lệnh. Tệp
-đi kèm đặt ví dụ trong \texttt{LeanBook.Ch02}, nên tên đầy đủ
-tính từ gốc của \texttt{Example.x} là \texttt{LeanBook.Ch02.Example.x}.
+Trong khối \texttt{section}, lệnh \texttt{open Example}
+cho phép ta bỏ tiền tố \texttt{Example.} khi gọi \texttt{x}
+và \texttt{y}. Đến \texttt{end} thì lệnh hết hiệu lực. Ta nói
+lệnh có \emph{phạm vi cục bộ} (\emph{local scope}). Vì vậy,
+để tính giá trị của \texttt{v} ở dòng cuối, ta viết
+\texttt{Example.v}.
+
+Trong tệp \texttt{LeanBook/Ch02.lean}, toàn bộ đoạn mã này còn
+nằm trong khối \texttt{LeanBook.Ch02}. Do đó, nếu tính cả tiền tố
+từ gốc, ta có tên \texttt{LeanBook.Ch02.Example.x}.
 
 \begin{remark}[Chọn đúng khai báo]
 Nếu mở hai không gian tên cùng có hằng \texttt{count}, Lean có thể
@@ -50,10 +57,24 @@ và \texttt{p.snd} lấy thành phần thứ hai.
 \LeanCode{ch02-products}
 \LeanOutput{ch02-products}
 
-Lean đọc \(A\times B\times C\) là \(A\times(B\times C)\).
-Vì thế \texttt{t.2} là cặp \texttt{("y", "z")}, và
-\texttt{t.2.1} là \texttt{"y"}. Đổi chỗ hai thành phần
-của \texttt{(true, "hello")} cho một cặp kiểu \texttt{String × Bool}.
+Trong bộ ba \texttt{t}, vì sao ta lại viết
+\texttt{t.2.1} để lấy thành phần thứ hai? Lean đọc
+\(A\times B\times C\) là \(A\times(B\times C)\).
+Hãy lần theo các mũi tên ở Hình~\ref{fig:ch02-projections}.
+Từ \texttt{t}, đi theo nhánh \texttt{.2} thì được cả cặp
+\texttt{("y", "z")}. Lấy tiếp thành phần thứ nhất của cặp
+này mới được \texttt{"y"}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch02-projections}
+  \caption{Các phép chiếu của bộ ba \texttt{t}. Nhánh tô đậm
+    cho thấy cách đọc \texttt{t.2.1} từ trái sang phải.}
+  \label{fig:ch02-projections}
+\end{figure}
+
+Thử tìm cách lấy \texttt{"z"}. Từ cặp vừa tìm được, ta cần
+thành phần thứ hai, nên biểu thức cần viết là \texttt{t.2.2}.
 
 Trong VS Code với tiện ích Lean, có thể gõ \verb|\x| để nhập
 \texttt{×}, \verb|\r| để nhập \texttt{→} và \verb|\mapsto| để nhập
@@ -62,25 +83,31 @@ Trong VS Code với tiện ích Lean, có thể gõ \verb|\x| để nhập
 \section{Viết và gọi hàm}
 
 Với hàm \(f:A\to B\) và \(a:A\), ta viết \texttt{f a} để
-áp dụng \(f\) vào \(a\). Muốn viết một hàm mà chưa đặt tên, dùng
-\texttt{fun x => e}. Đây là \emph{hàm vô danh}
-(\emph{lambda expression}). Khi gọi hàm, đối số được gán
-cho \texttt{x} rồi ta tính biểu thức \texttt{e}.
+áp dụng \(f\) vào \(a\). Biểu thức \texttt{fun x => e} biểu
+diễn một \emph{hàm vô danh} (\emph{anonymous function}).
+Đó là cách Lean viết biểu thức lambda (\emph{lambda expression})
+\(x\mapsto e\). Chẳng hạn, để tính giá trị của hàm
+\texttt{fun x => x + 5} tại \(3\), ta thay \texttt{x} bằng \(3\)
+trong tổng \texttt{x + 5}.
 
 \LeanCode{ch02-functions}
 \LeanOutput{ch02-functions}
 
-Trong \texttt{f}, chữ ký \texttt{Nat → Nat} cho Lean biết kiểu
-của \texttt{x}. Khi gọi \texttt{f 3}, biểu thức \texttt{x + 5}
+Trong khai báo \texttt{f}, chữ ký (\emph{signature})
+\texttt{Nat → Nat} cho Lean biết kiểu của \texttt{x}. Khi gọi \texttt{f 3}, biểu thức \texttt{x + 5}
 cho \(8\). Trong \texttt{mystery true}, phép \texttt{\&\&} cho
 \texttt{false} vì một trong hai vế là \texttt{false}.
 \texttt{Nat.add} nhận hai số để cộng. \texttt{Nat.succ}
 nhận một số và trả về số liền sau.
 
-\texttt{n > 0} có kiểu \texttt{Prop}. Khi cần giá trị Boolean,
-\texttt{decide (n > 0)} dùng thủ tục quyết định của phép so
-sánh. Vì \(0>0\) sai, \texttt{positive 0} cho \texttt{false}.
-Chương~14 giải thích Lean tìm thủ tục này ra sao.
+Hai hàm cuối cùng đều liên quan đến điều kiện \(n>0\).
+Hàm \texttt{positiveProp} trả về chính mệnh đề \texttt{n > 0},
+có kiểu \texttt{Prop}. Hàm \texttt{positive} trả về một giá trị
+kiểu \texttt{Bool}. Để tính giá trị ấy, \texttt{decide} dùng
+thủ tục quyết định (\emph{decision procedure}) cho phép so
+sánh hai số tự nhiên. Với đầu vào \(0\), mệnh đề \(0>0\) sai,
+nên \texttt{positive 0} cho \texttt{false}.
+Chương~\ref{ch:decidability} giải thích cách Lean tìm thủ tục này.
 
 \section{Hàm nhận lần lượt hai đối số}
 
@@ -92,17 +119,24 @@ Lean đọc \(A\to B\to C\) là \(A\to(B\to C)\). Vì thế,
 \LeanCode{ch02-currying}
 \LeanOutput{ch02-currying}
 
-So sánh \texttt{mult 3 4} với \texttt{mult' (3, 4)}.
-Biểu thức đầu gọi \texttt{mult 3} với đối số \(4\). Biểu thức thứ hai
-truyền cả cặp một lần, rồi mẫu \texttt{(x, y)} tách hai thành
-phần. Đổi một hàm \(g:A\times B\to C\) sang dạng nhận từng
-đối số gọi là \emph{currying}. Ta viết
-\texttt{fun a b => g (a, b)}.
+Cả \texttt{mult 3 4} lẫn \texttt{mult' (3, 4)} đều tính
+\(3\cdot4=12\). Điểm khác nhau bộc lộ ngay sau khi ta
+truyền số \(3\). Với \texttt{mult}, ta được một hàm
+\texttt{Nat → Nat}. Với \texttt{mult'}, riêng số \(3\)
+chưa đúng kiểu đối số mà hàm đòi hỏi. Ta phải truyền cả cặp
+\texttt{(3, 4)} để mẫu \texttt{(x, y)} tách lấy hai thừa số.
 
-Với \emph{hợp hàm} (\emph{function composition})
-\texttt{triple ∘ sixMore}, Lean gọi \texttt{sixMore} trước.
-Tại \(4\), hai bước là cộng \(6\) được \(10\) rồi nhân \(3\)
-được \(30\).
+Cho \(g:A\times B\to C\). Ta có thể viết
+\texttt{fun a b => g (a, b)} để nhận từng đối số rồi ghép lại
+thành cặp trước khi gọi \(g\). Phép chuyển này gọi là
+\emph{currying}.
+
+Ta đã đặt tên \texttt{triple} cho hàm \texttt{mult 3}. Bây giờ
+hãy dùng nó để tính \(3(n+6)\). Phép hợp hàm
+(\emph{function composition}) \texttt{triple ∘ sixMore}
+áp dụng hàm bên phải trước. Với \(n=4\), ta cộng \(6\)
+được \(10\), rồi nhân \(3\) được \(30\). Nếu đổi thứ tự hai
+hàm, ta tính \(3\cdot4+6=18\).
 
 \section{Bài tập}
 
@@ -165,22 +199,26 @@ là \(2\cdot4+9=17\).
 
 \subsection{Bài luyện theo Homework 1}
 
-Các câu 1.4–1.6 luyện tên lồng nhau và tên mơ hồ. Các câu
-2.1–2.2 đối chiếu kiểu với kết quả tính. Với câu 3.1–3.3,
-hãy giải thích vì sao danh sách đã đủ. Chẳng hạn, mỗi hàm
-\(\texttt{Bool}\to\texttt{Bool}\) được xác định bởi hai kết quả
-tại \texttt{false} và \texttt{true}, nên có \(2^2=4\) hàm.
-Các câu 4.1–4.3 và 5.1–5.4 luyện bộ ba, phép hợp hàm và
-cách đổi giữa nhận một cặp với nhận từng đối số.
+Trong các câu 1.4–1.6, thử mở cùng lúc hai không gian tên
+đều có hằng \texttt{count}. Hãy so sánh thông báo của
+\texttt{\#check count} và \texttt{\#eval count} trước khi
+viết tên đầy đủ. Ở câu 2.1–2.2, hãy dự đoán lệnh nào cho biết
+kiểu, lệnh nào cho biết giá trị.
+
+Các câu 3.1–3.3 yêu cầu đếm số phần tử của một kiểu. Chẳng hạn,
+mỗi hàm \(\texttt{Bool}\to\texttt{Bool}\) được xác định bởi
+cặp \((f(\texttt{false}),f(\texttt{true}))\). Có hai cách chọn
+mỗi thành phần và mỗi cặp xác định đúng một hàm, nên có
+\(2^2=4\) hàm. Các câu 4.1–4.3 và 5.1–5.4 trở lại với bộ ba,
+phép hợp hàm và hai cách truyền đối số.
 
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \emph{Lean for Mathematics}, buổi 2, ngày
-    10 tháng 9 năm 2026. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture2.lean}{Mã và ghi chép Lecture 2}
+    10 tháng 9 năm 2026. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture2.lean}{Mã Lean kèm chú giải}
     về tên, kiểu tích, Unicode và hàm.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework1.lean}{Homework 1},
-    các câu 1.4–1.6, 2.1–2.2, 3.1–3.3, 4.1–4.3 và 5.1–5.4 cung cấp
-    bài luyện để đối chiếu.
+    các câu 1.4–1.6, 2.1–2.2, 3.1–3.3, 4.1–4.3 và 5.1–5.4.
   \item \href{https://lean-lang.org/theorem_proving_in_lean4/}{Theorem Proving in Lean 4},
     chương 1–2 là bài đọc của buổi học.
 \end{itemize}

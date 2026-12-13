@@ -2,33 +2,52 @@
 \label{ch:recursion}
 
 \begin{chaptergoals}
-Bạn sẽ đọc kiểu của \texttt{N.rec}, rồi dùng quy nạp để tính độ
-dài của danh sách sau khi nối.
+Vì sao Lean rút gọn được \(n+0\) ngay, còn \(0+n\) lại cần
+chứng minh? Ta sẽ lần theo cách tính tổng để chọn biến quy nạp,
+rồi áp dụng cách làm ấy cho phép nối danh sách.
 \end{chaptergoals}
 
 \section{Cấu trúc của lời gọi đệ quy}
 
-Trong Chương~\ref{ch:dang-thuc-kieu-quy-nap}, khi tính
-\texttt{add n m}, ta giữ nguyên \(n\) và xét \(m\).
-Ở nhánh \texttt{zero}, kết quả là \(n\). Ở nhánh \texttt{succ k},
-ta tính \texttt{add n k} rồi lấy số kế tiếp. Lean cũng sinh
-cho kiểu \texttt{N} một nguyên lý đệ quy (\emph{recursor}),
-\texttt{N.rec}, để diễn đạt hai bước này.
+Hãy tính \(n+2\) theo định nghĩa của \texttt{add} ở
+Chương~\ref{ch:dang-thuc-kieu-quy-nap}. Viết \(S\) cho
+\texttt{N.succ} và \(2\) cho \(S(S(0))\), ta được
+\[
+  \begin{aligned}
+    \operatorname{add}(n,2)
+      &= S(\operatorname{add}(n,1))\\
+      &= S(S(\operatorname{add}(n,0)))\\
+      &= S(S(n)).
+  \end{aligned}
+\]
+Ta chưa cần biết \(n\) là số nào. Mỗi lần gọi \texttt{add}, ta
+chỉ xét đối số thứ hai. Bây giờ hãy so sánh hai cách viết cùng
+phép tính. Cách thứ nhất gọi lại \texttt{add} trong nhánh
+\texttt{succ}. Cách thứ hai dùng nguyên lý đệ quy (\emph{recursor})
+\texttt{N.rec} mà Lean tự sinh khi ta khai báo kiểu \texttt{N}.
 \LeanCode{ch09-recursion}
 
-Đối số \texttt{motive} cho biết kết quả tại mỗi \(k\) có kiểu gì.
-Ta truyền kết quả tại \texttt{zero}, rồi truyền một hàm nhận \(k\)
-và kết quả tại \(k\) để tính kết quả tại \texttt{succ k}. Đối số
-cuối cùng là số cần xét. Trong \texttt{add'}, kiểu kết quả luôn là
-\texttt{N}. Ví dụ dùng \texttt{noncomputable} vì phiên bản Lean
-đang dùng chưa biên dịch trực tiếp \texttt{N.rec}. Dùng \texttt{add}
-khi cần chạy phép tính.
 \LeanOutput{ch09-recursion}
 
-Khi kết quả tại \(k\) là một chứng minh của \(P(k)\), bước đệ quy
-trở thành bước quy nạp. Bước đó nhận chứng minh của \(P(k)\) làm
-giả thiết quy nạp (\emph{induction hypothesis}) để chứng minh
-\(P(\operatorname{succ}(k))\).
+Đọc kiểu của \texttt{N.rec} từ trái sang phải. Họ kiểu
+\texttt{motive} cho biết kết quả tại mỗi \(k\) có kiểu gì.
+Ta cần cho sẵn kết quả tại \(0\), một hàm tính kết quả tại \(S(k)\)
+từ \(k\) và kết quả tại \(k\), rồi cuối cùng là số cần xét.
+Trong \texttt{add'}, mọi kết quả đều có kiểu \texttt{N}. Ta bắt
+đầu với \(n\) và lấy số kế tiếp đúng \(m\) lần. Dấu \texttt{\_}
+trong \texttt{fun \_ result => N.succ result} cho biết bước này
+chỉ cần kết quả trước đó.
+
+Trong phiên bản Lean dùng cho sách, trình biên dịch chưa hỗ trợ
+trực tiếp lời gọi \texttt{N.rec} này, nên ta khai báo
+\texttt{add'} với \texttt{noncomputable}. Ta vẫn có thể dùng
+\texttt{\#reduce} để xem hai cách viết rút gọn ra sao.
+
+Nếu \texttt{motive k} là một mệnh đề \(P(k)\), kết quả tại \(k\)
+là một chứng minh. Bước đệ quy trở thành bước quy nạp. Ta dùng
+chứng minh của \(P(k)\) làm giả thiết quy nạp (\emph{induction
+hypothesis}) để suy ra \(P(S(k))\). Chẳng hạn, hãy lấy
+\(P(m)\) là đẳng thức \(\operatorname{add}(1,m)=S(m)\).
 \LeanCode{ch09-one-add}
 
 Ở nhánh \texttt{zero}, hai vế cùng rút gọn thành \texttt{succ zero}.
@@ -45,14 +64,28 @@ sách thứ nhất. Nếu nó rỗng, trả về danh sách thứ hai. Nếu có
 tử đầu, giữ phần tử đó rồi nối phần đuôi với danh sách thứ hai.
 \LeanCode{ch09-lists}
 
-Gọi \(\ell(xs)\) là độ dài của \(xs\). Ta chứng minh
-\(\ell(xs\mathbin{+\!\!+}ys)=\ell(ys)+\ell(xs)\) bằng quy nạp trên
-\(xs\). Nếu \(xs\) rỗng, hai vế cùng rút gọn thành \(\ell(ys)\).
-Nếu \(xs\) có phần tử đầu, áp dụng giả thiết quy nạp cho phần
-đuôi rồi cộng \(1\) vào hai vế để tính thêm phần tử đó.
-Thứ tự hai số hạng giúp Lean rút gọn ngay \(\ell(ys)+0\) ở
-nhánh đầu. Bổ đề \texttt{Nat.add\_comm} cho công thức với thứ tự
-hai số hạng ngược lại.
+Có một chi tiết dễ bỏ qua trong \texttt{length\_append}. Gọi
+\(\ell(xs)\) là độ dài của \(xs\) và viết \(xs\mathbin{+\!\!+}ys\)
+cho phép nối. Vì sao vế phải của công thức lại đặt \(\ell(ys)\)
+trước \(\ell(xs)\)?
+
+Ta quy nạp theo \(xs\), danh sách mà \texttt{append} xét trước.
+Khi \(xs\) rỗng, vế trái là \(\ell(ys)\), còn vế phải là
+\(\ell(ys)+0\). Lean tính ngay được tổng này. Khi \(xs\) có phần
+tử đầu \(x\) và đuôi \(t\), ta có
+\[
+\begin{aligned}
+  \ell(xs\mathbin{+\!\!+}ys)
+    &= \ell(t\mathbin{+\!\!+}ys)+1 \\
+    &= (\ell(ys)+\ell(t))+1 \\
+    &= \ell(ys)+(\ell(t)+1).
+\end{aligned}
+\]
+Dòng thứ hai dùng giả thiết quy nạp cho \(t\). Ở dòng cuối,
+phép cộng trên \texttt{Nat} xét đối số thứ hai, nên cả hai cách
+viết cùng rút gọn về số kế tiếp của \(\ell(ys)+\ell(t)\).
+Đó là lý do mã chỉ cần \texttt{congrArg} ở nhánh này.
+Bài~\ref{ex:ch09-old-2} sẽ đổi thứ tự hai số hạng.
 
 \subsection{Đối số ẩn và phép rút gọn}
 
@@ -71,9 +104,13 @@ Hai đẳng thức sau dùng quy tắc eta (\emph{eta rule}). Lean xem
 \texttt{match} trên một \texttt{Bool} chưa biết, phép rút gọn
 chưa thể chọn \texttt{true} hay \texttt{false}.
 
-Trong hai ví dụ bị Lean từ chối ở bài giảng, lời gọi đệ quy dùng
-lại đối số cũ hoặc dùng số kế tiếp của nó. Với một hàm đệ quy tổng
-quát hơn, ta có thể chọn một độ đo và chứng minh nó giảm ở mỗi lời gọi.
+Ở cả \texttt{one\_add} và \texttt{length\_append}, lời gọi đệ quy
+đều xét một phần nhỏ hơn của đối số ban đầu. Trong bài giảng,
+\texttt{bad} gọi lại chính nó ở \(S(n)\), còn \texttt{bad\_thm}
+dùng lại đúng \(n\). Lean từ chối cả hai vì không chứng minh được
+rằng quá trình sẽ dừng. Với những hàm phức tạp hơn, ta có thể chọn
+một độ đo nhận giá trị tự nhiên và chứng minh rằng độ đo giảm sau
+mỗi lần gọi.
 
 \section{Ký hiệu và độ ưu tiên}
 
@@ -140,22 +177,32 @@ Dùng \texttt{congrArg} để cộng \(1\) vào hai vế của giả thiết quy
 
 \begin{exercise}[Phép cộng, phép nhân và phép nối]
 \label{ex:ch09-old-4}
-Làm các câu 4.1–4.10 của Homework 4 theo số câu trong tệp Lean.
-Dùng \texttt{zero\_add} và \texttt{succ\_add} cho giao hoán.
-Trong \texttt{mul\_one}, mở định nghĩa tới \texttt{add N.zero m}
-rồi dùng bổ đề đã có. Với \texttt{zero\_mul}, xét từng nhánh của
-đối số đệ quy. Trong bài độ dài cuối nhóm, chứng minh bằng quy nạp
-trực tiếp rồi so sánh với cách đổi thứ tự hai số hạng.
+Làm các câu 4.1–4.10 của Homework 4. Hai phần của bài này nằm
+ở mục 9.4 và 9.5 trong \texttt{Exercises/Ch09.lean}.
+Trên kiểu \texttt{N}, hãy chứng minh tính kết hợp và tính giao
+hoán của phép cộng, rồi định nghĩa phép nhân bằng đệ quy theo
+đối số thứ hai. Trong hai đẳng thức \(m\cdot1=m\) và \(0\cdot n=0\),
+đẳng thức nào cần một chứng minh quy nạp mới?
+
+Trên kiểu \texttt{L}, chứng minh rằng nối thêm danh sách rỗng
+ở bên phải giữ nguyên danh sách và phép nối có tính kết hợp.
+Dùng lại Bài~\ref{ex:ch09-old-3} cho câu 4.9. Với câu 4.10, hãy
+chứng minh trực tiếp công thức ở Bài~\ref{ex:ch09-old-2} bằng quy nạp.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch09-old-4}.}
-Câu 4.1 là Bài~\ref{ex:ch09-old-1}. Với kết hợp của phép cộng,
-quy nạp trên đối số cuối để cả hai vế cùng bỏ được một lớp
-\texttt{N.succ}. Với giao hoán, nhánh \(0\) dùng \texttt{zero\_add},
+Câu 4.1 là Bài~\ref{ex:ch09-old-1}. Để chứng minh tính kết hợp của phép cộng,
+ta quy nạp theo đối số cuối. Ở bước quy nạp, hai vế cùng có dạng
+\texttt{N.succ} áp dụng cho hai vế của giả thiết quy nạp. Khi chứng minh tính giao hoán, nhánh \(0\) dùng \texttt{zero\_add},
 còn nhánh kế tiếp dùng \texttt{succ\_add} để đưa số kế tiếp ra
-ngoài. Trong \texttt{mul\_one}, phép tính rút gọn về \texttt{add N.zero m}.
-Với \texttt{zero\_mul}, cộng \texttt{N.zero} ở bên phải trong
-nhánh kế tiếp rút gọn ngay về kết quả của lời gọi đệ quy.
+ngoài.
+
+Với \texttt{mul\_one}, vế trái rút gọn về \texttt{add N.zero m}.
+Bổ đề \texttt{zero\_add m} đã cho đúng kết quả cần tìm. Với
+\texttt{zero\_mul}, ta phải quy nạp theo \(n\). Ở nhánh kế tiếp,
+vế trái là \texttt{add (mul .zero n) .zero}. Cộng \(0\) ở bên
+phải cho lại \texttt{mul .zero n}, nên chỉ cần dùng giả thiết
+quy nạp.
 
 \LeanCode{ch09-old-4-solution}
 
@@ -170,8 +217,9 @@ số hạng bên trái. Bài~\ref{ex:ch09-old-2} cho cách ngắn hơn khi
 
 \begin{exercise}[Dự đoán kết quả của \texttt{rfl}]
 \label{ex:ch09-old-5}
-Tệp Lean liệt kê các câu 8.1–8.4. Đoán trước những đẳng thức
-đóng được bằng \texttt{rfl} rồi dùng \texttt{\#reduce}. Xét
+Mở mục 9.6 và 9.7 trong \texttt{Exercises/Ch09.lean}
+(câu 8.1–8.4 của Homework 4). Hãy dự đoán những đẳng thức
+chứng minh được bằng \texttt{rfl} rồi dùng \texttt{\#reduce}. Xét
 cả trường hợp hàm, tích và kiểu có nhiều hàm dựng. Cuối cùng
 tự viết một hàm đệ quy và giải thích vì sao một đẳng thức đúng
 về nó cần định lý thay vì chỉ dùng phản xạ.
@@ -181,7 +229,10 @@ về nó cần định lý thay vì chỉ dùng phản xạ.
 Trong 8.1, \texttt{rfl} giải được \((n+1)+1=n+2\),
 \((n+1)-1=n\), \texttt{(fun x => f x) = f},
 \texttt{(p.1, p.2) = p} và \texttt{[] ++ xs = xs}.
-Sáu đẳng thức còn lại cần bổ đề như trong mã.
+Sáu đẳng thức còn lại cần thêm lập luận. Chẳng hạn,
+\(n\cdot1\) rút gọn thành \(0+n\), còn \(n^1\) rút gọn
+thành \(1\cdot n\). Trong cả hai trường hợp, đối số mà phép
+tính cần xét tiếp theo chính là biến \(n\).
 
 \LeanCode{ch09-old-5-solution}
 
@@ -223,8 +274,9 @@ hoặc biểu diễn và phép cộng trong
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Binary.lean}{Project Binary}.
 
 \begin{chaptersummary}
-Khi viết chứng minh quy nạp, hãy chỉ rõ đối số nhỏ hơn và phần
-đẳng thức mà giả thiết quy nạp cho bạn. Nếu \texttt{rfl} thất bại,
+Muốn chọn biến quy nạp, hãy xem hàm đệ quy xét đối số nào.
+Với \texttt{add}, đó là số hạng thứ hai. Với \texttt{append},
+đó là danh sách thứ nhất. Nếu \texttt{rfl} thất bại,
 dùng \texttt{\#reduce} để xem phép tính còn vướng ở đối số nào.
 \end{chaptersummary}
 
@@ -232,5 +284,5 @@ dùng \texttt{\#reduce} để xem phép tính còn vướng ở đối số nào
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture9.lean}{ghi chép và mã buổi 9}, ngày 6 tháng 10 năm 2026.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4}, câu 4.1–4.10 và phần 8.
-  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/inductive_types.html}{chương 7} và \href{https://lean-lang.org/theorem_proving_in_lean4/induction_and_recursion.html}{chương 8}.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/}{chương 7} và \href{https://lean-lang.org/theorem_proving_in_lean4/Induction-and-Recursion/}{chương 8}.
 \end{itemize}

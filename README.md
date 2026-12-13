@@ -1,6 +1,10 @@
 # Hình thức hóa toán học với Lean 4
 
-Giáo trình tiếng Việt gồm 26 chương. Hai mươi bốn chương đầu theo tiến trình của khóa Lean for Mathematics tại Dalhousie. Hai chương cuối hướng dẫn đọc một dự án Lean và tự động hình thức hóa. Mỗi chương có ví dụ, bài tập và lời giải đi kèm. [Khóa học tại Dalhousie](https://www.mathstat.dal.ca/~selinger/4680/) · [Đọc bản PDF toàn sách](output/pdf/lean-math-vi.pdf).
+[Đọc cả cuốn](output/pdf/lean-math-vi.pdf) · [Đọc thử Chương 1](output/pdf/chuong-01.pdf)
+
+Giáo trình tiếng Việt gồm 26 chương và ba phụ lục. Hai mươi bốn chương đầu theo sát [khóa Lean for Mathematics tại Dalhousie](https://www.mathstat.dal.ca/~selinger/4680/). Trong hai chương cuối, bạn cùng An đọc một dự án Lean rồi chuyển một chứng minh trên giấy thành mã Lean.
+
+Sách có 124 bài tập kèm lời giải. Mục **Tra cứu hình minh họa** ở cuối sách sắp xếp 21 hình theo câu hỏi. Chẳng hạn, nếu muốn biết vì sao ảnh của hai tập rời nhau có thể giao nhau, bạn có thể chọn câu hỏi ấy để đến ngay phản ví dụ ở Chương 26.
 
 ## Đọc và kiểm tra mã
 
@@ -30,7 +34,7 @@ Cần Python 3 và TeX Live có LuaLaTeX, `latexmk`, `babel-vietnamese`, `fvextr
 make pdf
 ```
 
-Lệnh này kiểm tra Lean, trích mã theo dấu `BEGIN` và `END` rồi dựng `output/pdf/lean-math-vi.pdf`. `book/main.tex` tập hợp các chương và phụ lục. `book/leanbook.sty` giữ định kiểu dùng chung.
+Lệnh này kiểm tra Lean, trích mã giữa hai dấu `BEGIN` và `END`, rồi dựng lần lượt `output/pdf/lean-math-vi.pdf` và `output/pdf/chuong-01.pdf`. Hai bản dùng chung nội dung ở `book/chapters/ch01.tex` và cách trình bày trong `book/leanbook.sty`. Bản Chương 1 lấy số chương và phụ lục từ bản toàn sách để bạn dễ tra cứu.
 
 ## Nguồn
 

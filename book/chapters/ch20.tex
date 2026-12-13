@@ -3,12 +3,15 @@
 
 \section{Tiên đề xuất hiện ở đâu?}
 
-Trong Chương~\ref{ch:nhom-con}, ta dùng một đại diện của phần tử
-sinh trong \(G/Z(G)\). Nếu thay bước lấy đại diện bằng quy nạp
-trên kiểu thương, danh sách tiên đề có đổi không? Dùng
-\Verb|#print axioms| để so sánh. Lệnh này xét cả các định nghĩa
-xuất hiện trong phát biểu, kể cả cấu trúc nhóm trên thương và
-định nghĩa của tâm.
+Ở Chương~\ref{ch:nhom-con}, ta đã chọn \(g\in G\) đại diện cho
+một phần tử sinh của \(G/Z(G)\). Nếu thấy \Verb|Classical.choice|
+trong kết quả của \Verb|#print axioms|, liệu ta có thể quy ngay
+việc dùng tiên đề chọn cho bước lấy \(g\)?
+
+Ta hãy kiểm tra riêng hai khai báo đã có mặt trong phát biểu.
+Ký hiệu \(Z(G)\) dùng định nghĩa của tâm, còn mệnh đề
+\Verb|IsCyclic| trên thương cần cấu trúc nhóm của thương.
+Cả hai khai báo này đã phụ thuộc vào tiên đề chọn.
 
 \LeanCode{ch20-axioms}
 \LeanOutput{ch20-axioms}
@@ -17,7 +20,9 @@ Lệnh \Verb|QuotientGroup.induction_on| đưa phần tử bất kỳ của
 nhóm thương về lớp của một \(g\). Ta dùng \Verb|generalize| để
 đặt tên cho các thừa số ở tâm trong những giả thiết cần dùng.
 Tiếp theo, \Verb|subst| thay \(a,b\) bằng các tích tương ứng.
-Danh sách tiên đề vẫn có \Verb|Classical.choice|.
+Dù đã đổi cách chứng minh, ta vẫn thấy
+\Verb|Classical.choice| vì hai khai báo trên vẫn xuất hiện
+trong phát biểu.
 
 \LeanCode{ch20-quotient-induction}
 \LeanOutput{ch20-quotient-induction}
@@ -32,10 +37,16 @@ mà không dùng nhóm thương. Kết quả in ra chỉ còn \Verb|propext|.
 
 \section{Định lý Lagrange bằng song ánh}
 
-Muốn đếm số phần tử của nhóm hữu hạn \(G\), ta có thể đếm theo
-các lớp kề trái của nhóm con \(H\). Viết \(G/H\) cho tập các
-lớp kề này. Phép đếm dùng được với mọi nhóm con, kể cả khi \(H\)
-không chuẩn tắc. Chọn một đại diện \(r(q)\) cho mỗi lớp \(q\).
+Hãy xét nhóm cộng \(G=\mathbb Z/6\mathbb Z\) với nhóm con
+\(H=\{0,3\}\). Các lớp kề là \(\{0,3\},\{1,4\},\{2,5\}\).
+Chọn lần lượt \(0,1,2\) làm đại diện. Chẳng hạn,
+\(5\) thuộc lớp có đại diện \(2\), và \(5-2=3\in H\). Từ cặp
+\((\{2,5\},3)\), ta tìm lại \(5\) bằng phép cộng \(2+3\).
+Có ba cách chọn lớp và hai cách chọn phần tử của \(H\).
+
+Bây giờ trở về ký hiệu nhân. Với nhóm con \(H\) bất kỳ của \(G\),
+viết \(G/H\) cho tập các lớp kề trái. Ta chỉ cần đếm các lớp,
+nên không cần giả thiết \(H\) chuẩn tắc. Chọn một đại diện \(r(q)\) cho mỗi lớp \(q\).
 Nếu \(gH=q\), thì \(r(q)^{-1}g\in H\).
 Ánh xạ
 \[
@@ -66,7 +77,7 @@ hữu hạn. \Verb|Fintype G| còn cho dữ liệu liệt kê các phần tử.
 Giả sử \(G\) có cấp \(p\) nguyên tố. Vì \(p>1\), ta lấy được
 \(g\ne1\). Theo Lagrange, cấp của nhóm con sinh bởi \(g\) là
 ước của \(p\). Nhóm con ấy có cả \(1\) và \(g\), nên cấp phải
-là \(p\). Vậy \(g\) sinh cả \(G\) và \(G\) là nhóm sinh bởi một phần tử (\emph{cyclic group}). Trong Lean, giả thiết \Verb|Nat.card G = p|
+là \(p\). Vậy \(g\) sinh cả \(G\) và \(G\) là nhóm xiclic (\emph{cyclic group}). Trong Lean, giả thiết \Verb|Nat.card G = p|
 cũng cho biết \(G\) hữu hạn vì \(p\ne0\).
 
 \LeanCode{ch20-prime-stepwise}
@@ -79,12 +90,18 @@ xác định tọa độ cuối.
 
 Xoay từng bộ sang trái một vị trí. Tích sau khi xoay là
 \(x_1^{-1}(x_1\cdots x_p)x_1=1\), nên ta vẫn có một bộ trong
-tập đang đếm. Xoay đủ \(p\) lần thì trở về ban đầu. Mỗi quỹ
-đạo vì thế có \(1\) hoặc \(p\) phần tử. Tổng số bộ chia hết
-cho \(p\), nên số bộ đứng yên cũng chia hết cho \(p\).
-Một bộ đứng yên phải có dạng \((g,\ldots,g)\), với \(g^p=1\).
-Trong số đó có bộ toàn phần tử đơn vị. Vậy phải có thêm một
-bộ với \(g\ne1\), tức có phần tử cấp \(p\).
+tập đang đếm. Gọi \(d\) là số nguyên dương nhỏ nhất sao cho sau \(d\) lần xoay, bộ đang xét
+trở về vị trí ban đầu. Xoay \(p\) lần cũng đưa bộ ấy về chỗ cũ.
+Chia \(p\) cho \(d\), số dư phải bằng \(0\), vì nếu dư \(r>0\)
+thì chỉ cần xoay \(r<d\) lần. Vậy \(d\mid p\). Do \(p\) nguyên tố,
+mỗi quỹ đạo (\emph{orbit}) có \(1\) hoặc \(p\) phần tử.
+
+Vì \(p\mid |G|\) và \(p-1\ge1\), tổng số bộ chia hết cho \(p\).
+Bỏ từng quỹ đạo có \(p\) phần tử, số bộ còn lại vẫn chia hết cho
+\(p\). Đó chính là các bộ đứng yên, tức những bộ \((g,\ldots,g)\)
+với \(g^p=1\). Đã có bộ toàn phần tử đơn vị, nên phải có ít nhất
+\(p\) bộ đứng yên. Chọn một bộ với \(g\ne1\). Cấp của \(g\) chia
+\(p\) và khác \(1\), do đó bằng \(p\).
 
 \LeanCode{ch20-cauchy}
 
@@ -103,12 +120,22 @@ trong bộ ấy đều bằng nhau. Bước cuối dùng \Verb|orderOf_eq_prime|
 
 \section{Định lý đẳng cấu thứ nhất}
 
-Với đồng cấu \(f:G\to Q\), ánh xạ \(g\ker f\mapsto f(g)\)
-được xác định tốt vì hai phần tử \(g,h\) nằm cùng lớp khi
-\(g^{-1}h\) thuộc hạt nhân. Ánh xạ là đơn ánh vì
-\(f(g)=f(h)\) kéo theo \(g^{-1}h\in\ker f\).
-Nó toàn ánh lên \(\operatorname{im}f\) theo định nghĩa của ảnh.
-Phép nhân được bảo toàn vì \(f(gh)=f(g)f(h)\).
+Trở lại ví dụ đếm lớp kề, đồng cấu
+\(\mathbb Z/6\mathbb Z\to\mathbb Z/3\mathbb Z\) gửi lớp của \(a\)
+đến lớp của \(a\) theo môđun \(3\). Đổi đại diện đi một bội
+của \(6\) không làm thay đổi lớp theo môđun \(3\). Chính xác hơn,
+hai phần tử của \(\mathbb Z/6\mathbb Z\) có cùng ảnh khi và chỉ
+khi hiệu của chúng thuộc \(\{0,3\}\), tức hạt nhân của ánh xạ.
+
+Với đồng cấu nhóm \(f:G\to Q\), ta cũng có
+\[
+ g\ker f=h\ker f \iff g^{-1}h\in\ker f
+ \iff f(g)^{-1}f(h)=1 \iff f(g)=f(h).
+\]
+Đọc từ trái sang phải, ta thấy quy tắc \(g\ker f\mapsto f(g)\)
+cho cùng kết quả dù chọn đại diện nào. Đọc ngược lại, ta được tính
+đơn ánh. Ánh xạ này toàn ánh lên \(\operatorname{im}f\) theo
+định nghĩa của ảnh và bảo toàn phép nhân vì \(f(gh)=f(g)f(h)\).
 
 \LeanCode{ch20-isomorphism}
 
@@ -143,10 +170,14 @@ Khi thử cách trình bày khác của bài giảng, dùng \Verb|conv_rhs|
 
 \LeanCode{ch20-boolean}
 
-Trong một vị nhóm (monoid), tính lũy đẳng \(x^2=x\) chưa đủ.
+Lập luận vừa rồi dùng phép cộng để rút ra thông tin về phép nhân.
+Nếu chỉ có một monoid, điều kiện lũy đẳng \(x^2=x\) với mọi \(x\)
+có còn buộc phép nhân giao hoán không?
 Lấy phần tử đơn vị và hai phần tử khác nhau \(r,b\).
 Khi thừa số trái là \(r\) hoặc \(b\), tích bằng thừa số trái.
-Mỗi phần tử lũy đẳng nhưng \(rb=r\ne b=br\).
+Phép nhân này kết hợp. Thật vậy, nếu \(x\ne1\) thì cả
+\((xy)z\) và \(x(yz)\) đều bằng \(x\), còn khi \(x=1\) thì
+cả hai đều bằng \(yz\). Mỗi phần tử lũy đẳng nhưng \(rb=r\ne b=br\).
 
 \LeanCode{ch20-monoid}
 
@@ -206,7 +237,7 @@ Mathlib có cả chiều đảo. Điều kiện này cho phép tách một ướ
 của tích thành tích hai ước của hai thừa số tương ứng. Giả thiết
 \texttt{GCDMonoid} cung cấp điều kiện này nhờ dữ liệu ước chung
 lớn nhất (\emph{greatest common divisor}) của từng cặp phần tử.
-\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture5.html}{Florent Schaffhauser, buổi 5, trang 4–16}.
+\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture5.html}{Florent Schaffhauser, \emph{Prime versus irreducible elements}, trang 4–16}.
 
 \LeanCode{compact-prime-mathlib}
 
@@ -231,7 +262,7 @@ trong \Verb|Prop|. Sau đó \Verb|Nat.card_prod| viết số phần tử
 của kiểu tích thành tích hai số.
 
 Đẳng thức vừa thu được cho biết \(\operatorname{Nat.card}(H)\)
-chia \(\operatorname{Nat.card}(G)\), với thừa số còn lại là số lớp ghép
+chia \(\operatorname{Nat.card}(G)\), với thừa số còn lại là số lớp kề
 \(\operatorname{Nat.card}(G/H)\). Khi \(G\) hữu hạn, phần tử đơn vị
 bảo đảm \(\operatorname{Nat.card}(G)>0\). Dùng \Verb|Nat.le_of_dvd|
 vì mỗi ước tự nhiên của một số dương đều không vượt quá số đó.
@@ -274,17 +305,15 @@ cho \(G\) để được \(ab=ba\) với mọi \(a,b\in G\).
 
 \begin{exercise}[Bình phương và lập phương]
 \label{ex:ch20-old-3}
-Giả sử mọi cặp bình phương giao hoán và mọi cặp lập phương giao hoán
-trong một nhóm. Chứng minh nhóm giao hoán. Với \(x,y\), đặt
-\(u=x^2\), \(v=y^3\) và \(t=uvu^{-1}v^{-1}\). Viết \(t\) lần
-lượt thành tích hai bình phương và hai lập phương. Sau đó dùng
-\(g=g^3(g^{-1})^2\) để chứng minh \(t\) nằm trong tâm.
-Từ \(tv=uvu^{-1}\) và giao hoán giữa các bình phương, suy ra
-\(t^2v^2=v^2\). Từ \(t^{-1}u=vuv^{-1}\) và giao hoán giữa
-các lập phương, suy ra \(t^{-3}u^3=u^3\). Khử thừa số bên phải
-cho \(t^2=t^{-3}=1\), nên \(t=1\). Lệnh \Verb|group| giúp
-kiểm tra các phép rút gọn tích theo luật nhóm. Các bước dùng giả
-thiết giao hoán nằm trong những bổ đề về \Verb|Commute|.
+Trong một nhóm \(G\), giả sử mọi cặp bình phương giao hoán với
+nhau và mọi cặp lập phương cũng vậy. Chứng minh \(G\) giao hoán.
+Bài toán này nằm ở cuối \texttt{Lecture20.lean}.
+
+Gợi ý. Vì \(g=g^3(g^{-1})^2\), ta còn cần chứng minh rằng
+mỗi bình phương giao hoán với mỗi lập phương. Với \(u=x^2\),
+\(v=y^3\), hãy thử viết \(t=uvu^{-1}v^{-1}\) dưới cả hai dạng
+tích hai bình phương và tích hai lập phương. Từ đó chứng minh
+\(t\) thuộc tâm rồi tính \((tv)^2\) và \((t^{-1}u)^3\).
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch20-old-3}.}
@@ -331,7 +360,7 @@ chứng minh \texttt{gcd a b} thỏa ba điều kiện. Sau đó chứng minh
 mọi cặp phần tử có ước chung lớn nhất. Bản dùng Mathlib xét
 monoid có \(0\). Lớp \texttt{GCDMonoid} cung cấp \texttt{gcd},
 \texttt{lcm} và luật giản ước thừa số khác \(0\).
-\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture5.html#14}{Lean Compact Course, buổi 5, trang 14}.
+\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture5.html\#14}{Lean Compact Course, \emph{Prime versus irreducible elements}, trang 14}.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:compact-prime-gcd}.}
@@ -373,5 +402,8 @@ chứng minh điều kiện còn lại là bổ đề Euclid.
 \LeanCode{sol-compact-prime-from-gcd}
 
 \chapterreferences
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture20.lean}{Dalhousie, Lecture 20}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture20.lean}{ghi chép và mã buổi 20}, ngày 19 tháng 11 năm 2026.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}, câu 3a.
+  \item Florent Schaffhauser, \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture5.html\#14}{\emph{Prime versus irreducible elements}}, trang 14, về vai trò của ước chung lớn nhất.
+\end{itemize}

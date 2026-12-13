@@ -1,12 +1,14 @@
 \chapter{Phân tích một dự án Lean}
 \label{ch:phan-tich-du-an}
 
-Trước khi hình thức hóa định lý về ảnh của giao hai tập hợp, An
-muốn chắc rằng bản sao của kho \texttt{LeanBook} trên máy mình
-dựng được. An chọn một định lý ngắn có sẵn trong \texttt{Nota2}
-làm phép thử. Định lý nói rằng mỗi số tự nhiên đều có một số tự
-nhiên lớn hơn. Nếu phép thử báo lỗi, An cần biết phải xem lại bản
-Lean, lệnh dựng hay dòng nhập mô-đun.
+Một người bạn nhờ An kiểm tra định lý về ảnh của giao hai tập hợp.
+An vừa tải kho mã về máy. Nếu Lean báo lỗi ngay dòng đầu tiên,
+làm sao biết lỗi nằm ở chứng minh hay ở cách cài đặt?
+
+An thử trước với một định lý đã có trong kho. Với mỗi số tự nhiên
+\(n\), ta luôn tìm được một số tự nhiên lớn hơn nó. Chỉ cần chọn
+\(n+1\). Lời giải đã rõ, nhưng muốn dùng định lý này trong một
+tệp mới, An phải tìm được nơi khai báo và biết cách nạp nó vào Lean.
 
 \begin{chaptergoals}
 Sau chương này, bạn có thể lần từ tên một định lý đến tệp khai báo,
@@ -14,7 +16,7 @@ dựng mô-đun cần thiết và ghi lại phiên bản để người khác ki
 kết quả trên một bản sao của dự án.
 \end{chaptergoals}
 
-\section{Mở bản sao được giao}
+\section{Kho mã này dùng bản Lean nào?}
 \label{sec:ch25-project-tree}
 \label{sec:project-versions}
 
@@ -29,11 +31,10 @@ lake exe cache get
 make check
 \end{Verbatim}
 
-Lệnh đầu chạy chương trình \texttt{cache} của Mathlib để lấy các
-tệp biên dịch sẵn, nếu có. Lệnh sau dựng các thư viện ví dụ, bài
-tập, lời giải và bản trình diễn của sách. Trước khi dựng mô-đun
-\texttt{Nota2}, An chạy \Verb|cat lean-toolchain|
-để xem dự án cần bản Lean nào.
+Lệnh đầu tải các tệp Mathlib đã biên dịch sẵn, nếu có. Lệnh sau
+kiểm tra các ví dụ, bài tập, lời giải và chương trình chạy thử của
+cả cuốn sách. An chỉ muốn thử một định lý. Trước khi chọn lệnh
+cho việc đó, An gõ \Verb|cat lean-toolchain| và đọc được một dòng.
 
 \begin{Verbatim}[fontsize=\small]
 leanprover/lean4:v4.33.0
@@ -52,7 +53,7 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
 \end{Verbatim}
 
-An tìm mục \texttt{mathlib} trong \texttt{lake-manifest.json}.
+An tìm mục \texttt{mathlib} trong \nolinkurl{lake-manifest.json}.
 Ở mục này, \texttt{inputRev} ghi commit được yêu cầu trong cấu hình,
 còn \texttt{rev} ghi commit Lake đã chọn. Cả hai cùng bắt đầu bằng
 \texttt{db584cd}. Tệp manifest giữ kết quả chọn phiên bản cho cả
@@ -64,7 +65,9 @@ không được nhắc tên trong \texttt{lakefile.toml}.
 \label{sec:ch25-package-module}
 \label{sec:ch25-build-targets}
 
-Theo vị trí README chỉ, An tìm tên định lý trong thư mục ví dụ.
+Người bạn cho biết định lý cần tìm có tên
+\Verb|propietat_arquimediana|. An dùng \texttt{rg} (ripgrep)
+để tìm dòng khai báo trong thư mục \texttt{LeanBook}.
 
 \begin{Verbatim}[fontsize=\small]
 rg -n '^theorem propietat_arquimediana' LeanBook
@@ -77,13 +80,16 @@ kiểu của định lý và cách chọn \(m=n+1\). Bổ đề
 
 \LeanCode{ch25-nota2}
 
-Tên mô-đun (\emph{module}) là \texttt{LeanBook.Ch25.Nota2}.
-Đọc tên này từ thư mục mã nguồn, mỗi dấu chấm ứng với một dấu
-gạch chéo trong đường dẫn đến tệp \texttt{.lean}. Tên đầy đủ
-\Verb|LeanBook.Ch25.propietat_arquimediana| lại đến từ khối
-\Verb|namespace LeanBook.Ch25|. Không gian tên (\emph{namespace})
-đặt tiền tố cho khai báo. Vì thế An tra định lý bằng tên đầy đủ
-vừa thấy, còn khi viết \texttt{import} thì dùng tên mô-đun.
+Đến đây có hai tên rất dễ nhầm. Khi viết \texttt{import}, An
+cần tên mô-đun (\emph{module}). Đọc đường dẫn từ thư mục mã
+nguồn, bỏ đuôi \texttt{.lean} và thay mỗi dấu gạch chéo bằng
+dấu chấm, An được \texttt{LeanBook.Ch25.Nota2}.
+
+Khi gọi định lý, An nhìn vào dòng \Verb|namespace LeanBook.Ch25|.
+Không gian tên (\emph{namespace}) cho biết tiền tố của khai báo.
+Ghép tiền tố này với tên định lý, ta được
+\nolinkurl{LeanBook.Ch25.propietat_arquimediana}. Tên tệp
+\texttt{Nota2} không xuất hiện trong tên định lý.
 
 An mở \texttt{LeanBook/Ch25.lean}. Tệp này nhập \texttt{Nota2}
 rồi gọi \texttt{\#check} để xem chữ ký và \texttt{\#print axioms}
@@ -128,24 +134,30 @@ Mẫu \texttt{LeanBook.+} chọn các mô-đun con có tên bắt đầu bằng
 không có tệp \texttt{LeanBook.lean}. Chẳng hạn, nếu An thêm tệp
 \nolinkurl{LeanBook/Ch25/GhiChu.lean} và chưa có tệp nào nhập nó,
 \Verb|lake build LeanBook| vẫn chọn tệp mới theo mẫu trên.
-Lệnh dựng riêng Chương~25 chỉ chọn mô-đun của chương và các
+Lệnh dựng riêng chương này chỉ chọn mô-đun của chương và các
 mô-đun nó nhập. Với \Verb|lake build|, Lake chọn \texttt{LeanBook},
 \texttt{Exercises} và \texttt{Solutions} theo \texttt{defaultTargets}.
 Lệnh \Verb|make check| trong README còn chọn thêm \texttt{Demos}.
 
-Trong dự án mẫu của Joaquim Puig, định lý ấy nằm ở chỗ khác.
-Cách bố trí của Puig cho thấy vì sao có dự án phải thêm dòng
-\texttt{import} khi muốn dựng cả thư viện. Puig tạo gói \texttt{quadern} bằng
-\Verb|lake new quadern math|. Mẫu \texttt{math} chọn thư viện
-\texttt{Quadern} làm đích mặc định. Tệp \texttt{Quadern.lean} là
-mô-đun tập hợp (\emph{umbrella module}) của thư viện. Ban đầu tệp
-này nhập \texttt{Quadern.Basic}. Khi thêm
-\texttt{Quadern/Nota1.lean} để dùng \texttt{\#check} và
-\texttt{Quadern/Nota2.lean} để viết chứng minh, Puig thêm hai
-dòng \Verb|import Quadern.Nota1| và \Verb|import Quadern.Nota2|.
-Lần dựng tiếp theo, Lake đi từ \texttt{Quadern.lean} đến cả hai tệp.
-Người dùng cũng có thể nhập \texttt{Quadern} để lấy các khai báo
-công khai từ những tệp đó.
+Vậy vì sao trong bài viết của Joaquim Puig, mỗi khi thêm một tệp,
+tác giả lại sửa cả \texttt{Quadern.lean}? Puig dùng lệnh
+\Verb|lake new quadern math| để tạo gói \texttt{quadern}. Với mẫu
+\texttt{math}, đích mặc định là thư viện \texttt{Quadern}. Lake
+bắt đầu từ mô-đun tập hợp (\emph{umbrella module})
+\texttt{Quadern.lean} rồi lần theo các dòng \texttt{import}.
+
+Ban đầu, tệp này chỉ nhập \texttt{Quadern.Basic}. Puig viết thêm
+\texttt{Quadern/Nota1.lean} để thử \texttt{\#check} và
+\texttt{Quadern/Nota2.lean} để chứng minh định lý. Sau đó Puig
+thêm hai dòng sau vào \texttt{Quadern.lean}.
+
+\begin{Verbatim}[fontsize=\small]
+import Quadern.Nota1
+import Quadern.Nota2
+\end{Verbatim}
+
+Ở lần dựng sau, Lake sẽ tìm đến cả hai tệp. Người dùng chỉ cần
+viết \Verb|import Quadern| để dùng các khai báo công khai trong đó.
 
 Trong \texttt{Nota2.lean} của Puig, \texttt{Mathlib.Tactic} cung cấp
 các lệnh chứng minh. Sau khi lấy \(n\) tùy ý, Puig dùng
@@ -160,7 +172,7 @@ lake +leanprover/lean4:v4.33.0 --offline new quadern math
 \end{Verbatim}
 
 Với tùy chọn \Verb|--offline|, lệnh trên chỉ tạo khung dự án.
-Ở một dự án mới, Lake tạo \texttt{lake-manifest.json} và thư mục
+Ở một dự án mới, Lake tạo \nolinkurl{lake-manifest.json} và thư mục
 \texttt{.lake/} ở bước tải và chốt các gói phụ thuộc.
 
 \section{Dùng định lý trong một tệp thử}
@@ -214,14 +226,18 @@ cập nhật các phụ thuộc rồi kiểm tra lại tệp đang mở.\footnot
 \section{Ghi lại phiên bản để người khác dựng lại}
 \label{sec:project-build-diagnosis}
 
-An muốn một người khác kiểm tra định lý mới trong cùng môi
-trường. Khi đọc lại manifest, An thấy gói \texttt{Cli} dù cấu hình
-gốc chỉ yêu cầu \texttt{mathlib}. An đọc
-\nolinkurl{.lake/packages/mathlib/lakefile.lean} và thấy Mathlib
-yêu cầu \texttt{importGraph}. Trong thư mục
-\texttt{.lake/packages/}, tệp \Verb|importGraph/lakefile.toml|
-yêu cầu \texttt{Cli} ở thẻ \texttt{v4.33.0}. Hình~\ref{fig:ch25-project-dependencies}
-ghi lại chuỗi yêu cầu này cùng vài phụ thuộc khác.
+An đã kiểm tra xong định lý. Để người bạn chạy lại được trên máy
+của mình, liệu chỉ cần báo phiên bản Lean và Mathlib? Trong
+\nolinkurl{lake-manifest.json} có một gói tên là \texttt{Cli}, dù
+\texttt{lakefile.toml} của sách chỉ yêu cầu \texttt{mathlib}.
+Ai đã yêu cầu gói này?
+
+An mở \nolinkurl{.lake/packages/mathlib/lakefile.lean} và thấy
+Mathlib cần \texttt{importGraph}. Đọc tiếp
+\nolinkurl{.lake/packages/importGraph/lakefile.toml}, An tìm
+được dòng yêu cầu \texttt{Cli} ở thẻ \texttt{v4.33.0}. Trên
+Hình~\ref{fig:ch25-project-dependencies}, hãy lần theo các mũi tên
+từ \texttt{LeanBook} đến \texttt{Cli}.
 
 \input{figures/ch25-project-dependencies}
 
@@ -260,15 +276,16 @@ An xem ba tệp về phiên bản đã đổi hay chưa bằng lệnh sau.
 git diff HEAD -- lean-toolchain lakefile.toml lake-manifest.json
 \end{Verbatim}
 
-Đổi một chứng minh thì dựng lại mô-đun liên quan. Nếu chủ ý đổi
-phiên bản gói trong cấu hình, An chạy \Verb|lake update| để Lake
-chọn lại các phiên bản và ghi manifest. Lần cập nhật cũng có thể
-đổi tệp toolchain và chạy bước lấy cache của Mathlib. Nếu An chỉ
-chọn bản Lean mới trong \texttt{lean-toolchain}, An cần kiểm tra
-Mathlib đã chốt có chạy được với bản mới hay không.
+Nếu chỉ sửa chứng minh, An dựng lại mô-đun liên quan. Khi chủ
+động đổi phiên bản thư viện trong cấu hình, An mới dùng
+\Verb|lake update| để Lake chọn lại các phiên bản và ghi vào
+tệp khóa. Lần cập nhật này có thể đổi cả \texttt{lean-toolchain}
+và tải lại các tệp Mathlib đã biên dịch. Nếu tự đổi phiên bản
+Lean trong \texttt{lean-toolchain}, An còn phải kiểm tra xem
+bản Mathlib đang dùng có tương thích hay không.
 
 Để gửi bản có thể dựng lại, An lưu mã nguồn, \texttt{lean-toolchain},
-\texttt{lakefile.toml} và \texttt{lake-manifest.json} trong cùng
+\texttt{lakefile.toml} và \nolinkurl{lake-manifest.json} trong cùng
 kho Git, cùng README ghi lệnh kiểm tra. Các thư mục tạo lại được,
 như \texttt{.lake/}, \texttt{book/generated/} và \texttt{build/},
 được ghi trong \texttt{.gitignore}. Một quy trình tích hợp liên tục
@@ -313,11 +330,11 @@ git -C .lake/packages/Cli rev-parse HEAD
 Lệnh dựng đề xuất (chưa chạy): lake build +LeanBook.Ch25
 \end{Verbatim}
 
-Đồng đội có thể đối chiếu dòng nhập và commit ngay trong bản sao
-của mình, rồi chạy lệnh dựng để kiểm tra kết quả. An mang theo
-cấu hình Lean và Mathlib đã kiểm tra khi chuyển sang phần thực hành ở
-Chương~\ref{ch:tu-dong-hinh-thuc-hoa}. Việc đầu tiên ở đó là đối chiếu
-phát biểu về ảnh của giao với đoạn mã được gửi kèm.
+Đến đây người bạn có thể chạy lại phép thử trên máy của mình.
+Với hai bản sao cùng dùng một phiên bản Lean và cùng các thư viện,
+An quay lại bài toán ban đầu. Lần này tệp Lean chạy trọn vẹn,
+nhưng ở dòng phát biểu có một chi tiết khiến An phải mở lại đề.
+Ta sẽ đọc hai tệp ấy ở Chương~\ref{ch:tu-dong-hinh-thuc-hoa}.
 
 \section{Bài tập}
 
@@ -357,25 +374,30 @@ nạp tiếp \texttt{Nota2}, nên Lean tìm thấy định lý và in chữ ký.
 Nếu nhập thẳng \texttt{LeanBook.Ch25.Nota2}, Lean in cùng chữ ký.
 Ở lần này, tệp thử nạp trực tiếp mô-đun khai báo định lý.
 
+\Needspace{12\baselineskip}
 \begin{exercise}[Tìm nguồn gốc của một gói phụ thuộc]
 \label{ex:ch25-trace-cli}
-Tìm các mục \texttt{mathlib}, \texttt{importGraph} và
-\texttt{Cli} trong \texttt{lake-manifest.json}. Đọc trường
-\texttt{inherited} và chỉ ra gói nào yêu cầu \texttt{Cli}.
-Giải thích phải giữ tệp nào để lần dựng sau chọn lại cùng
-commit của \texttt{Cli}.
+Hãy tìm ba gói \texttt{mathlib}, \texttt{importGraph} và \texttt{Cli}
+trong \nolinkurl{lake-manifest.json}. Trường \texttt{inherited} cho
+biết điều gì? Đọc thêm tệp cấu hình của từng gói để xác định gói nào
+yêu cầu \texttt{Cli}. Phải giữ tệp nào để lần dựng sau chọn lại
+đúng commit của \texttt{Cli}?
+
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch25-trace-cli}.}
 Mục \texttt{mathlib} có \texttt{inherited: false}, còn
 \texttt{importGraph} và \texttt{Cli} có \texttt{inherited: true}.
-Mathlib yêu cầu \texttt{importGraph}, rồi \texttt{importGraph}
-yêu cầu \texttt{Cli}. Trong manifest,
-mục \texttt{Cli} ghi thẻ \texttt{v4.33.0} ở \texttt{inputRev}
-và commit bắt đầu bằng \texttt{6130a478} ở \texttt{rev}.
-Giữ manifest để Lake dùng lại commit đã chốt. Gửi kèm
+Hai giá trị \texttt{true} chưa cho biết gói nào yêu cầu \texttt{Cli}.
+Ta phải xem lại các tệp cấu hình trong \texttt{.lake/packages/}.
+Tệp
+\nolinkurl{mathlib/lakefile.lean} nhắc đến \texttt{importGraph},
+còn \nolinkurl{importGraph/lakefile.toml} mới ghi yêu cầu về
+\texttt{Cli}. Tệp khóa \nolinkurl{lake-manifest.json} giữ cả thẻ
+\texttt{v4.33.0} ở \texttt{inputRev} và commit bắt đầu bằng
+\texttt{6130a478} ở \texttt{rev}. Giữ tệp khóa cùng
 \texttt{lakefile.toml} và \texttt{lean-toolchain} để người nhận
-có cùng cấu hình và bộ công cụ.
+dựng lại với đúng các phiên bản ấy.
 
 \chapterreferences
 Joaquim Puig,

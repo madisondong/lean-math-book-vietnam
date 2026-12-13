@@ -1,10 +1,13 @@
 \section{Homework 5, khảo sát B. Cặp phụ thuộc}
 \label{app:hw5-b}
 
-Chương~\ref{ch:structures} đã dùng một cặp phụ thuộc
-(\emph{dependent pair}) để ghép một danh sách với độ dài của nó.
-Ở đây ta so sánh bốn cách viết cặp phụ thuộc trong Lean, từ
-mệnh đề tồn tại đến \Verb|Σ'|.
+Ta biết \(3+3=6\). Nếu chỉ cần chứng minh tồn tại một số \(n\)
+sao cho \(n+n=6\), có thể viết \Verb|⟨3, rfl⟩|. Nếu cần
+lưu cả số \(3\) để dùng trong phép tính tiếp theo, ta vẫn có
+thể viết \Verb|⟨3, rfl⟩|. Vậy nhìn vào đâu để biết sau này có
+lấy được số \(3\) ra hay không? Hãy so sánh kiểu của ba ví dụ
+đầu rồi nhớ lại cặp phụ thuộc (\emph{dependent pair}) ở
+Chương~\ref{ch:structures}.
 
 \subsection{B.1. Dựng cặp và đọc mức vũ trụ}
 
@@ -111,10 +114,10 @@ bước đổi kiểu. Đó là trường hợp \Verb|psigma_proof_ext|.
 
 \LeanCode{hw5b-equality}
 
-Trong bảng, ``Chiếu chỉ các phép chiếu trực tiếp từ một cặp.
-Các ký hiệu \(u,v\) là mức vũ trụ. Miền \(A\) thuộc
-\(\mathrm{Type}(u)\) ở dòng \Verb|Sigma| và thuộc
-\(\mathrm{Sort}(u)\) ở các dòng còn lại.
+Trong bảng sau, cột “Phép chiếu” cho biết ta có thể lấy trực tiếp
+thành phần nào của cặp. Các ký hiệu \(u,v\) chỉ mức vũ trụ.
+Miền \(A\) thuộc \(\mathrm{Type}(u)\) ở dòng \Verb|Sigma| và
+thuộc \(\mathrm{Sort}(u)\) ở các dòng còn lại.
 
 \smallskip
 \begingroup
@@ -122,16 +125,16 @@ Các ký hiệu \(u,v\) là mức vũ trụ. Miền \(A\) thuộc
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.24}
 \noindent
-\begin{tabular}{@{}p{0.287\linewidth}p{0.185\linewidth}p{0.108\linewidth}p{0.30\linewidth}@{}}
+\begin{tabular}{@{}p{0.287\linewidth}p{0.165\linewidth}p{0.132\linewidth}p{0.30\linewidth}@{}}
 \textbf{Kiểu và vũ trụ} & \textbf{Trường thứ hai} &
-\textbf{Chiếu} & \textbf{Điều kiện bằng nhau}\\
+\textbf{Phép chiếu} & \textbf{Điều kiện bằng nhau}\\
 \hline
 \(\exists x:A,\ P(x)\)\newline \Verb|Prop| &
-Chứng minh \(P(x)\) &
+\raggedright Chứng minh \(P(x)\) &
 Không &
 \raggedright Hai chứng minh của cùng mệnh đề bằng nhau.\tabularnewline
 \Verb|Subtype P|\newline \(\mathrm{Sort}(\max(1,u))\) &
-Chứng minh \(P(x)\) &
+\raggedright Chứng minh \(P(x)\) &
 Cả hai &
 \raggedright Hai giá trị đầu bằng nhau.\tabularnewline
 \Verb|Sigma B|\newline \(\mathrm{Type}(\max(u,v))\) &

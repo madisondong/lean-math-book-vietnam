@@ -1,36 +1,39 @@
 \chapter{Tự động hình thức hóa}
 \label{ch:tu-dong-hinh-thuc-hoa}
 
-An vừa tìm lại được chứng minh trong \texttt{Nota2} thì nhận
-hai tệp từ một người trong nhóm. Tệp \texttt{paper.tex} là
-bản thảo về ảnh của giao hai tập hợp. Tệp \texttt{Draft.lean}
-là đoạn Lean người ấy đã dựng thành công. Nhóm muốn dùng kết
-quả này trong một chứng minh dài hơn. Trước khi đưa vào, An
-muốn biết chính xác Lean đã chứng minh mệnh đề nào.
+Trong \texttt{paper.tex}, An đọc thấy dấu bằng. Trong
+\texttt{Draft.lean}, ở đúng chỗ ấy lại là dấu \(\subseteq\).
+Lean đã chấp nhận chứng minh của người bạn, nhưng cả nhóm cần
+dùng đẳng thức ở bước tiếp theo. Có thể giữ lại phần nào của
+chứng minh cũ? Cần thêm giả thiết gì để đi theo chiều ngược lại?
 
 \section{An tách phát biểu ra khỏi chứng minh}
 \label{sec:ch26-formal-statement}
 
-An giữ hai tệp nhận được trong thư mục thực hành
-\nolinkurl{LeanBook/Ch26/Practice/}. Theo
-\href{https://github.com/madisondong/lean-math-book-vietnam/blob/dev/book/practice/ch26/README.md}{hướng dẫn thực hành},
-\Verb|make check-ch26| dựng và kiểm tra bộ mẫu của cả năm lượt.
-Nếu muốn tự gửi từng yêu cầu, lấy bộ đệm Mathlib trước rồi chép
-hai tệp từ gốc kho nếu chưa làm bước này.
+An sẽ nhờ một mô hình ngôn ngữ lớn (\emph{large language model},
+LLM) chuyển lập luận trên giấy thành mã Lean. Công việc này thường
+được gọi là tự động hình thức hóa (\emph{autoformalization}).
+Sau mỗi yêu cầu (\emph{prompt}), An đọc kết quả trước khi quyết
+định sẽ nhờ mô hình làm tiếp việc gì.
+
+Thư mục \nolinkurl{book/practice/ch26/outputs/} chứa cả bảy tệp
+của An. Chạy \Verb|make check-ch26| để dựng lại và kiểm tra bộ
+mẫu này. Bạn cũng có thể tự gửi lần lượt năm yêu cầu cho một
+công cụ có thể đọc tệp, ghi tệp và chạy lệnh. Trước hết, hãy
+mở thư mục gốc của kho mã rồi tạo thư mục thực hành theo
+\href{https://github.com/madisondong/lean-math-book-vietnam/blob/dev/book/practice/ch26/README.md}{hướng dẫn đi kèm}.
 
 \begin{Verbatim}[fontsize=\small,samepage=true]
+lake exe cache get Mathlib.Data.Set.Image
 mkdir LeanBook/Ch26/Practice &&
   cp book/practice/ch26/paper.tex book/practice/ch26/Draft.lean \
     LeanBook/Ch26/Practice/
 \end{Verbatim}
 
-Gửi các yêu cầu (\emph{prompt}) theo thứ tự cho công cụ có
-quyền đọc tệp và chạy lệnh. Sau mỗi lượt, mở thư mục cùng số
-trong \nolinkurl{book/practice/ch26/outputs/} để đối chiếu,
-rồi dùng các tệp vừa tạo cho lượt tiếp theo. Khi tự động
-hình thức hóa (\emph{autoformalization}), mô hình ngôn ngữ lớn
-(\emph{large language model}, LLM) có thể thử viết mã. An đọc
-lại phát biểu và kiểm tra kết quả từng lượt.
+Sau lượt đầu, hãy so kết quả của bạn với hai tệp trong
+\texttt{outputs/01/}. Cứ thế, mỗi lượt có một thư mục mang số
+tương ứng. Giữ bài làm của bạn trong \texttt{Practice/} để dùng
+cho lượt sau.
 
 Trong \texttt{paper.tex}, \(f(s)\) là ảnh của \(s\), tức tập
 các giá trị \(f(x)\) với \(x\in s\). Lean viết \Verb|f '' s|.
@@ -70,7 +73,7 @@ thực hành, dùng không gian tên \nolinkurl{LeanBook.Ch26.Practice}.
 \section{Đoạn mã cũ chứng minh điều gì?}
 \label{sec:ch26-image}
 
-Giờ An đặt \texttt{Draft.lean} cạnh \texttt{Showcase.lean}.
+An đặt \texttt{Draft.lean} cạnh \texttt{Showcase.lean}.
 Tên \Verb|image_inter_subset_draft| dẫn đến một mệnh đề với
 dấu bao hàm. Mã cho thấy vì sao chiều này đúng với mọi hàm.
 Nếu \(y\in f(s\cap t)\), mẫu \Verb|⟨x, hx, hxy⟩| lấy ra
@@ -79,11 +82,19 @@ Cùng một \(x\) làm chứng cho cả \(y\in f(s)\) và \(y\in f(t)\).
 
 \LeanCode{ch26-image-draft}
 
-An muốn biết giả thiết đơn ánh sẽ cần ở đâu. Trên \texttt{Bool},
-lấy \(s=\{\mathrm{true}\}\), \(t=\{\mathrm{false}\}\) và đặt
-\(f(x)=\mathrm{true}\) với mọi \(x\). Hai tập đầu vào rời nhau,
-nên ảnh của giao rỗng. Giao của hai ảnh vẫn chứa
-\(\mathrm{true}\). Vậy chiều bao hàm ngược sai với hàm hằng này.
+Thử đi ngược lại. Từ \(y\in f(s)\cap f(t)\), ta tìm được
+\(x\in s\) và \(z\in t\) với \(f(x)=f(z)=y\). Để đưa \(y\)
+vào \(f(s\cap t)\), ta cần \emph{một} phần tử thuộc cả hai tập.
+Điều gì bảo đảm hai phần tử vừa tìm được là một?
+
+Hãy nhìn hai mũi tên bên trái Hình~\ref{fig:ch26-images}.
+Với \(s=\{\mathtt{true}\}\), \(t=\{\mathtt{false}\}\) và hàm
+hằng \Verb|constTrue|, ta có thể lấy \(y=\mathtt{true}\).
+Cả hai tập đều có phần tử được gửi tới \(y\), nhưng giao của chúng
+rỗng. Bên phải, nếu thay hàm hằng bằng hàm đồng nhất thì hai ảnh
+lại rời nhau.
+
+\input{figures/ch26-images}
 
 Đoạn mã dưới đây kiểm tra phản ví dụ. Giả sử hai vế bằng
 nhau qua \Verb|h|. Dòng \Verb|rw [← h] at hy| chuyển mệnh đề
@@ -98,9 +109,10 @@ một \(x\) bằng cả \texttt{true} lẫn \texttt{false}.
 \section{An ghi lại bổ đề đã có và bước còn thiếu}
 \label{sec:ch26-paper-preparation}
 
-An có một chiều đã chứng minh và một chiều cần đơn ánh.
-Trước khi viết thêm mã, An muốn biết Mathlib trong dự án
-đã có kết quả nào. An tìm hai khai báo trong cùng tệp nguồn.
+Phản ví dụ cho thấy không thể bỏ hẳn giả thiết đơn ánh trong
+định lý. Còn khi \(f\) đơn ánh, đẳng thức \(f(x)=f(z)\) cho ngay
+\(x=z\). An đã biết cách chứng minh. Trước khi viết mã, An tìm
+xem Mathlib có sẵn những phần nào.
 
 \begin{Verbatim}[fontsize=\small,samepage=true]
 rg -n '^theorem image_inter(_subset)? ' \
@@ -122,7 +134,7 @@ Ghi chiều đã có và bước còn thiếu. Chỉ viết AUDIT.md.
 \end{Verbatim}
 
 \Needspace{9\baselineskip}
-An mở \texttt{AUDIT.md} và đọc được những ý sau.
+An tóm tắt kết quả trong \texttt{AUDIT.md} để chuẩn bị cho lượt sau.
 
 \begin{Verbatim}[fontsize=\small,samepage=true]
 - Draft.lean chứng minh bao hàm thuận với mọi hàm.
@@ -133,9 +145,9 @@ An mở \texttt{AUDIT.md} và đọc được những ý sau.
 - Viết rõ chiều ngược để thấy chỗ dùng đơn ánh.
 \end{Verbatim}
 
-Bổ đề \Verb|Set.image_inter| đủ để kết thúc bài toán ngay.
-An chọn dùng lại bao hàm trong \texttt{Draft.lean} và viết rõ
-chiều ngược để người đọc thấy chỗ dùng giả thiết đơn ánh.
+Khi cần dùng đẳng thức này, An có thể gọi ngay \Verb|Set.image_inter|. Người bạn còn muốn
+biết chứng minh cũ thiếu bước nào. An giữ chiều thuận trong
+\texttt{Draft.lean} và viết riêng chiều ngược.
 
 \section{Từ lập luận trên giấy đến mã Lean}
 \label{sec:ch26-paper-blueprint}
@@ -196,18 +208,23 @@ Từ gốc kho, chạy lake build +LeanBook.Ch26.Practice.Proof.
 Nếu kẹt, ghi mục tiêu Lean và các giả thiết tại bước đó.
 \end{Verbatim}
 
-Trong \nolinkurl{outputs/04/Proof.lean}, \Verb|refine| điền
-chứng minh chiều thuận và để lại mục tiêu cho chiều ngược.
-Sau khi có \(x=z\), \Verb|subst z| thay \(z\) bằng \(x\), nên
-\(z\in t\) cho \(x\in t\). Mã in dưới đây gọi hai phần tử
-là \(a,b\) và dùng \Verb|hab.symm ▸ hb| để chuyển chứng minh
-\(b\in t\) thành \(a\in t\). Cả hai lấy phần tử đã chọn từ
-\(s\) làm chứng cho \(y\in f(s\cap t)\).
+Hãy dừng ở dòng \Verb|have hxz| trong \nolinkurl{outputs/04/Proof.lean}.
+Hai giả thiết \Verb|hx : f x = y| và \Verb|hz : f z = y| đều có
+\(y\) ở vế phải. Đảo chiều \Verb|hz| rồi nối với \Verb|hx|, ta
+được \(f(x)=f(z)\). Đến đây mới dùng \Verb|hf| để suy ra \(x=z\).
+Sau lệnh \Verb|subst z|, giả thiết \Verb|hzt : z ∈ t| trở thành
+\Verb|hzt : x ∈ t|. Ta đã có đúng phần tử chung cần tìm.
+
+Mã dưới đây gọi hai phần tử là \(a,b\). Ở đầu chứng minh,
+\Verb|apply| dùng ngay chiều thuận, giống như \Verb|refine|
+trong bản thực hành. Ở cuối, thay vì đổi \(b\) thành \(a\) trong
+cả ngữ cảnh, ta chỉ đổi trong chứng minh \Verb|hb : b ∈ t|.
+Vì cần đi từ \(b\) về \(a\), ta dùng \Verb|hab.symm ▸ hb|.
 
 \Needspace{10\baselineskip}
 \LeanCode{ch26-image-correct}
 
-\section{An chạy lại phép kiểm tra trước khi giao mã}
+\section{Lean vừa kiểm tra mệnh đề nào?}
 \label{sec:ch26-paper-checks}
 
 \texttt{Proof.lean} còn có
@@ -253,11 +270,12 @@ cho biết mã ấy chỉ chứng minh một bao hàm.
 \section{An giao lại phát biểu và chứng minh}
 \label{sec:ch26-paper-library}
 
-An gửi đề toán có nhãn \nolinkurl{thm:image_inter}, phát biểu
-trong \texttt{Showcase.lean} và chứng minh trong \texttt{Proof.lean}.
-Ghi chú kèm mã commit và lệnh dựng như ở
-Chương~\ref{ch:phan-tich-du-an}. Người nhận có thể dựng lại
-rồi đọc chiều bao hàm ngược trong \texttt{refactored.tex}.
+An gửi cả thư mục thực hành. Người bạn cần \texttt{Draft.lean}
+và \texttt{Showcase.lean} để dựng \texttt{Proof.lean}, bởi tệp
+này nhập cả hai mô-đun. Để đối chiếu với đề, bạn ấy có thể mở
+\texttt{paper.tex} ở nhãn \nolinkurl{thm:image_inter}, rồi đọc
+chiều ngược trong \texttt{refactored.tex}. Ghi chú của An kèm mã
+commit và lệnh dựng đã thử ở lượt cuối.
 
 Trong kho sách, lời giải tương ứng ở \texttt{LeanBook/Ch26.lean}.
 Lệnh dưới đây dựng ví dụ ấy cùng lời giải hai bài cuối chương.
@@ -266,18 +284,31 @@ Lệnh dưới đây dựng ví dụ ấy cùng lời giải hai bài cuối ch�
 lake build +LeanBook.Ch26 +Solutions.Ch26
 \end{Verbatim}
 
-\paragraph{Khi làm với một bài báo.}
-Trong ví dụ về cơ sở Schauder, \texttt{Showcase.lean} dùng
-\nolinkurl{IsStronglyContinuousGroup} của dự án và
-\nolinkurl{SchauderBasis} của Mathlib. Nếu chứng minh dài bị
-kẹt, ghi lại mục tiêu, các giả thiết và lệnh dựng gần nhất
-đã qua (mục 3.4, 4.4 và 4.11--4.12).
+\paragraph{Nếu thay bài tập bằng một bài báo.}
+Năm yêu cầu ở đây được viết riêng cho bài toán ảnh của giao.
+Trong \href{https://functionalanalysismadrid.com/lean_guide.pdf\#page=15}{mục~4.4
+của hướng dẫn do Liehr, Muñoz-Lahoz và Taylor biên soạn},
+người viết đã có \texttt{Showcase.lean} trước lượt đầu. Họ kiểm
+tra các kết quả mà bài báo dùng, rà lại chứng minh, viết lại bản
+thảo, lập bản thiết kế rồi mới yêu cầu viết mã. Với bài toán của
+An, lập luận chỉ dài vài dòng. Vì thế ta dành lượt đầu để viết
+phát biểu, gộp việc sửa bản thảo và lập bản thiết kế ở lượt ba,
+rồi dành riêng lượt cuối để đối chiếu kết quả.
 
-Với Palomar, chương trình đối chiếu (\emph{comparator}) kiểm
-tra chứng minh theo phát biểu Lean đã chốt. Hồ sơ chỉ khai báo
-cần kiểm, commit và phạm vi rà soát. Tác giả đối chiếu thêm với
-định lý trên giấy (mục 4.5 và 4.10). Mục 5 bàn cách đặt tên,
-chọn tệp và viết chú thích cho bổ đề dùng chung.
+Trong ví dụ về cơ sở Schauder ở mục~3.4 của hướng dẫn, muốn
+hiểu hết giả thiết, ta phải mở định nghĩa
+\nolinkurl{IsStronglyContinuousGroup} của dự án. Muốn biết kết
+luận cung cấp những dữ liệu nào, ta lại phải đọc cấu trúc
+\nolinkurl{SchauderBasis} trong Mathlib. Cách làm vẫn như khi
+An mở \Verb|ImageInterStatement| để tìm dấu bằng.
+
+Khi nộp kết quả lên Palomar (mục~4.10), tác giả chỉ rõ bản mã
+bằng mã commit đầy đủ. Tệp \texttt{comparator.json} liệt kê các
+khai báo mà chương trình đối chiếu (\emph{comparator}) cần kiểm
+tra. Tệp \texttt{formalization.yaml} ghi ai đã tham gia, cách
+dùng AI, phạm vi rà soát và những khác biệt đã biết giữa bài báo
+và phát biểu Lean. Đọc hai tệp này giúp ta biết phần nào đã được
+máy kiểm tra và phần nào cần đối chiếu với bài báo.
 
 Trước khi rời bài toán, An thử hai biến thể.
 Bài~\ref{ex:ch26-preimage} đổi ảnh thành nghịch ảnh để xem
@@ -285,6 +316,7 @@ có còn cần giả thiết đơn ánh hay không.
 Bài~\ref{ex:ch26-image-characterization} suy ngược tính đơn ánh
 từ đẳng thức về ảnh.
 
+\Needspace{22\baselineskip}
 \section{Bài tập}
 
 \begin{exercise}[Giả thiết thừa trong công thức nghịch ảnh]
@@ -345,4 +377,4 @@ và dùng \Verb|rw [← h {x} {y}] at hmem| để áp dụng đẳng thức.
 Lukas Liehr, David Muñoz-Lahoz và Mitchell A. Taylor,
 \href{https://functionalanalysismadrid.com/lean_guide.pdf}{\emph{A Beginner's Guide on How to Autoformalize Mathematics in Lean}},
 mục~3.2, 3.4 và 4–5.
-\href{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}{Kiểm tra chứng minh trong Lean}.
+\href{https://lean-lang.org/doc/reference/4.33.0/ValidatingProofs/}{Kiểm tra chứng minh trong Lean}.

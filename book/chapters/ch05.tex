@@ -13,12 +13,20 @@ Sau chương này, bạn có thể
 
 \section{Kiểu của một chứng minh}
 
-Chương~4 tạm dùng \texttt{Proof p} cho kiểu của chứng minh
-mệnh đề \(p\). Trong Lean, chính \(p\) là kiểu ấy. Nếu
-\(p:\texttt{Prop}\), ta đọc \(h:p\) là “\(h\) chứng minh \(p\)”.
-Đó là \emph{tương ứng Curry–Howard}
-(\emph{Curry–Howard correspondence}). \texttt{Prop} là
-vũ trụ chứa các mệnh đề.
+Hãy đặt hai dòng \texttt{my\_theorem} và \texttt{and\_swap}
+ở cuối Chương~\ref{ch:vu-tru-kieu-phan-doan} cạnh nhau.
+Trong mô hình \texttt{LogicModel}, ta viết \texttt{h : Proof p}
+để nói rằng \(h\) chứng minh \(p\). Trong Lean, chỉ cần viết
+\texttt{h : p}. Nếu \(p:\texttt{Prop}\) thì chính \(p\) là
+kiểu của các chứng minh của nó. Vũ trụ \texttt{Prop} gồm
+những mệnh đề như vậy.
+
+Bây giờ xét một hàm nhận \texttt{h : p} và trả về một chứng
+minh của \(q\). Kiểu của hàm là \(p\to q\), cũng là mệnh đề
+ta muốn chứng minh. Vì thế trong \texttt{and\_swap}, chỉ cần
+viết hàm bằng \texttt{fun}, ta không cần thêm bước
+\texttt{imp\_intro}. Đây là một ví dụ về \emph{tương ứng
+Curry–Howard} (\emph{Curry–Howard correspondence}).
 
 Cách hiểu Brouwer–Heyting–Kolmogorov (BHK) cho biết cần
 cung cấp gì để chứng minh một mệnh đề ghép trong logic kiến thiết.
@@ -41,10 +49,11 @@ chứng minh vế phải.
 Tương tự, \texttt{Prod} ghép hai giá trị và \texttt{And}
 ghép hai chứng minh.
 
-Ta cần biết chọn vế nào để chứng minh một phép tuyển.
-Logic kiến thiết không có quy tắc chung để chứng minh
-\(p\lor\neg p\) cho mọi \(p\). Chương~6 trình bày cách
-dùng nguyên lý này trong logic cổ điển.
+Nếu chưa biết gì về \(p\), ta chọn vế nào để chứng minh
+\(p\lor\neg p\)? Trong logic kiến thiết (\emph{constructive logic}),
+ta không thể chứng minh công thức này cho mọi \(p\).
+Chương~\ref{ch:phu-dinh-co-dien} trình bày nguyên lý bài trung
+trong logic cổ điển (\emph{classical logic}).
 
 \section{Dựng và tách một phép hội}
 
@@ -57,25 +66,39 @@ ghép theo thứ tự mới bằng \texttt{And.intro}.
 \texttt{reorder} đổi chỗ hai thành phần của một cặp
 dữ liệu theo cách tương tự.
 
-\texttt{theorem} đặt tên cho một chứng minh. Ở đây,
-\texttt{def} đặt tên cho hàm \texttt{reorder}. Trong ghi
-chép, \texttt{sorry} đánh dấu chỗ chứng minh còn thiếu.
-Khi dùng \texttt{noncomputable}, như trong ví dụ ở chương~4,
-Lean bỏ qua bước sinh mã thực thi và vẫn kiểm tra kiểu
-của biểu thức sau \texttt{:=}.
+Ta dùng \texttt{theorem} khi đặt tên cho một chứng minh.
+Với hàm xử lý dữ liệu như \texttt{reorder}, ta dùng \texttt{def}.
+Trong bản nháp của bài giảng, \texttt{sorry} đánh dấu chỗ còn
+thiếu chứng minh. Hãy phân biệt nó với \texttt{noncomputable}
+ở Chương~\ref{ch:vu-tru-kieu-phan-doan}. Từ khóa này cho phép
+bỏ qua bước sinh mã thực thi, còn Lean vẫn kiểm tra kiểu của
+biểu thức sau \texttt{:=}.
 
 \section{Dựng và dùng một phép tuyển}
 
 \LeanCode{ch05-or}
 
-Để dùng \texttt{h : p ∨ q}, hãy chứng minh cùng một
-mục tiêu \(r\) trong hai trường hợp. \texttt{Or.elim h}
-nhận các hàm \(p\to r\) và \(q\to r\).
-Trong \texttt{or\_commutes}, mục tiêu là \(q\lor p\).
-Nếu có \(p\), dùng \texttt{Or.inr} để chọn vế phải.
-Nếu có \(q\), dùng \texttt{Or.inl} để chọn vế trái.
-\texttt{shared\_result} viết cách xét hai trường hợp
-này cho một mục tiêu \(r\) bất kỳ.
+Từ \(p\land q\), ta lấy được ngay \(p\). Từ \(p\lor q\),
+ta chưa thể làm vậy, vì có thể chỉ \(q\) đúng. Để dùng
+\texttt{h : p ∨ q} chứng minh \(r\), ta phải chỉ ra cách suy
+ra \(r\) trong cả hai trường hợp. Đó là lý do \texttt{Or.elim h}
+nhận hai hàm có kiểu \(p\to r\) và \(q\to r\).
+
+Trong \texttt{or\_commutes}, đích chung của hai hàm là
+\(q\lor p\). Ở nhánh trên của Hình~\ref{fig:ch05-or-elim},
+ta có \(p\). Vì \(p\) đứng bên phải trong kết luận,
+ta dùng \texttt{Or.inr}. Ở nhánh dưới, ta có \(q\) nên
+dùng \texttt{Or.inl}. Định lý \texttt{shared\_result}
+giữ nguyên cách xét trường hợp ấy cho một đích \(r\) bất kỳ.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch05-or-elim}
+  \caption{Đổi thứ tự hai vế của phép tuyển. Tên hàm dựng
+    ở mỗi nhánh phụ thuộc vào vị trí của \(p\) hoặc \(q\)
+    trong kết luận \(q\lor p\).}
+  \label{fig:ch05-or-elim}
+\end{figure}
 
 \subsection{Khi cần biết dữ liệu đến từ vế nào}
 
@@ -100,11 +123,16 @@ giải thích vì sao hai cách dựng ấy cho chứng minh bằng nhau.
 
 \section{Kiểm tra phát biểu trước khi chứng minh}
 
-Cuối buổi 5, mệnh đề mang tên \texttt{and\_or\_assoc} trong ghi
-chép là
+Cuối tệp \texttt{Lecture5.lean}, ta gặp một chứng minh còn
+bỏ ngỏ. Phát biểu \texttt{and\_or\_assoc} là
 \[
   p\lor(q\land r)\to(p\lor q)\land r.
 \]
+Thử xét hai trường hợp như vừa làm. Nếu biết \(q\land r\),
+ta có đủ cả \(q\) lẫn \(r\). Nhưng nếu chỉ biết \(p\), ta
+lấy chứng minh của \(r\) ở đâu? Câu hỏi này gợi ra cách tìm
+phản ví dụ.
+
 Lấy \(p=\mathrm{True}\), \(q=\mathrm{False}\) và \(r=\mathrm{False}\).
 Vế trái đúng vì \(p\) đúng. Nếu phép kéo theo trên đúng,
 thành phần phải của kết luận sẽ chứng minh \texttt{False}.
@@ -148,8 +176,8 @@ Xét hai vế của \((p\lor q)\lor r\). Nếu vế \(p\lor q\)
 cho \(p\), đưa thẳng chứng minh ấy vào vế trái của kết luận.
 Nếu có \(q\), dùng \texttt{Or.inl} để dựng \(q\lor r\).
 Nếu có \(r\), dùng \texttt{Or.inr} để dựng \(q\lor r\).
-Trong hai trường hợp sau, \(q\lor r\) vào vế phải của kết
-luận. Ở phần thứ hai, \texttt{Or.elim} áp dụng \(p\to r\)
+Trong hai trường hợp sau, dùng \texttt{Or.inr} ở bước cuối
+để suy ra \(p\lor(q\lor r)\) từ \(q\lor r\). Ở phần thứ hai, \texttt{Or.elim} áp dụng \(p\to r\)
 hay \(q\to r\) theo chứng minh mà giả thiết \(p\lor q\) cung cấp.
 \LeanCode{ch05-old-2-solution}
 
@@ -192,10 +220,12 @@ hai hàm lần lượt là \texttt{false} và \texttt{true}.
 \subsection{Bài luyện theo Homework 2}
 
 Các câu 3.1–3.5 trở lại năm luật của mô hình \texttt{Proof}
-với các hằng sẵn có. Hai phép với dấu kéo theo giờ dùng
-trực tiếp biểu thức \texttt{fun} và phép áp dụng hàm. Câu
-3.6 dùng chẩn đoán có chủ đích để phân biệt khai báo một
-số với khai báo một định lý. Câu 3.7 so sánh cách
+bằng các hằng sẵn có. Để chứng minh \(A\to B\), ta viết
+một hàm bằng \texttt{fun}. Để dùng giả thiết \(A\to B\), ta
+áp dụng hàm ấy cho một chứng minh của \(A\). Ở câu 3.6,
+hãy thử thay \texttt{def} bằng \texttt{theorem} khi khai báo
+một số tự nhiên. Lean báo lỗi vì \texttt{Nat} không phải là
+một mệnh đề. Câu 3.7 so sánh cách
 \texttt{def} và \texttt{theorem} thu nhận biến đã khai báo
 bằng \texttt{variable}. Nếu một giả thiết chỉ xuất hiện
 trong thân chứng minh, hãy đưa nó vào phát biểu để người
@@ -214,11 +244,11 @@ liệu đòi hai phép hợp trả lại đúng dữ liệu ban đầu.
 \begin{itemize}
   \item Peter Selinger, \emph{Lean for Mathematics}, buổi 5, ngày
     22 tháng 9 năm 2026.
-    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture5.pdf}{Lecture 5, tr.~1–2},
-    bản chép \texttt{Lecture5.md}, và
+    \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture5.pdf}{Lecture 5, tr.~1–2}
+    và
     \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture5.lean}{mã Lean của buổi học}.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework2.lean}{Homework 2},
-    câu 3.1–3.7, và
+    các câu 3.1–3.7 và khảo sát C. Xem thêm
     \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework3.lean}{Homework 3},
     câu 1.2 về phép phân phối.
   \item Florent Schaffhauser, \emph{Lean Compact Course},

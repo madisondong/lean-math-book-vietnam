@@ -8,18 +8,26 @@ rồi dùng cùng cách viết để lưu phép toán và các luật của mộ
 
 \section{Mệnh đề tồn tại và cặp phụ thuộc}
 
-Ta tiếp tục khai báo lại các mệnh đề của các chương trước.
-\texttt{False} không có hàm dựng, nên \texttt{nomatch h} trong
-\texttt{False.elim} dùng được với bất kỳ kết luận \(q\) nào.
-Trong \texttt{Exists.elim}, nhánh \texttt{intro} cho ta phần tử
-làm chứng \(x\) và chứng minh của \(P(x)\) để suy ra \(q\).
+Giả sử ta đã chứng minh tồn tại một danh sách gồm đúng hai
+giá trị Boolean. Ta có thể lấy phần tử đầu của danh sách ấy để
+tính tiếp không? Câu trả lời tùy thuộc vào kiểu của kết quả ta
+đã lưu.
+
+Hãy xem lại hai quy tắc suy luận. Vì \texttt{False} không có
+hàm dựng, \texttt{False.elim} dùng \texttt{nomatch h} để suy
+ra một mệnh đề \(q\) bất kỳ. Với \texttt{Exists.elim}, ta xét
+nhánh \texttt{intro} để có phần tử làm chứng \(x\) và chứng
+minh của \(P(x)\). Hàm \texttt{next} nhận cả hai đối số ấy
+để chứng minh \(q\).
 \LeanCode{ch11-false-exists}
 
-\texttt{Exists P} thuộc \texttt{Prop}. Nếu cần giữ phần tử làm
-chứng để lấy ra và tính toán, ta có thể dùng kiểu con
-(\emph{subtype}) \texttt{\{x : A // P x\}}. Mỗi giá trị của
-kiểu con gồm \(x\) và một chứng minh của \(P(x)\). Phép chiếu
-(\emph{projection}) cho phép lấy \(x\) ra.
+Hãy chú ý đến điều kiện \texttt{q : Prop}. Quy tắc trên cho
+phép dùng \(x\) trong chứng minh một mệnh đề khác. Ta không thể
+dùng quy tắc ấy để trả về một danh sách cho chương trình. Muốn
+giữ dữ liệu để tính tiếp, ta có thể dùng kiểu con
+(\emph{subtype}) \texttt{\{x : A // P x\}}. Mỗi giá trị của kiểu
+này gồm \(x\) và một chứng minh của \(P(x)\). Phép chiếu
+(\emph{projection}) thứ nhất lấy ra \(x\).
 
 Để tạo một giá trị của kiểu \(\Sigma_{x:A} B(x)\)
 (\emph{Sigma type}), chọn \(x:A\) rồi chọn một giá trị
@@ -50,6 +58,13 @@ thuộc này cho một họ kiểu bất kỳ.\footnote{Xem
 
 \LeanCode{ch11-sigma-projection}
 
+Với cặp cụ thể ở hình, \texttt{p.2.1} là danh sách
+\texttt{[true, false]}, còn \texttt{p.2.2} chứng minh rằng
+danh sách ấy có độ dài \(2\). Ta có thể đọc trực tiếp phần tử
+đầu \texttt{true} bằng cách khớp mẫu trên danh sách. Với một
+\texttt{p : Sigma BoolList} bất kỳ, độ dài có thể bằng \(0\),
+nên ta vẫn phải xét cả trường hợp danh sách rỗng.
+
 Ký hiệu \texttt{Σ'} cho phép thành phần thứ hai là
 một chứng minh. Hai hàm \texttt{toPSigma} và \texttt{ofPSigma}
 chuyển qua lại giữa trường hợp này và kiểu con.
@@ -64,7 +79,7 @@ Một \texttt{Point} có hai tọa độ tự nhiên. Khai báo
 \texttt{structure} đặt tên cho từng thành phần, gọi là trường
 (\emph{field}). Ta có thể tạo điểm bằng hàm dựng \texttt{Point.mk},
 viết \texttt{⟨2, 3⟩}, hoặc gán giá trị cho các trường sau
-\texttt{where}. Cả hai tọa độ có mặc định \(0\), nên ta chỉ
+\texttt{where}. Cả hai tọa độ đều có giá trị mặc định \(0\), nên ta chỉ
 cần ghi những tọa độ muốn đổi. Để lấy tọa độ đầu, viết
 \texttt{Point.x p} hoặc \texttt{p.x}.
 \LeanCode{ch11-point}
@@ -90,29 +105,40 @@ Trường \texttt{mul} có thể dùng trường \texttt{carrier} đã khai
 báo, còn \texttt{mul\_assoc} nêu luật kết hợp của \texttt{mul}.
 \LeanCode{ch11-bundled-group}
 
+Cách đọc tên trường phụ thuộc vào ví dụ đang xét.
 Trong nhóm cộng các số nguyên, \(\star\) là phép cộng, đơn vị là
 \(0\), nghịch đảo của \(a\) là \(-a\). Các bổ đề
 \texttt{Int.add\_assoc}, \texttt{Int.zero\_add} và
 \texttt{Int.add\_left\_neg} cung cấp đúng ba chứng cứ cần thiết.
 
 Khai báo này chỉ yêu cầu tính kết hợp, đơn vị trái và nghịch đảo
-trái. Ba luật đủ để chứng minh luật giản ước trái
+trái. Ta sẽ dùng chúng để chứng minh luật giản ước trái
 (\emph{left cancellation}). Từ \(a\star b=a\star c\), nhân cả
 hai vế với \(a^{-1}\) ở bên trái. Dùng tính kết hợp rồi thay
 \(a^{-1}\star a=e\), ta được \(b=c\). Bổ đề
 \texttt{undo\_left} viết gọn phép tính này.
 \LeanCode{ch11-cancel}
 
-Đặt \(c=a^{-1}\). Hai vế của \(c\star(a\star e)=c\star a\)
-đều bằng \(e\). Giản ước \(c\) cho luật đơn vị phải
-\(a\star e=a\). Sau đó, từ
-\(c\star(a\star c)=e\star c=c=c\star e\), giản ước \(c\) một
-lần nữa để được luật nghịch đảo phải \(a\star c=e\).
+Làm sao suy ra hai luật bên phải mà không dùng trước một
+trong hai luật ấy? Đặt \(c=a^{-1}\). Bổ đề \texttt{undo\_left}
+cho \(c\star(a\star b)=b\) với mọi \(b\). Ta lần lượt chọn hai
+giá trị của \(b\).
+\[
+  \begin{aligned}
+    c\star(a\star e)&=e=c\star a,\\
+    c\star(a\star c)&=c=c\star e.
+  \end{aligned}
+\]
+Ở dòng đầu, đẳng thức thứ hai là luật nghịch đảo trái. Giản ước
+\(c\) cho \(a\star e=a\). Vì \(a\) tùy ý, ta đã có luật đơn vị
+phải cho mọi phần tử, kể cả \(c\). Nhờ đó ta viết được đẳng
+thức thứ hai ở dòng dưới. Giản ước \(c\) lần nữa cho
+\(a\star c=e\).
 \LeanCode{ch11-right-laws}
 
 \subsection{Từ nửa nhóm đến nhóm}
 
-Homework 6 xây các cấu trúc theo từng tầng. \texttt{Semigroup}
+Trong Homework 6, ta lần lượt bổ sung các phép toán và các luật đi kèm. \texttt{Semigroup}
 lưu một kiểu nền khác rỗng và một phép toán kết hợp. Thêm
 đơn vị hai phía để được \texttt{Monoid}, rồi thêm nghịch đảo
 hai phía để được \texttt{Group}. Khi viết \texttt{a : S} với
@@ -126,7 +152,7 @@ phía. \texttt{IsGroup S} còn yêu cầu mỗi phần tử có nghịch đảo
 \LeanCode{ch11-hierarchy}
 
 Trong \texttt{monoid\_is\_monoid}, lấy đơn vị và các luật từ
-cấu trúc đã cho. Nếu \(c\) lũy đẳng, tức \(c\star c=c\), luật
+cấu trúc đã cho. Trong một nhóm, nếu \(c\) lũy đẳng, tức \(c\star c=c\), luật
 đơn vị phải cho \(c\star c=c\star e\). Giản ước trái suy ra
 \(c=e\). Tệp lời giải chứng minh cả hai luật giản ước và thêm
 luật giao hoán vào \texttt{Ab}.
@@ -162,9 +188,14 @@ Hai đường ép kiểu đi từ cùng một kiểu đến cùng một kiểu �
 tạo thành một hình thoi ép kiểu (\emph{coercion diamond}). Khi
 gặp hình thoi như vậy, có thể viết rõ từng phép chiếu và thử
 \texttt{rfl} để kiểm tra hai đường có bằng nhau theo định nghĩa
-hay không. \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture4.html#22}{Florent Schaffhauser, buổi 4, hình ép kiểu ở trang 22}.
+hay không. \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture4.html\#22}{Florent Schaffhauser, buổi 4, hình ép kiểu ở trang 22}.
 
 \section{Bài tập}
+
+Khi mở \texttt{Exercises/Ch11.lean}, lưu ý rằng
+Bài~\ref{ex:ch11-old-5} gồm ba mục 11.5–11.7 trong tệp.
+Bài~\ref{ex:ch11-old-6} ứng với mục 11.8. Hai bài cuối nằm
+ở phần thực hành của \emph{Lean Compact Course}.
 
 \begin{exercise}[Giá trị mặc định]
 \label{ex:ch11-old-1}
@@ -223,11 +254,11 @@ Câu 1.4 xử lý giả thiết \texttt{Logic.False} bằng
 minh tồn tại bằng mẫu \texttt{.intro x hx}, rồi truyền cả
 \texttt{x} và \texttt{hx} cho \texttt{k} để được kết luận
 \texttt{q}. Đoạn mã đặt ký hiệu \(\land\) cho phép hội tự
-khai báo ở Chương~10, theo cách viết của đề gốc.
+khai báo ở Chương~\ref{ch:indexed-predicates}, theo cách viết của đề gốc.
 
 Ở 1.7, từ một \(x\) thỏa \(P(x)\land Q(x)\), dùng cùng \(x\)
-để dựng một chứng minh tồn tại cho mỗi vị từ. Chiều ngược lại
-sai. Chọn \texttt{true} làm chứng cho \(x=\mathrm{true}\) và
+để dựng một chứng minh tồn tại cho mỗi vị từ. Ở câu 1.8, ta muốn bác bỏ chiều ngược lại.
+Chọn \texttt{true} làm chứng cho \(x=\mathrm{true}\) và
 \texttt{false} cho \(x=\mathrm{false}\). Nếu một \(x\) thỏa cả
 hai thì nối hai đẳng thức sẽ cho \(\mathrm{true}=\mathrm{false}\),
 mâu thuẫn vì chúng là hai hàm dựng khác nhau.
@@ -250,8 +281,10 @@ và đơn vị theo từng tọa độ. \texttt{Prod.ext} ghép hai đẳng th�
 tọa độ để chứng minh luật của tích. Ở 5.4, đảo thứ tự hai đối số
 nên hai luật đơn vị đổi vai, còn luật kết hợp dùng theo chiều ngược.
 Đảo hai lần cho lại cấu trúc cũ. Câu 5.5 dùng hợp thành và hàm
-đồng nhất. Trong 5.6, tích \(eM.\mathrm{one}\) vừa bằng \(e\)
-theo luật đơn vị phải vừa bằng \(M.\mathrm{one}\) theo giả thiết.
+đồng nhất. Ở câu 5.6, gọi \(u\) là đơn vị
+\texttt{M.one} và giả sử \(e\) là đơn vị trái. Khi ấy
+\(e=e\star u=u\). Đẳng thức đầu dùng luật đơn vị phải của \(u\),
+đẳng thức sau dùng giả thiết về \(e\).
 
 \LeanCode{ch11-old-5-solution}
 
@@ -260,7 +293,7 @@ nhân bên trái với \(a^{-1}\). Nhờ kết hợp và luật nghịch đảo
 trái, hai vế rút gọn lần lượt thành \(1b=b\) và \(1c=c\).
 Để chứng minh đơn vị phải ở 6.3, đặt \(d=a^{-1}\). Ta có
 \(d(a1)=(da)1=1=da\), nên giản ước \(d\) cho \(a1=a\).
-Tiếp theo \(d(ad)=(da)d=d=d1\); giản ước \(d\) một lần nữa
+Tiếp theo \(d(ad)=(da)d=d=d1\). Giản ước \(d\) một lần nữa
 cho \(ad=1\). Đoạn mã dưới gọi các định lý đã chứng minh ở
 mục về nhóm đóng gói.
 
@@ -278,7 +311,7 @@ thừa số chung trong giả thiết.
 \begin{exercise}[Hình chữ nhật và mẫu tên trường]
 \label{ex:ch11-old-6}
 Trong Homework 7, câu 24.1–24.2, dùng cấu trúc \texttt{Rect}
-có mặc định \(1\) ở cả hai cạnh. Khai báo \texttt{unitSquare},
+với chiều rộng và chiều cao mặc định đều là \(1\). Khai báo \texttt{unitSquare},
 \texttt{wide} và \texttt{tall} như mô tả trong tệp bài tập.
 Viết \texttt{Rect.area} bằng mẫu tên trường. Chương tiếp
 theo dùng lại các hình này để suy ra thể hiện \texttt{HasArea}.
@@ -355,9 +388,9 @@ Với mỗi monoid \texttt{M}, gọi \texttt{S} là nửa nhóm
 \texttt{S}. So với đề gốc, nửa nhóm trong sách có thêm trường
 \texttt{nonempty}, là chứng minh kiểu nền khác rỗng.
 
-Thân hàm ghép lại đúng bốn trường của \texttt{S}. Quy tắc eta
-(\emph{eta rule}) cho cấu trúc cho Lean coi bản ghi vừa ghép
-bằng \texttt{S} theo định nghĩa. Khi rút gọn, hai hàm đều gửi
+Thân hàm ghép lại đúng bốn trường của \texttt{S}. Theo quy tắc
+eta (\emph{eta rule}) của cấu trúc, bản ghi vừa ghép bằng
+\texttt{S} theo định nghĩa. Khi rút gọn, hai hàm đều gửi
 \texttt{M} tới \texttt{M.toSemigroup}, nên dùng được \texttt{rfl}.
 
 \LeanCode{sol-compact-monoid-projection}
@@ -374,6 +407,6 @@ luật nào nằm trong khai báo và luật nào được suy ra.
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture11.lean}{ghi chép và mã buổi 11}, ngày 13 tháng 10 năm 2026.
-  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, câu 1.4–1.8 và phần 5–6. Xem lời giải khảo sát về hình học liên thuộc ở Mục~\ref{app:hw5-a} và cặp phụ thuộc ở Mục~\ref{app:hw5-b}. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 1–5 và 13–16. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.1–24.2.
-  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/structures_and_records.html}{chương 9}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, câu 1.4–1.8 và phần 5–6. Xem lời giải khảo sát về hình học liên thuộc ở Mục~\ref{app:hw5-a} và cặp phụ thuộc ở Mục~\ref{app:hw5-b}. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 1–5. Các câu 13–16 được giải ở Bài~\ref{ex:ch12-old-3}. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.1–24.2.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/Structures-and-Records/}{chương 9}.
 \end{itemize}

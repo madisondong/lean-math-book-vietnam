@@ -1,0 +1,15 @@
+\begin{tikzpicture}[
+  hyp/.style={draw=BookRule, rounded corners=2pt, fill=BookTint,
+    minimum height=8mm, minimum width=19mm, font=\small},
+  branch/.style={->, BookTeal, semithick},
+  proof/.style={font=\small\ttfamily, fill=white, inner sep=2pt}
+]
+  \node[hyp] (h) at (0,0) {\(h:p\lor q\)};
+  \node[hyp] (p) at (3.3,0.82) {\(\texttt{hp}:p\)};
+  \node[hyp] (q) at (3.3,-0.82) {\(\texttt{hq}:q\)};
+  \node[hyp,draw=BookTeal] (result) at (9.1,0) {\(q\lor p\)};
+  \draw[branch] (h.east) -- (p.west);
+  \draw[branch] (h.east) -- (q.west);
+  \draw[branch] (p.east) -- node[proof] {Or.inr hp} (result.west);
+  \draw[branch] (q.east) -- node[proof] {Or.inl hq} (result.west);
+\end{tikzpicture}

@@ -16,12 +16,18 @@ Trong \texttt{Solutions/Homework5Race.lean}, một giá trị
 
 \subsection{C.1–C.2. Dựng đường đi}
 
-Đề bài cho đường bốn bước \(10\to5\to4\to2\to1\). Ta có
-thể đi trong ba bước bằng cách trừ \(1\) trước rồi chia
-cho \(3\) hai lần, \(10\to9\to3\to1\). Khi dùng
-\texttt{div\_three} cho bước \(9\to3\), ghi \texttt{(n := 3)}
-để chỉ rõ thương. Hai hàm dựng dành cho phép chia đều yêu cầu
-chứng minh thương dương.
+Bắt đầu ở \(10\), bạn sẽ chia đôi hay trừ \(1\)? Hãy thử đi
+tiếp từ \(5\), rồi từ \(9\). Hình~\ref{fig:race-ten} ghi lại hai
+đường đi mà ta sẽ dựng trong Lean.
+
+\input{figures/race-ten}
+
+Đường trên là \texttt{playTenSlow}, dài bốn bước. Đường dưới là
+\texttt{playTen}, dài ba bước. Để dựng đường dưới, ta có thể
+đọc ngược từ phải sang trái. Bắt đầu với \texttt{done} tại \(1\),
+thêm hai lần \Verb|div_three| rồi thêm \Verb|minus_one|. Ở
+bước \(9\to3\), đối số \texttt{(n := 3)} chỉ rõ thương. Cả hai
+hàm dựng cho phép chia đều đòi một chứng minh rằng thương dương.
 
 Từ \(m>0\), ta luôn về được \(1\) bằng \(m-1\) phép trừ.
 \texttt{countdown} viết số đầu dưới dạng \(n+1\) và quy nạp trên
@@ -141,9 +147,11 @@ quy tắc tham lam chọn. Các lệnh sau in kết quả từ \(10\) và
 \LeanCode{hw5-c-checks}
 \LeanOutput{hw5-c-checks}
 
-Bộ ba cuối đếm số trường hợp quy tắc Bellman dùng ít bước hơn,
-bằng số bước hoặc nhiều bước hơn quy tắc tham lam. Để chạy lại,
-dùng lệnh dưới đây.
+Trong \(10\,000\) số đầu tiên, quy tắc tham lam cần nhiều bước
+hơn ở \(7\,028\) số và cho cùng độ dài tối ưu ở \(2\,972\) số.
+Số \(0\) cuối bộ ba cho biết không lần nào quy tắc tham lam dùng
+ít bước hơn. Muốn kiểm tra lại bảng, hãy chạy lệnh sau.
+
 \begin{Verbatim}[fontsize=\small]
 lake env lean Solutions/Homework5Race.lean
 \end{Verbatim}

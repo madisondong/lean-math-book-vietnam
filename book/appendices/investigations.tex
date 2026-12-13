@@ -1,15 +1,25 @@
 \chapter[Lời giải khảo sát Homework 4 và 5]{Lời giải khảo sát\\ Homework 4 và 5}
 \label{app:investigations}
 
-Phụ lục giữ số câu của đề gốc để bạn dễ đối chiếu. Một số
-câu yêu cầu thử lệnh sẽ báo lỗi. Các tệp lời giải dùng
-\Verb|#guard_msgs| để kiểm tra đúng thông báo lỗi dự kiến.
+Nếu hai hàm cho cùng một kết quả tại mọi đầu vào, tại sao
+\texttt{rfl} có khi lại thất bại? Nếu đã chứng minh một số tồn
+tại, vì sao ta chưa thể yêu cầu Lean in số ấy ra? Trong các bài
+khảo sát, một thông báo lỗi đôi khi chính là manh mối để trả lời
+câu hỏi. Khi thấy \Verb|#guard_msgs|, hãy đọc cả thông báo dự
+kiến lẫn dòng mã ngay bên dưới. Lean kiểm tra xem lỗi có đúng
+như dự đoán hay không.
+
+Các ký hiệu A, B, C theo từng đề gốc. Bạn có thể mở các tệp
+lời giải sau trong thư mục \texttt{Solutions/}.
+
+\begin{itemize}
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4}, phần A và B dùng \texttt{Homework4Investigations.lean}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, phần A dùng \texttt{Homework5Incidence.lean}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, phần B dùng \texttt{Homework5DependentPairs.lean}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, phần C dùng \texttt{Homework5Race.lean}.
+\end{itemize}
 
 \input{appendices/homework4_investigations}
 \input{appendices/homework5_incidence}
 \input{appendices/homework5_dependent_pairs}
 \input{appendices/homework5_race}
-
-\chapterreferences
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4, khảo sát A và B}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5, khảo sát A, B và C}.

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[
+  number/.style={circle,draw=BookTeal,fill=BookTint,minimum size=7mm,inner sep=1pt},
+  proof/.style={rounded corners=2pt,draw=BookTeal,minimum height=7mm,minimum width=12mm},
+  move/.style={->,semithick,draw=BookTeal},
+  operation/.style={font=\small,text=BookTeal,inner sep=2pt}
+]
+  \foreach \i/\n in {0/5,1/16,2/8,3/4,4/2,5/1}{
+    \node[number] (n\i) at (2.58*\i,1.35) {\(\n\)};
+    \node[proof] (p\i) at (2.58*\i,0) {\(C(\n)\)};
+    \draw[dashed,BookRule] (n\i) -- (p\i);
+  }
+  \draw[move] (n0) -- node[operation,above] {\(3n+1\)} (n1);
+  \draw[move] (p1) -- node[operation,below=3mm] {\texttt{odd 5}} (p0);
+  \foreach \i/\j/\n in {1/2/8,2/3/4,3/4/2,4/5/1}{
+    \draw[move] (n\i) -- node[operation,above] {\(n/2\)} (n\j);
+    \draw[move] (p\j) -- node[operation,below=3mm] {\texttt{even \n}} (p\i);
+  }
+  \node[operation,below=3mm] at (p5.center) {\texttt{base}};
+\end{tikzpicture}

@@ -2,32 +2,42 @@
 \label{ch:indexed-predicates}
 
 \begin{chaptergoals}
-Bạn sẽ đọc kiểu của một danh sách có độ dài cố định và dùng
-các hàm dựng của \texttt{Even} để kiểm tra tính chẵn.
+Ta sẽ viết một hàm lấy phần tử đầu mà không cần xử lý danh sách
+rỗng. Cũng bằng cách xét chỉ số trong kiểu, ta sẽ chứng minh
+rằng \(1\) không chẵn và dựng chứng minh cho một dãy Collatz.
 \end{chaptergoals}
 
 \section{Danh sách có độ dài ghi trong kiểu}
 
-Có thể ghi độ dài ngay trong kiểu của danh sách.
-\texttt{Vec α n} là kiểu của danh sách gồm đúng \(n\) phần tử
-kiểu \(\alpha\). Như ở \texttt{L α} của chương trước,
-\(\alpha\) giữ nguyên qua các hàm dựng, nên là tham số
-(\emph{parameter}). Độ dài \(n\) có thể đổi từ đầu vào sang
-kết quả, nên là chỉ số (\emph{index}).
+Muốn lấy phần tử đầu của một danh sách \texttt{L α} ở chương
+trước, ta gặp ngay một trở ngại. Nếu danh sách rỗng, hàm phải
+trả về giá trị nào của kiểu \(\alpha\)? Thậm chí \(\alpha\)
+cũng có thể là một kiểu rỗng.
 
-Danh sách rỗng có độ dài \(0\). Hàm dựng \texttt{cons} thêm
-một phần tử vào đầu danh sách dài \(n\), cho danh sách dài
-\(n+1\). Vì kiểu \texttt{Vec α (n + 1)} đã bảo đảm danh sách
-có phần tử, \texttt{Vec.head} chỉ cần nhánh \texttt{cons}.
+Ta có thể quy định ngay trong kiểu của hàm rằng danh sách đầu
+vào có ít nhất một phần tử. Để làm vậy, ta định nghĩa
+\texttt{Vec α n} là kiểu các danh sách gồm đúng \(n\) phần tử
+kiểu \(\alpha\). Khi thêm một phần tử vào đầu, kiểu phần tử
+\(\alpha\) vẫn giữ nguyên, còn độ dài tăng từ \(n\) lên \(n+1\).
+Ta gọi \(\alpha\) là tham số (\emph{parameter}) và \(n\) là
+chỉ số (\emph{index}).
+
+Hãy đọc hai hàm dựng của \texttt{Vec} trước khi xem
+\texttt{Vec.head}. Danh sách \texttt{nil} có chỉ số \(0\).
+Đầu vào của \texttt{Vec.head} lại có chỉ số \(n+1\), nên
+chỉ còn một trường hợp là \texttt{cons x xs}. Phần tử cần lấy
+chính là \texttt{x}.
 \LeanCode{ch10-parameters-indices}
 
 \section{Chẵn là một vị từ quy nạp}
 
-Vị từ quy nạp (\emph{inductive predicate}) cho một mệnh đề tại
-mỗi chỉ số. Với \texttt{Even}, chỉ số là số tự nhiên cần xét.
-\texttt{base} chứng minh \texttt{Even 0}. Từ một chứng minh
-\texttt{Even n}, \texttt{step} cho chứng minh
-\texttt{Even (n + 2)}.
+Ở cuối đoạn mã trên, ta đổi \texttt{Nat → Type} thành
+\texttt{Nat → Prop}. Mỗi chỉ số \(n\) bây giờ xác định một
+mệnh đề. Ta gọi \texttt{Even} là một vị từ quy nạp
+(\emph{inductive predicate}). Hai hàm dựng của nó chính là hai
+quy tắc chứng minh tính chẵn. Ta có \texttt{Even.base} tại \(0\).
+Mỗi lần dùng \texttt{Even.step}, ta chuyển từ chứng minh \(n\)
+chẵn sang chứng minh \(n+2\) chẵn.
 
 Nếu \(h\) chứng minh \(n+2\) chẵn, chỉ \texttt{step} mới khớp
 với kiểu của \(h\). Khớp mẫu (\emph{pattern matching}) lấy ra
@@ -55,12 +65,12 @@ Ta dùng \texttt{hk.symm ▸} để thay theo chiều \(2k=n\).
 Các chương về logic đã dùng \texttt{And} và \texttt{Or}.
 Ở đây ta khai báo lại chúng trong một không gian tên riêng để
 xem Lean biểu diễn các quy tắc đã dùng như thế nào. \texttt{Prod}
-tạo cặp dữ liệu trong \texttt{Type}, còn \texttt{And} và
-\texttt{Or} là các mệnh đề trong \texttt{Prop}.
+cho ta kiểu của các cặp dữ liệu trong \texttt{Type}, còn
+\texttt{And p q} và \texttt{Or p q} là các mệnh đề trong \texttt{Prop}.
 \LeanCode{ch10-logic-types}
 
 Trong \texttt{Or.elim}, nhánh \texttt{inl hp} có chứng minh
-của \(p\), nên gọi hàm nhận \(p\) để chứng minh \(r\).
+của \(p\), nên áp dụng \texttt{left : p → r} cho \texttt{hp} để được \(r\).
 Nhánh \texttt{inr hq} làm tương tự với \(q\).
 
 \section{Vị từ Collatz và bài toán mở}
@@ -73,11 +83,31 @@ dùng một hàm dựng cho mỗi bước đã đi qua. Bước lùi từ \(3n+1
 về \(n\) cần thêm chứng minh \(n\) lẻ.
 \LeanCode{ch10-collatz}
 
-Dãy \(4,2,1\) cho chứng minh \texttt{Collatz 4}. Ghép hai lần
-\texttt{even} vào \texttt{base} theo thứ tự \(1,2,4\).
-\texttt{CollatzConjecture} đặt tên cho giả thuyết còn bỏ ngỏ rằng
-mọi số tự nhiên dương đều có tính chất này. Chương~23 sẽ kiểm
-tra giả thuyết với các số đầu vào đến một cận hữu hạn.
+Với dãy \(4,2,1\), ta biết \(1\) đã ở đích, nên
+\texttt{.base} chứng minh \texttt{Collatz 1}. Lần lượt dùng
+\texttt{.even 1} và \texttt{.even 2}, ta chứng minh được
+\texttt{Collatz 2} rồi \texttt{Collatz 4}.
+
+Thử bắt đầu ở \(5\). Hãy đọc hàng trên của
+Hình~\ref{fig:ch10-collatz} từ trái sang phải để tính các số
+trong dãy, rồi đọc hàng dưới từ phải sang trái để dựng chứng
+minh. Ở bước cuối, biết \(16\) đi tới \(1\) vẫn chưa đủ.
+Muốn dùng \texttt{odd 5}, ta còn phải chứng minh \(5\) lẻ.
+Bài~\ref{ex:ch10-old-3} yêu cầu viết trọn chứng minh này.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch10-collatz}
+  \caption{Viết \(C(n)\) cho \texttt{Collatz n}. Mỗi mũi tên
+  ở hàng dưới cho biết cách dùng chứng minh ở bên phải để suy
+  ra mệnh đề ở bên trái.}
+  \label{fig:ch10-collatz}
+\end{figure}
+
+\texttt{CollatzConjecture} đặt tên cho giả thuyết rằng mọi số tự
+nhiên dương đều đi tới \(1\). Dòng \texttt{def} chỉ nêu mệnh đề.
+Bài toán tổng quát vẫn còn bỏ ngỏ. Chương~\ref{ch:collatz} sẽ
+kiểm tra mệnh đề này với các số đầu vào đến một cận hữu hạn.
 
 \subsection{Một kiểu có thể làm chỉ số}
 
@@ -85,8 +115,8 @@ Trong \texttt{WeirdTree}, \texttt{branch} nhận cây có chỉ số
 \(A\times A\) và trả về cây có chỉ số \(A\). Ví dụ dưới đây
 dùng hai lần \texttt{branch}, nên nhãn ở lá là một cặp gồm
 hai cặp giá trị. Chỉ số có thể là một kiểu, như \(A\) ở đây.
-Tham số cũng có thể là một số, như đích \(k\) trong
-\texttt{Collatz k n}. Đích \(k\) giữ nguyên còn số đầu \(n\)
+Ngược lại, một số cũng có thể làm tham số, như đích \(k\) trong
+\texttt{Domenic.Collatz k n}. Đích \(k\) giữ nguyên còn số đầu \(n\)
 thay đổi theo mỗi hàm dựng.
 \LeanCode{ch10-type-index}
 
@@ -97,6 +127,10 @@ nhận \(A:\texttt{Type}\).
 
 \section{Bài tập}
 
+Ba bài đầu tương ứng với ba mục đầu trong \texttt{Exercises/Ch10.lean}.
+Bài~\ref{ex:ch10-old-4} gộp các mục 10.4–10.6, còn
+Bài~\ref{ex:ch10-old-5} gộp hai mục 10.7–10.8.
+
 \begin{exercise}[Một vị từ cho số lẻ]
 \label{ex:ch10-old-1}
 Khai báo \texttt{Odd} với hai quy tắc. Số \(1\) lẻ, và nếu
@@ -104,9 +138,9 @@ Khai báo \texttt{Odd} với hai quy tắc. Số \(1\) lẻ, và nếu
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch10-old-1}.}
-Hàm dựng \texttt{base} cho chứng minh của \(1\) lẻ. Hàm dựng
-\texttt{step} nhận chứng minh của \(n\) lẻ rồi trả chứng minh của
-\(n+2\) lẻ. Chỉ số phía sau \texttt{:} là số đang được xét.
+So với \texttt{Even}, ta giữ quy tắc cộng \(2\) và đổi chỉ số
+ở nhánh \texttt{base} từ \(0\) thành \(1\). Vì thế, sau \(k\)
+lần dùng \texttt{step}, ta có chứng minh rằng \(1+2k\) lẻ.
 
 \LeanCode{ch10-old-1-solution}
 
@@ -145,8 +179,9 @@ Các câu 1.1–1.3, 2.1–2.5 và 3.1–3.8 của Homework 5 nằm trong
 tệp bài tập. Từ \texttt{Odd (n + 2)}, khớp mẫu để lấy
 \texttt{Odd n}. Với phép trừ tự nhiên, thử \(n=1\) để bác bỏ
 phát biểu tương tự về \texttt{Odd (n - 2)}. Sau đó dùng hai
-quy tắc tăng một để chứng minh mỗi số chẵn hoặc lẻ, và dùng
-quy nạp trên chứng cứ chẵn để loại trường hợp có cả hai.
+quy tắc chuyển từ một số sang số kế tiếp để chứng minh mọi số
+tự nhiên đều chẵn hoặc lẻ. Chứng minh thêm rằng không số nào
+vừa chẵn vừa lẻ.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch10-old-4}.}
@@ -156,17 +191,19 @@ và đưa chứng minh vừa lấy cho giả thiết kéo theo tương ứng.
 
 \LeanCode{ch10-old-4-solution}
 
-Ở nhóm 2, từ \(1\) thêm bốn lần \(2\) để được \(9\). Chỉ hàm
-dựng \texttt{step} sinh được chứng minh có chỉ số \(n+2\), nên
+Ở nhóm 2, bắt đầu từ \(1\) rồi cộng \(2\) bốn lần, ta được \(9\).
+Chỉ có \texttt{step} cho kết quả với chỉ số \(n+2\), nên
 \texttt{remove\_two} tách được chứng minh bên trong. Nếu \(4\) lẻ,
-tách hai lần sẽ cho \(0\) lẻ. Câu 2.4 thêm hai lần \(2\).
+tách hai lần sẽ cho \(0\) lẻ. Ở câu 2.4, hai lần dùng \texttt{step} cho chứng minh \(n+4\) lẻ khi \(n\) lẻ.
 Ở 2.5, chọn \(n=1\). Phép trừ trên \texttt{Nat} cho \(1-2=0\),
 nhưng \texttt{Odd} không có hàm dựng nào cho chỉ số \(0\).
 
 \LeanCode{ch10-old-4-odd}
 
-Để chứng minh tăng thêm một làm đổi tính chẵn lẻ, quy nạp trên
-chứng minh chẵn hoặc lẻ của số ban đầu. Trong nhánh
+Vì sao hai số liên tiếp khác tính chẵn lẻ? Ta quy nạp trên
+chứng minh rằng số đầu chẵn hoặc trên chứng minh rằng nó lẻ.
+Hai trường hợp cơ sở lần lượt là \(0\) chẵn dẫn tới \(1\) lẻ
+và \(1\) lẻ dẫn tới \(2\) chẵn. Trong nhánh
 \texttt{step}, áp dụng giả thiết quy nạp cho chứng minh bên
 trong, rồi dùng \texttt{step} để cộng lại \(2\). Để cộng hai
 số lẻ, quy nạp trên chứng minh số thứ hai lẻ. Nhánh cơ sở chỉ
@@ -229,11 +266,17 @@ ba lần \texttt{step} lần lượt nối các bước \(0\to 1\to 2\to 3\).
 
 \LeanCode{ch10-old-5-relations}
 
+Hãy so sánh hai chứng minh của \(2\leq4\) trong mã. Với
+\texttt{Le}, ta đi từ \(2\leq2\) qua \(2\leq3\) đến \(2\leq4\).
+Với \texttt{Le'}, ta đi từ \(0\leq2\) qua \(1\leq3\) đến
+\(2\leq4\). Muốn chuyển một chứng minh bất kỳ từ quan hệ này
+sang quan hệ kia, ta cần mô phỏng cả điểm xuất phát lẫn bước đi.
+
 Để đổi từ \texttt{Le} sang \texttt{Le'}, hãy dựng trước chứng
 minh \texttt{Le' n n} bằng cách tăng hai vế cùng lúc, bắt đầu
 từ \texttt{Le' 0 0}. Muốn tăng riêng vế phải của \texttt{Le'},
 quy nạp theo chứng minh. Nhánh \texttt{zero} vẫn dùng
-\texttt{zero}; nhánh \texttt{succ} dùng lại hàm dựng này sau
+\texttt{zero}. Nhánh \texttt{succ} dùng lại hàm dựng này sau
 giả thiết quy nạp.
 
 Để đổi chiều kia, dựng \texttt{Le 0 m} bằng cách tăng dần vế
@@ -261,5 +304,5 @@ xác định chứng minh nhỏ hơn mà mỗi nhánh nhận được.
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture10.lean}{ghi chép và mã buổi 10}, ngày 8 tháng 10 năm 2026.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, câu 1.1–1.3 và phần 2–4, nhất là câu 3.7. Lời giải khảo sát C dùng kiểu có chỉ số để lưu đường đi và số bước ở Mục~\ref{app:hw5-c}.
-  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/inductive_types.html}{chương 7}.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/}{chương 7}.
 \end{itemize}

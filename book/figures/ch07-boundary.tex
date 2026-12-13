@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small, boundary/.style={BookTeal, thick, densely dashed}]
+  \begin{scope}
+    \fill[BookTeal!22] (0,0) circle (1);
+    \node at (0,-1.95) {\(U\)};
+  \end{scope}
+  \begin{scope}[xshift=4.7cm]
+    \fill[BookTeal!22,even odd rule]
+      (-2,-1.45) rectangle (2,1.45) (0,0) circle (1);
+    \node at (0,-1.95) {\((U^c)^\circ\)};
+    \draw[BookTeal,semithick] (1,0) circle (0.45);
+  \end{scope}
+  \begin{scope}[xshift=9.4cm]
+    \fill[BookTeal!22] (-2,-1.45) rectangle (2,1.45);
+    \draw[white,line width=2.2pt] (0,0) circle (1);
+    \node at (0,-1.95) {\(U\cup (U^c)^\circ\)};
+  \end{scope}
+  \foreach \shift in {0,4.7,9.4}{
+    \begin{scope}[xshift=\shift cm]
+      \draw[BookRule] (-2,-1.45) rectangle (2,1.45);
+      \draw[boundary] (0,0) circle (1);
+      \fill (1,0) circle (1.5pt) node[above right] {\(a\)};
+    \end{scope}
+  }
+\end{tikzpicture}

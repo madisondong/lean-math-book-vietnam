@@ -1,12 +1,15 @@
 \section{Homework 4, khảo sát A. Tính ngoại diên của hàm}
 \label{app:hw4-a}
 
-Khi nhân Lean nhận ra \(f\) và \(g\) bằng nhau theo định
-nghĩa, ta chứng minh \(f=g\) bằng \texttt{rfl}. Nhân Lean
-có thể mở định nghĩa, tính toán và dùng quy tắc \(\eta\)
-để đối chiếu hai vế. Nếu đã chứng minh \(f(x)=g(x)\) với mỗi
-\(x\), ta có thể dùng \texttt{funext} để suy ra \(f=g\).
-Đó là cách dùng tính ngoại diên của hàm
+Thử so sánh hai hàm \(n\mapsto n+0\) và \(n\mapsto n\). Rồi
+thay chúng bằng \(n\mapsto 1+n\) và \(n\mapsto n+1\). Cả hai
+cặp đều cho cùng kết quả tại từng \(n\), nhưng chỉ ở cặp đầu,
+Lean nhận ra ngay hai hàm bằng nhau theo định nghĩa.
+
+Ta sẽ thử \texttt{rfl} trước để biết nhân Lean có thể đối chiếu
+hai vế bằng tính toán và quy tắc \(\eta\) đến đâu. Khi đã có
+chứng minh \(f(x)=g(x)\) với mọi \(x\), ta có thể dùng
+\texttt{funext} để suy ra \(f=g\). Đó là tính ngoại diên của hàm
 (\emph{function extensionality}).
 
 \subsection{A. Ba cặp hàm}
@@ -42,7 +45,7 @@ minh \texttt{double} bằng hàm \(n\mapsto 2n\).
 
 \LeanCode{hw4-a-double}
 
-\subsection{B. Thử dừng ở các định lý đẳng thức}
+\subsection{B. Nếu chỉ dùng phép thay thế thì sao?}
 
 Với \(x\) cố định, lấy vị từ \(P(y)\) là
 \((1+x)+0=y+0\). Ta có \(P(1+x)\) bằng \texttt{rfl}.
@@ -149,8 +152,9 @@ Trong điều kiện \(p\leftrightarrow q\), chiều thuận chuyển
 mỗi chứng minh của \(p\) thành chứng minh của \(q\), còn
 chiều ngược chuyển từ \(q\) về \(p\).
 
-Đối chiếu. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4, khảo sát A và câu 7}.
-\href{https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/}{Theorem Proving in Lean 4, mục về tiên đề và tính toán}.
+Xem \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{khảo sát A và câu 7 của Homework~4}.
+Chương~12 của \href{https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/}{\emph{Theorem Proving in Lean 4}}
+giải thích cách suy ra \texttt{funext} từ kiểu thương.
 
 \section{Homework 4, khảo sát B. Đẳng thức và đẳng cấu}
 \label{app:hw4-b}
@@ -324,15 +328,23 @@ bên trong chuỗi.
 
 \LeanCode{hw4-b-iso-equiv}
 
-Trong Lean, \texttt{isIso f} và \texttt{isEquiv f}
-đều là mệnh đề tồn tại. Trong HoTT, kiểu gồm một
-nghịch đảo và hai chứng minh đi kèm có thể có nhiều
-phần tử khác nhau vì các chứng minh ấy cũng là dữ liệu.
-Kiểu chứa riêng một nghịch đảo trái và một nghịch đảo
-phải là một mệnh đề theo nghĩa HoTT. Có thể dựng hàm
-theo cả hai chiều giữa hai kiểu dữ liệu này. Nói chung,
-hai kiểu ấy không tương đương.
+Vì sao trong Lean ta vừa chứng minh được một mệnh đề tương
+đương, còn sách về HoTT lại phân biệt hai cách cho nghịch đảo?
+Ở đây, \texttt{isIso f} và \texttt{isEquiv f} đều thuộc
+\texttt{Prop}. Ta chỉ cần chứng minh có thể chọn các hàm thỏa
+những đẳng thức đã nêu.
 
-Đối chiếu. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4, khảo sát B và câu 3.6}.
-\href{https://hott.github.io/book/hott-a4-15-ge428abf.pdf}{Homotopy Type Theory, mục 4.1–4.3}.
-\href{https://www.cs.uoregon.edu/research/summerschool/summer23/_lectures/Introduction_to_HoTT_Notes.pdf}{Ghi chép nhập môn HoTT của OPLSS, mục 4.1}.
+Trong HoTT, nếu ta lưu cả nghịch đảo hai phía lẫn hai chứng minh
+đi kèm, cùng một hàm ngược có thể cho những bộ dữ liệu khác nhau.
+Nếu thay vào đó ta cho riêng một nghịch đảo trái và một nghịch
+đảo phải, kiểu dữ liệu thu được là một mệnh đề theo nghĩa HoTT,
+tức là hai phần tử bất kỳ của kiểu đó đều bằng nhau. Vì vậy,
+dù dựng được hàm theo cả hai chiều, nói chung ta không thể kết
+luận hai kiểu dữ liệu ấy tương đương.
+
+Xem \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{khảo sát B và câu 3.6 của Homework~4}.
+Để so sánh hai cách cho nghịch đảo, đọc các mục~4.1–4.3 của
+\href{https://homotopytypetheory.org/book/}{\emph{Homotopy Type Theory: Univalent Foundations of Mathematics}}
+(The Univalent Foundations Program). Về tính đơn trị, xem
+\href{https://www.cs.uoregon.edu/research/summerschool/summer23/_lectures/Introduction_to_HoTT_Notes.pdf\#page=9}{\emph{Introduction to HoTT Notes}, OPLSS 2023, mục~4.1}
+của Pavel Kovalev, Sean O'Connor, Cassia Torczon và Frank Tsai.

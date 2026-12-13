@@ -1,31 +1,43 @@
 \chapter{Chọn lệnh chứng minh và đọc tên bổ đề}
 \label{ch:chon-tactic}
 
+\begin{chaptergoals}
+Hai mục tiêu nhìn giống nhau có thể cần hai cách chứng minh
+khác nhau. Ta sẽ xem kiểu của các số, tìm giả thiết cần cho từng
+phép biến đổi và đọc tên bổ đề để chọn đúng chiều áp dụng.
+\end{chaptergoals}
+
 \section{Cùng ký hiệu, khác kiểu}
+
+Trong ba ví dụ dưới đây, hãy so sánh dòng đầu và dòng cuối.
+Cùng là \(6\cdot7=42\), vì sao lệnh chứng minh lại khác nhau?
 
 Lean dùng \Verb|*| cho phép nhân trên nhiều kiểu. Trên \Verb|Nat|,
 Lean tính được \(6\cdot7\) theo định nghĩa phép nhân, nên \Verb|rfl|
 đủ để chứng minh \(6\cdot7=42\). Với cùng phép tính trên
 \(\mathbb{R}\), ta dùng \Verb|norm_num| để chứng minh kết quả
 bằng các bổ đề số học.
-Ở ví dụ hữu hạn, \Verb|decide| kiểm tra bất đẳng thức ở cả
-bốn phần tử của \Verb|Fin 4|. Khi gặp một phép tính mới, hãy xem
+Ví dụ ở giữa có lượng từ \(\forall\), nhưng \Verb|i.val| chỉ
+nhận bốn giá trị \(0,1,2,3\). Lệnh \Verb|decide| có thể kiểm
+tra cả bốn bình phương \(0,1,4,9\). Khi gặp một phép tính mới, hãy xem
 kiểu của các số trong InfoView trước khi chọn lệnh.
 
 \LeanCode{ch16-computation}
 
 \section{Đẳng thức đại số và bất đẳng thức}
 
-Bất đẳng thức \(3x+2\leq3y\) cho \(x<y\) trên cả \(\mathbb Z\)
+Nếu \(3x+2\leq3y\), ta có \(3x<3x+2\leq3y\). Vì \(3>0\),
+suy ra \(x<y\). Lập luận này đúng trên cả \(\mathbb Z\)
 lẫn \(\mathbb R\). Dùng \Verb|omega| ở bài số nguyên và
 \Verb|linarith| ở bài số thực. \Verb|linarith| tìm cách kết hợp các
 đẳng thức và bất đẳng thức tuyến tính đã có, như ở
 Chương~\ref{ch:organizing-proofs}.
 
 Để kiểm tra một đẳng thức đa thức trên vành hoặc nửa vành giao
-hoán, \Verb|ring| đưa hai vế về dạng chuẩn. Để chứng minh
-\(2xy\leq x^2+y^2\), ta đưa thêm \((x-y)^2\geq0\) cho
-\Verb|nlinarith| bằng bổ đề \Verb|sq_nonneg (x - y)|.
+hoán, \Verb|ring| đưa hai vế về dạng chuẩn. Nếu mục tiêu là
+\(2xy\leq x^2+y^2\), hãy tính hiệu giữa vế phải và vế trái.
+Ta được \(x^2-2xy+y^2=(x-y)^2\). Đẳng thức này gợi ý bổ đề
+cần cung cấp cho \Verb|nlinarith| là \Verb|sq_nonneg (x - y)|.
 
 \LeanCode{ch16-fragments}
 
@@ -40,9 +52,12 @@ rồi tính.
 
 Nếu đã biết quy tắc rút gọn nào cần dùng, liệt kê chúng trong
 \Verb|simp only|. Nếu có bổ đề khớp với mục tiêu, áp dụng thẳng bổ
-đề đó. Ở hai ví dụ dưới đây, ta dùng chiều \Verb|.mpr| của
-\Verb|sub_nonpos| và \Verb|Real.exp_le_exp|. Nếu chưa tìm được
-tên, thử \Verb|exact?| như ở Chương~\ref{ch:tim-bo-de}.
+đề đó. Chẳng hạn, \Verb|sub_nonpos| phát biểu
+\(x-y\leq0\iff x\leq y\). Giả thiết \Verb|h| chứng minh vế
+phải, nên \Verb|sub_nonpos.mpr h| cho vế trái. Ta cũng dùng
+chiều này của \Verb|Real.exp_le_exp| để suy ra
+\(e^x\leq e^y\) từ \(x\leq y\). Chương~\ref{ch:tim-bo-de}
+sẽ hướng dẫn dùng \Verb|exact?| để tìm những bổ đề như vậy.
 
 \LeanCode{ch16-simplify}
 
@@ -56,6 +71,10 @@ thứ hai, \Verb|field_simp [hy] at h| khử mẫu ngay trong giả thiết
 
 \LeanCode{ch16-denominators}
 
+Nếu bỏ điều kiện \(x\ne2\) ở ví dụ đầu, ta có thể thử \(x=2\). Khi đó tử và mẫu đều bằng
+\(0\), còn vế phải bằng \(4\). Ta sẽ xem Lean xử lý mẫu số
+bằng \(0\) như thế nào ở mục sau.
+
 Ở ví dụ cuối, \Verb|positivity| dùng \(x^2\geq0\) để thấy mẫu
 \(x^2+1\) dương. Tử số dương theo giả thiết.
 
@@ -63,7 +82,7 @@ thứ hai, \Verb|field_simp [hy] at h| khử mẫu ngay trong giả thiết
 \label{sec:kiem-mau-so}
 
 Khi viết \((a/b)b=a\) trên giấy, ta thường ngầm hiểu \(b\ne0\).
-Với số hữu tỉ, Mathlib quy ước \(a/0=0\). Nếu viết đẳng thức cho
+Trên cả \(\mathbb R\) và \(\mathbb Q\), Mathlib quy ước \(a/0=0\). Nếu viết đẳng thức cho
 mọi \(a,b\in\mathbb Q\), phát biểu sẽ bao gồm cả trường hợp \(b=0\).
 
 \LeanCode{ch16-rational-counterexample}
@@ -79,9 +98,12 @@ bổ đề \Verb|div_mul_cancel₀|.
 
 \LeanCode{ch16-rational-cancellation}
 
-Trong lượt thử ở Buổi 3 của BGSMath, trợ lý AI giữ nguyên
-\Verb|Statement| và chứng minh \Verb|¬ Statement|. Định lý có thêm
-điều kiện \(b\ne0\) lấy từ bài khởi động ở Buổi 2.
+Trong \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/notes/session3-agent-run/run1/Task4.lean}{lượt thử đầu của Buổi 3, bài 4}, trợ lý AI giữ nguyên
+\Verb|Statement| và chứng minh \Verb|¬ Statement|. Tệp gốc vẫn
+còn \Verb|sorry| ở định lý \Verb|main| vì định lý ấy đòi chứng
+minh chính mệnh đề sai. Ở đây ta tách riêng hai việc có thể làm
+được là bác bỏ phát biểu ban đầu và chứng minh phiên bản đã bổ
+sung điều kiện \(b\ne0\) trong bài khởi động ở Buổi 2.
 
 \section{Đọc tên bổ đề trong Mathlib}
 
@@ -103,12 +125,13 @@ kể cả lớp kiểu (\emph{type class}), với các giả thiết đang có.
 
 \section{Bài tập}
 
-Các bài 16.1–16.7 lần lượt theo Homework 7, câu 1 và 7,
-câu 6.2 và 15, câu 11.1–11.8, câu 18, câu 20.1–20.4,
-câu 22–23, và câu 13.
+Mở \texttt{Exercises/Ch16.lean} để thử từng cách giải trước
+khi xem \texttt{Solutions/Ch16.lean}. Bảy bài đầu dựa theo
+Homework 7. Số câu của đề gốc được ghi bên cạnh từng bài.
 
 \begin{exercise}[Rút gọn và khai triển]
 \label{ex:ch16-old-1}
+\emph{Homework 7, câu 1 và 7.}\enspace
 Với \(x\in\mathbb R\), chứng minh \((x-1)(x^2+x+1)=x^3-1\).
 Với \(f:\mathbb N\to\mathbb N\), chứng minh \(\operatorname{id}\circ f=f\).
 Giải thích vì sao hai đẳng thức dùng hai lệnh khác nhau.
@@ -125,6 +148,7 @@ nghĩa, nên \texttt{rfl} kiểm tra được ngay.
 
 \begin{exercise}[Viết lại giả thiết]
 \label{ex:ch16-old-2}
+\emph{Homework 7, câu 6.2 và 15.}\enspace
 Cho \(y\ne0\), \(x/y=3\) và \(x+y=8\) trên \(\mathbb R\).
 Chứng minh \(y=2\) bằng cách biến đổi giả thiết có mẫu số.
 Chứng minh \(x\ne1\) từ \(x^2\ne1\) bằng cách giả sử \(x=1\).
@@ -142,6 +166,7 @@ thu được mâu thuẫn với \(1^2=1\).
 
 \begin{exercise}[Đoán tên]
 \label{ex:ch16-old-3}
+\emph{Homework 7, câu 11.1–11.8.}\enspace
 Đoán tên bổ đề rồi kiểm tra bằng \Verb|#check| cho tám kiểu ở
 \Verb|Exercises/Ch16.lean|. Ghi lại phần tên chỉ phép toán,
 điều kiện hoặc kết luận.
@@ -154,7 +179,7 @@ bất đẳng thức và \texttt{sub\_nonneg} nhận ra một hiệu không âm.
 \texttt{le\_of\_lt} đọc là suy \(\leq\) từ \(<\), còn
 \texttt{abs\_of\_nonneg} bỏ trị tuyệt đối của số không âm.
 \texttt{mul\_comm} cho tính giao hoán của phép nhân.
-\texttt{ne\_of\_gt} suy khác nhau từ \(>\).
+\texttt{ne\_of\_gt} cho \(a\ne b\) từ \(a>b\).
 \texttt{min\_le\_left} so giá trị nhỏ nhất với đối số trái.
 \texttt{mul\_pos} nói tích của hai số dương là dương.
 
@@ -162,8 +187,10 @@ bất đẳng thức và \texttt{sub\_nonneg} nhận ra một hiệu không âm.
 
 \begin{exercise}[Bổ sung một bất đẳng thức]
 \label{ex:ch16-old-4}
-Cho \(a,b>0\) và \(ab=1\). Dùng một phát biểu bình phương không âm
-để chứng minh \(a+b\geq2\).
+\emph{Homework 7, câu 18.}\enspace
+Cho hai số thực dương \(a,b\) thỏa \(ab=1\). Hãy chọn một
+biểu thức thích hợp rồi dùng tính không âm của bình phương
+biểu thức ấy để chứng minh \(a+b\geq2\).
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch16-old-4}.}
@@ -178,6 +205,7 @@ với \((a+b)^2\geq4\).
 
 \begin{exercise}[Khi lệnh không giải được mục tiêu]
 \label{ex:ch16-old-5}
+\emph{Homework 7, câu 20.1–20.4.}\enspace
 Trong tệp bài tập, giải thích vì sao \Verb|linarith|, \Verb|decide|,
 \Verb|omega| và \Verb|ring| không phải lựa chọn thích hợp ở bốn bài
 được chỉ định. Chứng minh từng mệnh đề bằng một lệnh hoặc bổ đề phù hợp.
@@ -199,11 +227,12 @@ chuẩn hóa đa thức, còn kết luận về thứ tự cần dùng \(x\leq y
 
 \begin{exercise}[Kết hợp nhiều lệnh]
 \label{ex:ch16-old-6}
+\emph{Homework 7, câu 22–23.}\enspace
 Với \(x>0\), chứng minh \(x+1/x\geq2\) bằng cách viết hiệu vế trái với
 \(2\) thành \((x-1)^2/x\). Với \(a,b,c\in\mathbb R\), chứng minh
 \(a^2+b^2+c^2\geq ab+bc+ca\) bằng ba bình phương không âm.
 So sánh cách xử lý mẫu chứa \(x\) ở phần đầu với cách dùng
-điều kiện \(ab=1\) trong bài 16.4.
+điều kiện \(ab=1\) trong Bài~\ref{ex:ch16-old-4}.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch16-old-6}.}
@@ -211,9 +240,11 @@ So sánh cách xử lý mẫu chứa \(x\) ở phần đầu với cách dùng
 Ở ý đầu, \(x>0\) cho \(x\ne0\). Dùng \texttt{field\_simp}
 rồi \texttt{ring} để kiểm tra
 \(x+1/x-2=(x-1)^2/x\). Vế phải không âm do tử là bình phương
-và mẫu dương. Riêng giả thiết \((x-1)^2\geq0\) chỉ ràng buộc \(x\).
+và mẫu dương. Nếu chỉ cung cấp
+\((x-1)^2\geq0\) cho \texttt{nlinarith}, ta vẫn chưa giải
+thích mối liên hệ giữa \(x\) và \(1/x\).
 Bước khử mẫu dùng quan hệ \(x(1/x)=1\), nhờ \(x\ne0\).
-Ở bài 16.4, quan hệ tích \(ab=1\) đã có trong giả thiết.
+Ở Bài~\ref{ex:ch16-old-4}, quan hệ tích \(ab=1\) đã có trong giả thiết.
 Ở ý sau, cộng ba bình phương
 \((a-b)^2\), \((b-c)^2\) và \((c-a)^2\). Tổng của chúng bằng
 \(2(a^2+b^2+c^2-ab-bc-ca)\), nên hiệu trong bất đẳng thức không âm.
@@ -222,6 +253,7 @@ Bước khử mẫu dùng quan hệ \(x(1/x)=1\), nhờ \(x\ne0\).
 
 \begin{exercise}[Tính nguyên tố]
 \label{ex:ch16-old-7}
+\emph{Homework 7, câu 13.}\enspace
 \raggedright
 Thử \Verb|decide| với mục tiêu \Verb|Nat.Prime 104729|.
 Nhập \Verb|Mathlib.Tactic.NormNum.Prime| rồi thử \Verb|norm_num|.
@@ -265,7 +297,24 @@ Phát biểu đúng cho phép chọn \(x\) theo \(M\).
 \[
   \forall M\in\mathbb R,\ \exists x\in(0,1),\quad M<\frac{1}{x}.
 \]
-Với mỗi \(M\), đặt \(t=\max(M,0)+2\) và \(x=1/t\). Ta có
+Thử \(M=2\). Trong Hình~\ref{fig:ch16-reciprocal}, đường
+thẳng \(y=2\) cắt đồ thị tại \(x=1/2\). Chọn \(x=1/4\) thì
+\(1/x=4>2\). Nếu tăng \(M\) lên \(4\), chính điểm đó không
+còn thỏa mãn bất đẳng thức nghiêm ngặt. Lần này ta có thể
+chọn \(x=1/6\).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch16-reciprocal}
+  \caption{Với \(M=2\), phần đồ thị nằm trên đường ngang
+  \(y=M\) ứng với \(0<x<1/2\). Điểm \((1,1)\) bị loại vì
+  miền xác định là khoảng mở \((0,1)\).}
+  \label{fig:ch16-reciprocal}
+\end{figure}
+
+Hai lần chọn trên đều có dạng \(x=1/(M+2)\), nhưng công thức
+ấy cho mẫu bằng \(0\) khi \(M=-2\). Để có một công thức áp
+dụng được với mọi \(M\), ta đặt \(t=\max(M,0)+2\) và \(x=1/t\). Ta có
 \(t\ge 2\) và \(t\ge M+2\). Vì \(t>0\), ta được \(x>0\) và
 có thể nhân hai vế của \(1/t<1\) với \(t\) để đưa về \(1<t\).
 Cuối cùng \(1/x=t>M\). Bổ đề \Verb|div_lt_iff₀| thực hiện bước
@@ -273,11 +322,21 @@ nhân với mẫu số dương.
 
 \LeanCode{ch16-bgsmath-reciprocal}
 
-Dự án 1 của khóa học có ba đề tài về hệ suy diễn mệnh đề, cách
-biểu diễn số nhị phân và thuật toán sắp xếp.
-\href{https://www.mathstat.dal.ca/~selinger/4680/\#projects}{Lịch dự án Dalhousie}.
+Trong mã, \Verb|intro M| đứng trước \Verb|let t| và
+\Verb|refine|. Thứ tự ấy cho phép dùng \(M\) để chọn \(x\).
+Ở phát biểu sai, \(x\) đã phải cố định trước khi biết \(M\).
+
+\begin{chaptersummary}
+Trước khi chọn lệnh, hãy kiểm tra kiểu của các biến và điều
+kiện để mỗi phép biến đổi hợp lệ. Khi một chứng minh khử mẫu
+bị vướng, thử cho mẫu bằng \(0\). Khi một phần tử làm chứng
+phụ thuộc vào một cận, hãy xem lại thứ tự các lượng từ.
+\end{chaptersummary}
 
 \chapterreferences
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture16.lean}{Dalhousie, Lecture 16}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}.
-\href{https://github.com/mkaratarakis/from-paper-to-proof}{BGSMath, Buổi 2, bài khởi động B (tr. 18–19 của PDF), và Buổi 3, lượt 1, bài 4}.
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture16.lean}{ghi chép và mã buổi 16}, ngày 29 tháng 10 năm 2026.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}. Xem thêm ba đề tài của
+  \href{https://www.mathstat.dal.ca/~selinger/4680/\#projects}{Dự án 1} về hệ suy diễn mệnh đề, cách biểu diễn số nhị phân và thuật toán sắp xếp.
+  \item \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/slides/BGSMath-Lean-session2-draft.pdf}{BGSMath, Buổi 2, bài khởi động B}, tr.~18–19 của PDF (trang chiếu 11). Xem thêm mục~\ref{sec:kiem-mau-so} và Bài~\ref{ex:ch16-reciprocal}.
+\end{itemize}

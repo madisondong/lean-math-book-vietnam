@@ -13,18 +13,29 @@ Sau chương này, bạn có thể
 
 \section{Truyền một kiểu làm đối số}
 
-Lấy thành phần đầu của \texttt{(1, true)} hay \texttt{("Hi", 17)}
-đều làm bằng phép chiếu thứ nhất. Để dùng chung một hàm \texttt{first}
-cho cả hai cặp, ta cho hàm nhận hai kiểu \(A,B\) trước khi nhận cặp.
+Muốn lấy thành phần đầu của \texttt{(1, true)}, ta dùng
+phép chiếu \texttt{.1}. Đổi cặp ấy thành \texttt{("Hi", 17)},
+ta vẫn dùng \texttt{.1}, mặc dù kết quả bây giờ là một chuỗi.
+Làm thế nào để viết một hàm \texttt{first} dùng được cho
+cả hai cặp? Hãy cho hàm nhận thêm hai đối số là kiểu
+\(A\) và kiểu \(B\) của từng thành phần.
 
 \LeanCode{ch03-explicit}
 \LeanOutput{ch03-explicit}
 
-\texttt{first} là hàm \emph{đa hình} (\emph{polymorphic}) vì dùng được
-với nhiều kiểu. Trong \texttt{first Nat Bool}, ta ghi hai kiểu đó.
-Trong \texttt{first \_ \_ ("Hi", 17)}, hai dấu gạch dưới đánh dấu
-hai chỗ Lean cần điền. Kiểu của cặp cho biết phải điền
-\texttt{String} và \texttt{Nat}.
+Sau khi nhận \texttt{Nat} và \texttt{Bool}, hàm
+\texttt{first Nat Bool} có kiểu \texttt{Nat × Bool → Nat}.
+Thay hai đối số đầu bằng \texttt{String} và \texttt{Nat},
+ta được một hàm có kiểu \texttt{String × Nat → String}.
+Một hàm dùng được với nhiều kiểu như \texttt{first} được gọi
+là hàm \emph{đa hình} (\emph{polymorphic function}).
+
+Ở dòng cuối, ta chỉ ghi \texttt{first \_ \_ ("Hi", 17)}.
+Mỗi dấu gạch dưới (\emph{wildcard}) dành chỗ cho một đối số
+mà Lean phải tìm. Chuỗi \texttt{"Hi"} cho biết \(A\) là
+\texttt{String}, còn \(17\) ở đây có kiểu mặc định là
+\texttt{Nat}. Như vậy Lean đã có đủ thông tin để điền cả
+hai chỗ trống.
 
 \section{Đối số ẩn và thông tin để suy kiểu}
 
@@ -39,10 +50,16 @@ ta đã cung cấp hoặc từ kiểu kết quả đang cần.
 \LeanCode{ch03-implicit}
 \LeanOutput{ch03-implicit}
 
-Lệnh \texttt{\#print} in cả chữ ký lẫn thân hàm. Trong thân hàm,
-\texttt{pair.fst} là cách viết khác của \texttt{pair.1}.
-\texttt{set\_option pp.explicit true in} chỉ đổi cách in ở lệnh
-\texttt{\#check} ngay sau nó. Chương~4 giải thích các chỉ số
+Hai khai báo cùng mang tên ngắn \texttt{first}. Hãy nhìn
+tên đầy đủ trong kết quả \texttt{\#print}. Ta đang dùng hàm
+thuộc không gian tên \texttt{Implicit}. Với hàm này, viết
+\texttt{first (true, 8)} là đủ. Hai dấu gạch dưới ở phiên bản
+trước đã được Lean tự chèn vào.
+
+Trong thân hàm, \texttt{pair.fst} là cách viết khác của
+\texttt{pair.1}. Lệnh \texttt{set\_option pp.explicit true in}
+chỉ đổi cách in ở lệnh \texttt{\#check} ngay sau nó.
+Chương~\ref{ch:vu-tru-kieu-phan-doan} giải thích các chỉ số
 vũ trụ trong chữ ký của \texttt{Prod.fst}.
 
 Muốn tự truyền đối số ẩn, viết \texttt{@} trước tên hàm.
@@ -54,7 +71,8 @@ khi nào cần điền thêm thông tin.
 
 \section{Danh sách đa hình}
 
-\texttt{List A} là kiểu các danh sách hữu hạn có mọi phần tử kiểu \(A\).
+Một danh sách (\emph{list}) có kiểu \texttt{List A} gồm
+hữu hạn phần tử, tất cả đều có kiểu \(A\).
 \texttt{[]} là danh sách rỗng. \texttt{List.cons x xs}, còn viết
 \texttt{x :: xs}, thêm \texttt{x} vào đầu \texttt{xs}.
 \texttt{List.length} đếm số phần tử.
@@ -62,11 +80,17 @@ khi nào cần điền thêm thông tin.
 \LeanCode{ch03-lists}
 \LeanOutput{ch03-lists}
 
-Trong \texttt{doubleton true false}, Lean suy ra
-\texttt{List Bool} từ hai đối số. Còn \texttt{[]} không
-có phần tử nào để suy kiểu. \texttt{\#print List.nil}
-cho thấy danh sách rỗng vẫn cần một đối số kiểu. Viết
-\texttt{([] : List Nat)} cho Lean biết đối số đó là \texttt{Nat}.
+Với \texttt{doubleton true false}, hai phần tử đều có kiểu
+\texttt{Bool}, nên kết quả có kiểu \texttt{List Bool}.
+Thay chúng bằng hai chuỗi \texttt{"Hà Nội"} và \texttt{"Huế"},
+ta được một danh sách kiểu \texttt{List String}, vẫn có độ dài \(2\).
+
+Riêng \texttt{[]} không có phần tử nào để ta suy ra kiểu.
+Nhìn vào kết quả \texttt{\#print List.nil}, ta thấy còn một
+tham số ẩn \texttt{α}. Viết \texttt{([] : List Nat)} là cách
+chỉ rõ \texttt{α} bằng \texttt{Nat}. Ở dòng cuối,
+\texttt{List.cons} thêm \(3\) vào đầu danh sách rỗng này.
+Danh sách mới chỉ có một phần tử, nên \texttt{.length} cho \(1\).
 
 \section{Khi kiểu kết quả phụ thuộc vào một giá trị}
 
@@ -78,9 +102,11 @@ gán cho mỗi \(a:A\) một kiểu \(B(a)\). Một
 với đối số \(a\), kết quả có kiểu \(B(a)\).
 \end{definition}
 
-Nếu \(B(a)\) giữ nguyên với mọi \(a\), ta có kiểu hàm thông thường.
-Trong \texttt{first}, kiểu kết quả thay đổi theo đối số kiểu \(A\).
-Dưới đây, kiểu kết quả thay đổi theo một giá trị Boolean.
+Nếu \(B(a)\) luôn là cùng một kiểu \(C\), ta có kiểu hàm
+thông thường \(A\to C\). Trong \texttt{first}, kiểu kết quả
+phụ thuộc vào kiểu \(A\) ta truyền vào. Liệu kiểu kết quả
+có thể phụ thuộc vào một giá trị như \texttt{true} hay
+\texttt{false} không?
 
 \LeanCode{ch03-dependent}
 
@@ -90,12 +116,20 @@ và trả kết quả kiểu \texttt{T x} bằng \texttt{if}.
 
 \LeanCode{ch03-if-failure}
 
-\texttt{if} ở đây đòi cả hai nhánh có kiểu \texttt{T x}.
-Khi kiểm tra nhánh trả về \(5\), Lean vẫn coi \texttt{x}
-là biến nên chưa rút gọn \texttt{T x} về \texttt{Nat}.
-Với \emph{so khớp mẫu} (\emph{pattern matching}), mỗi
-nhánh được kiểm tra sau khi đã thay mẫu \texttt{true}
-hoặc \texttt{false} vào kiểu kết quả.
+Vì sao \texttt{if} dùng được trong định nghĩa \texttt{T}
+mà lại báo lỗi trong định nghĩa \texttt{f}? Ở \texttt{T},
+hai nhánh trả về \texttt{Nat} và \texttt{String}, đều có
+kiểu \texttt{Type}. Còn ở \texttt{f}, hai nhánh phải trả
+về giá trị có kiểu \texttt{T x}. Khi kiểm tra số \(5\),
+Lean vẫn coi \texttt{x} là biến nên chưa rút gọn được
+\texttt{T x} thành \texttt{Nat}.
+
+Ta dùng \emph{so khớp mẫu} (\emph{pattern matching}) để
+xét riêng từng giá trị của \texttt{x}. Trong nhánh
+\texttt{true}, Lean thay \texttt{x} bằng \texttt{true}
+ngay trong kiểu kết quả, nên biết phải kiểm tra \(5\) ở kiểu
+\texttt{Nat}. Tương tự, ở nhánh \texttt{false}, Lean kiểm
+tra chuỗi \texttt{"Hi"} ở kiểu \texttt{String}.
 
 \LeanCode{ch03-match}
 
@@ -201,8 +235,11 @@ Các câu 6.1–6.6 luyện hàm đa hình, đối số ẩn và cách ghi kiể
 cho danh sách rỗng. Các câu 7.1–7.7 xét một \emph{hàm bậc cao}
 (\emph{higher-order function}), tức hàm nhận hoặc trả về hàm.
 \texttt{Mono.twice} nhận đối số kiểu \texttt{Nat → Nat}.
-Nếu dùng \texttt{twice} đa hình để viết \texttt{twice twice},
-đối số kiểu ở lần gọi ngoài là \texttt{Nat → Nat}.
+Trong biểu thức \texttt{twice twice addFive 0}, hai lần
+viết \texttt{twice} ứng với hai kiểu khác nhau. Hàm ở trong
+lặp một hàm trên \texttt{Nat}. Hàm ở ngoài lặp phép biến
+đổi các hàm kiểu \texttt{Nat → Nat}. Vì thế \texttt{addFive}
+được áp dụng bốn lần liên tiếp, đưa \(0\) thành \(20\).
 
 Khảo sát A dựng các cặp ánh xạ ngược nhau. Trong khảo sát C,
 số Church \(n\) biểu diễn \(n\) lần áp dụng một hàm. Muốn đọc
@@ -212,10 +249,13 @@ so sánh cách dùng kiểu khi viết phép nhân và phép mũ.
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \emph{Lean for Mathematics}, buổi 3, ngày
-    15 tháng 9 năm 2026. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture3.lean}{Mã và ghi chép Lecture 3}
+    15 tháng 9 năm 2026. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture3.lean}{Mã Lean kèm chú giải}
     về \texttt{first}, danh sách, \texttt{T} và \texttt{f\_fixed}.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework1.lean}{Homework 1},
-    câu 6.1–6.6 và phần 7 về đa hình và hàm bậc cao.
+    các câu 6.1–6.6, 7.1–7.7 và hai khảo sát A, C.
+  \item Florent Schaffhauser, \emph{Lean Compact Course 2026},
+    \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html}{buổi 3},
+    tr.~14–17 về kiểu \(\Pi\) và hàm tạo bộ \(n\) số \(0\).
   \item \href{https://lean-lang.org/theorem_proving_in_lean4/}{Theorem Proving in Lean 4},
     chương 3 là bài đọc chính thức cho ngày 15 tháng 9.
 \end{itemize}

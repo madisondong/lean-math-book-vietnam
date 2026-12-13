@@ -8,14 +8,28 @@ phép toán cho một kiểu, chẳng hạn phép cộng trên cặp số tự n
 
 \section{Tách kiểu nền ra khỏi cấu trúc}
 
-Trong \texttt{Bundled.Group} ở chương trước, kiểu nền là một
-trường. Ta cũng có thể đưa kiểu nền ra ngoài làm tham số.
-Chẳng hạn, \texttt{intGS : GroupStr Int} cho biết các phép toán
-và luật nhóm trên kiểu \texttt{Int} đã có sẵn. Đây là một cấu
-trúc không đóng gói (\emph{unbundled structure}). Khi gọi một hàm
-nhận \texttt{GroupStr G}, ta chỉ rõ cấu trúc muốn dùng trên \(G\).
+Trên \(\mathbb N\), cả phép cộng lẫn phép nhân đều có tính kết
+hợp và có phần tử đơn vị. Vậy nếu chỉ biết hai số có kiểu
+\texttt{Nat}, làm sao Lean chọn được phép toán mà ta muốn dùng?
+Ta sẽ thử hai cách. Trước hết, ta tự truyền cấu trúc cho Lean.
+Sau đó, ta khai báo một quy tắc để Lean tự tìm cấu trúc.
+
+Hãy trở lại ví dụ về nhóm ở Chương~\ref{ch:structures}. Trong
+\texttt{Bundled.Group}, kiểu nền là một trường. Bây giờ ta đưa
+kiểu nền \(G\) ra ngoài làm tham số của \texttt{GroupStr}. Đó là
+cách biểu diễn bằng cấu trúc không đóng gói (\emph{unbundled
+structure}). Chẳng hạn, \texttt{intGS : GroupStr Int} mô tả các
+phép toán và luật của nhóm cộng trên kiểu \texttt{Int} có sẵn.
 \LeanCode{ch12-unbundled}
 
+Ở cuối đoạn mã, \texttt{left\_cancel} nhận một đối số
+\texttt{GS : GroupStr G}. Chứng minh cũ cần một nhóm đóng gói.
+Ta ghép \(G\) với các trường của \texttt{GS} thành nhóm
+\texttt{H} rồi áp dụng ngay định lý ở chương trước. Vì kiểu
+nền của \texttt{H} chính là \(G\), ta dùng lại được cả ba phần
+tử \(a,b,c\) và giả thiết \texttt{h}.
+
+Còn nếu ta muốn bổ sung một trường vào cấu trúc có sẵn thì sao?
 Với \texttt{extends}, \texttt{ColoredPoint} kế thừa
 (\emph{inheritance}) hai tọa độ của \texttt{Point} và thêm trường
 \texttt{color}. Dùng \texttt{mypoint.toPoint} khi một hàm cần
@@ -39,6 +53,22 @@ thành phần, nên Lean dùng \texttt{printable\_Nat} cho số và
 Lean dùng lại quy tắc cho cặp ở mỗi tầng.
 \LeanOutput{ch12-printable}
 
+Hãy lần theo cách Lean in \texttt{((1, 2), (true, (1, false)))}.
+Mỗi khi gặp một cặp, ta lại cần hai cách in cho hai thành phần.
+Hình~\ref{fig:ch12-printable} ghi mỗi giá trị cùng tên thể hiện
+để ta dễ theo dõi. Lean chọn thể hiện dựa vào \emph{kiểu} của
+mỗi thành phần. Thay \(1\) bằng \(7\) ở bất kỳ vị trí nào cũng
+không làm thay đổi cách chọn ấy.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch12-printable}
+  \caption{Mỗi ô tô màu là một lần dùng \texttt{printable\_Prod}.
+  Với cặp \texttt{(1, 2)}, cả hai thành phần cùng dùng
+  \texttt{printable\_Nat}.}
+  \label{fig:ch12-printable}
+\end{figure}
+
 Đọc các dấu ngoặc trong hai dòng \texttt{\#check}. Ta thường
 truyền trực tiếp \texttt{(x : α)}, để Lean suy
 \texttt{\{α : Type\}} từ những đối số đã biết, và để Lean tìm
@@ -48,6 +78,10 @@ xem cả những đối số thường được lược đi.
 Nếu Lean báo không tìm được thể hiện cho một kiểu tích,
 hãy dùng \texttt{\#synth} cho từng kiểu thành phần. Một thể
 hiện cho tích chỉ dùng được khi các thể hiện mà nó cần đều có sẵn.
+Lần thử cuối trong mã cho thấy một giới hạn khác. Dù đã có
+\texttt{Printable Nat}, ta vẫn thiếu quy tắc in danh sách nên
+\texttt{\#synth Printable (List Nat)} báo lỗi. Khối
+\texttt{\#guard\_msgs} kiểm tra chính thông báo ấy.
 
 \section{Một monoid trên kiểu tích}
 
@@ -58,8 +92,8 @@ tự chọn phép toán và các luật đi kèm. Ví dụ dùng phép cộng v�
 \texttt{Monoid} của Mathlib.
 \LeanCode{ch12-monoid}
 
-Trên kiểu tích, ta áp dụng phép toán ở từng tọa độ và lấy cặp hai
-đơn vị làm đơn vị. Để chứng minh luật kết hợp, dùng
+Trên kiểu tích, ta áp dụng phép toán ở từng tọa độ và ghép hai phần
+tử đơn vị thành phần tử đơn vị của tích. Để chứng minh luật kết hợp, dùng
 \texttt{mα.mul\_assoc} cho tọa độ đầu và \texttt{mβ.mul\_assoc}
 cho tọa độ thứ hai. \texttt{Prod.ext} ghép hai đẳng thức thành
 đẳng thức giữa hai cặp. Hai luật về đơn vị cũng chứng minh
@@ -77,11 +111,22 @@ rõ \texttt{natMulMonoid}, nên cho \(6\).
 \LeanCode{ch12-monoid-choice}
 \LeanOutput{ch12-monoid-choice}
 
+Hãy so sánh hai từ khóa mở đầu các khai báo. Ta định nghĩa
+\texttt{natAddMonoid} bằng \texttt{instance}, nên Lean tự tìm
+được nó. Ta khai báo \texttt{natMulMonoid} bằng \texttt{def},
+nên trong ví dụ này người gọi phải truyền nó vào. Thuộc tính
+\texttt{instance\_reducible} cho phép Lean mở định nghĩa khi
+cần so sánh các thể hiện. Việc đăng ký thể hiện là một thao tác riêng.
+
 \section{Bài tập}
+
+Trong \texttt{Exercises/Ch12.lean}, các mục 12.4 và 12.5 lần lượt
+ứng với Bài~\ref{ex:ch12-old-3} và Bài~\ref{ex:ch12-old-4}.
+Bài~\ref{ex:ch12-old-5} về danh sách nằm ở mục 12.3.
 
 \begin{exercise}[Diện tích của từng thành phần]
 \label{ex:ch12-old-1}
-Dùng \texttt{Rect} và ba hình từ Chương~11. Trong Homework 7,
+Dùng \texttt{Rect} và ba hình từ Chương~\ref{ch:structures}. Trong Homework 7,
 câu 24.3, tạo lớp kiểu \texttt{HasArea} và các thể hiện cho
 hình chữ nhật, tích và danh sách. Mỗi cặp hoặc danh sách dùng
 tổng diện tích thành phần. Kiểm tra
@@ -90,10 +135,10 @@ tổng diện tích thành phần. Kiểm tra
 
 \paragraph{Lời giải bài~\ref{ex:ch12-old-1}.}
 Thể hiện trên \texttt{Rect} gọi hàm diện tích ở chương trước.
-Thể hiện trên tích cộng hai diện tích; thể hiện trên danh sách
-cộng bằng \texttt{List.foldr}, bắt đầu từ \(0\). Ba hình trong
+Với một cặp, ta cộng hai diện tích. Với một danh sách,
+ta cộng dồn bằng \texttt{List.foldr}, bắt đầu từ \(0\). Ba hình trong
 ví dụ có diện tích \(5\), \(35\) và \(1\), nên tổng là \(41\).
-Mọi giá trị đã cụ thể nên \texttt{rfl} kiểm tra được phép tính.
+Vì đã biết cả ba hình, \texttt{rfl} kiểm tra được phép tính.
 
 \LeanCode{ch12-old-1-solution}
 
@@ -109,7 +154,7 @@ Giải thích thông báo lỗi khi thay danh sách bằng chuỗi
 \paragraph{Lời giải bài~\ref{ex:ch12-old-2}.}
 \texttt{\#synth} tìm \texttt{prodHasArea}. Để dùng nó, Lean
 cần \texttt{HasArea Rect} và \texttt{HasArea (List Rect)}.
-\texttt{rectHasArea} giải yêu cầu đầu; \texttt{listHasArea}
+\texttt{rectHasArea} đáp ứng yêu cầu đầu. \texttt{listHasArea}
 dùng lại \texttt{rectHasArea} để giải yêu cầu thứ hai. Với
 \texttt{(wide, "hello")}, đối số thứ hai có kiểu \texttt{String}.
 Quy tắc cho tích lúc này cần \texttt{HasArea String}, nhưng
@@ -145,7 +190,7 @@ nhánh tăng \(m\), tổng cũng tăng một đơn vị. Nhờ vậy hai số
 trong \texttt{PosNat} cộng lại vẫn thuộc kiểu đó. Để chứng
 minh kết hợp, dùng \texttt{PosNat.ext} đưa đẳng thức về trường
 giá trị tự nhiên, rồi áp dụng \texttt{Nat.add\_assoc}. Nếu có
-đơn vị trái \(e\), áp dụng luật đơn vị cho \(1\) cho
+đơn vị trái \(e\), ta phải có
 \(e+1=1=0+1\). Giản ước \(1\) ở bên phải cho \(e=0\), mâu
 thuẫn với điều kiện dương của \(e\).
 
@@ -196,9 +241,10 @@ sách rỗng làm đơn vị. Tra các bổ đề về tính kết hợp và hai
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch12-old-5}.}
-Ta lấy phép nối làm \texttt{mul} và danh sách rỗng làm \texttt{one}.
-
-Dùng \texttt{List.append\_assoc} cho tính kết hợp,
+Như ở Bài~\ref{ex:ch11-old-5}, ta lấy phép nối làm
+\texttt{mul} và danh sách rỗng làm \texttt{one}. Lần này, ta
+dùng từ khóa \texttt{instance} để Lean tự tìm được cấu trúc
+khi cần \texttt{Monoid (List α)}. Ta dùng \texttt{List.append\_assoc} cho tính kết hợp,
 \texttt{List.nil\_append} cho luật đơn vị trái và
 \texttt{List.append\_nil} cho luật đơn vị phải.
 
@@ -217,5 +263,5 @@ hãy kiểm tra cả hai kiểu thành phần.
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture12.lean}{ghi chép và mã buổi 12}, ngày 15 tháng 10 năm 2026.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 24.3–24.4. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}, phần 5. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, câu 13–19.
-  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/type_classes.html}{chương 10}. Lịch đọc ngày 15 tháng 10 còn giao chương 5, 8 và 9.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/Type-Classes/}{chương 10}. Lịch đọc ngày 15 tháng 10 còn giao chương 5, 8 và 9.
 \end{itemize}

@@ -1,8 +1,39 @@
-# Báo cáo bổ sung ví dụ và hình minh họa
+# Báo cáo biên tập và bổ sung hình minh họa
 
-Bản này bổ sung nội dung vào chín chương và Phụ lục A của *Hình thức hóa toán học với Lean 4*. Những chỗ được chọn đều có một câu hỏi cụ thể mà ví dụ hoặc sơ đồ giúp trả lời. Chẳng hạn, một hành trình có thể nối hai đỉnh không kề nhau ra sao, và vì sao cùng một khai báo có thể qua kiểm tra tiên đề dù giả thiết của nó sai?
+## Bản biên tập toàn sách
 
-## Nguồn và cách đối chiếu
+Lời mở đầu đặt ra một câu hỏi mà An gặp lại ở Chương 26. Đề bài yêu cầu chứng minh hai tập bằng nhau, trong khi tệp Lean mới chứng minh được một chiều. Ngay ở Chương 1, người đọc có thể thử đọc cùng một phép tính theo hai cách. Đổi kiểu số trong `#eval (1 : Nat) - 2` thành `Int` làm thay đổi kết quả. Bài 21.5 cho thấy điều này có thể làm sai cả một đẳng thức quen thuộc.
+
+Cả 26 chương và ba phụ lục đều giữ nguyên tên các khai báo Lean để bạn có thể tra lại trong mã. Phần giải thích đi từ điều cần chứng minh đến bước chọn giả thiết, bổ đề hoặc lệnh Lean. Chẳng hạn, ở Chương 18, người đọc thử chọn sai số sau khi đã chọn chỉ số. Qua đó có thể thấy vì sao một mốc dùng được cho mọi sai số là đòi hỏi mạnh hơn sự hội tụ.
+
+### Những hình vẽ mới và lý do chọn
+
+Mười hai hình được thêm vào sách. Hình về đường biên ở Chương 7 được vẽ lại và đánh số. Cùng với tám hình đã có, cả 21 hình đều tra được theo câu hỏi ở [cuối sách](book/backmatter/figures.tex).
+
+| Vị trí | Hình giúp người đọc làm gì? |
+| --- | --- |
+| Chương 2 và 5 | Lần theo hai phép chiếu để lấy phần tử giữa của một bộ ba. Theo hai nhánh của `Or.elim` để thấy vì sao giả thiết bên trái lại cần `Or.inr` khi đổi thứ tự hai vế. |
+| Chương 7 | Thử đặt một đĩa mở quanh một điểm trên đường tròn. Điểm ấy không thuộc đĩa mở ban đầu và cũng không nằm trong phần trong của phần bù. |
+| Chương 10 và 24 | Đọc dãy Collatz từ trái sang phải rồi dựng chứng minh theo chiều ngược lại. Ở lần gặp sau, phân biệt ba bước tính từ 13 đến 10 với lượt kiểm tra thứ tư, khi ta biết có thể dừng. |
+| Chương 12 | Theo dõi cách Lean tìm các thể hiện cho từng thành phần của cặp lồng nhau trước khi ghép chúng lại để in cả cặp. |
+| Chương 16 và 18 | Chọn một điểm trên đồ thị nằm cao hơn mức đã cho. Với hai ước lượng về dãy số, tìm chỉ số đầu tiên từ đó cả hai ước lượng đều dùng được. |
+| Chương 22 | Nhấc thử từng quân trên hai bàn Hex. Cả hai đường đều tối tiểu theo quan hệ bao hàm dù một đường dài hơn đường kia hai ô. |
+| Chương 26 | So sánh ảnh của hai tập một phần tử qua hàm hằng và hàm đồng nhất. Hình bên trái chỉ ra vì sao chiều ngược cần thêm giả thiết. |
+| Phụ lục A | Theo dõi bốn lần chia đôi đoạn để xấp xỉ căn bậc hai của 2. Chỉ cần so sánh các số hữu tỉ ngay cả khi chưa xây dựng xong tập số thực. |
+| Phụ lục C | Đối chiếu từng đường trong mặt phẳng Fano với ba điểm đánh số như trong mã Lean. So sánh hai đường đi từ 10 về 1 để thấy vì sao chia đôi ngay lại tốn thêm một bước. |
+
+### Đối chiếu tài liệu và mã
+
+- Đối chiếu lịch học, bài giảng, tám bộ bài tập và ba dự án với trang khóa học Dalhousie. Có 44 tệp của khóa học được dẫn trong sách và có bản lưu để so sánh. Cả 44 tệp đều trùng khớp từng byte với bản công khai.
+- Thay đường dẫn đã hỏng của sách [*Homotopy Type Theory*](https://homotopytypetheory.org/book/). Các liên kết đến tài liệu tham chiếu Lean dẫn tới bản 4.33.0. Đối chiếu lại số trang và mục của các bài giảng được dẫn bên dưới.
+- Ở Phụ lục A, sửa tên hàm đọc số nhị phân thành `Pos.toNat`, phân biệt `Pos` với `Bin` và ghi rõ phần nào của dự án phải tự xây dựng. Ví dụ dùng Mathlib về hàm tử được tách khỏi yêu cầu của đề gốc.
+- Ở Chương 26, ghi rõ những chỗ điều chỉnh quy trình trong hướng dẫn của Liehr, Muñoz-Lahoz và Taylor. Với bài toán của An, lượt đầu dùng để viết phát biểu, lượt ba gộp việc sửa bản thảo và lập kế hoạch chứng minh, lượt cuối dành cho kiểm tra.
+
+## Các đợt bổ sung trước
+
+Đợt bổ sung đầu tiên tập trung vào chín chương và Phụ lục A của *Hình thức hóa toán học với Lean 4*. Những chỗ được chọn đều có một câu hỏi cụ thể mà ví dụ hoặc sơ đồ giúp trả lời. Chẳng hạn, một hành trình có thể nối hai đỉnh không kề nhau ra sao, và vì sao cùng một khai báo có thể qua kiểm tra tiên đề dù giả thiết của nó sai?
+
+### Nguồn và cách đối chiếu
 
 - **Lean Compact Course 2026, Florent Schaffhauser.** Đối chiếu cả năm buổi qua slide HTML, bản PDF và các tệp `.lean` tương ứng. Các hình về kiểu Π, kiểu Σ và ép kiểu trong thư mục `img/` được dùng để tìm cách minh họa. Hình trong sách được vẽ lại bằng TikZ trên các ví dụ của sách. [Mục lục khóa học](https://matematiflo.github.io/LeanCompactCourse2026/#contents).
 - **From Paper to Proof, Michail Karatarakis, BGSMath.** Đối chiếu bốn bộ slide, ghi chú giảng dạy, mã trình diễn, bài tập và bản ghi hai lượt thử ở Buổi 3. Tài liệu nguồn dùng Lean và Mathlib 4.34.1. Mã đưa vào sách được viết và kiểm tra trong dự án Lean 4.33.0. [Kho nguồn BGSMath](https://github.com/mkaratarakis/from-paper-to-proof).
@@ -15,24 +46,24 @@ Số trang dưới đây là số thứ tự trang trong tệp PDF nguồn. Số
 
 | Vị trí trong sách | Nguồn đã đối chiếu | Nội dung và lý do đặt tại đây |
 | --- | --- | --- |
-| [Chương 3, kiểu hàm phụ thuộc](book/chapters/ch03.tex#L71) | Buổi 3, tr. 14, 17, `img/PiType.svg` | Sơ đồ Π dùng ngay hàm `f_fixed` của chương. Hai cột cho thấy `true` chọn kiểu `Nat` rồi trả `5`, còn `false` chọn `String` rồi trả `"Hi"`. Người đọc nhìn được vai trò của đối số trước khi gặp các ký hiệu Π tổng quát hơn. |
-| [Chương 5, Khi cần biết dữ liệu đến từ vế nào](book/chapters/ch05.tex#L80) | Buổi 1, tr. 21, `LeanSyntax.lean` dòng 519–554. Buổi 2, tr. 12 | Hai giá trị `Sum` cùng chứa số `0` nhưng có thể phân biệt bằng nhánh trái và nhánh phải. Đặt cạnh ví dụ `Or` vừa học để người đọc thấy vì sao một phép tuyển dùng trong chứng minh không cung cấp nhánh dữ liệu để trả về `Bool`. |
-| [Chương 11, cặp phụ thuộc và phép chiếu](book/chapters/ch11.tex#L29) | Buổi 3, tr. 9–12 và 16, `img/SigmaType.svg`, phép chiếu `pr₂` | Ba cột minh họa các danh sách Boolean dài 0, 1 và 2. Cặp được chọn gồm cả chỉ số và danh sách có độ dài tương ứng. Đoạn Lean cho thấy kiểu của `p.2` chứa `p.1`, điều mà một hình vẽ cặp thông thường dễ bỏ qua. |
-| [Chương 11, Hai đường ép kiểu cho cùng một monoid](book/chapters/ch11.tex#L134) | Buổi 4, tr. 17 và 21–23, `AlgebraicStructures.lean` dòng 155–184, `img/CoercionGraph.svg` | Hình thoi cho thấy hai đường lấy phần monoid của một nhóm giao hoán. `rfl` kiểm tra bình đẳng theo định nghĩa của hai kết quả. Đường nét đứt dành cho `CoeSort` giúp phân biệt việc lấy kiểu nền với việc lấy cấu trúc cha. |
-| [Chương 18, mốc của định nghĩa hội tụ](book/chapters/ch18.tex#L35) | Buổi 3, tr. 22, `ConvergentSequences.lean` dòng 18–31 | Bài dãy hằng từ một chỉ số trở đi đã có trong sách. Phần mới chứng minh thêm chiều ngược khi cùng một mốc `N` dùng được cho mọi sai số dương. Chọn sai số đúng bằng độ lệch tại một số hạng cho thấy hệ quả của việc đổi thứ tự lượng từ. |
-| [Chương 20, Phần tử nguyên tố và phần tử bất khả quy](book/chapters/ch20.tex#L153) | Buổi 5, tr. 4–14 và 16, `PrimeImpliesIrred.lean` và `PrimeImpliesIrred_sol.lean` | Phần chứng minh chỉ ra chỗ cần luật giản ước. Phản ví dụ dùng monoid các lũy thừa có số mũ bằng 0 hoặc ít nhất 2, nên có thể thấy ngay vì sao t² bất khả quy mà không nguyên tố. Đặt sau phần monoid để đối chiếu định nghĩa của khóa học với `Prime` có điều kiện khác 0 trong Mathlib và với giả thiết cho chiều đảo. |
+| [Chương 3, kiểu hàm phụ thuộc](book/chapters/ch03.tex#L95) | Buổi 3, tr. 14, 17, `img/PiType.svg` | Sơ đồ Π dùng ngay hàm `f_fixed` của chương. Hai cột cho thấy `true` chọn kiểu `Nat` rồi trả `5`, còn `false` chọn `String` rồi trả `"Hi"`. Người đọc nhìn được vai trò của đối số trước khi gặp các ký hiệu Π tổng quát hơn. |
+| [Chương 5, Khi cần biết dữ liệu đến từ vế nào](book/chapters/ch05.tex#L103) | Buổi 1, tr. 21, `LeanSyntax.lean` dòng 519–554. Buổi 2, tr. 12 | Hai giá trị `Sum` cùng chứa số `0` nhưng có thể phân biệt bằng nhánh trái và nhánh phải. Đặt cạnh ví dụ `Or` vừa học để người đọc thấy vì sao một phép tuyển dùng trong chứng minh không cung cấp nhánh dữ liệu để trả về `Bool`. |
+| [Chương 11, cặp phụ thuộc và phép chiếu](book/chapters/ch11.tex#L9) | Buổi 3, tr. 9–12 và 16, `img/SigmaType.svg`, phép chiếu `pr₂` | Ba cột minh họa các danh sách Boolean dài 0, 1 và 2. Cặp được chọn gồm cả chỉ số và danh sách có độ dài tương ứng. Đoạn Lean cho thấy kiểu của `p.2` chứa `p.1`, điều mà một hình vẽ cặp thông thường dễ bỏ qua. |
+| [Chương 11, Hai đường ép kiểu cho cùng một monoid](book/chapters/ch11.tex#L160) | Buổi 4, tr. 17 và 21–23, `AlgebraicStructures.lean` dòng 155–184, `img/CoercionGraph.svg` | Hình thoi cho thấy hai đường lấy phần monoid của một nhóm giao hoán. `rfl` kiểm tra bình đẳng theo định nghĩa của hai kết quả. Đường nét đứt dành cho `CoeSort` giúp phân biệt việc lấy kiểu nền với việc lấy cấu trúc cha. |
+| [Chương 18, mốc của định nghĩa hội tụ](book/chapters/ch18.tex#L43) | Buổi 3, tr. 22, `ConvergentSequences.lean` dòng 18–31 | Bài dãy hằng từ một chỉ số trở đi đã có trong sách. Phần mới chứng minh thêm chiều ngược khi cùng một mốc `N` dùng được cho mọi sai số dương. Chọn sai số đúng bằng độ lệch tại một số hạng cho thấy hệ quả của việc đổi thứ tự lượng từ. |
+| [Chương 20, Phần tử nguyên tố và phần tử bất khả quy](book/chapters/ch20.tex#L184) | Buổi 5, tr. 4–14 và 16, `PrimeImpliesIrred.lean` và `PrimeImpliesIrred_sol.lean` | Phần chứng minh chỉ ra chỗ cần luật giản ước. Phản ví dụ dùng monoid các lũy thừa có số mũ bằng 0 hoặc ít nhất 2, nên có thể thấy ngay vì sao t² bất khả quy mà không nguyên tố. Đặt sau phần monoid để đối chiếu định nghĩa của khóa học với `Prime` có điều kiện khác 0 trong Mathlib và với giả thiết cho chiều đảo. |
 
 ### From Paper to Proof
 
 | Vị trí trong sách | Nguồn đã đối chiếu | Nội dung và lý do đặt tại đây |
 | --- | --- | --- |
-| [Chương 16, Kiểm tra trường hợp mẫu số bằng 0](book/chapters/ch16.tex#L62) | Buổi 2, tr. 18–19 và 26, `Session2.lean` và `Demo2.lean`. Buổi 3, lượt 1, bài 4, `Task4.lean` và `log4.md` | Lean tính trường hợp mẫu bằng 0, bác bỏ phát biểu thiếu giả thiết, rồi chứng minh phiên bản có điều kiện `b ≠ 0`. Đặt ngay sau khử mẫu để người đọc xét miền áp dụng trước khi chọn lệnh. |
-| [Chương 17, tra bổ đề cho căn bậc hai](book/chapters/ch17.tex#L38) | Buổi 1, tr. 28, `Session1.lean` (`sqrt_fixed`) và `Demo1.lean` | Thêm phản ví dụ x = −1 cho phát biểu không có điều kiện và dùng `Real.sq_sqrt` khi 0 ≤ x. Bản dựng in kết quả của lần dùng `exact?` sau khi thêm điều kiện, để người đọc thấy bổ đề áp dụng được. |
-| [Chương 17, Đọc phát biểu trước khi kiểm tra chứng minh](book/chapters/ch17.tex#L87) | Buổi 2, tr. 35. Buổi 3, tr. 12–13, 22–23 và 57–58, `Session3.lean` (`conditional`, `conditional_fix`) | `Known` bỏ sót điều kiện 0 < n trong mệnh đề về số liền trước. Mã chứng minh `¬ Known` và chứng minh mệnh đề đã sửa `KnownFixed`. Sơ đồ chỉ thời điểm cần quay lại đọc phát biểu và thời điểm dùng `#print axioms`. Ví dụ cho thấy giả thiết cục bộ không thuộc danh sách tiên đề phụ thuộc. |
-| [Chương 21, Khi hai phần tử lũy linh giao hoán](book/chapters/ch21.tex#L40) | Buổi 4, tr. 17–18 và bài 3.9 trong `Exercises4.lean` | Đọc `Commute.isNilpotent_add` để tìm đúng giả thiết cần truyền. Phản ví dụ ma trận 2 × 2 giải thích bằng phép nhân cụ thể vì sao điều kiện giao hoán có ý nghĩa. Phần này nối ví dụ vành giao hoán của chương với cách tra bổ đề tổng quát hơn. |
-| [Chương 22, Đếm cạnh và đếm đỉnh trong một hành trình](book/chapters/ch22.tex#L18) | Buổi 4, tr. 14 và bài 1.6 trong `Exercises4.lean` | Sau khi đọc định nghĩa đường thắng Hex, người đọc thử đếm trên đồ thị bốn đỉnh. Lean kiểm tra hành trình 0, 1, 2 có hai cạnh và cho danh sách ba đỉnh. Hai phép đọc này được dùng ngay trong mô hình bàn Hex. |
-| [Phụ lục A, Dự án 2, Phạm trù, đẳng cấu và hàm tử](book/appendices/projects.tex#L76) | Buổi 4, tr. 19 và bài 4.3, 4.5 trong `Exercises4.lean` | Sơ đồ hai hàng theo dõi từng nguồn và đích. Mã đặt cạnh nhau thứ tự tính `g (f x)` trong phạm trù các kiểu và luật `F.map_comp` tổng quát. Đây là thao tác người đọc cần ngay khi triển khai dự án phạm trù. |
-| [Phụ lục A, Dự án 3, Một dự án mẫu về điểm bất động](book/appendices/projects.tex#L162) | Buổi 4, tr. 6–11 và 21, `Session4.lean`, `MyTheorem.lean` | Một định lý đủ ngắn để làm trọn quy trình. Hai phản ví dụ Lean kiểm tra vai trò của liên tục và của điều kiện gửi khoảng vào chính nó. Hai đồ thị chỉ ra hoành độ chung của giao điểm `f(x) = x` và điểm cắt trục hoành của `g(x) = f(x) - x`. Phần cuối dùng định lý giá trị trung gian trong Mathlib để giải giả thiết `IVT` và in danh sách tiên đề của định lý hoàn chỉnh. |
+| [Chương 16, Kiểm tra trường hợp mẫu số bằng 0](book/chapters/ch16.tex#L81) | Buổi 2, tr. 18–19 và 26, `Session2.lean` và `Demo2.lean`. Buổi 3, lượt 1, bài 4, `Task4.lean` và `log4.md` | Lean tính trường hợp mẫu bằng 0, bác bỏ phát biểu thiếu giả thiết, rồi chứng minh phiên bản có điều kiện `b ≠ 0`. Đặt ngay sau khử mẫu để người đọc xét miền áp dụng trước khi chọn lệnh. |
+| [Chương 17, tra bổ đề cho căn bậc hai](book/chapters/ch17.tex#L46) | Buổi 1, tr. 28, `Session1.lean` (`sqrt_fixed`) và `Demo1.lean` | Thêm phản ví dụ x = −1 cho phát biểu không có điều kiện và dùng `Real.sq_sqrt` khi 0 ≤ x. Bản dựng in kết quả của lần dùng `exact?` sau khi thêm điều kiện, để người đọc thấy bổ đề áp dụng được. |
+| [Chương 17, Đọc phát biểu trước khi kiểm tra chứng minh](book/chapters/ch17.tex#L98) | Buổi 2, tr. 35. Buổi 3, tr. 12–13, 22–23 và 57–58, `Session3.lean` (`conditional`, `conditional_fix`) | `Known` bỏ sót điều kiện 0 < n trong mệnh đề về số liền trước. Mã chứng minh `¬ Known` và chứng minh mệnh đề đã sửa `KnownFixed`. Sơ đồ chỉ thời điểm cần quay lại đọc phát biểu và thời điểm dùng `#print axioms`. Ví dụ cho thấy giả thiết cục bộ không thuộc danh sách tiên đề phụ thuộc. |
+| [Chương 21, Khi hai phần tử lũy linh giao hoán](book/chapters/ch21.tex#L51) | Buổi 4, tr. 17–18 và bài 3.9 trong `Exercises4.lean` | Đọc `Commute.isNilpotent_add` để tìm đúng giả thiết cần truyền. Phản ví dụ ma trận 2 × 2 giải thích bằng phép nhân cụ thể vì sao điều kiện giao hoán có ý nghĩa. Phần này nối ví dụ vành giao hoán của chương với cách tra bổ đề tổng quát hơn. |
+| [Chương 22, Đếm cạnh và đếm đỉnh trong một hành trình](book/chapters/ch22.tex#L28) | Buổi 4, tr. 14 và bài 1.6 trong `Exercises4.lean` | Sau khi đọc định nghĩa đường thắng Hex, người đọc thử đếm trên đồ thị bốn đỉnh. Lean kiểm tra hành trình 0, 1, 2 có hai cạnh và cho danh sách ba đỉnh. Hai phép đọc này được dùng ngay trong mô hình bàn Hex. |
+| [Phụ lục A, Dự án 2, Phạm trù, đẳng cấu và hàm tử](book/appendices/projects.tex#L107) | Buổi 4, tr. 19 và bài 4.3, 4.5 trong `Exercises4.lean` | Sơ đồ hai hàng theo dõi từng nguồn và đích. Mã đặt cạnh nhau thứ tự tính `g (f x)` trong phạm trù các kiểu và luật `F.map_comp` tổng quát. Đây là thao tác người đọc cần ngay khi triển khai dự án phạm trù. |
+| [Phụ lục A, Dự án 3, Một dự án mẫu về điểm bất động](book/appendices/projects.tex#L252) | Buổi 4, tr. 6–11 và 21, `Session4.lean`, `MyTheorem.lean` | Một định lý đủ ngắn để làm trọn quy trình. Hai phản ví dụ Lean kiểm tra vai trò của liên tục và của điều kiện gửi khoảng vào chính nó. Hai đồ thị chỉ ra hoành độ chung của giao điểm `f(x) = x` và điểm cắt trục hoành của `g(x) = f(x) - x`. Phần cuối dùng định lý giá trị trung gian trong Mathlib để giải giả thiết `IVT` và in danh sách tiên đề của định lý hoàn chỉnh. |
 
 ## Nội dung đã đối chiếu và giữ ở vị trí hiện có
 
@@ -52,17 +83,17 @@ Các bài dưới đây có đề trong `Exercises/` và lời giải trong `Sol
 
 | Vị trí trong sách | Nguồn | Nội dung luyện tập |
 | --- | --- | --- |
-| [Bài 3.4](book/chapters/ch03.tex#L173) | Lean Compact Course, Buổi 3, tr. 15 | Viết `zero-tuple` bằng `List.replicate` và chứng minh danh sách có đúng độ dài của đối số. |
-| [Bài 5.4](book/chapters/ch05.tex#L171) | Lean Compact Course, Buổi 1, `LeanSyntax.lean`, bài 3–4 về kiểu tổng | Viết hàm nhận ra vế trái và thử cả hai hàm đọc nhãn trên cùng một giá trị vế phải. |
-| [Bài 11.7](book/chapters/ch11.tex#L299) | Lean Compact Course, Buổi 3, tr. 18 | Chuyển qua lại giữa kiểu con của danh sách và `Vec` của Chương 10, rồi chứng minh hai phép chuyển là nghịch đảo của nhau. |
-| [Bài 11.8](book/chapters/ch11.tex#L340) | Lean Compact Course, Buổi 4, `AlgebraicStructures.lean`, bài 4 | Dựng lại nửa nhóm từ các trường của monoid và kiểm tra bằng `rfl` với phép chiếu Lean sinh ra. |
-| [Bài 16.8](book/chapters/ch16.tex#L248) | From Paper to Proof, Buổi 2, `Exercises2.lean`, câu 3.4 | Bác bỏ phát biểu sai về `1/x` trên khoảng mở `(0,1)`, đổi thứ tự lượng từ và dựng giá trị làm chứng cho phát biểu đúng. |
-| [Bài 17.5](book/chapters/ch17.tex#L201) | From Paper to Proof, Buổi 3, `Exercises3.lean`, câu 2.7 | Phát hiện hai giả thiết mâu thuẫn trong `a2_7`, chứng minh lại theo đề toán và đọc kết quả `#print axioms`. |
-| [Bài 20.4](book/chapters/ch20.tex#L322) | Lean Compact Course, Buổi 5, tr. 14 | Dùng `GCDMonoid` của Mathlib để chứng minh chiều từ bất khả quy đến nguyên tố, bằng cách xét ước chung lớn nhất. |
-| [Bài 21.7](book/chapters/ch21.tex#L387) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 3.13 và mở rộng từ câu 3.9 | Chọn số mũ làm chứng cho tính lũy linh, rồi tính số mũ của tổng trong trường hợp hai bình phương bằng 0 và hai phần tử giao hoán. |
-| [Bài 22.5](book/chapters/ch22.tex#L290) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 1.7 và phần mở rộng | Kiểm tra cạnh khép vòng trên `Fin 4`, dựng hành trình qua đỉnh 3, rồi kiểm tra số cạnh và danh sách đỉnh. |
-| [Bài A.1](book/appendices/projects.tex#L112) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 4.11 | Dựng ảnh của một đẳng cấu bằng hai cấu xạ và chứng minh hai luật nghịch đảo. |
-| [Bài A.2](book/appendices/projects.tex#L226) | From Paper to Proof, Buổi 4, `MyTheorem.lean`, mục Tests | Thử định lý điểm bất động với hàm hằng bằng 0 và kiểm tra điều gì xảy ra khi loại hai đầu mút. |
+| [Bài 3.4](book/chapters/ch03.tex#L207) | Lean Compact Course, Buổi 3, tr. 15 | Viết `zero-tuple` bằng `List.replicate` và chứng minh danh sách có đúng độ dài của đối số. |
+| [Bài 5.4](book/chapters/ch05.tex#L199) | Lean Compact Course, Buổi 1, `LeanSyntax.lean`, bài 3–4 về kiểu tổng | Viết hàm nhận ra vế trái và thử cả hai hàm đọc nhãn trên cùng một giá trị vế phải. |
+| [Bài 11.7](book/chapters/ch11.tex#L332) | Lean Compact Course, Buổi 3, tr. 18 | Chuyển qua lại giữa kiểu con của danh sách và `Vec` của Chương 10, rồi chứng minh hai phép chuyển là nghịch đảo của nhau. |
+| [Bài 11.8](book/chapters/ch11.tex#L373) | Lean Compact Course, Buổi 4, `AlgebraicStructures.lean`, bài 4 | Dựng lại nửa nhóm từ các trường của monoid và kiểm tra bằng `rfl` với phép chiếu Lean sinh ra. |
+| [Bài 16.8](book/chapters/ch16.tex#L280) | From Paper to Proof, Buổi 2, `Exercises2.lean`, câu 3.4 | Bác bỏ phát biểu sai về `1/x` trên khoảng mở `(0,1)`, đổi thứ tự lượng từ và dựng giá trị làm chứng cho phát biểu đúng. |
+| [Bài 17.5](book/chapters/ch17.tex#L219) | From Paper to Proof, Buổi 3, `Exercises3.lean`, câu 2.7 | Phát hiện hai giả thiết mâu thuẫn trong `a2_7`, chứng minh lại theo đề toán và đọc kết quả `#print axioms`. |
+| [Bài 20.4](book/chapters/ch20.tex#L351) | Lean Compact Course, Buổi 5, tr. 14 | Dùng `GCDMonoid` của Mathlib để chứng minh chiều từ bất khả quy đến nguyên tố, bằng cách xét ước chung lớn nhất. |
+| [Bài 21.7](book/chapters/ch21.tex#L420) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 3.13 và mở rộng từ câu 3.9 | Chọn số mũ làm chứng cho tính lũy linh, rồi tính số mũ của tổng trong trường hợp hai bình phương bằng 0 và hai phần tử giao hoán. |
+| [Bài 22.5](book/chapters/ch22.tex#L313) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 1.7 và phần mở rộng | Kiểm tra cạnh khép vòng trên `Fin 4`, dựng hành trình qua đỉnh 3, rồi kiểm tra số cạnh và danh sách đỉnh. |
+| [Bài A.1](book/appendices/projects.tex#L149) | From Paper to Proof, Buổi 4, `Exercises4.lean`, câu 4.11 | Dựng ảnh của một đẳng cấu bằng hai cấu xạ và chứng minh hai luật nghịch đảo. |
+| [Bài A.2](book/appendices/projects.tex#L316) | From Paper to Proof, Buổi 4, `MyTheorem.lean`, mục Tests | Thử định lý điểm bất động với hàm hằng bằng 0 và kiểm tra điều gì xảy ra khi loại hai đầu mút. |
 
 ## Rà lại 11 bài tập trong bản 176 trang
 
@@ -99,13 +130,13 @@ Lần thử theo bản PDF 253 trang cho thấy lượt kiểm tra Chương 26 g
 
 Đã thử hai cách trong hướng dẫn trên một bản clone của bản chuẩn bị đẩy lên `dev`. Lake tạo `.lake` từ đầu, tải các gói đã chốt và giải nén mô-đun cần thiết từ bộ đệm Mathlib của máy. Khi gửi lại năm yêu cầu, Lean dựng thành công `Proof.lean` do lượt 4 tạo. Sau khi đặt lại thư mục thực hành về hai tệp khởi đầu, chạy nguyên khối lệnh dựng lại bộ mẫu cũng thành công. Cả hai lần đều in kiểu `ImageInterStatement α β` và tiên đề `[propext, Quot.sound]`.
 
-Lần rà tiếp theo đối chiếu cả bảy tệp với năm yêu cầu trên các trang PDF 210–214. Bản rà soát có lệnh kiểm tra phản ví dụ trên `Bool`. Bản thiết kế dùng đúng tên giả thiết trong `Proof.lean`, và sách chỉ ra chỗ `subst z` tương ứng với phép chuyển chứng minh thuộc tập trong bản in. Trong một clone mới, các lệnh của hướng dẫn dựng thành công cả hai mô-đun thực hành. Khối lệnh ở lượt 5 in đúng chữ ký và tiên đề, rà ba tệp Lean và cho cùng kết quả `cksum` trước và sau.
+Lần rà tiếp theo đối chiếu cả bảy tệp với năm yêu cầu ở trang 210–214 của bản PDF 253 trang. Bản rà soát có lệnh kiểm tra phản ví dụ trên `Bool`. Bản thiết kế dùng đúng tên giả thiết trong `Proof.lean`, và sách chỉ ra chỗ `subst z` tương ứng với phép chuyển chứng minh thuộc tập trong bản in. Trong một clone mới, các lệnh của hướng dẫn dựng thành công cả hai mô-đun thực hành. Khối lệnh ở lượt 5 in đúng chữ ký và tiên đề, rà ba tệp Lean và cho cùng kết quả `cksum` trước và sau.
 
 Lệnh `make check-ch26` dựng và kiểm tra cả năm lượt từ bộ mẫu. Đã chạy lệnh trong clone sạch của bản chuẩn bị đẩy lên `dev`, với bộ đệm Mathlib dành cho `Mathlib.Data.Set.Image`. Lệnh lưu nhật ký và `refactored.pdf` trong một thư mục riêng dưới `build/`. Trong lần thử kế tiếp, bản ghi `CHECK.md` được sửa tạm để lệch danh sách tiên đề. Lệnh báo lỗi ở lượt 5, còn tệp thử đặt trong `LeanBook/Ch26/Practice/` và kết quả lần chạy đầu giữ nguyên.
 
 ## Kiểm tra bản dựng
 
-Các hình là mã TikZ nằm trong `book/figures/`. Mã minh họa trong `LeanBook/` và mã lời giải trong `Solutions/` đều được trích trực tiếp vào PDF. Hai thư mục tài liệu nguồn dùng để đối chiếu, nên quá trình dựng sách chỉ cần các tệp của dự án sách.
-
-- `make check` hoàn tất 2.621 tác vụ với tùy chọn coi cảnh báo là lỗi. Mã và kết quả Lean in trong PDF được trích từ các tệp của dự án.
-- Bản PDF LuaLaTeX có 253 trang, gồm lời mở đầu, 26 chương và 124 bài tập. Hai chương cuối nằm ở trang PDF 202–216 và có năm bài tập kèm lời giải. [Đọc cả cuốn](output/pdf/lean-math-vi.pdf). [Đọc riêng Chương 1](output/pdf/chuong-01.pdf).
+- `make check` hoàn tất 2.621 tác vụ với tùy chọn coi cảnh báo của Lean là lỗi. `make check-ch26` kiểm tra thành công cả năm lượt, kể cả phản ví dụ trên `Bool` và bước đối chiếu các tiên đề.
+- `make pdf` trích 375 đoạn mã và 78 phần kết quả trực tiếp từ dự án. Cả hai bản PDF đều dùng cùng tệp Chương 1. Có thể dựng sách mà không cần tải riêng hai kho tài liệu giảng dạy.
+- [Bản toàn sách](output/pdf/lean-math-vi.pdf) có 269 trang, gồm lời mở đầu, 26 chương và ba phụ lục. Đã đối chiếu số của 124 bài tập với từng lời giải. Chương 25 và 26 nằm ở trang 213–229, tính từ trang đầu của tệp PDF. [Bản đọc thử](output/pdf/chuong-01.pdf) có 8 trang với bốn bài tập và lời giải.
+- Đã kiểm tra 110 địa chỉ web khác nhau trong hai bản PDF, kiểm tra đích đến của các liên kết nội bộ và đối chiếu từng mục trong bảng tra hình với hình tương ứng. Các số trang nêu trong phần lịch sử biên tập ở trên thuộc các bản cũ.

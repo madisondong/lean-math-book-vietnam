@@ -8,28 +8,46 @@ lệnh cơ bản để xét từng trường hợp và thay thế theo đẳng t
 
 \section{Xem mục tiêu sau từng lệnh}
 
-Từ \(p\land q\), ta lấy được chứng minh của \(p\) và của \(q\).
-Ghép hai chứng minh theo thứ tự ngược, ta được \(q\land p\).
-\texttt{and\_swap1} viết thẳng chứng minh đó bằng \texttt{h.2} và
-\texttt{h.1}. Trong \texttt{and\_swap2}, ta viết \texttt{by} rồi
-dùng từng lệnh chứng minh (\emph{tactic}) để Lean dựng chứng minh.
-InfoView cho biết biến và giả thiết đang có, rồi ghi mục tiêu
-(\emph{goal}) sau dấu \(\vdash\).
+Nếu \(h\) chứng minh \(p\land q\), chỉ cần đổi chỗ hai thành
+phần của \(h\) là ta có chứng minh của \(q\land p\).
+Trong \texttt{and\_swap1}, ta viết ngay \texttt{⟨h.2, h.1⟩}.
+Khi chưa hình dung được toàn bộ chứng minh, ta có thể bắt đầu
+từ kết luận cần đạt rồi giải quyết từng việc một.
+
+Hãy mở \texttt{LeanBook/Ch13.lean} và đặt con trỏ ngay sau
+\texttt{by} ở đầu chứng minh \texttt{and\_swap2}. Trong cửa sổ
+InfoView, các dòng trên dấu \(\vdash\) cho biết những biến
+và giả thiết hiện có. Sau dấu ấy là mục tiêu (\emph{goal}).
+Mỗi lệnh chứng minh (\emph{tactic}) có thể giải xong mục tiêu
+hoặc thay nó bằng một hay nhiều mục tiêu mới.
 \LeanCode{ch13-and-swap}
 
-\texttt{intro h} đưa tiền đề \(p\land q\) vào phần giả thiết với
-tên \(h\), để lại mục tiêu \(q\land p\). Lệnh \texttt{obtain} tách \(h\) thành
-\texttt{hp : p} và \texttt{hq : q}. Sau \texttt{constructor},
-ta cần chứng minh \(q\) và \(p\) ở hai nhánh riêng. Dấu
-\texttt{·} đầu tiên mở nhánh \(q\), nơi \texttt{exact hq}
-cho Lean chứng minh cần dùng. Lệnh \texttt{trace\_state} in
-giả thiết và mục tiêu tại điểm đó.
+Di chuyển con trỏ lần lượt qua ba dòng \texttt{trace\_state}.
+Lệnh này in trạng thái chứng minh tại vị trí đang xét. Nếu đọc
+trên giấy, hãy so sánh ba phần của kết quả sau.
+
 \LeanOutput{ch13-and-swap}
 
-Lean kiểm tra hạng chứng minh do các lệnh dựng ra. Để xem
-hạng đó, dùng \texttt{\#print} với tùy chọn \texttt{pp.proofs}.
+\begin{enumerate}
+  \item Sau \texttt{intro h}, tiền đề \(p\land q\) trở thành
+  giả thiết \texttt{h}. Ta cần chứng minh \(q\land p\).
+  \item Sau \texttt{obtain}, giả thiết \texttt{h} được tách
+  thành \texttt{hp : p} và \texttt{hq : q}. Mục tiêu vẫn là
+  \(q\land p\).
+  \item Lệnh \texttt{constructor} tách mục tiêu thành hai nhánh.
+  Dấu \texttt{·} đầu tiên chỉ mở nhánh trái, nên dưới
+  \texttt{case left} ta chỉ thấy mục tiêu \(q\). Lệnh \texttt{exact hq}
+  giải xong nhánh đó. Mục tiêu \(p\) vẫn chờ ta ở nhánh thứ hai.
+\end{enumerate}
+
+Lean đã dựng ra hạng chứng minh nào từ các lệnh trên? Hãy bật
+tùy chọn \texttt{pp.proofs} riêng cho lệnh \texttt{\#print}.
 \LeanCode{ch13-proof-term}
 \LeanOutput{ch13-proof-term}
+
+Đọc từ \texttt{And.casesOn h} đến cuối dòng. Lean tách \(h\)
+thành \texttt{hp} và \texttt{hq}, rồi ghép chúng theo thứ tự
+ngược lại. Đó chính là lập luận ở đầu mục.
 
 \section{Dùng giả thiết và bổ đề}
 
@@ -40,7 +58,9 @@ Nếu đã biết cần dùng chứng minh nào, ta nêu nó bằng \texttt{exac
 Với các giả thiết \(p\to q\), \(q\to r\) và \(p\), hãy bắt đầu
 từ mục tiêu \(r\). \texttt{apply hqr} dùng \(q\to r\) và để
 lại mục tiêu \(q\). Ta có chứng minh của \(q\) là
-\texttt{hpq hp}.
+\texttt{hpq hp}. Hai lệnh \texttt{apply hqr} và
+\texttt{exact hpq hp} vì thế tương ứng với hạng chứng minh
+\texttt{hqr (hpq hp)}.
 \LeanCode{ch13-basic-tactics}
 
 \texttt{apply?} tìm bổ đề trong những khai báo Lean đang biết.
@@ -55,13 +75,18 @@ Giả sử \texttt{h : p ∨ q} và ta cần chứng minh \(q\lor p\).
 \texttt{rcases h with hp | hq} chia thành hai trường hợp.
 Khi có \(p\), dùng \texttt{right} để chọn vế phải của mục tiêu.
 Khi có \(q\), dùng \texttt{left} để chọn vế trái.
+Điểm dễ nhầm là chữ \texttt{right} và \texttt{left} chỉ vị trí
+trong \emph{kết luận} \(q\lor p\). Thứ tự của hai trường hợp do
+\texttt{rcases} tạo ra lại theo \emph{giả thiết} \(p\lor q\).
 \LeanCode{ch13-or-and-rewrite}
 
 \texttt{rw [h]} thay vế trái của đẳng thức \texttt{h} bằng vế
 phải. Viết \texttt{rw [← h]} để thay theo chiều ngược lại.
-Trong ví dụ \(a=c\), đổi \(a\) thành \(b\) rồi đổi \(c\) thành
-\(b\). Mục tiêu còn lại là \(b=b\), nên tính phản xạ đủ để kết
-thúc. Ví dụ \(2+2=4\) dùng lại \texttt{rfl} ở
+Trong ví dụ \(a=c\), ta dùng \(h_1:a=b\) rồi \(h_2:c=b\).
+Mục tiêu lần lượt trở thành \(b=c\) và \(b=b\). Đến đây,
+\texttt{rw} tự kết thúc bằng tính phản xạ. Trong ví dụ kế
+tiếp, \texttt{h} có dạng \(a+b=c\), nên \texttt{← h} thay
+\(c\) bằng \(a+b\). Ví dụ \(2+2=4\) dùng lại \texttt{rfl} ở
 Chương~\ref{ch:dang-thuc-kieu-quy-nap}.
 
 \section{Bài tập}
@@ -89,11 +114,13 @@ Với \(f:\mathbb{N}\to\mathbb{N}\) và
 Hãy viết lại giả thiết \texttt{h}. Trước tiên, thử
 \texttt{rw [Nat.add\_comm] at h} trong một bản nháp và quan sát nó đổi
 chỗ \(a\) với \(b+c\). Sau đó truyền đối số \(b,c\) để đổi đúng tổng con.
-Bài này theo Homework 7, câu 6.1.
+Bài này dựa theo câu 6.1 của Homework 7.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch13-old-2}.}
-Nếu không ghi đối số, \texttt{rw [Nat.add\_comm] at h} chọn
+Đoạn mã có hai ví dụ. Ví dụ đầu ghi lại kết quả của lần thử
+để ta thấy vì sao nó chưa giải được bài toán. Nếu không ghi
+đối số, \texttt{rw [Nat.add\_comm] at h} chọn
 phép cộng ngoài cùng và đổi \texttt{h} thành chứng minh của
 \(f((b+c)+a)=10\). Với \texttt{Nat.add\_comm b c}, mẫu cần
 viết lại chính xác là \(b+c\). Tổng bên ngoài giữ nguyên và
@@ -132,6 +159,6 @@ mục tiêu mới trong InfoView. Với \texttt{rw}, kiểm tra xem Lean
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture13.lean}{ghi chép và mã buổi 13}, ngày 20 tháng 10 năm 2026.
-  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 6.1 và câu 14 để ôn sau Chương~15. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework2.lean}{Homework 2}, câu 3.2 về phép hội.
-  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/tactics.html}{chương 5}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 6.1. Câu 14 được giải ở Bài~\ref{ex:ch15-old-2}. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework2.lean}{Homework 2}, câu 3.2 về phép hội.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/Tactics/}{chương 5}.
 \end{itemize}

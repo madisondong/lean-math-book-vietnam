@@ -1,14 +1,19 @@
 \section{Homework 5, khảo sát A. Hình học liên thuộc}
 \label{app:hw5-a}
 
-Hình học liên thuộc (\emph{incidence geometry}) có điểm, đường
-thẳng và quan hệ \texttt{On} cho biết điểm nào nằm trên đường nào.
-Qua hai điểm phân biệt có đúng một đường, và mỗi đường chứa ít
-nhất hai điểm phân biệt. Ngoài ra, phải có ba điểm không thẳng
-hàng. Trong \texttt{IncidenceGeometry}, hai trường
-\texttt{line\_through} và \texttt{line\_unique} tách sự tồn tại
-của đường qua hai điểm khỏi tính duy nhất. Hai trường còn lại
-là \texttt{two\_points} và \texttt{three\_points}.
+Qua một điểm nằm ngoài một đường thẳng, có vẽ được một đường
+song song với đường đã cho không? Ta thường hình dung ngay một
+hình vẽ trên mặt phẳng Euclid. Lần này, hãy thử trả lời khi chỉ
+biết điểm nào nằm trên đường nào.
+
+Trong hình học liên thuộc (\emph{incidence geometry}), quan hệ
+\texttt{On} giữa điểm và đường thỏa các điều kiện sau. Qua hai
+điểm phân biệt có đúng một đường. Mỗi đường chứa ít nhất hai
+điểm phân biệt. Có ba điểm không thẳng hàng.
+Trong \texttt{IncidenceGeometry}, hai trường \Verb|line_through|
+và \Verb|line_unique| lần lượt diễn đạt sự tồn tại và tính duy
+nhất của đường qua hai điểm. Hai trường còn lại là
+\Verb|two_points| và \Verb|three_points|.
 
 \subsection{A.1. Hai đường phân biệt có nhiều nhất một điểm chung}
 
@@ -43,10 +48,10 @@ trùng nhau thì cả ba điểm đều nằm trên đường đó.
 
 \subsection{A.3. Vì sao tam giác không thỏa Playfair?}
 
-Trong bài này, tiên đề Playfair yêu cầu rằng với mọi đường
-\(l\) và mọi điểm \(p\) nằm ngoài \(l\), có một đường qua \(p\)
-song song với \(l\). Hai đường song song khi chúng không có
-điểm chung.
+Đề bài chỉ lấy phần tồn tại trong tiên đề Playfair. Với mỗi
+đường \(l\) và mỗi điểm \(p\) ngoài \(l\), phải có ít nhất một
+đường qua \(p\) song song với \(l\). Hai đường được gọi là song
+song nếu không có điểm chung.
 
 Chọn điểm \(a\) và đường mang tên \(a\), tức cạnh \(bc\). Nếu
 một đường \(m\) đi qua điểm \(a\), tên của \(m\) khác \(a\).
@@ -99,15 +104,27 @@ Với \(S=\{0,1,3\}\), đường \(l\) gồm ba điểm \(l+s\) với
 theo modulo \(7\), nên ta có thể kiểm tra điểm \(p\) bằng điều
 kiện \(p-l\in S\).
 
-Trong sáu cặp có thứ tự \((s,t)\) gồm hai phần tử phân biệt của
-\(S\), sáu hiệu \(s-t\) nhận mỗi giá trị từ \(1\) đến \(6\) đúng
-một lần. Do đó, với hai điểm phân biệt \(p,q\), chọn cặp duy nhất
-thỏa \(s-t=p-q\). Đường đi qua \(p,q\) là \(l=p-s=q-t\). Tương
-tự, với hai đường phân biệt \(l,m\), chọn cặp duy nhất thỏa
-\(s-t=m-l\). Điểm chung là \(p=l+s=m+t\). Các điểm \(0,1,2\)
-không thẳng hàng vì đường qua \(0,1\) chứa đúng \(0,1,3\).
-Trong mã Lean, phép kiểm tra hữu hạn tìm điểm chung của hai
-đường. Định lý ở A.1 bảo đảm điểm ấy là duy nhất.
+Hãy thử tìm đường qua \(4\) và \(6\) trong Hình~\ref{fig:fano}.
+Đó là đường mang số \(3\), vì cộng \(3\) vào từng phần tử của
+\(S\) cho \(\{3,4,6\}\). Trên hình, ta dùng một đường tròn để
+nối ba điểm này. Trong mô hình, điều quan trọng là ba điểm ấy
+cùng thuộc một đường.
+
+\input{figures/fano}
+
+Có cách nào tìm đường qua \(p,q\) mà không cần xem hình?
+Nếu \(p=l+s\) và \(q=l+t\), lấy hiệu ta được \(p-q=s-t\).
+Với \(s,t\) phân biệt trong \(S\), ba hiệu
+\(1-0,\ 3-1,\ 3-0\) lần lượt bằng \(1,2,3\). Đổi thứ tự cho
+ba số dư còn lại là \(6,5,4\). Mỗi số dư khác \(0\) xuất hiện
+đúng một lần. Vì thế \(p\ne q\) xác định duy nhất cặp \((s,t)\)
+và do đó xác định đường \(l=p-s=q-t\).
+
+Tương tự, muốn tìm giao điểm của hai đường \(l\ne m\), ta giải
+\(s-t=m-l\) rồi lấy \(p=l+s=m+t\). Ba điểm \(0,1,2\) không
+thẳng hàng vì đường qua \(0,1\) chỉ chứa \(0,1,3\). Mã Lean
+kiểm tra sự tồn tại của giao điểm bằng \texttt{decide}, còn kết
+quả ở A.1 bảo đảm tính duy nhất.
 
 \LeanCode{hw5-incidence-fano}
 

@@ -1,0 +1,24 @@
+\begingroup
+\shorthandoff{"}
+\begin{tikzpicture}[
+  value/.style={draw=BookRule, rounded corners=2pt,
+    font=\small\ttfamily, inner xsep=6pt, inner ysep=4pt},
+  picked/.style={value, draw=BookTeal, fill=BookTint},
+  projection/.style={->, semithick, draw=BookRule!60!black},
+  chosen/.style={->, very thick, draw=BookTeal},
+  selector/.style={font=\small\ttfamily, text=BookTeal, fill=white, inner sep=2pt}
+]
+  \node[picked] (t) at (0,2.7) {("x", ("y", "z"))};
+  \node[value] (x) at (-3.0,1.35) {"x"};
+  \node[picked] (pair) at (2.3,1.35) {("y", "z")};
+  \node[picked] (y) at (0.4,0) {"y"};
+  \node[value] (z) at (4.2,0) {"z"};
+  \draw[projection] (t.south) -- node[selector] {.1} (x.north);
+  \draw[chosen] (t.south) -- node[selector] {.2} (pair.north);
+  \draw[chosen] (pair.south) -- node[selector] {.1} (y.north);
+  \draw[projection] (pair.south) -- node[selector] {.2} (z.north);
+  \node[below, font=\small\ttfamily] at (x.south) {t.1};
+  \node[below, font=\small\ttfamily, text=BookTeal] at (y.south) {t.2.1};
+  \node[below, font=\small\ttfamily] at (z.south) {t.2.2};
+\end{tikzpicture}
+\endgroup

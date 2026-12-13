@@ -1,9 +1,17 @@
 \chapter[Chứng minh tồn tại và thủ tục quyết định]{Chứng minh tồn tại\\ và thủ tục quyết định}
 \label{ch:decidability}
 
+\begin{chaptergoals}
+Ta có thể chứng minh rằng phương trình \(n+n=6\) có nghiệm
+tự nhiên bằng cách chọn \(3\) rồi kiểm tra \(3+3=6\). Nếu một chương trình chỉ trả lời rằng có một số như
+vậy, ta dựa vào đâu để tin kết quả? Chương này chỉ ra cách buộc
+chương trình trả kèm chứng minh cho câu trả lời của nó.
+\end{chaptergoals}
+
 \section{Dùng \texttt{use} và \texttt{obtain}}
 
-Với mệnh đề \(\exists n:\mathbb{N},\,n+n=6\), chọn \(n=3\).
+Muốn chứng minh \(\exists n:\mathbb{N},\,n+n=6\), trước hết
+ta chọn \(n=3\). Việc còn lại là chứng minh \(3+3=6\).
 Theo cách viết ở Chương~\ref{ch:luong-tu-mo-hinh-to-po}, ta ghép \(3\)
 với chứng minh \texttt{rfl} thành \texttt{⟨3, rfl⟩}. Lệnh chứng minh
 \texttt{use 3} trong \texttt{Mathlib.Tactic.Use} chọn
@@ -11,7 +19,7 @@ với chứng minh \texttt{rfl} thành \texttt{⟨3, rfl⟩}. Lệnh chứng min
 
 \LeanCode{ch14-witness}
 
-Khi giả thiết đã có dạng tồn tại, \texttt{obtain} cho ta tên
+Bây giờ đổi vai trò của mệnh đề tồn tại. Nếu nó là giả thiết, \texttt{obtain} cho ta tên
 \texttt{x} và chứng minh \texttt{hx : P x}. Ví dụ cuối dùng lại
 \texttt{x} và ghép \texttt{hx} với \texttt{True.intro} để chứng minh
 \(P(x)\land\mathrm{True}\). Cú pháp \texttt{⟨x, hx, True.intro⟩}
@@ -28,11 +36,18 @@ giả thiết \texttt{h}, thêm \texttt{at h}. Ví dụ,
 
 \LeanCode{ch14-hypothesis}
 
-Lệnh \texttt{contradiction} tìm mâu thuẫn giữa các giả thiết. Với
+Ví dụ cuối cho thấy cách chứng minh một mệnh đề \(q\) khi ta
+chẳng biết gì về \(q\). Lệnh \texttt{contradiction} tìm mâu thuẫn
+giữa các giả thiết. Với
 \texttt{hp : p} và \texttt{hnp : ¬ p}, có thể viết trực tiếp
 \texttt{False.elim (hnp hp)} để suy ra mục tiêu từ mâu thuẫn đó.
 
 \section{Kết quả kiểm tra và chứng minh đi kèm}
+
+Giả sử ta muốn Lean tự kiểm tra một số có chẵn hay không.
+Trước khi viết chứng minh, hãy thử viết một hàm trả về
+\texttt{true} hoặc \texttt{false}. Nếu ta vô tình đảo hai
+kết quả này, Lean có phát hiện ra lỗi không?
 
 \begin{examplebox}[Kiểm tra tính chẵn bằng \texttt{Bool}]
 Hàm \texttt{is\_even} trừ dần mỗi lần hai đơn vị để kiểm tra tính
@@ -46,9 +61,12 @@ vẫn tính ra \texttt{false} khi dùng \texttt{is\_evil}.
 \LeanCode{ch14-boolean-only}
 \LeanOutput{ch14-boolean-only}
 
-Có hai cách nối kết quả Boolean với mệnh đề cần kiểm tra. Ta có thể
-chứng minh riêng rằng hàm trả lời đúng, hoặc yêu cầu hàm trả kèm
-chứng minh ngay trong kết quả.
+Không có mâu thuẫn nào trong Lean ở đây. Kiểu của
+\texttt{decideX} chỉ cho biết kết quả thuộc \texttt{Bool}.
+Muốn dùng kết quả ấy để kết luận về một mệnh đề \(p\), ta cần
+biết rằng hàm kiểm tra trả về \texttt{true} khi và chỉ khi
+\(p\) đúng. Ta có thể chứng minh riêng sự tương đương này hoặc
+yêu cầu hàm trả kèm chứng minh ngay trong kết quả.
 
 \begin{definition}[Thủ tục quyết định]
 Một thủ tục quyết định (\emph{decision procedure}) cho vị từ \(P\)
@@ -57,8 +75,8 @@ hoặc của \(\neg P(x)\). Trong Lean, kiểu \texttt{Decidable (P x)}
 có hai hàm dựng tương ứng là \texttt{isTrue} và \texttt{isFalse}.
 \end{definition}
 
-Ở phần \texttt{Attempt2}, buổi học xây dựng một kiểu có hai nhánh
-như vậy. Ví dụ dưới đây dùng ngay \texttt{Decidable} của Lean và
+Trong phần \texttt{Attempt2} của buổi 14, Peter Selinger tự
+khai báo một kiểu có hai nhánh như vậy. Ví dụ dưới đây dùng ngay \texttt{Decidable} của Lean và
 vị từ \texttt{Even} ở Chương~\ref{ch:indexed-predicates}. Tại \(0\),
 \texttt{Even.base} chứng minh tính chẵn. Tại \(1\),
 \texttt{one\_not\_even} chứng minh điều ngược lại. Tại \(n+2\),
@@ -75,13 +93,29 @@ rút gọn thành \texttt{false}.
 
 \LeanOutput{ch14-decider}
 
-Ở vị trí lệnh chứng minh, \texttt{decide} giải mục tiêu khi một thể
-hiện \texttt{Decidable} tính ra được nhánh \texttt{isTrue}. Ví dụ,
+Hãy lần theo phép tính với \(3\). Tại \(1\), hàm trả về một
+chứng minh rằng \(1\) không chẵn. Muốn chứng minh \(3\) không
+chẵn, ta giả sử có \texttt{h : Even 3}. Khi ấy
+\texttt{n\_minus\_two\_even h} chứng minh \(1\) chẵn, trái
+với kết quả vừa có. Đó là nội dung của hàm sau
+\texttt{.isFalse} ở nhánh cuối.
+
+Trong biểu thức \texttt{decide (Ch10.Even 3)}, \texttt{decide}
+trả về một giá trị Boolean. Còn sau \texttt{by}, lệnh
+\texttt{decide} dùng phép tính để chứng minh mục tiêu khi
+thể hiện \texttt{Decidable} rút gọn được về nhánh
+\texttt{isTrue}. Ví dụ,
 Lean có thể thử cả sáu phần tử của \texttt{Fin 6} để kiểm tra mệnh
 đề có lượng từ phổ quát. Với một mệnh đề trên toàn bộ \texttt{Nat},
 ta thường dùng bổ đề, quy nạp hoặc một thủ tục riêng cho bài toán.
 
 \section{Bài tập}
+
+Sau hai bài đầu, hãy làm Bài~\ref{ex:ch14-old-4} trước
+Bài~\ref{ex:ch14-old-3} nếu bạn đang viết mã. Đó là thứ tự
+các câu 25.2 và 25.3 trong Homework 7. Ta cần định nghĩa
+\texttt{Div3} và \texttt{div3Dec} trước khi dùng chúng để
+chứng minh các tính chất tổng quát.
 
 \begin{exercise}[Tính trên một kiểu hữu hạn]
 \label{ex:ch14-old-1}
@@ -128,7 +162,8 @@ Trả lời hai ý của Homework 7, câu 25.3.
         được \(\forall n:\mathbb N,\ \mathrm{Div3}(3n)\)?
         Viết chứng minh quy nạp cho phát biểu.
   \item Giải thích vì sao một khai báo \texttt{div3Dec} đã được Lean kiểm
-        tra không thể trả lời sai theo cách của \texttt{is\_evil}.
+        tra, không dùng \texttt{sorry} hay tiên đề bổ sung, lại không
+        thể trả lời sai theo cách của \texttt{is\_evil}.
 \end{enumerate}
 \end{exercise}
 
@@ -141,9 +176,11 @@ Cách liệt kê của \texttt{Fin 6} sẽ không kết thúc trên \(\mathbb N\
 tăng \(n\) lên \(n+1\), đẳng thức \(3(n+1)=3n+3\) cho phép áp dụng
 \texttt{Div3.step} vào giả thiết quy nạp.
 
-Trong Buổi 14, \texttt{is\_evil 0} trả về \texttt{false} dù
-\texttt{EvenX.zero\_evenX} chứng minh \(0\) chẵn. Thể hiện
-\texttt{DecidableX} của lần thử ấy chỉ lưu giá trị Boolean.
+Nhớ lại \texttt{Attempt1.is\_evil 0}. Hàm cho kết quả
+\texttt{false} dù \texttt{Ch10.Even.base} chứng minh \(0\)
+chẵn. Trong bài giảng gốc, chứng minh tương ứng mang tên
+\texttt{EvenX.zero\_evenX}. Lớp \texttt{DecidableX} ở lần thử ấy
+chỉ lưu giá trị Boolean.
 Một giá trị \texttt{Decidable (Div3 n)} mang theo chứng minh.
 Nhánh \texttt{isTrue} cần một hạng kiểu \texttt{Div3 n}. Nhánh
 \texttt{isFalse} cần một hàm từ \texttt{Div3 n} đến \texttt{False}.
@@ -157,7 +194,7 @@ khi và chỉ khi \texttt{Div3 n}.
 
 \begin{exercise}[Quyết định chia hết cho ba]
 \label{ex:ch14-old-4}
-Khai báo \texttt{Div3} bằng trường hợp cơ sở tại \(0\) và bước
+Khai báo vị từ \texttt{Div3} với trường hợp cơ sở tại \(0\) và bước
 cộng \(3\). Chứng minh \texttt{not\_div3\_one}, \texttt{not\_div3\_two}
 và \texttt{div3\_of\_step}. Định nghĩa \texttt{div3Dec} rồi đăng ký
 thể hiện \texttt{Decidable}. Kiểm tra \texttt{Div3 27} và
@@ -183,9 +220,17 @@ trên hai số cụ thể.
 Viết mã trong \texttt{Exercises/Ch14.lean}. Xem lời giải ở
 \texttt{Solutions/Ch14.lean}.
 
+\begin{chaptersummary}
+Khi kiểm tra một giá trị cụ thể, hãy đọc cả kiểu của kết quả.
+Một giá trị \texttt{Decidable p} chứa chứng minh của \(p\) hoặc
+của \(\neg p\). Để chứng minh \(\forall n,\ \mathrm{Div3}(3n)\),
+ta còn cần một lập luận áp dụng cho mọi \(n\). Ở đây, quy nạp
+cho ta đúng bước chuyển từ \(3n\) sang \(3n+3\).
+\end{chaptersummary}
+
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture14.lean}{ghi chép và mã buổi 14}, ngày 22 tháng 10 năm 2026.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 4 và 25.1–25.3.
-  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/type_classes.html}{chương 10}.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/Type-Classes/}{chương 10}.
 \end{itemize}

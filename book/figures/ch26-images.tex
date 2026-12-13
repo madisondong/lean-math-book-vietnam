@@ -1,0 +1,36 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=stealth,
+  block/.style={draw=BookTeal,rounded corners=3pt,fill=BookTint,
+    font=\small\ttfamily,minimum width=15mm,minimum height=7mm},
+  arrow/.style={->,semithick,BookTeal},
+  title/.style={font=\sffamily\bfseries\small,text=BookTeal}]
+  \foreach \x in {0,1}{
+    \begin{scope}[xshift={\x*7.1cm}]
+      \node[block] (a) at (0,.59) {true};
+      \node[block] (b) at (0,-.59) {false};
+      \node[left] at (a.west) {$s$};
+      \node[left] at (b.west) {$t$};
+      \ifnum\x=0\relax
+        \node[title] at (1.55,1.52) {Hàm hằng};
+        \node[block] (c) at (3.15,0) {true};
+        \draw[arrow] (a.east) -- (c.165);
+        \draw[arrow] (b.east) -- (c.195);
+        \node at (1.55,-1.53) {$f(s)\cap f(t)=\{\mathtt{true}\}$};
+      \else
+        \node[title] at (1.55,1.52) {Hàm đồng nhất};
+        \node[block] (c) at (3.15,.59) {true};
+        \node[block] (d) at (3.15,-.59) {false};
+        \draw[arrow] (a) -- (c);
+        \draw[arrow] (b) -- (d);
+        \node at (1.55,-1.53) {$f(s)\cap f(t)=\varnothing$};
+      \fi
+    \end{scope}
+  }
+  \draw[BookRule] (4.85,-1.83) -- (4.85,1.83);
+\end{tikzpicture}
+\caption{Cả hai hình đều có \(s\cap t=\varnothing\), nên
+\(f(s\cap t)=\varnothing\). Chỉ ở hình trái, hai phần tử
+khác nhau cho cùng một ảnh.}
+\label{fig:ch26-images}
+\end{figure}

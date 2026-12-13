@@ -1,20 +1,38 @@
 \chapter[Chứng minh từng bước và dùng lệnh tự động]{Chứng minh từng bước\\ và dùng lệnh tự động}
 \label{ch:organizing-proofs}
 
+\begin{chaptergoals}
+Ta sẽ chứng minh cùng một đẳng thức hai lần. Lần đầu ta dùng
+bổ đề có sẵn, lần sau ta tự chứng minh bằng quy nạp. Với bài toán dài hơn, ta sẽ tách
+riêng bước cần giải thích và giao phần tính toán cho Lean.
+\end{chaptergoals}
+
 \section{Rút gọn với \texttt{simp}}
 
-Lệnh \texttt{simp} dùng bộ đơn giản hóa
-(\emph{simplifier}) để viết lại mục tiêu hoặc giả thiết. Chẳng hạn,
-nó bỏ hai số hạng bằng \(0\) trong \texttt{a + 0 + 0}.
-\texttt{simp?} thử rút gọn và cho biết những bổ đề đã dùng. Muốn
-chỉ dùng một danh sách bổ đề, viết \texttt{simp only}. Dòng thứ
-ba dưới đây chỉ cần \texttt{Nat.zero\_add} để bỏ số \(0\) ở bên
-trái phép cộng. Khi muốn giữ tập quy tắc mặc định và thêm giả
-thiết \texttt{h}, viết \texttt{simp [h]}.
+Hãy trở lại đẳng thức \(0+a=a\). Ở Chương~\ref{ch:recursion},
+ta đã thấy vì sao phép cộng dừng lại khi đối số thứ hai còn là
+biến. Vậy làm sao một lệnh ngắn như \texttt{simp} có thể giải
+được mục tiêu này?
 
+Lệnh \texttt{simp} dùng bộ đơn giản hóa (\emph{simplifier})
+để viết lại mục tiêu hoặc giả thiết bằng các quy tắc đã đăng ký.
+Trong ba ví dụ dưới đây, hãy so sánh vị trí của số \(0\).
+Ở ví dụ đầu, hai số \(0\) đều đứng bên phải. Ở ví dụ thứ hai,
+\(0\) đứng bên trái. Lệnh \texttt{simp?} cho biết ta có thể dùng
+bổ đề nào. Ví dụ cuối ghi rõ bổ đề ấy trong \texttt{simp only}
+để giới hạn danh sách bổ đề dùng khi rút gọn.
 \LeanCode{ch15-simp}
 
+Khi muốn giữ các quy tắc mặc định và dùng thêm giả thiết
+\texttt{h}, ta viết \texttt{simp [h]}. Bài~\ref{ex:ch15-old-7}
+sẽ so sánh cách này với hai lần viết lại bằng \texttt{rw}.
+
 \section{Quy nạp và xét trường hợp}
+
+Bây giờ giả sử ta cần tự chứng minh bổ đề
+\texttt{Nat.zero\_add}. Điều gì còn thiếu nếu ta chỉ xét hai
+trường hợp của \(n\)? Ở nhánh \(n=0\), chỉ cần \texttt{rfl}.
+Ở nhánh kế tiếp, ta sẽ cần chính đẳng thức ấy cho số nhỏ hơn.
 
 Trong bước quy nạp của \(0+n=n\), Lean rút gọn
 \(0+\operatorname{succ}(n)\) thành \(\operatorname{succ}(0+n)\).
@@ -42,22 +60,34 @@ ngay trước chuỗi tính.
 
 \LeanCode{ch15-structure}
 
-Dùng tổ hợp lệnh chứng minh (\emph{tactic combinator}) khi muốn áp
-dụng cùng một lệnh cho nhiều mục tiêu. Ví dụ,
-\texttt{constructor <;> assumption} chạy \texttt{assumption}
-trên từng mục tiêu do \texttt{constructor} tạo ra.
-\texttt{all\_goals t} áp dụng \texttt{t} cho mọi mục tiêu đang mở.
-\texttt{first | t₁ | t₂} thử các lệnh theo thứ tự và dừng ở lệnh đầu
-tiên chạy được, kể cả khi vẫn còn mục tiêu con. \texttt{try t} bỏ
-qua lần thử thất bại. \texttt{repeat t} chạy lại \texttt{t} cho đến
-khi lệnh không còn áp dụng được.
+Ở ví dụ thứ hai, \texttt{constructor} tách mục tiêu
+\(p\land q\). Trong mỗi nhánh đã có sẵn một giả thiết thích hợp.
+Ta có thể viết \texttt{assumption} hai lần, hoặc dùng tổ hợp lệnh
+chứng minh (\emph{tactic combinator}) \texttt{<;>} để chạy
+\texttt{assumption} trên từng mục tiêu mà \texttt{constructor}
+vừa tạo ra. Nếu muốn áp dụng lệnh \texttt{t} cho mọi mục tiêu
+đang mở, ta viết \texttt{all\_goals t}.
 
-\texttt{rintro} đưa giả thiết vào và tách nó theo mẫu ngay.
-\texttt{refine} điền một phần biểu thức chứng minh và biến mỗi chỗ
-\texttt{?\_} thành một mục tiêu mới. Lệnh \texttt{specialize h 5}
-thay giả thiết tổng quát \texttt{h} bằng trường hợp tại \(5\)
-trong nhánh hiện tại. Muốn dùng đồng thời cả hai trường hợp, ta có
-thể lưu riêng \texttt{have h3 := h 3} và \texttt{have h5 := h 5}.
+Ở ví dụ thứ ba, \texttt{rintro (hp | hq) hr} vừa đưa hai giả
+thiết vào vừa xét hai trường hợp của \(p\lor q\). Cả hai nhánh
+đều có \texttt{hr : r}. Tùy nhánh, ta ghép \texttt{hr} với
+\texttt{hp} hoặc \texttt{hq}.
+
+Ở ví dụ cuối, \texttt{refine ⟨?\_, ?\_⟩} để lại hai mục tiêu
+\(P(3)\) và \(P(5)\). Trong nhánh đầu, \texttt{h 3} chứng minh
+\(P(3)\). Sang nhánh sau, \texttt{specialize h 5} thay giả thiết
+tổng quát bằng \texttt{h : P 5}. Nếu ta viết
+\texttt{specialize h 3} \emph{trước} khi tách hai nhánh, ta sẽ
+mất giả thiết tổng quát cần cho \(P(5)\). Khi cần cả hai kết quả
+trong cùng một nhánh, hãy đặt \texttt{have h3 := h 3} và
+\texttt{have h5 := h 5} như ở Bài~\ref{ex:ch15-old-1}.
+
+Nếu mỗi mục tiêu cần một cách giải riêng, có thể viết
+\texttt{first | t₁ | t₂}. Lean dừng ở lệnh đầu tiên chạy được,
+kể cả khi lệnh ấy vẫn để lại mục tiêu con. \texttt{try t} bỏ
+qua lần thử thất bại. \texttt{repeat t} lặp lại \texttt{t}
+cho đến khi lệnh không còn áp dụng được. Bài~\ref{ex:ch15-old-3}
+cho phép so sánh hai cách xử lý cùng ba mục tiêu.
 
 \section{Chia trường hợp và phản chứng}
 
@@ -86,11 +116,15 @@ còn \texttt{norm\_num} tính với các số đã cho.
 \LeanCode{ch15-automation}
 
 Từ \(x<2\) và \(y<3\), \texttt{linarith} kết hợp hai bất đẳng
-thức để chứng minh \(x+y<5\). Còn bài \(1<x^2\) có lũy thừa
-nên ví dụ dùng \texttt{nlinarith}. Nếu muốn giải thích bước toán
-học, viết \(x^2-1=(x-1)(x+1)>0\) vì \(x>1\) làm cả hai thừa
-số dương. Biết phép biến đổi này cũng giúp ta chọn bổ đề phụ khi
-một lệnh tự động chưa giải được mục tiêu.
+thức để chứng minh \(x+y<5\). Ở ví dụ cuối, ta biết \(x>1\)
+và cần chứng minh \(x^2>1\). Ta phải liên hệ \(x\) với \(x^2\).
+Thật vậy, cả \(x-1\) và \(x+1\) đều dương, nên
+\[
+  x^2-1=(x-1)(x+1)>0.
+\]
+Lệnh \texttt{nlinarith} xử lý được bước phi tuyến này. Khi
+lệnh ấy chưa đủ, ta có thể cung cấp thêm một bất đẳng thức
+về tích hoặc bình phương, như ở Chương~\ref{ch:chon-tactic}.
 
 \section{Bài tập}
 
@@ -161,7 +195,7 @@ nhất và giữ hai mục tiêu còn lại để xử lý riêng.
 \begin{exercise}[Phép tuyển cổ điển]
 \label{ex:ch15-old-4}
 Từ \(p\to q\), chứng minh \(\neg p\lor q\) bằng cách chia trường hợp
-theo \(p\). Xác định bước dùng logic cổ điển. Nguồn bài là Homework 7, câu 3.
+theo \(p\). Xác định bước dùng logic cổ điển. Bài này dựa theo Homework 7, câu 3.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch15-old-4}.}
@@ -178,7 +212,7 @@ dùng nhánh trái.
 \label{ex:ch15-old-5}
 Cho \(a,b\in\mathbb Z\) đều có số dư \(1\) khi chia cho \(2\). Chứng minh
 \((a+b)\bmod 2=0\). Giữ kiểu \texttt{Int} để bài gồm cả các giá trị âm.
-Nguồn bài là Homework 7, câu 9.
+Bài này dựa theo Homework 7, câu 9.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch15-old-5}.}
@@ -195,7 +229,7 @@ Lập luận vẫn áp dụng khi \(a\) hoặc \(b\) âm vì \(u,v\) là số ng
 \label{ex:ch15-old-6}
 Cho \(n\in\mathbb N\) với \(n\ne 0\). Dùng \texttt{cases} để chứng minh
 có \(k\in\mathbb N\) sao cho \(n=k+1\). Trong nhánh \(0\), chỉ ra
-mâu thuẫn với giả thiết. Nguồn bài là Homework 7, câu 10.
+mâu thuẫn với giả thiết. Bài này dựa theo Homework 7, câu 10.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch15-old-6}.}
@@ -212,7 +246,7 @@ Trong nhánh \texttt{succ k}, chọn chính \(k\) và dùng \texttt{rfl}
 Cho \(f:\mathbb N\to\mathbb N\) và \(f(x)=2x\) với mọi \(x\).
 Chứng minh \(f(f(1))=4\) bằng một lần gọi \texttt{simp}.
 Viết lời giải thứ hai chỉ dùng \texttt{rw} với hai đẳng thức
-ứng với hai đối số khác nhau. Nguồn bài là Homework 7, câu 12.
+ứng với hai đối số khác nhau. Bài này dựa theo Homework 7, câu 12.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch15-old-7}.}
@@ -229,7 +263,7 @@ rồi dùng \(h(1)\) để được \(2(2\cdot1)=4\).
 \label{ex:ch15-old-8}
 Từ \(a\leq 2b\) và \(b\leq 3\) trên \(\mathbb R\), chứng minh \(a\leq 6\)
 bằng \texttt{calc}. Trong bước giữa, viện dẫn trực tiếp bổ đề nhân
-bất đẳng thức với một số không âm. Nguồn bài là Homework 7, câu 16.
+bất đẳng thức với một số không âm. Bài này dựa theo Homework 7, câu 16.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch15-old-8}.}
@@ -246,9 +280,17 @@ Nhân \(b\leq3\) với \(2\geq0\) nhờ
 Thực hành trong \texttt{Exercises/Ch15.lean}, rồi xem
 \texttt{Solutions/Ch15.lean}.
 
+\begin{chaptersummary}
+Dùng \texttt{cases} khi chỉ cần biết đối số có dạng nào, dùng
+\texttt{induction} khi còn cần kết quả cho đối số nhỏ hơn.
+Trước khi dùng lệnh tự động, hãy đưa vào ngữ cảnh đúng những
+giả thiết cần thiết. Chẳng hạn, \texttt{omega} ở
+Bài~\ref{ex:ch15-old-1} cần hai bất đẳng thức tại \(3\) và \(5\).
+\end{chaptersummary}
+
 \chapterreferences
 \begin{itemize}
   \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture15.lean}{ghi chép và mã buổi 15}, ngày 27 tháng 10 năm 2026.
   \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 3, 8–10, 12, 14 và 16–17.
-  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/tactics.html}{chương 5}.
+  \item \emph{Theorem Proving in Lean 4}, \href{https://lean-lang.org/theorem_proving_in_lean4/Tactics/}{chương 5}.
 \end{itemize}

@@ -3,11 +3,13 @@
 
 \section{Kiểm tra phát biểu trước khi chứng minh}
 
-Nếu \(m<n\), phép trừ \(m-n\) trên \(\mathbb N\) cho \(0\).
-Cùng phép trừ ấy trên \(\mathbb Z\) cho một số âm. Trước khi chọn
-lệnh chứng minh, hãy kiểm tra kiểu của các số.
-Cũng cần đọc giả thiết. Ví dụ cuối chứng minh được \(2+2=5\)
-vì đã giả sử \(n<n\), một điều không thể xảy ra.
+Đọc ba ví dụ dưới đây, ta có thể ngạc nhiên vì Lean chấp nhận
+cả ba. Thử thay \(m=2,n=5\) trong hai ví dụ đầu. Trên
+\(\mathbb N\), phép trừ dừng ở \(0\), còn trên \(\mathbb Z\)
+ta được \(-3\). Với ví dụ cuối, hãy thử tìm một số \(n\) thỏa
+\(n<n\). Không có số nào như vậy. Cũng như ở
+Chương~\ref{ch:tim-bo-de}, ta chỉ suy ra \(2+2=5\) sau khi
+đã giả sử một điều mâu thuẫn.
 
 \LeanCode{ch18-audit}
 
@@ -19,11 +21,17 @@ mỗi \(\varepsilon>0\), có \(N\in\mathbb N\) sao cho mọi
 \(n\geq N\) đều thỏa \(|s(n)-a|<\varepsilon\).
 \end{definition}
 
-Ta được chọn mốc \(N\) sau khi biết sai số \(\varepsilon\).
-Chẳng hạn, với dãy \(1/(n+1)\) tiến về \(0\), chọn
-\(N>1/\varepsilon\). Nếu đổi thứ tự lượng từ để đòi một mốc
-\(N\) dùng chung cho mọi sai số, ngay tại \(n=N\) bất đẳng thức
-sẽ sai với \(\varepsilon=1/(2(N+1))\).
+Thử tìm mốc \(N\) cho dãy \(s(n)=1/(n+1)\) với giới hạn \(0\).
+Nếu cho phép sai số nhỏ hơn \(1/10\), ta có thể lấy \(N=10\).
+Nếu đòi sai số nhỏ hơn \(1/100\), mốc ấy không còn dùng được.
+Ta chọn lại \(N=100\). Nói chung, sau khi biết \(\varepsilon>0\),
+ta chọn \(N\ge1/\varepsilon\). Khi \(n\ge N\) thì \(n+1>1/\varepsilon\),
+nên \(1/(n+1)<\varepsilon\).
+
+Điều gì xảy ra nếu đổi chỗ hai lượng từ đầu, buộc ta chọn \(N\)
+trước khi biết \(\varepsilon\)? Với bất kỳ \(N\) nào, chỉ cần lấy
+\(\varepsilon=1/(2(N+1))\) thì ngay tại \(n=N\) sai số đã bằng
+\(2\varepsilon\).
 
 \LeanCode{ch18-definition}
 
@@ -49,21 +57,33 @@ cho \(\varepsilon<\varepsilon\), mâu thuẫn.
 
 \section{Cộng hai dãy hội tụ}
 
-Giả sử \(s\) hội tụ về \(a\) và \(t\) hội tụ về \(b\). Cho
-\(\varepsilon>0\). Dùng hai giả thiết với sai số \(\varepsilon/2\)
-để lấy các mốc \(N_1,N_2\). Từ \(n\geq\max(N_1,N_2)\), ta có
-thể dùng cả hai ước lượng tại cùng chỉ số \(n\).
+Ta muốn cộng hai dãy \(s\to a\) và \(t\to b\). Nếu yêu cầu
+mỗi sai số nhỏ hơn \(\varepsilon\), bất đẳng thức tam giác chỉ
+cho ta cận \(2\varepsilon\). Vậy với \(\varepsilon>0\) đã cho,
+hãy yêu cầu mỗi sai số nhỏ hơn \(\varepsilon/2\).
+
+Hai dãy có thể đạt yêu cầu ở hai mốc khác nhau. Trong
+Hình~\ref{fig:ch18-common-tail}, lấy \(s(n)=1/(n+1)\),
+\(t(n)=2/(n+1)\) và \(\varepsilon=1/2\). Muốn mỗi số hạng
+nhỏ hơn \(1/4\), ta cần \(n+1>4\) với dãy thứ nhất và \(n+1>8\)
+với dãy thứ hai. Từ \(n=8\) trở đi, cả hai đều thỏa yêu cầu.
+
+\input{figures/ch18-common-tail}
+
+Trong trường hợp tổng quát, hai giả thiết hội tụ cho hai mốc
+\(N_1,N_2\). Chọn \(N=\max(N_1,N_2)\) để cả hai ước lượng
+cùng đúng tại mỗi \(n\ge N\). Khi đó
 \[
 \left| \bigl(s(n)+t(n)\bigr)-(a+b)\right|
  \leq |s(n)-a|+|t(n)-b|
  <\varepsilon/2+\varepsilon/2=\varepsilon.
 \]
-Trong mã, Lean khai triển định nghĩa \Verb|ConvergesTo| để
-\Verb|intro| nhận sai số và điều kiện sai số dương. Lean cũng
-khai triển định nghĩa khi áp dụng \Verb|hs| và \Verb|ht| cho
-\Verb|ε / 2|. Để có bất đẳng thức đầu tiên, \Verb|rw|
-nhóm lại các số hạng dưới dấu giá trị tuyệt đối và
-\Verb|abs_add_le| áp dụng bất đẳng thức tam giác.
+Trong mã, hai dòng \Verb|obtain| lấy các mốc cùng với ước lượng
+tương ứng. Để áp dụng \Verb|hs'| tại \(n\), ta cần \(N_1\le n\).
+Biểu thức \Verb|(le_max_left N₁ N₂).trans hn| ghép hai bất đẳng
+thức \(N_1\le N\) và \(N\le n\). Ta làm tương tự với \Verb|ht'|.
+Sau khi \Verb|rw| nhóm các số hạng dưới dấu giá trị tuyệt đối,
+\Verb|abs_add_le| cho bất đẳng thức tam giác.
 
 \LeanCode{ch18-sum}
 
@@ -80,7 +100,7 @@ hai biểu thức bên trong, rồi dùng \Verb|ring|.
 
 \LeanCode{ch18-translation}
 
-\section{Đọc cùng giới hạn bằng bộ lọc}
+\section{Diễn đạt sự hội tụ bằng bộ lọc}
 
 Mathlib viết giới hạn bằng \Verb|Filter.Tendsto|. Trong
 \Verb|Tendsto s atTop (𝓝 a)|, \Verb|atTop| là bộ lọc (\emph{filter})
@@ -93,16 +113,17 @@ khoảng cách thành giá trị tuyệt đối của hiệu.
 \LeanCode{ch18-filter}
 
 \begin{remark}[Đọc lời giải do công cụ đề xuất]
-Buổi 18 có lời giải trên lớp và hai bản do công cụ đề xuất.
-So sánh bước viết lại trong \Verb|convergesTo_add_claude_v1| với
-\Verb|convergesTo_add_claude_v2|. Bản thứ nhất gộp bước đó trong
-một lệnh, bản thứ hai trình bày riêng phép biến đổi đại số và
-bất đẳng thức tam giác. Khi so sánh các bản, trước hết kiểm tra
-kiểu của dãy, điều kiện \(n\geq N\) và giá trị giới hạn. Rồi
-đối chiếu cách từng bản chọn \(\varepsilon/2\) và
-\(\max(N_1,N_2)\) với chứng minh ở trên. Nếu nhờ công cụ điền
-một bước, hãy giữ nguyên phát biểu định lý và đưa đúng mục
-tiêu con cần giải.
+Trong \texttt{Lecture18.lean}, Claude đề xuất hai cách chứng minh
+định lý về tổng hai dãy hội tụ. Hãy đọc bản thứ nhất,
+\Verb|convergesTo_add_claude_v1|. Một lệnh \Verb|rw| vừa tính
+tổng hai hàm tại \(n\), vừa nhóm lại các số hạng. Ở bản thứ hai,
+\Verb|convergesTo_add_claude_v2|, ta thấy hai việc ấy được tách
+riêng. Đẳng thức đại số có tên \Verb|eq|, còn bất đẳng thức tam
+giác có tên \Verb|tri|.
+
+Hãy tạm che dòng \Verb|linarith| cuối cùng. Ngoài \Verb|tri|, ta cần
+hai bất đẳng thức nào để đi đến kết luận? Tìm lại hai dòng
+\Verb|specialize| để xem mỗi ước lượng bắt đầu có hiệu lực từ đâu.
 \end{remark}
 
 \section{Bài tập}
@@ -169,12 +190,16 @@ của hai định lý với đề bài. Dưới đây là kết quả kiểm tra
 \LeanCode{ch18-homework-check}
 \LeanOutput{ch18-homework-check}
 
-\begin{exercise}[Bổ sung từ Lean Compact Course]
+\begin{exercise}[Dãy hằng kể từ một chỉ số]
 \label{ex:ch18-old-4}
-Giả sử tồn tại \(a\in\mathbb R\) và \(N\in\mathbb N\) sao cho
-\(s(n)=a\) với mọi \(n\geq N\). Chứng minh \(s\) hội tụ về \(a\). Dùng
-\Verb|limit_of_eventual_agreement| và định lý dãy hằng.
-Bài đọc bổ sung là \Verb|ConvergentSequences.lean|.
+Xét dãy số thực \(s\). Giả sử có \(a\in\mathbb R\) và
+\(N\in\mathbb N\) sao cho \(s(n)=a\) với mọi \(n\geq N\).
+Chứng minh \(s\) hội tụ về \(a\) bằng cách áp dụng định lý về
+dãy hằng và bổ đề \Verb|limit_of_eventual_agreement|.
+
+Từ đó suy ra rằng mọi dãy hằng kể từ một chỉ số đều hội tụ,
+như yêu cầu trong \href{https://matematiflo.github.io/CICM2025LeanTutorial/PracticeFiles/ConvergentSequences.lean}{\texttt{ConvergentSequences.lean}}
+của Lean Compact Course.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch18-old-4}.}
@@ -184,13 +209,18 @@ Xét dãy hằng \(t(n)=a\). Nó hội tụ về \(a\) vì sai số
 nên áp dụng bài~\ref{ex:ch18-old-2} để chuyển giới hạn từ
 \(t\) sang \(s\). Trong mã, giả thiết cho \(s(n)=t(n)\), nên
 dùng \texttt{.symm} để đổi chiều trước khi gọi bổ đề.
+Trong \Verb|stationary_implies_convergent|, ta chưa biết trước \(a\)
+và \(N\). Lệnh \Verb|obtain| lấy cả hai từ giả thiết. Ta chọn chính
+\(a\) làm giới hạn và áp dụng kết quả vừa chứng minh.
 
 \LeanCode{ch18-old-4-solution}
 
 
 \chapterreferences
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture18.lean}{Dalhousie, Lecture 18}.
-\href{https://leanprover-community.github.io/mathematics_in_lean/C03_Logic.html\#sequences-and-convergence}{MIL, Sequences and Convergence}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.
-\href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#stationary-sequences-are-convergent}{Florent Schaffhauser, Lean Compact Course, buổi 3, tr.~22}.
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture18.lean}{ghi chép và mã buổi 18}, ngày 5 tháng 11 năm 2026.
+  \item \href{https://leanprover-community.github.io/mathematics_in_lean/C03_Logic.html\#sequences-and-convergence}{MIL, Sequences and Convergence}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, câu 21.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}, câu 1a và 1b.
+  \item \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#stationary-sequences-are-convergent}{Florent Schaffhauser, Lean Compact Course, buổi 3, tr.~22}.
+\end{itemize}

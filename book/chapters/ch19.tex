@@ -3,17 +3,20 @@
 
 \section{Lấy phần tử của một nhóm con}
 
-Cho \(H\) là nhóm con của \(G\). Khi đã có \(x:G\),
-\Verb|x ∈ H| là mệnh đề nói rằng \(x\) thuộc \(H\). Nếu viết ngay
-\Verb|x : H|, ta đã có cả phần tử lẫn chứng cứ nó thuộc \(H\).
-Lấy phần tử trong nhóm lớn bằng \Verb|(x : G)|, còn
-\Verb|x.property| cho chứng cứ thuộc \(H\).
+Khi viết “lấy \(x\in H\)” với \(H\) là nhóm con của \(G\),
+ta có hai cách dịch sang Lean. Cách thứ nhất là khai báo
+\Verb|x : G| và giả thiết \Verb|hx : x ∈ H|. Cách thứ hai là
+viết gọn \Verb|x : H|. Vậy trong cách thứ hai, giả thiết
+\Verb|hx| ở đâu?
 
-Trong Lean, \Verb|[Group G]| cho biết kiểu \(G\) đã có cấu trúc
-nhóm. \Verb|H : Subgroup G| gồm một tập con chứa đơn vị, kèm các
-luật đóng với tích và nghịch đảo. Phép ép kiểu cho phép dùng
-\(H\) như kiểu các phần tử của nhóm con. Nhờ đó, ví dụ sau lấy
-hai phần tử của \(H\) rồi dùng ngay luật đóng với tích.
+Với \Verb|[Group G]|, một nhóm con \Verb|H : Subgroup G| gồm
+một tập con của \(G\) chứa đơn vị cùng các chứng minh rằng tập
+ấy đóng đối với phép nhân và phép lấy nghịch đảo. Khi cần một
+kiểu, Lean hiểu \(H\) là kiểu con gồm các phần tử thuộc tập ấy.
+Vì vậy với \Verb|x : H|, ta lấy lại giá trị trong nhóm ban đầu
+bằng \Verb|(x : G)|, còn chứng minh giá trị ấy thuộc \(H\)
+chính là \Verb|x.property|. Hãy xem hai đối số của
+\Verb|H.mul_mem| ở dòng cuối của ví dụ.
 
 \LeanCode{ch19-subgroups}
 
@@ -25,6 +28,11 @@ có phần tử đơn vị, và \Verb|⊤|, toàn bộ \(G\).
 Còn tâm (\emph{center}) \(Z(G)\) gồm các phần tử giao hoán với mọi
 phần tử của \(G\).
 
+Chẳng hạn, trong nhóm cộng \(\mathbb Z\), lấy \(H=2\mathbb Z\)
+và \(K=3\mathbb Z\). Giao của chúng là \(6\mathbb Z\).
+Mọi nhóm con chứa cả \(H\) và \(K\) đều chứa \(3-2=1\), nên
+\(H\sqcup K=\mathbb Z\). Riêng hợp \(H\cup K\) còn thiếu cả \(1\).
+
 \section{Hạt nhân và ảnh của đồng cấu}
 
 Khai báo \Verb|f : G →* Q| cho một đồng cấu nhân
@@ -35,12 +43,15 @@ Hạt nhân (\emph{kernel}) \Verb|f.ker| gồm các \(x\) có \(f(x)=1\).
 Ảnh (\emph{range}) \Verb|f.range| gồm các giá trị \(f(x)\).
 
 \begin{examplebox}[Hạt nhân là nhóm con chuẩn tắc]
-Một nhóm con \(N\) chuẩn tắc (normal) nếu \(gxg^{-1}\in N\) với
-mọi \(x\in N\) và \(g\in G\). Với \(N=\ker f\), ta có
+Một nhóm con \(N\) là nhóm con chuẩn tắc (\emph{normal subgroup})
+nếu \(gxg^{-1}\in N\) với mọi \(x\in N\) và \(g\in G\).
+Lấy \(x\in\ker f\) và \(g\in G\). Vì \(f(x)=1\), ta có
 \[
   f(gxg^{-1})=f(g)f(x)f(g)^{-1}=f(g)1f(g)^{-1}=1.
 \]
-Trong mã, \Verb|MonoidHom.mem_ker| đưa giả thiết và mục tiêu về đẳng thức.
+Vậy \(gxg^{-1}\in\ker f\). Trong mã, cụm \Verb|at hx ⊢| yêu cầu
+viết lại cả giả thiết \(x\in\ker f\) lẫn mục tiêu \(gxg^{-1}\in\ker f\)
+bằng \Verb|MonoidHom.mem_ker|.
 \end{examplebox}
 
 \LeanCode{ch19-homomorphisms}
@@ -50,15 +61,19 @@ Trong mã, \Verb|MonoidHom.mem_ker| đưa giả thiết và mục tiêu về đ�
 Với nhóm con chuẩn tắc \(N\), ta có nhóm thương (\emph{quotient group})
 \(G/N\). Đồng cấu chính tắc gửi \(g\) đến lớp kề \(gN\).
 Trong Lean, kiểu \Verb|G ⧸ N| có cấu trúc nhóm nhờ
-\Verb|[N.Normal]|. Tâm \(Z(G)\) là nhóm con chuẩn tắc nên ta
-có thể xét \(G/Z(G)\).
+\Verb|[N.Normal]|. Với \(z\in Z(G)\), ta có \(gzg^{-1}=z\)
+vì \(gz=zg\). Vậy tâm là nhóm con chuẩn tắc và ta có thể xét
+\(G/Z(G)\).
 
-Giả sử lớp của \(g\) sinh ra cả \(G/Z(G)\). Vì lớp của \(a\) là
-lũy thừa bậc \(m\) của lớp đó, \(a\) và \(g^m\) chỉ khác nhau
-một thừa số \(z\in Z(G)\). Viết \(a=g^mz\) và tương tự
-\(b=g^nw\), với \(m,n\in\mathbb Z\). Hai lũy thừa của \(g\) giao
-hoán, còn \(z,w\) giao hoán với mọi phần tử. Ta đổi được thứ tự
-các thừa số để có \(ab=ba\).
+Giả sử lớp của \(g\) sinh ra cả \(G/Z(G)\). Với \(a\in G\),
+ta tìm được \(m\in\mathbb Z\) sao cho \(aZ(G)=g^m Z(G)\).
+Vậy \(a=g^mz\) với \(z\in Z(G)\). Tương tự, viết \(b=g^nw\)
+với \(n\in\mathbb Z\) và \(w\in Z(G)\). Ta có
+\[
+  ab=g^mzg^nw=g^mg^nzw=g^ng^mwz=g^nwg^mz=ba.
+\]
+Ta được phép đưa \(z,w\) qua mọi thừa số vì chúng thuộc tâm.
+Riêng bước đổi chỗ \(g^m\) và \(g^n\) dùng \(m+n=n+m\).
 
 \LeanCode{ch19-quotient}
 
@@ -83,11 +98,18 @@ thức giữa các lớp. Với \(b\), ta làm tương tự. Lệnh \Verb|set|
 
 \section{Tiên đề nhóm từ phép toán kết hợp}
 
-Homework 6, câu 10–12 xét một nửa nhóm (semigroup), tức tập có phép
-nhân kết hợp. \Verb|IsGroup S| diễn đạt rằng có một đơn vị hai phía
-và mỗi phần tử có một nghịch đảo hai phía. Trong câu 10, giả sử \(e\)
-là đơn vị trái và \(ba=e\). Lấy thêm \(c\) sao cho \(cb=e\).
-Từ tính kết hợp suy ra
+\label{sec:ch19-one-sided}
+
+Những phép biến đổi trên dùng nhiều luật nhóm. Phải giả sử
+bao nhiêu luật ngay từ đầu? Các câu 10–12 của Homework 6 bắt đầu
+với một nửa nhóm (\emph{semigroup}) \(S\), tức một tập có phép
+nhân kết hợp. Mệnh đề \Verb|IsGroup S| đòi hỏi có một đơn vị
+hai phía và mỗi phần tử có một nghịch đảo hai phía.
+
+Trong câu 10, ta chỉ giả sử \(e\) là đơn vị trái và mỗi phần tử
+có nghịch đảo trái. Với \(a\in S\), lấy \(b\) sao cho \(ba=e\).
+Muốn đổi thứ tự thành \(ab=e\), ta áp dụng giả thiết lần nữa,
+lần này cho \(b\), để lấy \(c\) sao cho \(cb=e\). Khi ấy
 \[
 ab=(cb)(ab)=c((ba)b)=c(eb)=cb=e.
 \]
@@ -136,10 +158,9 @@ về nghịch đảo trái trong nhóm. Với \((\mathbb Z,+)\), lệnh
 Cho \(f:G\to Q\) là đồng cấu nhóm. Chứng minh cấp phần tử
 \(\operatorname{ord}(f(x))\) là ước của \(\operatorname{ord}(x)\),
 tức \(\operatorname{ord}(f(x))\mid\operatorname{ord}(x)\).
-Giải thích vì sao thay cấp của \(x\) bằng số phần tử của \(G\)
-làm yếu kết luận dù kết luận yếu đúng khi nhóm nguồn hữu hạn.
-Hãy giữ điều kiện hữu hạn của đề Homework 8, câu 2d khi đối chiếu
-hai phát biểu. Bổ đề cho cấp của ảnh còn đúng khi bỏ điều kiện này.
+Trong câu 2d của Homework 8, \(G\) hữu hạn và mã đề bài thay
+\(\operatorname{ord}(x)\) ở vế phải bằng \(|G|\). Chứng minh
+cả phát biểu trong mã và giải thích vì sao kết luận ấy yếu hơn.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch19-old-2}.}
@@ -149,9 +170,11 @@ Từ \(x^n=1\) suy ra \((f(x))^n=f(x^n)=1\). Cấp của \(f(x)\)
 chia mọi số mũ đưa nó về đơn vị, nên \(\operatorname{ord}(f(x))\mid n\).
 Lean dùng cấp \(0\) cho phần tử có cấp vô hạn. Khi đó kết luận
 là cấp của \(f(x)\) chia \(0\).
-Trong nhóm hữu hạn, \(n\mid |G|\), do đó tính bắc cầu của chia
-hết cho kết luận yếu hơn. Xét riêng quan hệ chia hết, \(4\)
-là một ước của \(|G|=4\) nhưng không phải là ước của \(n=2\).
+Trong nhóm hữu hạn, định lý Lagrange cho \(n\mid |G|\). Suy ra
+\(\operatorname{ord}(f(x))\mid |G|\). Phép thay thế này đã làm
+mất thông tin nào? Nếu \(|G|=4\) và \(n=2\), chỉ biết một số
+là ước của \(4\) thì ta chưa loại được giá trị \(4\). Biết số ấy
+là ước của \(2\) thì ta loại được ngay.
 Khai báo thứ hai giữ \texttt{Finite G} như trong Homework 8.
 
 \LeanCode{ch19-old-2-solution}
@@ -204,16 +227,16 @@ Thế hai biểu thức trở lại để có các chiều ngược.
 
 \LeanCode{ch19-old-4-solution}
 
-Ở câu 10, giả sử \(ba=e\) và lấy thêm \(c\) sao cho \(cb=e\).
-Khi đó \(ab=(cb)(ab)=c((ba)b)=cb=e\). Từ đó suy ra
-\(ae=a(ba)=(ab)a=ea=a\). Vậy đơn vị và nghịch đảo đã cho đều
-dùng được ở cả hai phía. Câu 11 đổi thứ tự phép nhân bằng
-\Verb|MulOpposite| để áp dụng đúng lập luận ấy. Theo chiều từ
-nhóm về điều kiện một phía, lấy đơn vị và nghịch đảo từ
-\texttt{IsGroup}. Nếu đơn vị một phía được nêu riêng, nhân nó
-với đơn vị hai phía để chứng minh hai phần tử bằng nhau.
+Lời giải Lean của câu 10 là \Verb|group_of_left_axioms| ở
+Mục~\ref{sec:ch19-one-sided}. Để giải câu 11, ta dùng
+\Verb|MulOpposite|. Trong nửa nhóm đối, \(a\cdot b\) được tính
+bằng \(ba\) trong \(S\), nên mọi giả thiết về phía phải trở
+thành giả thiết về phía trái. Áp dụng câu 10 rồi đổi trở lại.
+Theo chiều ngược, ta đã có đơn vị \(u\) hai phía từ
+\texttt{IsGroup}. Nếu đề cho riêng một đơn vị trái \(e\),
+thì \(e=eu=u\). Với đơn vị phải \(e\), ta có \(e=ue=u\).
+Vậy nghịch đảo đối với \(u\) cũng là nghịch đảo đối với \(e\).
 
-\LeanCode{ch19-semigroup-axioms}
 \LeanCode{ch19-old-4-right}
 
 Ở câu 12, một nhóm luôn có nghiệm cho cả hai họ phương trình
@@ -231,8 +254,9 @@ một phần tử của \(S\), nên \texttt{IsGroup S} sai. Đoạn mã dùng
 
 \begin{exercise}[Đối xứng của hình vuông]
 \label{ex:ch19-old-5}
-Hai khảo sát của Homework 6 dùng bốn đỉnh kiểu quy nạp và
-cặp tọa độ trong \(\{0,1\}^2\). Viết hai hàm đổi biểu diễn
+Hai bài khảo sát A và B của Homework 6 mô tả cùng một hình vuông.
+Bài A đặt tên cho từng đỉnh bằng một kiểu quy nạp. Bài B dùng
+các cặp tọa độ trong \(\{0,1\}^2\). Viết hai hàm đổi biểu diễn
 bảo toàn các cặp đỉnh đối diện. Kiểm tra phép quay một phần tư
 vòng ngược chiều kim đồng hồ, phản xạ qua trục ngang đi qua tâm
 và hai thứ tự hợp thành. \Verb|Symmetry| gồm các hoán vị giao hoán
@@ -251,11 +275,15 @@ Hàm ngược đọc bảng theo chiều ngược lại. Trên tọa độ, đ�
 \(s(x,y)=(x,1-y)\). Dùng \texttt{Bool} để biểu diễn \(0\) và \(1\),
 rồi kiểm tra ba phép toán bằng cách xét bốn đỉnh.
 
-Nếu \(u\) là song ánh đổi tọa độ và \(f\) bảo toàn đỉnh đối
-diện, \(u\circ f\circ u^{-1}\) cũng bảo toàn đỉnh đối diện vì
-\(u\) bảo toàn phép đổi đỉnh ấy. Vì vậy phép liên hợp chuyển cả
-nhóm \texttt{Symmetry}, giữ đơn vị và hợp thành.
-Tại \(v_1\), hai thứ tự hợp thành cho
+Gọi \(u\) là song ánh chuyển tên đỉnh thành tọa độ. Muốn thực hiện
+một phép đối xứng \(f\) trên tọa độ, trước tiên dùng \(u^{-1}\)
+để tìm tên đỉnh, áp dụng \(f\), rồi đổi lại bằng \(u\). Cả ba bước
+đều bảo toàn quan hệ đối đỉnh. Nếu làm tiếp một phép đối xứng
+\(g\), hai lần đổi biểu diễn ở giữa triệt tiêu nhau vì
+\(u^{-1}\circ u=\mathrm{id}\). Do đó \(f\mapsto u\circ f\circ u^{-1}\)
+bảo toàn phép hợp thành. Đổi vai \(u\) và \(u^{-1}\) cho ánh xạ ngược.
+
+Riêng tại \(v_1\), hai thứ tự hợp thành cho
 \(r(s(0,1))=(1,0)\) và \(s(r(0,1))=(0,1)\).
 Trong cả mô hình tọa độ lẫn \texttt{DihedralGroup 4}, quay bốn
 lần hoặc phản xạ hai lần đều cho đơn vị. Ta còn có
@@ -268,6 +296,8 @@ là phép quay một phần tư vòng theo chiều kim đồng hồ.
 
 
 \chapterreferences
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture19.lean}{Dalhousie, Lecture 19}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture19.lean}{ghi chép và mã buổi 19}, ngày 17 tháng 11 năm 2026.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}, các câu 6–12 và hai khảo sát về đối xứng của hình vuông.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}, câu 2d và 2f.
+\end{itemize}

@@ -3,42 +3,51 @@
 
 \section{Tìm theo tên hoặc theo mục tiêu}
 
-Cho \(m,n\in\mathbb N\) và \(h:m<n\). Để chứng minh \(m+1\leq n\),
-thử tên \Verb|Nat.succ_le_of_lt| theo quy tắc đọc tên ở
-Chương~\ref{ch:chon-tactic}. Nếu chưa biết tên, dùng \Verb|exact?|
-để tìm một biểu thức giải
-được mục tiêu. \Verb|apply?| tìm bổ đề khớp với kết luận và có
-thể để lại các điều kiện cần chứng minh. \Verb|rw?| tìm bổ đề để
-viết lại một biểu thức. \Verb|simp?| cho biết các quy tắc rút gọn
-đã dùng. \Verb|hint| thử các lệnh đã đăng ký trong những mô-đun
-được nhập. Ví dụ, với \(x\ne0\) và giả thiết \(x>0\), một gợi ý
-là \Verb|positivity|.
+Từ \(m<n\) ta muốn suy ra \(m+1\leq n\). Trên \(\mathbb N\),
+\(m+1\) là số liền sau \(m\). Trên \(\mathbb R\), chỉ cần lấy
+\(m=0\) và \(n=1/2\) là thấy kết luận sai. Vậy khi tra Mathlib,
+ta nên tìm một bổ đề dành cho số tự nhiên.
+
+Thử ghép tên theo quy tắc ở Chương~\ref{ch:chon-tactic}.
+\Verb|Nat| chỉ kiểu số tự nhiên, \Verb|succ_le| tả kết luận về
+số liền sau, còn \Verb|of_lt| cho biết giả thiết là một bất đẳng
+thức nghiêm. Ta thử \Verb|#check Nat.succ_le_of_lt|.
+
+Nếu chưa đoán được tên, hãy thử \Verb|exact?| ngay tại mục tiêu.
+Lệnh này tìm một biểu thức chứng minh trọn vẹn điều ta cần.
+Nếu chỉ mong tìm được bước đầu, dùng \Verb|apply?| để tìm bổ đề
+có kết luận phù hợp, rồi xem còn phải chứng minh những giả thiết nào.
+Khi cần biến đổi biểu thức, \Verb|rw?| gợi ý một phép viết lại,
+còn \Verb|simp?| cho biết các quy tắc đã dùng để rút gọn.
+Lệnh \Verb|hint| thử một số chiến thuật đã đăng ký trong các mô-đun
+được nhập. Chẳng hạn, để suy ra \(x\ne0\) từ \(x>0\), một gợi ý là
+\Verb|positivity|.
 
 \LeanCode{ch17-search}
 
-Khi đã tìm được một bổ đề, dùng \Verb|#check| để xem nó cần giả
-thiết nào. Chẳng hạn, \Verb|sub_nonpos| cho
-\(x-y\leq0\iff x\leq y\). Từ \(x\leq y\) để suy ra \(x-y\leq0\),
-dùng chiều từ phải sang trái, tức \Verb|sub_nonpos.mpr|. Khi
-viết lời giải, có thể thay lệnh dò tìm bằng chính bổ đề đã chọn.
+Tìm được bổ đề rồi, ta còn phải chọn chiều áp dụng. Lệnh \Verb|#check @sub_nonpos| cho thấy kết luận có dạng
+\(x-y\leq0\iff x\leq y\). Nếu đã có \(h:x\leq y\), ta đang
+ở vế phải. Do đó \Verb|sub_nonpos.mpr h| cho \(x-y\leq0\).
+Trong lời giải, ta có thể thay lệnh dò tìm bằng biểu thức này.
 
 \LeanCode{ch17-signature}
 
-Loogle tìm theo dạng biểu thức hoặc kiểu. Chẳng hạn, truy vấn
+\href{https://loogle.lean-lang.org/}{Loogle} tìm theo dạng biểu thức
+hoặc kiểu. Chẳng hạn, truy vấn
 \Verb|Real.sqrt, ⊢ _ ≤ _| tìm các bất đẳng thức có nhắc đến
 \Verb|Real.sqrt|. Để tìm bất đẳng thức tam giác, thử dạng
 \(|a+b|\leq|a|+|b|\), rồi kiểm tra bổ đề \Verb|abs_add_le|.
-LeanSearch nhận từ khóa hoặc một câu mô tả. Khi có tên bổ đề,
-nhấn \texttt{F12} trong VS Code để đọc khai báo tại phiên bản
+\href{https://leansearch.net/}{LeanSearch} nhận từ khóa hoặc một câu
+mô tả bằng tiếng Anh. Khi có tên bổ đề, ta có thể tra
+\href{https://leanprover-community.github.io/mathlib4_docs/}{tài liệu Mathlib}
+hoặc nhấn \texttt{F12} trong VS Code để đọc khai báo tại phiên bản
 Mathlib của dự án và xem các bổ đề gần đó.
-\href{https://loogle.lean-lang.org/}{Loogle},
-\href{https://leansearch.net/}{LeanSearch},
-\href{https://leanprover-community.github.io/mathlib4_docs/}{tài liệu Mathlib}.
 
 \subsection{Khi tìm không thấy bổ đề}
 
-Thử dùng \Verb|exact?| để chứng minh \((\sqrt x)^2=x\) với
-\(x\in\mathbb R\). Khi Lean báo chưa giải được mục tiêu, hãy xét
+Khi \Verb|exact?| thất bại, có thể ta cần ghép nhiều bổ đề.
+Cũng có thể chính phát biểu đã thiếu một giả thiết. Chẳng hạn,
+thử chứng minh \((\sqrt x)^2=x\) với \(x\in\mathbb R\), rồi xét
 \(x=-1\). Mathlib quy ước \(\sqrt{x}=0\) khi \(x<0\), nên hai vế
 lần lượt bằng \(0\) và \(-1\). Đoạn mã sau kiểm tra phản ví dụ
 rồi thử lại \Verb|exact?| với giả thiết \(0\leq x\).
@@ -61,9 +70,11 @@ cung cấp công thức tính nghịch đảo của tích.
 
 \LeanCode{ch17-squares}
 
-Điều kiện \Verb|hsq| phải đúng với mọi phần tử vì chứng minh dùng
-nó cả cho \(ab\). Giả thiết \(x^2=1\) cho biết bậc của \(x\)
-là một ước của \(2\). Riêng phần tử đơn vị có bậc \(1\).
+Vì sao phải giả sử \Verb|hsq| đúng với mọi phần tử? Ngay dòng
+đầu của phép tính cuối, ta dùng \Verb|inv_eq_self| cho \(ab\).
+Biết riêng \(a^2=b^2=1\) chưa cho phép viết \(ab=(ab)^{-1}\).
+Lưu ý rằng \(x^2=1\) chỉ buộc cấp của \(x\) là một ước của \(2\).
+Phần tử đơn vị có cấp \(1\).
 
 \section{Tổng các số lẻ đầu tiên}
 
@@ -87,14 +98,18 @@ là số lẻ ngay cả khi \(n\) chẵn. \Verb|refine| áp dụng bổ đề v�
 \section{Đọc phát biểu trước khi kiểm tra chứng minh}
 \label{sec:kiem-phat-bieu}
 
-Mọi số tự nhiên dương đều có số liền trước. Hãy đọc kết quả của
-\Verb|#print Known|. Lượng từ \(\forall n\) bao gồm cả \(n=0\),
-vì phát biểu thiếu điều kiện \(0<n\). Nếu giả sử \Verb|Known|
-đúng, ta suy ra \(m+1=0\) với một số tự nhiên \(m\). Từ mâu thuẫn
-đó, \Verb|omega| kết thúc được cả chứng minh với mục tiêu \(2+2=5\).
+Một người viết rằng mọi số tự nhiên \emph{dương} đều có số liền
+trước, rồi đặt tên cho mệnh đề này là \Verb|Known|. Tại sao Lean
+lại cho phép dùng nó để suy ra \(2+2=5\)? Hãy tìm trong kết quả
+của \Verb|#print Known| xem chữ \emph{dương} ứng với điều kiện nào.
 
 \LeanCode{ch17-predecessor-axioms}
 \LeanOutput{ch17-predecessor-axioms}
+
+Trong \Verb|Known|, lượng từ \(\forall n\) áp dụng cả cho \(n=0\).
+Vì thế \Verb|h 0| cho một số tự nhiên \(m\) thỏa \(m+1=0\).
+Từ mâu thuẫn này, \Verb|omega| giải được mục tiêu. Điều Lean vừa
+kiểm tra là mệnh đề kéo theo \(\texttt{Known}\to 2+2=5\).
 
 \Verb|#print axioms| liệt kê các tiên đề mà định lý dùng trực tiếp
 hoặc qua những bổ đề khác. Ở đây kết quả chỉ có hai tiên đề chuẩn
@@ -134,7 +149,9 @@ dùng \Verb|#check| trước khi áp dụng. Nguồn bài là Homework 7, câu 2
 
 \paragraph{Lời giải bài~\ref{ex:ch17-old-1}.}
 
-Đổi mục tiêu về \(A\sqcap(A\sqcup B)=A\) bằng \texttt{change}.
+Trên các tập con, giao là cận dưới lớn nhất và hợp là cận trên
+bé nhất theo quan hệ bao hàm. Vì thế ta có thể dùng \texttt{change}
+để viết mục tiêu thành \(A\sqcap(A\sqcup B)=A\).
 Ở dạng này, \texttt{exact?} gợi ý \texttt{exact inf\_sup\_self}.
 Với bài trị tuyệt đối, \texttt{exact?} tìm được
 \texttt{abs\_sub\_abs\_le\_abs\_add}. Dùng \texttt{\#check}
@@ -149,7 +166,8 @@ giác cho \(a+b\) và \(-b\). Khi rút gọn, ta có
 \begin{exercise}[Dùng bổ đề với số thực]
 \label{ex:ch17-old-2}
 Viết một ví dụ trên \(\mathbb R\) cho mỗi bổ đề \Verb|min_le_left|,
-\Verb|abs_of_nonneg| và \Verb|mul_pos|. Homework 8, câu 2 cũng yêu cầu đọc kiểu để đối chiếu với một phát biểu bằng lời.
+\Verb|abs_of_nonneg| và \Verb|mul_pos|. Ba bổ đề này ứng với
+Homework 7, các câu 11.7, 11.4 và 11.8 theo thứ tự trên.
 \end{exercise}
 
 \paragraph{Lời giải bài~\ref{ex:ch17-old-2}.}
@@ -218,12 +236,19 @@ Bỏ \Verb|h3| để trở về hai giả thiết của đề. Cả hai cùng đ
 \LeanCode{ch17-bgsmath-audit-square}
 \LeanOutput{ch17-bgsmath-audit-square}
 
-Khi chạy mã gốc, Lean in cùng danh sách tiên đề và báo giả thiết
-\Verb|h1| không được dùng.
+Nếu thêm \Verb|#print axioms a2_7| vào bản gốc, ta cũng thấy
+danh sách tiên đề này. Dấu hiệu đáng chú ý là cảnh báo về giả thiết
+\Verb|h1| bị bỏ qua. Vì sao chứng minh không cần \(0<x\), trong khi
+bất đẳng thức \(x^2<x\) đã sai ngay tại \(x=0\)? Câu hỏi ấy dẫn ta
+trở lại hai giả thiết mâu thuẫn trong đề gốc.
 
 \chapterreferences
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture17.lean}{Dalhousie, Lecture 17}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/\#reading}{Lịch đọc, MIL chương 1–3}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}.
-\href{https://github.com/mkaratarakis/from-paper-to-proof}{BGSMath, Buổi 1 (tr. 28, 51–52 của PDF), Buổi 2 (tr. 26, 35), và Buổi 3 (tr. 12–13, 22–23, 57–58)}.
+\begin{itemize}
+  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture17.lean}{ghi chép và mã buổi 17}, ngày 3 tháng 11 năm 2026.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/\#reading}{Lịch đọc, MIL chương 1–3}.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}, các câu 2, 5, 11 và 19.
+  \item \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8, tiêu chí kiểm tra phát biểu và chứng minh}.
+  \item Michail Karatarakis, \href{https://github.com/mkaratarakis/from-paper-to-proof}{\emph{Formalizing Mathematics in Lean with AI}}, BGSMath.
+Trong thư mục \texttt{slides}, xem các trang PDF 28, 51–52 của buổi 1,
+26 và 35 của buổi 2, 12–13, 22–23 và 57–58 của buổi 3.
+\end{itemize}

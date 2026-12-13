@@ -3,32 +3,40 @@
 
 \section{Mở dự án và chạy các ví dụ}
 
-Cài Lean theo \href{https://lean-lang.org/install/}{hướng dẫn chính thức}.
-Mở thư mục dự án trong VS Code có cài tiện ích Lean 4. Sách dùng
-Lean 4.33.0, ghi trong \texttt{lean-toolchain}. Các phiên bản thư
-viện nằm trong \texttt{lake-manifest.json}. Từ thư mục dự án,
-tải Mathlib đã biên dịch rồi kiểm tra mã của sách.
+Cài Lean theo \href{https://lean-lang.org/install/}{hướng dẫn chính thức}
+rồi mở thư mục gốc của \href{https://github.com/madisondong/lean-math-book-vietnam/tree/dev}{kho mã của sách}
+trong VS Code có cài tiện ích Lean 4. Bạn sẽ thấy
+\texttt{lean-toolchain} và \texttt{lake-manifest.json} ngay trong thư
+mục này. Tệp đầu chỉ định Lean 4.33.0. Tệp sau ghi các phiên bản
+thư viện cần dùng. Mở cửa sổ dòng lệnh tại đây để tải các tệp
+Mathlib đã biên dịch và kiểm tra mã của sách.
 
 \begin{Verbatim}[fontsize=\small]
 lake exe cache get
 make check
 \end{Verbatim}
 
-Thay \texttt{NN} bằng số chương có hai chữ số để tìm đúng tệp.
-\begin{itemize}
-  \item \texttt{LeanBook/ChNN.lean} chứa ví dụ.
-  \item \texttt{Exercises/ChNN.lean} chứa đề bài.
-  \item \texttt{Solutions/ChNN.lean} chứa lời giải. Các tệp
-  \texttt{Solutions/Homework*.lean} đi kèm Phụ lục~\ref{app:investigations}.
-\end{itemize}
-Dùng \texttt{lake build +LeanBook.Ch18} để kiểm tra riêng tệp ví
-dụ Chương 18. Đặt con trỏ sau một lệnh chứng minh để xem mục tiêu
-còn lại trong InfoView.
+Chẳng hạn, nếu bạn đang học về dãy hội tụ ở
+Chương~\ref{ch:hoi-tu}, hãy mở \texttt{LeanBook/Ch18.lean}.
+Đặt con trỏ ngay sau một lệnh chứng minh để xem mục tiêu còn
+lại trong InfoView. Khi đến phần bài tập, mở
+\texttt{Exercises/Ch18.lean} để làm bài rồi so với
+\texttt{Solutions/Ch18.lean}. Muốn kiểm tra riêng mô-đun ví dụ,
+hãy chạy \Verb|lake build +LeanBook.Ch18|.
 
-Lệnh \texttt{make pdf} kiểm tra mã Lean, lấy các đoạn mã để in
-trong sách rồi chạy LuaLaTeX qua \texttt{latexmk}. Bản PDF nằm ở
-\texttt{output/pdf/lean-math-vi.pdf}. Xem README để biết các gói
-và phông chữ TeX cần cài.
+Với chương khác, chỉ cần thay \texttt{18} bằng số chương viết
+với hai chữ số, chẳng hạn \texttt{03}. Riêng các bài khảo sát ở
+Phụ lục~\ref{app:investigations} có lời giải trong các tệp
+\texttt{Solutions/Homework*.lean}. Chương~\ref{ch:tu-dong-hinh-thuc-hoa}
+còn có bộ tệp thực hành riêng. Chạy \Verb|make check-ch26| để
+kiểm tra lại kết quả của cả năm lượt.
+
+Nếu muốn dựng sách, hãy cài các gói TeX và phông chữ ghi trong
+\texttt{README.md} rồi chạy \Verb|make pdf|. Lệnh này kiểm tra
+mã Lean, trích các đoạn mã và kết quả in trong sách rồi gọi
+LuaLaTeX qua \texttt{latexmk}. Trong thư mục \texttt{output/pdf/},
+bạn sẽ thấy bản toàn sách \texttt{lean-math-vi.pdf} và bản đọc
+thử \texttt{chuong-01.pdf}.
 
 \section{Ký hiệu Lean và cách đọc}
 
@@ -43,8 +51,8 @@ và phông chữ TeX cần cài.
   \item[\(\langle a,b\rangle\)] Viết hai thành phần mà không ghi tên hàm dựng. Lean dựa vào kiểu cần có để chọn hàm dựng.
   \item[\(\mathbb N,\mathbb Z,\mathbb Q,\mathbb R\)] Số tự nhiên có \(0\), số nguyên, số hữu tỉ và số thực. Kiểm tra kiểu trước khi biến đổi, nhất là với hiệu trên \(\mathbb N\).
   \item[\(\uparrow x\)] Ép kiểu của \(x\). Viết \texttt{(n : ℝ)} để dùng \(n\) kiểu số tự nhiên trong một biểu thức số thực.
-  \item[\(x\in S,\ S\subseteq T\)] Đọc là \(x\) thuộc \(S\) và \(S\) là tập con của \(T\). Dùng \texttt{Set} để mô tả điều kiện thuộc, hoặc \texttt{Finset} để lưu một tập hữu hạn có thể đếm được.
-  \item[\(a\mid b\)] Quan hệ chia hết. Kiểu của \(a,b\) xác định phép toán đang dùng.
+  \item[\(x\in S,\ S\subseteq T\)] Đọc là \(x\) thuộc \(S\) và \(S\) là tập con của \(T\). Dùng \texttt{Set} để mô tả điều kiện thuộc, hoặc \texttt{Finset} để lưu một tập hữu hạn có thể liệt kê các phần tử.
+  \item[\(a\mid b\)] Đọc là “\(a\) là ước của \(b\)” hay “\(b\) chia hết cho \(a\)”. Trên \(\mathbb N\), điều đó nghĩa là có \(k\in\mathbb N\) sao cho \(b=ak\).
 \end{description}
 
 \section{Chọn lệnh chứng minh theo mục tiêu}
@@ -55,10 +63,10 @@ và phông chữ TeX cần cài.
   \item[\texttt{constructor}, \texttt{rcases}] Dựng chứng minh có nhiều thành phần hoặc tách giả thiết theo trường hợp.
   \item[\texttt{use}, \texttt{refine}] Nêu đối tượng làm chứng hoặc điền phần đã biết của hạng chứng minh.
   \item[\texttt{rfl}, \texttt{rw}] Kiểm tra đẳng thức theo định nghĩa hoặc viết lại bằng đẳng thức đã có.
-  \item[\texttt{simp}, \texttt{simpa}] Rút gọn theo bộ bổ đề rồi đọc phần còn phải chứng minh.
+  \item[\texttt{simp}, \texttt{simpa}] Dùng \texttt{simp} để rút gọn mục tiêu. Nếu có giả thiết \texttt{h} gần với mục tiêu, thử \Verb|simpa using h| để rút gọn cả kiểu của \texttt{h} lẫn mục tiêu.
   \item[\texttt{cases}, \texttt{induction}] Xét từng hàm dựng. Dùng \texttt{induction} khi cần thêm giả thiết quy nạp cho đối tượng nhỏ hơn.
   \item[\texttt{have}, \texttt{calc}] Đặt tên kết quả trung gian hoặc trình bày chuỗi đẳng thức và bất đẳng thức.
-  \item[\texttt{omega}, \texttt{linarith}] Xử lý phần số học tuyến tính sau khi đưa đủ giả thiết về đúng kiểu.
+  \item[\texttt{omega}, \texttt{linarith}] Dùng \texttt{omega} cho số học tuyến tính trên \(\mathbb N,\mathbb Z\). Với các bất đẳng thức tuyến tính trên \(\mathbb Q,\mathbb R\), thử \texttt{linarith}.
   \item[\texttt{ring}, \texttt{field\_simp}] Biến đổi biểu thức trong vành hoặc khử mẫu dưới các điều kiện phù hợp.
   \item[\texttt{exact?}, \texttt{apply?}, \texttt{rw?}] Tìm bổ đề, rồi đọc chữ ký và điều kiện sử dụng.
   \item[\texttt{decide}] Tính trên mệnh đề có thủ tục quyết định. Với \texttt{+native}, đọc thêm \texttt{\#print axioms}.
@@ -84,59 +92,95 @@ và phông chữ TeX cần cài.
   \item[Thủ tục quyết định] decision procedure
   \item[Bộ kiểm tra, tính đúng] checker, soundness
   \item[Bất biến] invariant
+  \item[Mô-đun, gói phụ thuộc] module, dependency
+  \item[Bộ công cụ, đích dựng] toolchain, build target
+  \item[Tự động hình thức hóa] autoformalization
 \end{description}
 
 \section{Tra bài tập Dalhousie theo số câu}
 
-Số câu trong bảng theo đề công khai của khóa học. Dùng số câu để
-tìm chương có đề tiếng Việt và tệp lời giải trong \texttt{Solutions}.
-Mỗi chương tương ứng với một buổi học. Buổi 22 dùng bài báo và bản
-ghi dự án Hex. Buổi 23 và 24 mỗi buổi có một tệp bộ kiểm tra và
-một tệp chạy thử.
+Các số câu dưới đây theo đề tiếng Anh. Bấm vào tên bộ bài tập
+để mở đề gốc hoặc vào số chương để tìm phần tương ứng trong
+sách. Ví dụ, câu 21 của Homework~7 nằm ở Chương~\ref{ch:hoi-tu},
+nên bạn tìm lời giải Lean trong \texttt{Solutions/Ch18.lean}.
 
 \begin{description}
-  \item[Homework 1] Các câu đầu về không gian tên ở Chương~\ref{ch:lam-quen}
+  \item[\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework1.lean}{Homework 1}] Các câu đầu về không gian tên ở Chương~\ref{ch:lam-quen}
   và~\ref{ch:khong-gian-ten-kieu-tich}. Phần 2–5 nằm chủ yếu ở
   Chương~\ref{ch:khong-gian-ten-kieu-tich}. Phần 6–7 và khảo sát
   A, C ở Chương~\ref{ch:kieu-ham-phu-thuoc}. Câu 2.3, 6.7–6.8 và
   khảo sát B ở Chương~\ref{ch:vu-tru-kieu-phan-doan}.
-  \item[Homework 2] Phần 1–2 và khảo sát A ở
+  \item[\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework2.lean}{Homework 2}] Phần 1–2 và khảo sát A ở
   Chương~\ref{ch:vu-tru-kieu-phan-doan}. Phần 3 và khảo sát C ở
   Chương~\ref{ch:menh-de-la-kieu}. Khảo sát B ở
   Chương~\ref{ch:phu-dinh-co-dien}. Chương~\ref{ch:basic-tactics}
   làm lại câu 3.2 bằng lệnh chứng minh.
-  \item[Homework 3] Phần 1, 3–6 và khảo sát A, B ở
-  Chương~\ref{ch:phu-dinh-co-dien}. Phần 2 và khảo sát C về tập mở
+  \item[\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework3.lean}{Homework 3}] Phần 1, 3–6 và khảo sát A, B ở
+  Chương~\ref{ch:phu-dinh-co-dien}. Phần 2, mô hình tô pô dùng trong khảo sát B và lời giải khảo sát C
   ở Chương~\ref{ch:luong-tu-mo-hinh-to-po}.
-  \item[Homework 4] Phần 1–3, 5–7 và 9 ở
+  \item[\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework4.lean}{Homework 4}] Phần 1–3, 5–7 và 9 ở
   Chương~\ref{ch:dang-thuc-kieu-quy-nap}. Phần 4 và 8 ở
   Chương~\ref{ch:recursion}. Xem lời giải khảo sát A, B ở
   Mục~\ref{app:hw4-a} và~\ref{app:hw4-b}.
-  \item[Homework 5] Câu 1.1–1.3 và phần 2–4 ở
+  \item[\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework5.lean}{Homework 5}] Câu 1.1–1.3 và phần 2–4 ở
   Chương~\ref{ch:indexed-predicates}. Câu 1.4–1.8 và phần 5–6 ở
   Chương~\ref{ch:structures}. Xem lời giải khảo sát A, B, C ở
   Mục~\ref{app:hw5-a}, \ref{app:hw5-b} và~\ref{app:hw5-c}.
-  \item[Homework 6] Câu 1–5 ở Chương~\ref{ch:structures}.
+  \item[\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework6.lean}{Homework 6}] Câu 1–5 ở Chương~\ref{ch:structures}.
   Câu 13–19 ở Chương~\ref{ch:type-classes}. Câu 6–12 và
   hai khảo sát đối xứng hình vuông ở Chương~\ref{ch:nhom-con}.
-  \item[Homework 7] Câu 24.1–24.2 ở Chương~\ref{ch:structures}
+  \item[\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7}] Câu 24.1–24.2 ở Chương~\ref{ch:structures}
   và 24.3–24.4 ở Chương~\ref{ch:type-classes}.
   Câu 6.1 ở Chương~\ref{ch:basic-tactics}. Câu 4, 25 ở
   Chương~\ref{ch:decidability}. Câu 3, 8–10, 12, 14, 16–17 ở
   Chương~\ref{ch:organizing-proofs}. Câu 1, 6.2, 7, 11, 13, 15,
-  18, 20, 22–23 ở Chương~\ref{ch:chon-tactic}. Câu 2, 5, 19 ở
+  18, 20, 22–23 ở Chương~\ref{ch:chon-tactic}. Câu 2, 5, 19 và ví dụ về cách đặt tên ở câu 11 nằm ở
   Chương~\ref{ch:tim-bo-de}. Câu 21 ở Chương~\ref{ch:hoi-tu}.
-  \item[Homework 8] Câu 1a–1b ở Chương~\ref{ch:hoi-tu}. Câu
+  \item[\href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework8.lean}{Homework 8}] Câu 1a–1b ở Chương~\ref{ch:hoi-tu}. Câu
   2d, 2f ở Chương~\ref{ch:nhom-con}. Câu 3a ở
   Chương~\ref{ch:lagrange-cauchy}. Câu 2a–2c, 2e, 2g–2h và 3b ở
   Chương~\ref{ch:mathlib-linh-vuc}.
 \end{description}
 
-\section{Nguồn đọc tiếp}
+\section{Tìm lại bài giảng và tài liệu gốc}
 
-\begin{itemize}
-  \item Peter Selinger, \href{https://www.mathstat.dal.ca/~selinger/4680/}{Lean for Mathematics, Dalhousie University}. Trang khóa học tập hợp ghi chép, mã Lean, tám bộ bài tập và ba dự án.
-  \item Jeremy Avigad và cộng sự, \href{https://lean-lang.org/theorem_proving_in_lean4/}{Theorem Proving in Lean 4}. Xem các chương về lý thuyết kiểu phụ thuộc, logic, lệnh chứng minh, kiểu quy nạp, cấu trúc và lớp kiểu.
-  \item Jeremy Avigad và Patrick Massot, \href{https://leanprover-community.github.io/mathematics_in_lean/}{Mathematics in Lean}. Xem các ví dụ về tập hợp, giải tích, nhóm và vành, đại số tuyến tính, tô pô.
-  \item \href{https://lean-lang.org/doc/reference/latest/}{Lean Language Reference} và \href{https://leanprover-community.github.io/mathlib4_docs/}{tài liệu Mathlib}. Đối chiếu chữ ký trên mạng với phiên bản cố định của dự án sách.
-\end{itemize}
+\paragraph{Bài giảng và bài tập.}
+Hai mươi bốn chương đầu theo thứ tự các buổi học của
+\href{https://www.mathstat.dal.ca/~selinger/4680/\#lectures}{\emph{Lean for Mathematics}}
+tại Đại học Dalhousie, học kỳ thu năm 2026. Peter Selinger giảng
+dạy học phần này. Trợ giảng Daniel Teixeira cùng biên soạn nhiều
+tài liệu, trong đó có bài tập và dự án. Với các buổi 1, 4, 5 và 7,
+sách còn dựa vào bản chép lại các ghi chú viết tay. Liên kết ở
+cuối chương dẫn đến bản PDF gốc và mã Lean. Buổi 22 có bài báo
+và bản ghi dự án Hex. Hai buổi cuối mỗi buổi có một tệp chứa bộ
+kiểm tra Collatz và một tệp chạy thử.
+
+\paragraph{Khi cần tra một khái niệm.}
+Jeremy Avigad, Leonardo de Moura, Soonho Kong và Sebastian Ullrich
+giải thích lý thuyết kiểu, logic và các lệnh chứng minh trong
+\href{https://lean-lang.org/theorem_proving_in_lean4/}{\emph{Theorem Proving in Lean 4}}.
+Để xem cùng một lệnh được dùng trong giải tích hay đại số như
+thế nào, hãy đọc
+\href{https://leanprover-community.github.io/mathematics_in_lean/}{\emph{Mathematics in Lean}}
+của Jeremy Avigad và Patrick Massot. Khi cần tra cú pháp, xem
+\href{https://lean-lang.org/doc/reference/4.33.0/}{\emph{The Lean Language Reference}, bản 4.33.0}.
+Nếu chữ ký trong \href{https://leanprover-community.github.io/mathlib4_docs/}{tài liệu Mathlib}
+khác với mã trong sách, hãy dùng \texttt{\#check} ngay trong dự án
+để biết phiên bản đang dùng đòi hỏi những đối số nào.
+
+\paragraph{Ví dụ và bài tập bổ sung.}
+Trong \href{https://matematiflo.github.io/LeanCompactCourse2026/\#contents}{\emph{Lean Compact Course 2026}},
+Florent Schaffhauser minh họa các kiểu phụ thuộc, phép ép kiểu
+và những chứng minh đại số. Với
+\href{https://github.com/mkaratarakis/from-paper-to-proof}{\emph{Formalizing Mathematics in Lean with AI}}
+(BGSMath), Michail Karatarakis dành riêng các buổi học cho việc
+đọc và kiểm tra một bản dịch sang Lean. Số trang dẫn từ các bài
+giảng này tính từ trang đầu tiên, kể cả trang nhan đề.
+
+\paragraph{Khi bắt đầu một dự án.}
+Chương~\ref{ch:phan-tich-du-an} dùng ví dụ của
+\href{https://web.mat.upc.edu/joaquim.puig/posts/anatomia_dun_projecte_en_lean/}{Joaquim Puig}
+để giải thích cách các tệp trong dự án liên hệ với nhau.
+Chương~\ref{ch:tu-dong-hinh-thuc-hoa} vận dụng
+\href{https://functionalanalysismadrid.com/lean_guide.pdf}{hướng dẫn của Lukas Liehr, David Muñoz-Lahoz và Mitchell A. Taylor}
+vào một bài toán về ảnh của giao hai tập hợp.

@@ -3,17 +3,27 @@
 
 \section{Thế nào là một đường thắng?}
 
-Trong bài báo của Peter Selinger, bàn Hex có \(n\) hàng và \(n\)
-cột. Ta xét bên chơi cần nối hàng trên cùng với hàng dưới cùng.
-Một tập ô \(S\) nối hai biên nếu có một dãy ô kề nhau đi từ biên
-trên đến biên dưới, và mỗi ô trong dãy đều thuộc \(S\).
+Trên bàn Hex \(3\times3\), chỉ cần ba quân xếp dọc một cột là
+đủ nối hàng trên với hàng dưới. Vậy tại sao Peter Selinger lại
+tìm được một đường thắng dài đến năm ô? Hãy thử nhấc một quân
+bất kỳ ở mỗi bên Hình~\ref{fig:ch22-hex-minimal}.
 
-Ta gọi \(S\) là \emph{đường thắng} nếu nó nối hai biên và bỏ bất
-kỳ ô nào cũng làm mất kết nối ấy. Đó là nghĩa của tính tối tiểu
-trong bài báo. Trong số các đường thắng, bài báo tìm đường có
-nhiều ô nhất. Số cạnh trên dãy có thể khác số ô. Trên bàn
-\(1\times1\), ô duy nhất chạm cả hai biên, nên dãy có \(0\)
-cạnh và đường thắng có độ dài \(1\).
+\input{figures/ch22-hex-minimal}
+
+Gọi \(S\) là tập các ô có quân của bên cần nối hàng trên với
+hàng dưới trên bàn \(n\times n\). Ta nói \(S\) \emph{nối hai biên}
+nếu có một dãy ô thuộc \(S\) đi từ hàng trên xuống hàng dưới,
+trong đó hai ô liên tiếp luôn chung một cạnh. Một \emph{đường thắng}
+là một tập \(S\) nối hai biên và tối tiểu theo quan hệ bao hàm.
+Nói cách khác, bỏ bất kỳ ô nào khỏi \(S\) cũng làm mất kết nối ấy.
+
+Trong hình bên phải, muốn đi từ \((0,0)\) xuống \((2,2)\), ta buộc
+phải đi qua cả ba ô ở hàng giữa. Chẳng hạn, \((0,0)\) và \((1,1)\)
+không chung cạnh nên ta không thể bỏ qua \((1,0)\). Đường này
+vẫn tối tiểu dù dài hơn đường bên trái. Câu hỏi của bài báo là
+trong số các tập tối tiểu như thế, tập lớn nhất có bao nhiêu ô.
+Ví dụ bên phải chính là \texttt{witness3} trong tệp
+\texttt{Proof/Sharpness/Witnesses.lean} của dự án gốc.
 
 \subsection{Đếm cạnh và đếm đỉnh trong một hành trình}
 \label{sec:paper-graph-walk}
@@ -41,10 +51,15 @@ ba đỉnh \texttt{[0, 1, 2]}.
 
 \LeanCode{ch22-model}
 
-Một ô có hai tọa độ kiểu \texttt{Fin n}. Từ một ô,
-\texttt{NextTo} ghi ba hướng sang phải, xuống và xuống trái.
-\texttt{SimpleGraph.fromRel} tạo đồ thị vô hướng nên các
-chiều ngược lại cũng là cạnh. Kiểu \texttt{(board n).Walk a b}
+Một ô có tọa độ \((i,j)\), trong đó hàng \(i\) và cột \(j\)
+đều có kiểu \texttt{Fin n}. Từ ô ấy, \texttt{NextTo} xét ba ô
+\((i,j+1)\), \((i+1,j)\) và \((i+1,j-1)\) nếu chúng còn nằm trên
+bàn. Các đẳng thức dùng \texttt{.val} để tính trên \(\mathbb N\).
+Chẳng hạn, bước sang phải từ cột cuối không thể đưa ta về cột
+đầu như khi cộng trong \texttt{Fin n}.
+
+\texttt{SimpleGraph.fromRel} tạo đồ thị vô hướng nên ta còn đi
+được theo ba chiều ngược lại. Kiểu \texttt{(board n).Walk a b}
 lưu một hành trình từ \(a\) đến \(b\).
 Ở đây, các đỉnh trong \texttt{w.support} là các ô. Điều kiện
 cuối của \texttt{IsWinningConnection} yêu cầu mỗi ô trong danh
@@ -53,7 +68,7 @@ sách thuộc \(S\). Lean lưu \(S\) dưới dạng \texttt{Finset} và
 
 \section{Từ cận trên đến độ dài lớn nhất}
 
-Định lý 4 cho cận trên của độ dài trên bàn \(n\times n\), với
+Định lý 4 của bài báo cho cận trên của độ dài trên bàn \(n\times n\), với
 \(n\ge6\). Đặt \(B(n)=n^2/2-n/4\). Với số dư \(0,1,2\)
 modulo \(4\), cận lần lượt là \(B(n)\), \(B(n)-1/4\)
 và \(B(n)-1/2\). Với số dư \(3\), xét tiếp modulo \(8\).
@@ -64,7 +79,7 @@ Cận là \(B(n)-3/4\) nếu dư \(3\), và \(B(n)+1/4\) nếu dư \(7\).
 \texttt{S.card} là một số tự nhiên. Ta đổi nó sang \(\mathbb Q\)
 để so với vế phải có các phân số. Các phép lấy số dư tại điều kiện
 vẫn thực hiện trên số tự nhiên. Cận phải đúng với mọi đường
-thắng \(S\). Trong Định lý 5, với mỗi \(n\ge6\) và \(n\ne9\),
+thắng \(S\). Trong Định lý 5 của bài báo, với mỗi \(n\ge6\) và \(n\ne9\),
 ta cần tìm một \(S\) đạt đúng cận đó. Vì vậy, mã đổi từ
 \texttt{∀ S} sang \texttt{∃ S} và dùng đẳng thức ở mỗi trường hợp.
 
@@ -99,20 +114,28 @@ Không thể bỏ một trong hai ô vì mỗi ô chỉ nằm trên một biên.
 
 \LeanCode{ch22-crossing}
 
-Trong \texttt{optimal\_two}, bổ đề \texttt{Finset.card\_le\_card}
-cho cận trên sau khi đã chứng minh quan hệ tập con. Hai dòng dưới
-đây liệt kê tiên đề của các chứng minh cho hai kích thước nhỏ.
+Tới đây ta biết \(\{x,y\}\subseteq S\), với \(x,y\) là hai
+đầu của cạnh vừa tìm được. Muốn dùng \texttt{Finset.card\_le\_card}
+để chặn số ô của \(S\), ta lại cần chiều bao hàm ngược lại.
+Đây là lúc dùng tính tối tiểu. Vì riêng \(\{x,y\}\) đã nối hai
+biên nên \(S\subseteq\{x,y\}\). Trong \Verb|optimal_two| ở
+\path{LeanBook/Ch22.lean}, bước này là
+\Verb|hS.2 (pairConnection hx hy hxy) hsub|. Hai lệnh sau cho
+biết các chứng minh trên bàn một ô và bàn bốn ô dùng những tiên đề nào.
 
 \LeanCode{ch22-axioms}
 \LeanOutput{ch22-axioms}
 
 \section{Đọc chứng minh trong dự án gốc}
 
-Bắt đầu ở \texttt{Statement.lean}. Ở đó có mô hình bàn chơi
-và các phát biểu để đối chiếu với bài báo. Các chứng minh nằm
-trong \texttt{Proof/}. Tệp \texttt{Main.lean} tập hợp bốn định
-lý cuối cùng. Nếu sửa một định nghĩa trong mô hình, hãy kiểm tra
-lại cả phát biểu lẫn các định lý dùng định nghĩa ấy.
+Để kiểm tra con số \(37\), hãy bắt đầu ở
+\path{HexPath/Main.lean}. Định lý \Verb|Hex.main_nine| chỉ có
+một dòng, vì nó gọi lại định lý \Verb|nine|. Ta lần theo hai
+hướng. Mở \texttt{Statement.lean} để xem \Verb|nine_result|
+đòi hỏi những gì, rồi mở \texttt{Proof/Search/Nine.lean} để
+tìm hai phần của chứng minh. Một phần cần một đường cụ thể,
+phần kia phải loại mọi đường dài hơn. Cách chia việc này cũng
+giải thích vai trò của bốn thư mục bên trong \texttt{Proof/}.
 
 \begin{description}
   \item[\texttt{Paths}] Trong một đường thắng \(S\), chọn hành
@@ -152,12 +175,12 @@ Ba định lý \texttt{Hex.main}, \texttt{Hex.main\_sharpness} và
 theo README của dự án. Định lý \texttt{Hex.main\_nine} dùng thêm
 tiên đề do \texttt{native\_decide} sinh ra khi chạy phép tính
 quy hoạch động. Dự án chứng minh riêng rằng phép tính cho cận
-đúng. Cột đếm số đường đạt độ dài lớn nhất trong Hình 7 chưa
+đúng. Cột đếm số đường đạt độ dài lớn nhất trong Hình 7 của bài báo chưa
 được hình thức hóa.
 
-\subsection{Hai ô kề nhau có cùng một đoạn biên không?}
+\subsection{Hai quân kề nhau có thuộc cùng một đoạn trên biên không?}
 
-Trong lượt 32–35 của bản ghi, trợ lý cho rằng hai quân kề nhau
+Trong các lượt 32–35 của bản ghi buổi 22, trợ lý cho rằng hai quân kề nhau
 là một đoạn quân trên biên. Tác giả chỉ ra một ô trống nằm giữa
 hai quân khi đi dọc theo biên của vùng A. Hai quân ấy thuộc hai
 đoạn khác nhau, và trợ lý rút lại phản ví dụ đối với đẳng thức (2).
@@ -316,6 +339,10 @@ thêm một cạnh, độ dài tăng một và đỉnh đầu mới được đ�
 
 \LeanCode{ch22-ex-square}
 
-\chapterreferences Peter Selinger, \href{https://arxiv.org/abs/2408.05601}{Longest winning paths in Hex}. Xem \href{https://www.mathstat.dal.ca/~selinger/4680/Lecture22.html}{Buổi 22 và bản ghi} cùng \href{https://www.mathstat.dal.ca/~selinger/4680/files/hex-path-lean-README.html}{README, phạm vi, giấy phép và mã gốc}.
+\chapterreferences
+Peter Selinger, \href{https://arxiv.org/abs/2408.05601}{\emph{Longest winning paths in Hex}},
+định lý 4–5 và hình 6–7.
+Xem \href{https://www.mathstat.dal.ca/~selinger/4680/Lecture22.html}{buổi 22 tại Dalhousie, mã nguồn và bản ghi 36 lượt}
+cùng \href{https://www.mathstat.dal.ca/~selinger/4680/files/hex-path-lean-README.html}{hướng dẫn kiểm tra, phạm vi kết quả và giấy phép}.
 Ví dụ đồ thị đường đi phát triển từ
 \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{bài 1.6, buổi 4 của Michail Karatarakis}.

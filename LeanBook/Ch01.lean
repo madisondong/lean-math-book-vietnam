@@ -29,6 +29,11 @@ def x := 1 + 2
 #check (3 : Int)
 -- END: type-theory
 
+-- BEGIN: ch01-subtraction
+#eval (1 : Nat) - 2
+#eval (1 : Int) - 2
+-- END: ch01-subtraction
+
 -- BEGIN: duplicate
 /-- error: `x` has already been declared -/
 #guard_msgs in

@@ -1,79 +1,115 @@
 \chapter{Dự án hình thức hóa}
 \label{app:projects}
 
-Các đề tài dưới đây lấy từ khóa Dalhousie. Hãy bắt đầu bằng
-một tệp ghi phát biểu và vài ví dụ nhỏ để thử cách biểu diễn.
-Khi có chứng minh, ghi lại giả thiết đã dùng và các lệnh cần để
-người khác chạy lại.
+Giả sử bạn viết một hàm sắp xếp danh sách. Dù nhận đầu vào nào, hàm cũng trả về danh sách rỗng. Bạn vẫn chứng minh được rằng kết
+quả có thứ tự. Phát biểu còn thiếu điều gì?
+
+Khi làm một dự án, ta phải tự quyết định sẽ yêu cầu Lean kiểm
+tra những gì. Ba dự án trong học phần
+\href{https://www.mathstat.dal.ca/~selinger/4680/\#projects}{Lean for Mathematics}
+giúp ta luyện cách phát biểu bài toán. Ở hai dự án đầu, mỗi mục nhỏ là
+một đề tài để chọn. Ở dự án cuối, chính bạn chọn bài báo và quyết
+định sẽ hình thức hóa phần nào.
 
 \section{Dự án 1. Kiểu quy nạp và tính đúng}
 
 \subsection{Tính đúng của hệ suy diễn mệnh đề}
 
-Biểu diễn công thức bằng cây cú pháp. Mỗi lá là một biến hoặc
-một hằng chân trị. Mỗi nút bên trong ứng với một phép nối, chẳng
-hạn phủ định hay kéo theo. Khi đã chọn giá trị \texttt{Bool} cho
-từng biến, ta tính chân trị của công thức bằng đệ quy trên cây.
-Các luật suy diễn dùng để khai báo một vị từ quy nạp riêng,
-diễn tả “\(\Gamma\) suy ra \(P\)”.
+Trong \href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Logic.lean}{đề bài logic},
+\texttt{Formula} mô tả cây cú pháp của công thức. Lá của cây là
+một biến, \(\top\) hoặc \(\bot\). Mỗi nút không phải là lá ghép hai công
+thức bằng phép hội hoặc phép kéo theo. Ta viết phủ định của \(A\)
+dưới dạng \(A\Rightarrow\bot\). Khi đã gán cho mỗi biến một
+giá trị \texttt{Bool}, hàm \texttt{interp} tính chân trị của
+công thức bằng đệ quy trên cây.
 
-Muốn chứng minh hệ suy diễn đúng, hãy lấy một chứng minh của
-“\(\Gamma\) suy ra \(P\)” và một phép gán làm đúng mọi công thức
-trong \(\Gamma\). Ta phải chỉ ra phép gán đó làm đúng \(P\).
-Quy nạp trên chứng minh suy diễn và để phép gán thay đổi.
-Với luật đưa vào phép kéo theo, giả sử tiền đề đúng rồi áp dụng
-giả thiết quy nạp trong ngữ cảnh đã mở rộng. Với luật loại bỏ,
-dùng giả thiết quy nạp cho từng tiền đề của luật. Thử một công
-thức sai dưới một phép gán để kiểm tra hàm tính chân trị.
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Logic.lean}{Đề bài Logic}.
+Một cây suy diễn ghi lại cách suy ra \(A\) từ các giả thiết trong
+danh sách \(\Gamma\). Mỗi nút của cây này ứng với một luật suy
+diễn, tức một hàm dựng của \texttt{Deriv}. Định lý
+\texttt{soundness} nối hai cách đọc công thức. Nếu
+\(\Gamma\vdash A\) thì mọi phép gán làm cho tất cả các công thức
+trong \(\Gamma\) đúng cũng làm cho \(A\) đúng.
+
+Hãy quy nạp trên cây suy diễn. Chẳng hạn, ở bước \texttt{impI},
+ta đã suy ra \(B\) từ \texttt{A :: Γ}. Muốn chứng minh
+\(A\Rightarrow B\) đúng dưới một phép gán thỏa \(\Gamma\), chỉ
+cần xét trường hợp \(A\) đúng. Lúc này phép gán thỏa cả danh
+sách \texttt{A :: Γ}, nên giả thiết quy nạp cho biết \(B\) đúng.
+Hãy dùng \texttt{soundness} để giải thích vì sao từ danh sách
+rỗng ta không thể suy ra \(\bot\).
 
 \subsection{Biểu diễn và tính toán với số nhị phân}
 
-Trong đề, số nhị phân dương bắt đầu bằng \texttt{one}.
-Hai hàm dựng \texttt{bit0} và \texttt{bit1} nối thêm chữ số
-\(0\) hoặc \(1\) về bên phải. Nếu số đang biểu diễn là \(n\),
-hai thao tác cho \(2n\) và \(2n+1\). Chứng minh phép tăng một cho
-đúng giá trị trước khi làm phép cộng.
-\[
-  \operatorname{value}(\operatorname{add}(a,b))
-      =\operatorname{value}(a)+\operatorname{value}(b).
-\]
-Thử \(111_2+1_2=1000_2\) để kiểm tra trường hợp phải nhớ qua
-nhiều chữ số. Nếu cho phép viết thêm số \(0\) ở đầu, hai dãy
-chữ số có thể ghi cùng một số. Khi phát biểu rằng đổi qua rồi
-đổi lại sẽ được đúng biểu diễn ban đầu, cần nói rõ điều kiện
-dạng chuẩn. Nếu chỉ cần đúng về giá trị, hãy phát biểu đẳng
-thức giữa hai giá trị. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Binary.lean}{Đề bài số nhị phân}.
+Từ \texttt{one}, lần lượt áp dụng \texttt{bit1}, \texttt{bit0}
+rồi \texttt{bit1}. Ta được các dãy chữ số
+\(1,\ 11,\ 110,\ 1101\). Hàm \texttt{Pos.toNat} đọc chúng
+thành \(1,3,6,13\), vì nối \(0\) vào bên phải số biểu diễn \(n\)
+cho \(2n\), còn nối \(1\) cho \(2n+1\).
+
+Trong \href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Binary.lean}{đề bài số nhị phân},
+kiểu \texttt{Pos} chỉ biểu diễn số dương. Kiểu \texttt{Bin}
+có thêm \texttt{zero}, còn \texttt{pos} nhận một giá trị kiểu
+\texttt{Pos}. Với cách dựng này, không có hai cách viết \(1\)
+và \(01\) cho cùng một số. Để chứng minh tính duy nhất, hãy chứng
+minh \Verb|fromNat (toNat b) = b|, rồi áp dụng \texttt{fromNat}
+vào hai vế của \Verb|toNat b = toNat c|.
+
+Thử phép tăng một với \(111_2\). Mỗi chữ số \(1\) ở cuối trở
+thành \(0\) và ta nhớ \(1\) sang trái, cho đến khi được \(1000_2\).
+Sau khi chứng minh \Verb|toNat (succ b) = toNat b + 1|, ta có thể
+dùng lại kết quả này để xử lý trường hợp cộng hai chữ số \(1\)
+trong chứng minh \Verb|toNat (add b c) = toNat b + toNat c|.
 
 \subsection{Sắp xếp chèn}
 
-Trước hết viết \texttt{insert} để chèn một số vào danh sách đã
-xếp theo thứ tự không giảm. Sau đó viết \texttt{isort} bằng đệ
-quy. Cần chứng minh kết quả có thứ tự không giảm và là một hoán
-vị của danh sách ban đầu. Tính hoán vị cho biết mỗi giá trị xuất
-hiện đúng số lần ban đầu. Hai danh sách cùng độ dài vẫn có thể
-chứa các giá trị khác nhau.
+Trở lại hàm luôn trả về danh sách rỗng. Với đầu vào
+\texttt{[2, 1, 2]}, kết quả đúng phải có một số \(1\) và hai
+số \(2\). Ngay cả \texttt{[1, 1, 2]} cũng sai, dù danh sách này
+đã có thứ tự, đúng độ dài và chứa đủ các giá trị khác nhau của
+đầu vào. Vì vậy \Verb|isort_correct| trong
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Sorting.lean}{đề bài sắp xếp}
+đòi hỏi cả hai điều kiện. Kết quả phải có thứ tự không giảm
+(\texttt{Sorted}) và phải là một hoán vị (\texttt{Perm}) của
+danh sách ban đầu.
 
-Chứng minh trước hai tính chất tương ứng cho \texttt{insert}.
-Nếu phải chèn sau phần tử đầu, dùng giả thiết quy nạp cho đuôi
-và tính bắc cầu của thứ tự. Thử danh sách rỗng \texttt{[]} và
-danh sách có phần tử lặp như \texttt{[2, 1, 2]}. Nếu dùng Mathlib,
-hãy đối chiếu cách thư viện viết \texttt{Sorted} và quan hệ
-hoán vị với cách viết trong đề. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Project_Sorting.lean}{Đề bài sắp xếp}.
+Với danh sách \Verb|x :: l|, hàm \texttt{isort} sắp xếp đuôi
+\texttt{l} trước rồi chèn \texttt{x} vào đúng chỗ. Hãy chứng minh
+\Verb|sorted_insert| để biết phép chèn giữ được thứ tự. Còn
+\Verb|perm_insert| cho biết \Verb|insert x l| là một hoán vị của
+\Verb|x :: l|. Khi quy nạp theo danh sách, ta dùng từng bổ đề cho
+một nửa của kết luận.
 
 \section{Dự án 2. Chọn mô hình phù hợp}
 
 \subsection{Lũy thừa nhanh}
 
-Để tính \(a^e\) nhanh, chia số mũ cho \(2\) thay vì giảm từng
-đơn vị. Nếu \(e=2q\) thì \(a^e=(a^2)^q\). Nếu \(e=2q+1\) thì
-\(a^e=a(a^2)^q\). Trường hợp \(e=0\) trả phần tử đơn vị.
-Khi \(e>0\), chứng minh \(q<e\) để Lean chấp nhận đệ quy.
-Hãy chứng minh riêng kết quả tính được và số phép nhân cần dùng.
+Với \(a,e\in\mathbb N\), hãy tính \(a^e\) bằng cách chia đôi số
+mũ. Viết \(q=\lfloor e/2\rfloor\). Nếu \(e>0\), ta có \(q<e\)
+và hai công thức
+\[
+  a^{2q}=(a^2)^q,\qquad a^{2q+1}=a(a^2)^q.
+\]
+Trường hợp \(e=0\) trả về \(1\). Trong phiên bản có thêm biến
+tích lũy \(r\), kết quả cần chứng minh cho lời gọi đệ quy là
+\(r\,a^e\). Chẳng hạn, nhánh lẻ thay bộ \((r,a,e)\) bằng
+\((ra,a^2,q)\), nên tích ấy vẫn giữ nguyên. Ta cần giả thiết
+quy nạp cho mọi \(r,a\), kể cả khi lời gọi đầu tiên có \(r=1\).
 
-Đếm phép bình phương là một phép nhân và phép nhân thêm với \(a\) chỉ xuất hiện ở nhánh lẻ. Để chứng minh cận \(2k\) khi \(e<2^k\), quy nạp trên \(k\). Ở bước với \(e>0\), thương \(e/2\) nhỏ hơn \(2^{k-1}\) và nhánh hiện tại thêm nhiều nhất hai phép nhân. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Algorithms.lean}{Đề bài thuật toán}.
+Đếm mỗi lần bình phương là một phép nhân. Vì sao \(e<2^k\)
+thì chỉ cần nhiều nhất \(2k\) phép nhân? Với \(k=0\), chỉ có
+\(e=0\). Ở bước quy nạp, nếu \(0<e<2^{k+1}\) thì \(q<2^k\).
+Lời gọi với \(q\) tốn nhiều nhất \(2k\) phép nhân. Bước hiện tại
+cần một lần bình phương và thêm một phép nhân nếu \(e\) lẻ,
+nên tổng không quá \(2(k+1)\). Cuối cùng, hãy so với cách bắt
+đầu từ \(1\) rồi nhân với \(a\) đúng \(e\) lần, như phần (d) của
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Algorithms.lean}{đề bài thuật toán}.
 
 \subsection{Phạm trù, đẳng cấu và hàm tử}
+
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/CategoryTheory.lean}{Đề bài lý thuyết phạm trù}
+yêu cầu bạn tự định nghĩa phạm trù, đẳng cấu và hàm tử. Khi làm đề này, hãy tránh dùng các mô-đun thuộc
+\texttt{Mathlib.CategoryTheory}. Ta sẽ phác thảo việc cần làm,
+rồi xem một ví dụ riêng dùng thư viện để đối chiếu.
 
 Một phạm trù (\emph{category}) gồm các đối tượng, các cấu xạ
 (\emph{morphisms}) giữa chúng, phép hợp thành và cấu xạ đồng nhất
@@ -90,7 +126,9 @@ cấu xạ là hàm. Tại \(x\), ta tính \(f(x)\) trước, rồi tính
 Hàm tử (\emph{functor}) \(F:C\to D\) gửi đối tượng \(X\) đến
 \(F(X)\) và cấu xạ \(f:X\to Y\) đến một cấu xạ từ \(F(X)\) đến
 \(F(Y)\). Nó bảo toàn cấu xạ đồng nhất và phép hợp thành.
-Hình~\ref{fig:paper-functor-composition} minh họa luật thứ hai.
+Hãy tự viết luật thứ hai cho hai cấu xạ liên tiếp. Sau đó,
+đối chiếu với Hình~\ref{fig:paper-functor-composition} và mã
+Mathlib trong \texttt{LeanBook/CategoryExample.lean}.
 
 \input{figures/functor-composition}
 
@@ -101,12 +139,11 @@ Trường \Verb|F.map_comp| chứng minh hai kết quả bằng nhau.
 
 \LeanCode{project-functor-composition}
 
-Một đẳng cấu (\emph{isomorphism}) có cấu xạ ngược. Hợp thành theo
-mỗi chiều cho cấu xạ đồng nhất tại đối tượng tương ứng. Khi
-viết một tương đương phạm trù, hãy ghi nguồn và đích của từng
-đẳng cấu tự nhiên. Xem
-\href{https://www.mathstat.dal.ca/~selinger/4680/files/CategoryTheory.lean}{đề bài lý thuyết phạm trù}
-và các bài 4.3, 4.5 trong
+Một đẳng cấu (\emph{isomorphism}) có cấu xạ ngược. Hợp thành
+theo mỗi chiều cho cấu xạ đồng nhất tại đối tượng tương ứng.
+Bài tập dưới đây dùng Mathlib để xem một hàm tử tác động thế nào
+lên một cặp cấu xạ như vậy. Có thể ôn lại cách viết luật hợp thành
+qua các bài 4.3 và 4.5 trong
 \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{buổi 4 của Michail Karatarakis}.
 
 \begin{exercise}[Ảnh của một đẳng cấu qua hàm tử]
@@ -139,25 +176,78 @@ từng trường của đẳng cấu để thấy hai phép tính đó.
 
 \subsection{Số thực từ dãy Cauchy hữu tỉ}
 
-Bắt đầu bằng kiểu các dãy Cauchy trong \(\mathbb Q\). Hai dãy tương đương khi hiệu tiến về \(0\). Chứng minh tính phản xạ, đối xứng và bắc cầu trước khi lập kiểu thương. Với phép nhân trên thương, chứng minh thay đại diện vẫn cho cùng lớp tương đương.
+Ta muốn dựng một số mà bình phương bằng \(2\) khi trong tay chỉ
+có các số hữu tỉ. Theo
+\href{https://www.mathstat.dal.ca/~selinger/4680/files/Real.lean}{đề bài số thực},
+hãy dùng \texttt{Rat}, tự định nghĩa dãy Cauchy và dùng
+\texttt{Quot} để lập kiểu thương. Ta sẽ tránh dùng \texttt{Real}
+và phép hoàn thành có sẵn của Mathlib.
 
-Dùng tính bị chặn của dãy Cauchy và đẳng thức
+Hai dãy Cauchy \(u,u'\) biểu diễn cùng một số nếu
+\(u_n-u'_n\to0\). Vì sao có thể nhân hai số bằng cách nhân từng
+cặp số hạng? Khi thay \(u,v\) bằng hai đại diện \(u',v'\), ta có
 \[
   u_nv_n-u'_nv'_n=u_n(v_n-v'_n)+v'_n(u_n-u'_n).
 \]
-Hai thừa số ngoài các hiệu bị chặn, còn các hiệu tiến tới \(0\). Để dựng một phần tử có bình phương bằng \(2\), có thể chia đôi các khoảng hữu tỉ \([a_n,b_n]\), bắt đầu từ \([1,2]\) và giữ bất biến \(a_n^2\le 2\le b_n^2\). Các khoảng lồng nhau có độ dài \(2^{-n}\), nên dãy \((a_n)\) là Cauchy. Hơn nữa, \(0\le 2-a_n^2\le(b_n+a_n)(b_n-a_n)\le4\cdot2^{-n}\), nên lớp dãy bình phương bằng lớp dãy hằng \(2\). \href{https://www.mathstat.dal.ca/~selinger/4680/files/Real.lean}{Đề bài số thực}.
+Mỗi dãy Cauchy đều bị chặn. Chọn \(M\ge1\) chặn cả \(|u_n|\)
+và \(|v'_n|\). Khi hai hiệu trong ngoặc có giá trị tuyệt đối nhỏ
+hơn \(\varepsilon/(2M)\), hiệu hai tích có giá trị tuyệt đối nhỏ
+hơn \(\varepsilon\). Cùng phép ước lượng ấy, với \(u_m,v_m\) thay
+cho \(u'_n,v'_n\), cho thấy dãy tích cũng là dãy Cauchy.
 
+Bây giờ lấy \([a_0,b_0]=[1,2]\). Bình phương của trung điểm
+\(3/2\) lớn hơn \(2\), nên ta giữ nửa trái. Ở bước sau,
+\((5/4)^2<2\), nên ta giữ nửa phải. Hình~\ref{fig:rational-intervals}
+cho thấy hai bước tiếp theo.
+
+\input{figures/rational-intervals}
+
+Các đoạn lồng nhau, có độ dài \(2^{-n}\) và luôn thỏa
+\(a_n^2\le2\le b_n^2\). Nếu \(m\ge n\) thì
+\(|a_m-a_n|\le2^{-n}\), nên \((a_n)\) là dãy Cauchy. Hơn nữa,
+\[
+  0\le 2-a_n^2\le (b_n+a_n)(b_n-a_n)\le4\cdot2^{-n}.
+\]
+Vậy dãy \((a_n^2)\) tương đương với dãy hằng \(2\). Đó chính là
+điều cần chứng minh để bình phương của lớp \([(a_n)]\) bằng \(2\).
+
+\Needspace{14\baselineskip}
 \subsection{Tập mở và cơ sở tô pô}
 
-Xây dựng tô pô từ họ tập mở chứa tập rỗng và toàn không gian, khép kín với giao hữu hạn và hợp tùy ý. Để một họ tập làm cơ sở, kiểm tra điều kiện phủ và điều kiện địa phương. Với mỗi điểm thuộc giao của hai tập cơ sở, phải có một tập cơ sở chứa điểm đó và nằm trong giao. Khi ấy giao của hai tập mở vẫn là hợp của các tập cơ sở.
+Liệu giao của hai tập cơ sở có nhất thiết là một tập cơ sở?
+Hai khoảng mở rời nhau trên đường thẳng có giao rỗng, dù ta
+hoàn toàn có thể chỉ chọn các khoảng mở khác rỗng làm cơ sở.
+Điều cần kiểm tra là một điều kiện tại từng điểm.
 
-Khi so sánh hai tô pô, ghi quan hệ bao hàm giữa hai họ tập mở trước khi dùng “mịn hơn” hoặc “thô hơn”. Thử hướng của quan hệ trên tô pô rời rạc và tô pô tầm thường. \href{https://www.mathstat.dal.ca/~selinger/4680/files/Topology.lean}{Đề bài tô pô}.
+Trong \href{https://www.mathstat.dal.ca/~selinger/4680/files/Topology.lean}{đề bài tô pô},
+hãy tự định nghĩa tô pô trên \(X\) bằng các tiên đề về tập mở.
+Với một họ \(\mathcal B\) phủ \(X\), yêu cầu rằng nếu
+\(x\in B_1\cap B_2\) với \(B_1,B_2\in\mathcal B\) thì có
+\(B_3\in\mathcal B\) sao cho \(x\in B_3\subseteq B_1\cap B_2\).
+Gọi \(U\) là mở nếu mỗi \(x\in U\) thuộc một \(B\in\mathcal B\)
+nằm trọn trong \(U\). Để chứng minh giao hai tập mở là mở, hãy
+chọn \(B_1,B_2\) cho cùng một điểm \(x\) rồi dùng \(B_3\).
+Hãy chứng minh tiếp rằng các tập mở chính là những hợp của
+các phần tử thuộc \(\mathcal B\), kể cả hợp rỗng. Đề cho dùng
+các phép toán trên tập hợp của Mathlib và yêu cầu tự làm phần
+tô pô, kể cả các ví dụ.
 
 \section{Dự án 3. Một kết quả trong bài báo}
 
-Chọn một kết quả có thể giải thích đầy đủ trên vài trang. Viết miền xác định, giả thiết và kết luận trong phát biểu toán học, rồi đối chiếu với khai báo Lean. Tái sử dụng định nghĩa Mathlib nếu khớp. Với định nghĩa riêng, ghi những tính chất cần chứng minh để so sánh hai mô hình.
+Bạn muốn kiểm tra từng bước trong một bài báo hay tìm một chứng
+minh Lean cho định lý chính? Hai mục đích này dẫn đến hai cách
+dùng Mathlib khác nhau. Một bổ đề có sẵn có thể giải quyết ngay
+bài toán, nhưng nếu tác giả tự chứng minh bổ đề ấy thì phần lập
+luận đó vẫn chưa được kiểm tra.
 
-Với một cận tối ưu, tách cận trên khỏi chứng cứ đạt cận như Chương~\ref{ch:hex}. Với chương trình kiểm tra, tách chứng minh tính đúng khỏi phép chạy như Chương~\ref{ch:collatz}. Cuối dự án, ghi lại phiên bản, lệnh dựng, phần của bài báo đã chứng minh và kết quả \texttt{\#print axioms}. \href{https://www.mathstat.dal.ca/~selinger/4680/Project3.html}{Đề bài hình thức hóa bài báo}.
+\href{https://www.mathstat.dal.ca/~selinger/4680/Project3.html}{Đề gốc}
+yêu cầu dùng AI, nộp mã Lean, bản ghi trao đổi với AI và báo cáo.
+Hãy ghi rõ phần nào của bài báo đã được hình thức hóa, chứng minh
+có theo lập luận của tác giả hay không và các tiên đề được liệt kê
+bởi \texttt{\#print axioms}. Có thể làm theo cách tách phát biểu
+khỏi chứng minh ở Chương~\ref{ch:tu-dong-hinh-thuc-hoa}. Ví dụ
+ngắn dưới đây cho thấy vì sao nên thử thay đổi từng giả thiết
+trước khi bắt đầu một dự án dài.
 
 \subsection{Một dự án mẫu về điểm bất động}
 \label{sec:paper-fixed-point}

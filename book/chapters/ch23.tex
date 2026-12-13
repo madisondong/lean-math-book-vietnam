@@ -3,20 +3,30 @@
 
 \section{Đường đi từ một số đến 1}
 
-Bắt đầu từ một số tự nhiên dương \(n\). Nếu số hiện tại chẵn
-thì chia cho \(2\). Nếu lẻ, nhân với \(3\) rồi cộng \(1\).
-Từ \(6\), ta đi qua \(3,10,5,16,8,4,2\) rồi đến \(1\).
-Giả thuyết Collatz nói rằng ta sẽ tới \(1\) từ mọi số tự nhiên
-dương. Bài toán này còn mở. Trong chương này, ta kiểm tra
-các số từ \(1\) đến một cận cụ thể \(N\).
+Hãy bắt đầu từ \(6\). Gặp số chẵn, ta chia cho \(2\). Gặp số
+lẻ, ta nhân với \(3\) rồi cộng \(1\). Sau tám bước ta tới \(1\).
+\[
+ 6\to3\to10\to5\to16\to8\to4\to2\to1.
+\]
+Nếu thay \(6\) bằng một số tự nhiên dương bất kỳ, liệu ta có
+luôn tới \(1\) không? Đó là giả thuyết Collatz. Trong chương này,
+ta chỉ xét các số ban đầu từ \(1\) đến một cận cụ thể \(N\).
+Các số trung gian vẫn có thể vượt xa cận ấy. Chẳng hạn, với
+\(N=6\), dãy trên vẫn đi qua \(16\).
+
+Ta sẽ viết một hàm trả về \Verb|Bool|, rồi chứng minh rằng mỗi
+khi hàm trả về \Verb|true| thì kết luận mong muốn đúng. Để biết
+chính xác kết luận ấy là gì, trước hết ta định nghĩa mệnh đề
+\Verb|Collatz n|.
 
 \LeanCode{ch23-spec}
 
-Chứng minh \texttt{Collatz n} được ghép từ cuối đường đi về đầu.
-Dùng \texttt{one} nếu đã ở \(1\). Nếu đã biết đường đi từ \(n\)
-đến \(1\), \texttt{double} cho phép đặt thêm bước chia từ
-\(2n\) về \(n\). Với số lẻ, \texttt{odd} cần chứng cứ rằng số
-đó lẻ và đường từ \(3n+1\) đến \(1\).
+Để tính dãy, ta đọc các mũi tên từ trái sang phải. Để dựng chứng
+minh, ta đi ngược lại. Từ \Verb|Collatz.one|, dùng
+\Verb|Collatz.double| lần lượt cho \(1,2,4,8\) để được chứng minh
+cho \(2,4,8,16\). Tại \(5\) ta dùng \Verb|Collatz.odd|, vì
+\(5\) lẻ và ta đã có chứng minh cho \(3\cdot5+1=16\). Lặp lại
+cách ấy với \(10,3,6\) là xong.
 
 Khi \(N=2\), lệnh \texttt{omega} suy ra \(n=1\lor n=2\) từ
 \(0<n\le2\). Lệnh \texttt{rcases} tách thành hai trường hợp.
@@ -35,10 +45,13 @@ chính giả thuyết Collatz. Logic cổ điển cho ta thể hiện
 \texttt{Classical.propDecidable}, nhưng thể hiện đó không
 cho một thuật toán để tính câu trả lời.
 
-Ta giới hạn số lượt, gọi là \texttt{fuel}. Trước hết, khai
-báo \texttt{step} để tính số kế tiếp. Hai bổ đề đi kèm cho
-biết cách lùi lại một bước trong chứng minh và bảo đảm số
-dương vẫn dương sau bước đó.
+Có một cách khác để bảo đảm phép thử luôn dừng. Ta ấn định
+trước số lượt được phép kiểm tra (\emph{fuel}) và giảm số lượt
+sau mỗi bước, dù giá trị của dãy tăng hay giảm. Hàm \texttt{step}
+tính số kế tiếp. Trong ba bổ đề đi kèm, \texttt{Collatz.even}
+xử lý số chẵn, \texttt{step\_sound} cho phép lùi một bước trong
+chứng minh, còn \texttt{step\_pos} bảo đảm số kế tiếp vẫn dương
+nếu số hiện tại dương.
 
 \LeanCode{ch23-step}
 
@@ -82,20 +95,26 @@ kiểm tra và giữ cùng đích \texttt{CollatzUpTo}.
 \LeanCode{ch23-run}
 \LeanOutput{ch23-run}
 
-Từ \(27\), phép thử hết lượt nếu chỉ có \(100\) lượt, và gặp
-được \(1\) khi có \(112\) lượt. Từ \(26\) đến \(1\) có
-\(10\) bước, nên cần \(11\) lượt. Sau khi dùng \texttt{\#eval}
-để tìm số lượt đủ dùng, ta có thể chứng minh đẳng thức Boolean bằng
-\texttt{decide}. Các định lý trong đoạn mã dùng đẳng thức đó để
-chứng minh tính chất của một số hoặc của cả đoạn.
+Hai dòng đầu đều bắt đầu ở \(27\), nhưng một dòng cho
+\Verb|false|, dòng kia cho \Verb|true|. Dãy này mất \(111\)
+bước để tới \(1\). Với \(100\) lượt, ta mới chỉ biết phép thử
+chưa kịp xác nhận \(1\). Với \(112\) lượt, ta có đủ cả lượt
+kiểm tra điểm đến. Còn từ \(26\), chỉ cần \(10\) bước và \(11\) lượt.
+
+Lệnh \Verb|#eval| giúp ta chọn số lượt. Muốn có một chứng minh
+của \Verb|Collatz 27|, ta vẫn cần chứng minh đẳng thức
+\Verb|reaches 112 27 = true| để truyền cho \Verb|reaches_sound|.
+Trong ví dụ trên, \Verb|decide +kernel| làm việc đó.
 
 \section{Lean kiểm tra phép tính bằng cách nào?}
 
 \begin{description}
   \item[Trong nhân Lean.] \texttt{decide +kernel} để nhân Lean
   tự rút gọn biểu thức khi kiểm tra chứng minh.
-  \item[Khi diễn giải mã.] \texttt{decide} thử rút gọn trước
-  để dựng chứng minh. Nhân vẫn kiểm tra chứng minh ấy.
+  \item[Khi dựng chứng minh.] Với \texttt{decide}, bộ diễn giải
+  (\emph{elaborator}) thử rút gọn biểu thức trước khi tạo chứng
+  minh. Nhân Lean còn phải kiểm tra chứng minh ấy, nên trong ví dụ
+  này phép tính có thể diễn ra hai lần.
   \item[Tính bằng \texttt{decide +native}.] Lệnh này
   dùng trình biên dịch để tính. Nếu mã nằm trong tệp đang
   soạn, Lean có thể thông dịch phần mã trung gian. Kết quả
@@ -192,4 +211,4 @@ tiên đề chuẩn, nên phép tính không cần tiên đề riêng từ mã b
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/CollatzCheck/Lecture23.lean}{Lecture 23, bộ kiểm tra}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/Demo/Lecture23.lean}{Lecture 23, tệp chạy thử}.
 \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture23-24/README.txt}{Thứ tự đọc và cách dựng dự án gốc}.
-Homework 7, câu 4, 13 và 25 giúp ôn kiểu hữu hạn và \texttt{Decidable}.
+Các câu 4, 13 và 25 của \href{https://www.mathstat.dal.ca/~selinger/4680/files/Homework7.lean}{Homework 7} giúp ôn kiểu hữu hạn và \texttt{Decidable}.
