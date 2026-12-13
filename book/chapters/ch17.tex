@@ -125,18 +125,25 @@ Trong phát biểu đã sửa \Verb|KnownFixed|, từ \(0<n\) ta suy ra
 
 \LeanCode{ch17-predecessor-statements}
 
-Trước khi nhờ người khác hoặc trợ lý AI viết chứng minh, hãy đối
-chiếu phát biểu Lean với bài toán. Có thể đặt tên cho mệnh đề đã
-đối chiếu bằng \Verb|def Statement : Prop| như ở Mục~\ref{sec:kiem-mau-so}.
-Giữ nguyên định nghĩa khi thử chứng minh. Hình~\ref{fig:ch17-statement-audit}
-cho biết cách xử lý khi có chứng minh, có phản ví dụ hoặc còn vướng.
+\Needspace{19\baselineskip}
+Hãy thử lần theo Hình~\ref{fig:ch17-statement-audit} với
+\(S=\texttt{Known}\). Nếu đề bài nói đến số tự nhiên dương,
+ta phải sửa \(S\) thành \Verb|KnownFixed|. Còn nếu đề bài
+thật sự nói đến mọi số tự nhiên, ta giữ nguyên \Verb|Known|
+và dùng phản ví dụ \(n=0\) để bác bỏ nó.
 
 \begin{figure}[!htbp]
   \centering
   \input{figures/ch17-statement-audit}
-  \caption{Đối chiếu phát biểu Lean và xử lý kết quả thử chứng minh.}
+  \caption{Đối chiếu \(S\) với đề bài trước khi tìm chứng minh.
+  Nếu còn vướng ở một bước, ta chưa thể kết luận rằng \(S\) sai.}
   \label{fig:ch17-statement-audit}
 \end{figure}
+
+Khi nhờ người khác hoặc trợ lý AI viết chứng minh, bạn có thể
+đặt tên cho mệnh đề đã đối chiếu bằng \Verb|def Statement : Prop|
+như ở Mục~\ref{sec:kiem-mau-so}. Hãy giữ nguyên định nghĩa này
+để kiểm tra xem lời giải có chứng minh đúng điều bạn yêu cầu không.
 
 \section{Bài tập}
 

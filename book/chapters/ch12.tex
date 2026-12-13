@@ -53,19 +53,19 @@ thành phần, nên Lean dùng \texttt{printable\_Nat} cho số và
 Lean dùng lại quy tắc cho cặp ở mỗi tầng.
 \LeanOutput{ch12-printable}
 
-Hãy lần theo cách Lean in \texttt{((1, 2), (true, (1, false)))}.
-Mỗi khi gặp một cặp, ta lại cần hai cách in cho hai thành phần.
-Hình~\ref{fig:ch12-printable} ghi mỗi giá trị cùng tên thể hiện
-để ta dễ theo dõi. Lean chọn thể hiện dựa vào \emph{kiểu} của
-mỗi thành phần. Thay \(1\) bằng \(7\) ở bất kỳ vị trí nào cũng
-không làm thay đổi cách chọn ấy.
+Muốn in \texttt{((1, 2), (true, (1, false)))}, Lean cần thể hiện
+\texttt{Printable} cho kiểu nào? Hãy đọc ô trên cùng của
+Hình~\ref{fig:ch12-printable}. Nhánh trái ứng với cặp \texttt{(1, 2)},
+nhánh phải ứng với cặp \texttt{(true, (1, false))}. Lean chọn
+thể hiện theo \emph{kiểu} của từng thành phần, nên nếu thay
+\(1\) bằng \(7\) thì cách chọn vẫn như cũ.
 
 \begin{figure}[htbp]
   \centering
   \input{figures/ch12-printable}
-  \caption{Mỗi ô tô màu là một lần dùng \texttt{printable\_Prod}.
-  Với cặp \texttt{(1, 2)}, cả hai thành phần cùng dùng
-  \texttt{printable\_Nat}.}
+  \caption{Mỗi ô ghi kiểu cần in và tên thể hiện tương ứng.
+  Từ mỗi ô tô màu, hai mũi tên chỉ hai thể hiện mà
+  \texttt{printable\_Prod} cần để in một cặp.}
   \label{fig:ch12-printable}
 \end{figure}
 

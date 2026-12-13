@@ -297,20 +297,22 @@ Phát biểu đúng cho phép chọn \(x\) theo \(M\).
 \[
   \forall M\in\mathbb R,\ \exists x\in(0,1),\quad M<\frac{1}{x}.
 \]
-Thử \(M=2\). Trong Hình~\ref{fig:ch16-reciprocal}, đường
-thẳng \(y=2\) cắt đồ thị tại \(x=1/2\). Chọn \(x=1/4\) thì
-\(1/x=4>2\). Nếu tăng \(M\) lên \(4\), chính điểm đó không
-còn thỏa mãn bất đẳng thức nghiêm ngặt. Lần này ta có thể
-chọn \(x=1/6\).
+\Needspace{17\baselineskip}
+Với \(M=2\), ta có thể chọn \(x\) ở đâu trên trục hoành
+của Hình~\ref{fig:ch16-reciprocal}?
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
   \centering
   \input{figures/ch16-reciprocal}
-  \caption{Với \(M=2\), phần đồ thị nằm trên đường ngang
-  \(y=M\) ứng với \(0<x<1/2\). Điểm \((1,1)\) bị loại vì
-  miền xác định là khoảng mở \((0,1)\).}
+  \caption{Phần tô đậm trên trục hoành là khoảng \(0<x<1/2\),
+  nơi \(1/x>2\). Vòng tròn rỗng ở \((1,1)\) nhắc ta rằng
+  \(1\) không thuộc miền xác định \((0,1)\).}
   \label{fig:ch16-reciprocal}
 \end{figure}
+
+Đường thẳng \(y=2\) cắt đồ thị tại \(x=1/2\). Chọn
+\(x=1/4\) thì \(1/x=4>2\). Nếu tăng \(M\) lên \(4\),
+ta chỉ còn đẳng thức. Chọn \(x=1/6\) thì \(1/x=6>4\).
 
 Hai lần chọn trên đều có dạng \(x=1/(M+2)\), nhưng công thức
 ấy cho mẫu bằng \(0\) khi \(M=-2\). Để có một công thức áp
@@ -320,8 +322,10 @@ có thể nhân hai vế của \(1/t<1\) với \(t\) để đưa về \(1<t\).
 Cuối cùng \(1/x=t>M\). Bổ đề \Verb|div_lt_iff₀| thực hiện bước
 nhân với mẫu số dương.
 
+\Needspace{18\baselineskip}
 \LeanCode{ch16-bgsmath-reciprocal}
 
+\Needspace{17\baselineskip}
 Trong mã, \Verb|intro M| đứng trước \Verb|let t| và
 \Verb|refine|. Thứ tự ấy cho phép dùng \(M\) để chọn \(x\).
 Ở phát biểu sai, \(x\) đã phải cố định trước khi biết \(M\).

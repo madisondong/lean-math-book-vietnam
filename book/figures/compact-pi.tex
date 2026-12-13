@@ -7,13 +7,12 @@
 ]
   \node[fiber] at (-2.65,1.80) {};
   \node[fiber] at (2.65,1.80) {};
-  \node at (-2.65,2.28) {\(T(\texttt{false})=\texttt{String}\)};
-  \node at (2.65,2.28) {\(T(\texttt{true})=\texttt{Nat}\)};
-  \node[value] (string) at (-2.65,1.50) {\texttt{"Hi"}};
-  \node[value] (natural) at (2.65,1.50) {\(5\)};
-  \node[input] (false) at (-2.65,0) {\texttt{false}};
-  \node[input] (true) at (2.65,0) {\texttt{true}};
-  \draw[->,semithick,BookTeal] (false.north) -- (string.south);
-  \draw[->,semithick,BookTeal] (true.north) -- (natural.south);
-  \node[text=BookTeal, font=\small] at (0,0.72) {\texttt{f\_fixed}};
+  \node at (-2.65,2.28) {\(T(\texttt{true})=\texttt{Nat}\)};
+  \node at (2.65,2.28) {\(T(\texttt{false})=\texttt{String}\)};
+  \node[value] (natural) at (-2.65,1.50) {\(5\)};
+  \node[value] (string) at (2.65,1.50) {\texttt{"Hi"}};
+  \node[input] (true) at (-2.65,-.2) {\texttt{true}};
+  \node[input] (false) at (2.65,-.2) {\texttt{false}};
+  \draw[->,semithick,BookTeal] (true.north) -- node[right,pos=.32,font=\small] {\texttt{f\_fixed}} (natural.south);
+  \draw[->,semithick,BookTeal] (false.north) -- node[right,pos=.32,font=\small] {\texttt{f\_fixed}} (string.south);
 \end{tikzpicture}

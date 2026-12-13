@@ -1,23 +1,28 @@
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[
-  package/.style={draw=BookTeal, fill=BookTint, rounded corners=2pt,
-    minimum width=25mm, minimum height=7mm, font=\small\ttfamily},
-  requirement/.style={->, semithick, draw=BookTeal}]
-\node[package] (book) at (0,3.25) {LeanBook};
-\node[package] (mathlib) at (0,2.15) {mathlib};
-\node[package] (batteries) at (-3.6,1.05) {batteries};
-\node[package] (aesop) at (0,1.05) {aesop};
-\node[package] (graph) at (3.6,1.05) {importGraph};
-\node[package] (cli) at (3.6,-0.05) {Cli};
-\draw[requirement] (book) -- (mathlib);
-\draw[requirement] (mathlib) -- (batteries);
-\draw[requirement] (mathlib) -- (aesop);
-\draw[requirement] (mathlib) -- (graph);
-\draw[requirement] (aesop) -- (batteries);
-\draw[requirement] (graph) -- (cli);
-\end{tikzpicture}
-\caption{Một phần đồ thị phụ thuộc của \texttt{LeanBook}. Mũi tên
-\(A\to B\) cho biết cấu hình của gói \(A\) yêu cầu gói \(B\).}
-\label{fig:ch25-project-dependencies}
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=stealth,
+    package/.style={draw=black!60,fill=white,rounded corners=2pt,
+      minimum width=26mm,minimum height=8mm,font=\small\ttfamily},
+    chain/.style={package,draw=BookTeal,fill=BookTint,thick},
+    edge/.style={->,semithick,draw=black!65},
+    via/.style={->,very thick,draw=BookTeal}]
+    \node[chain] (book) at (0,0) {LeanBook};
+    \node[chain] (mathlib) at (3.75,0) {mathlib};
+    \node[chain,minimum width=30mm] (graph) at (7.75,0) {importGraph};
+    \node[chain,minimum width=18mm] (cli) at (11.8,0) {Cli};
+    \node[package] (batteries) at (3.75,-1.65) {batteries};
+    \node[package] (aesop) at (7.75,-1.65) {aesop};
+    \draw[via] (book) -- (mathlib);
+    \draw[via] (mathlib) -- (graph);
+    \draw[via] (graph) -- (cli);
+    \draw[edge] (mathlib) -- (batteries);
+    \draw[edge] (mathlib.south east) -- (aesop.north west);
+    \draw[edge] (aesop) -- (batteries);
+  \end{tikzpicture}
+  \caption{Một số gói mà \texttt{LeanBook} cần. Mũi tên \(A\to B\)
+  nghĩa là \(A\) yêu cầu \(B\) trong tệp cấu hình của mình.
+  Hàng trên cho thấy vì sao Lake tải \texttt{Cli}. Còn với
+  \texttt{batteries}, cả \texttt{mathlib} lẫn \texttt{aesop}
+  đều yêu cầu gói này.}
+  \label{fig:ch25-project-dependencies}
 \end{figure}

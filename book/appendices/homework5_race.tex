@@ -22,12 +22,13 @@ tiếp từ \(5\), rồi từ \(9\). Hình~\ref{fig:race-ten} ghi lại hai
 
 \input{figures/race-ten}
 
-Đường trên là \texttt{playTenSlow}, dài bốn bước. Đường dưới là
-\texttt{playTen}, dài ba bước. Để dựng đường dưới, ta có thể
-đọc ngược từ phải sang trái. Bắt đầu với \texttt{done} tại \(1\),
-thêm hai lần \Verb|div_three| rồi thêm \Verb|minus_one|. Ở
-bước \(9\to3\), đối số \texttt{(n := 3)} chỉ rõ thương. Cả hai
-hàm dựng cho phép chia đều đòi một chứng minh rằng thương dương.
+Mỗi mũi tên ứng với một bước, nên hai đường có kiểu lần lượt là
+\texttt{Path 10 4} và \texttt{Path 10 3}. Để viết \texttt{playTen},
+hãy đọc đường dưới từ phải sang trái. Từ \texttt{done} tại \(1\),
+dùng \Verb|div_three| hai lần để dựng đường đi từ \(3\), rồi từ
+\(9\). Cuối cùng, dùng \Verb|minus_one| để thêm bước \(10\to9\)
+vào đầu đường đi. Ở bước \(9\to3\), \texttt{(n := 3)} chỉ rõ
+thương, còn \Verb|by decide| chứng minh \(0<3\).
 
 Từ \(m>0\), ta luôn về được \(1\) bằng \(m-1\) phép trừ.
 \texttt{countdown} viết số đầu dưới dạng \(n+1\) và quy nạp trên
@@ -66,9 +67,11 @@ bằng cách cộng \(1\), nhân \(2\) hoặc nhân \(3\).
 \]
 Bốn đường \(3\to2\to1\), \(4\to2\to1\), \(6\to2\to1\) và
 \(9\to3\to1\) cho thấy mỗi số trong bảng đều đi được trong
-hai bước. Số \(10\) không đi được trong \(0\), \(1\) hay \(2\)
-bước theo các bổ đề trên. Đường ba bước \texttt{playTen}
-vì thế là đường ngắn nhất.
+hai bước. Các bổ đề trên loại cả ba khả năng đi từ \(10\)
+về \(1\) trong \(0\), \(1\) hay \(2\) bước. Vì thế, đường dưới
+trong Hình~\ref{fig:race-ten} là một đường ngắn nhất. Trong
+\texttt{shortestTen}, ta dùng \texttt{playTen} làm đường đi
+và chứng minh không có đường nào ngắn hơn.
 \LeanCode{hw5-c-ten}
 
 \subsection{C.6. Một phản ví dụ khác cho quy tắc tham lam}
@@ -144,8 +147,14 @@ quy tắc tham lam chọn. Các lệnh sau in kết quả từ \(10\) và
 \(11\), đối chiếu từng bảng với hàm tương ứng trên các số từ
 \(1\) đến \(100\), rồi đếm kết quả trên các số từ \(1\) đến
 \(10\,000\).
-\LeanCode{hw5-c-checks}
-\LeanOutput{hw5-c-checks}
+
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+  \LeanCode{hw5-c-checks}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \LeanOutput{hw5-c-checks}
+\end{minipage}
 
 Trong \(10\,000\) số đầu tiên, quy tắc tham lam cần nhiều bước
 hơn ở \(7\,028\) số và cho cùng độ dài tối ưu ở \(2\,972\) số.
@@ -156,8 +165,10 @@ Số \(0\) cuối bộ ba cho biết không lần nào quy tắc tham lam dùng
 lake env lean Solutions/Homework5Race.lean
 \end{Verbatim}
 
-Trường \texttt{Shortest.optimal} là chứng minh dùng được với
-mọi số đầu dương. Bổ đề \texttt{shortest\_length\_unique} dùng
-hai bất đẳng thức tối ưu để chứng minh hai đường ngắn nhất từ
-cùng một số có cùng độ dài. Trong tệp Lean, bổ đề này đối chiếu
-kết quả của thuật toán với lời giải bằng tay tại \(1,2,10,11\).
+Dù ta bắt đầu từ số nguyên dương nào, trường \texttt{Shortest.optimal}
+cũng cho biết đường tìm được là ngắn nhất. Nếu có hai đường
+ngắn nhất cùng xuất phát từ một số thì độ dài của mỗi đường đều
+không vượt quá độ dài của đường kia. Đó là cách bổ đề
+\texttt{shortest\_length\_unique} chứng minh hai độ dài bằng nhau.
+Ta dùng bổ đề này để đối chiếu kết quả của thuật toán với lời
+giải bằng tay cho \(1,2,10,11\).

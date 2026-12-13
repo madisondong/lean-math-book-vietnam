@@ -1,22 +1,15 @@
 \begin{tikzpicture}[
-  column/.style={draw=BookRule, rounded corners=2pt, minimum height=18mm,
-    minimum width=33mm, align=center, inner sep=3pt},
-  index/.style={font=\small, inner sep=3pt, text=BookTeal}
-]
-  \node[column] (empty) at (-3.7,1.8)
-    {\texttt{BoolList 0}\\[2pt]\texttt{[]}};
-  \node[column] (single) at (0,1.8)
-    {\texttt{BoolList 1}\\[2pt]\texttt{[true]}, \texttt{[false]}};
-  \node[column,fill=BookTint] at (3.7,1.8) {};
-  \node at (3.7,2.28) {\texttt{BoolList 2}};
-  \node[draw=BookTeal,fill=white,rounded corners=2pt,inner sep=3pt]
-    (selected) at (3.7,1.50) {\texttt{[true, false]}};
-  \node[index] (zero) at (-3.7,0) {\(0\)};
-  \node[index] (one) at (0,0) {\(1\)};
-  \node[index] (two) at (3.7,0) {\(2\)};
-  \node[index] at (5.6,0) {\(\cdots\)};
-  \draw[BookRule,densely dotted] (empty.south) -- (zero.north);
-  \draw[BookRule,densely dotted] (single.south) -- (one.north);
-  \draw[->,semithick,BookTeal] (selected.south) --
-    node[right,font=\scriptsize] {\texttt{p.1}} (two.north);
+  column/.style={draw=BookRule, rounded corners=2pt, minimum height=15mm,
+    minimum width=32mm, align=center, inner sep=3pt,font=\small\ttfamily},
+  index/.style={font=\small\ttfamily,text=BookTeal,inner sep=3pt},
+  arrow/.style={->,>=stealth,semithick,BookTeal}]
+  \node[column] (empty) at (-4.4,0) {BoolList 0\\[3pt]⟨[], rfl⟩};
+  \node[column] (single) at (-.45,0) {BoolList 1\\[3pt]⟨[true], rfl⟩};
+  \node[column,fill=BookTint,draw=BookTeal] (selected) at (4.4,0)
+    {BoolList 2\\[3pt]⟨[true, false], rfl⟩};
+  \node[index,draw=BookTeal,rounded corners=2pt] (pair) at (-.6,1.9)
+    {p = ⟨2, ⟨[true, false], rfl⟩⟩};
+  \node[index,draw=BookTeal,circle] (two) at (5.65,1.9) {2};
+  \draw[arrow] (pair.east) -- node[above,index] {p.1} (two.west);
+  \draw[arrow] (pair.south) -- (-.6,1.15) -| node[pos=.36,above,index] {p.2} (selected.north);
 \end{tikzpicture}

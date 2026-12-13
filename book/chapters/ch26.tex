@@ -87,21 +87,22 @@ Thử đi ngược lại. Từ \(y\in f(s)\cap f(t)\), ta tìm được
 vào \(f(s\cap t)\), ta cần \emph{một} phần tử thuộc cả hai tập.
 Điều gì bảo đảm hai phần tử vừa tìm được là một?
 
-Hãy nhìn hai mũi tên bên trái Hình~\ref{fig:ch26-images}.
-Với \(s=\{\mathtt{true}\}\), \(t=\{\mathtt{false}\}\) và hàm
-hằng \Verb|constTrue|, ta có thể lấy \(y=\mathtt{true}\).
-Cả hai tập đều có phần tử được gửi tới \(y\), nhưng giao của chúng
-rỗng. Bên phải, nếu thay hàm hằng bằng hàm đồng nhất thì hai ảnh
-lại rời nhau.
+An thử với hai tập một phần tử \(s=\{\mathtt{true}\}\) và
+\(t=\{\mathtt{false}\}\). Giao của chúng rỗng. Nếu thay đổi
+hàm \(f\), liệu giao của hai ảnh có còn rỗng không?
+Hãy so sánh hai nửa của Hình~\ref{fig:ch26-images}.
 
 \input{figures/ch26-images}
 
-Đoạn mã dưới đây kiểm tra phản ví dụ. Giả sử hai vế bằng
-nhau qua \Verb|h|. Dòng \Verb|rw [← h] at hy| chuyển mệnh đề
-``\texttt{true} thuộc giao hai ảnh'' thành
-``\texttt{true} thuộc ảnh của giao''. Khi ấy phải có
-một \(x\) bằng cả \texttt{true} lẫn \texttt{false}.
-\Verb|Bool.noConfusion| suy ra mâu thuẫn.
+Ở hình bên trái, \Verb|constTrue| gửi cả \texttt{true} lẫn
+\texttt{false} tới \texttt{true}. Vậy \texttt{true} thuộc giao
+hai ảnh. Đó là điều An chứng minh ở dòng \Verb|have hy|.
+Giả thiết \Verb|h| nói rằng ảnh của giao bằng giao hai ảnh. Lệnh
+\Verb|rw [← h] at hy| thay giao hai ảnh bằng ảnh của giao.
+Thế thì phải có \(x\in s\cap t\). Từ \Verb|hx.1| và
+\Verb|hx.2|, ta suy ra \(x=\mathtt{true}\) và
+\(x=\mathtt{false}\). Lệnh cuối dùng \Verb|Bool.noConfusion|
+để bác bỏ đẳng thức \(\mathtt{true}=\mathtt{false}\).
 
 \Needspace{13\baselineskip}
 \LeanCode{ch26-image-counterexample}

@@ -17,35 +17,37 @@ trong đó hai ô liên tiếp luôn chung một cạnh. Một \emph{đường t
 là một tập \(S\) nối hai biên và tối tiểu theo quan hệ bao hàm.
 Nói cách khác, bỏ bất kỳ ô nào khỏi \(S\) cũng làm mất kết nối ấy.
 
-Trong hình bên phải, muốn đi từ \((0,0)\) xuống \((2,2)\), ta buộc
-phải đi qua cả ba ô ở hàng giữa. Chẳng hạn, \((0,0)\) và \((1,1)\)
-không chung cạnh nên ta không thể bỏ qua \((1,0)\). Đường này
-vẫn tối tiểu dù dài hơn đường bên trái. Câu hỏi của bài báo là
-trong số các tập tối tiểu như thế, tập lớn nhất có bao nhiêu ô.
+Ở bàn bên phải, trong số các ô có quân, chỉ có \((1,0)\) kề
+với \((0,0)\) và chỉ có \((1,2)\) kề với \((2,2)\). Muốn nối
+hai ô \((1,0)\) và \((1,2)\), ta phải đi qua \((1,1)\).
+Cả năm quân đều cần thiết, nên đường này vẫn tối tiểu dù dài
+hơn đường bên trái. Vậy trên bàn \(n\times n\), đường thắng
+dài nhất có bao nhiêu ô? Đó là câu hỏi mà bài báo giải quyết.
 Ví dụ bên phải chính là \texttt{witness3} trong tệp
 \texttt{Proof/Sharpness/Witnesses.lean} của dự án gốc.
 
+\Needspace{13\baselineskip}
 \subsection{Đếm cạnh và đếm đỉnh trong một hành trình}
 \label{sec:paper-graph-walk}
 
-Trước khi mã hóa bàn Hex, hãy thử trên đồ thị đơn giản ở
-Hình~\ref{fig:paper-path-graph}. Đồ thị \texttt{pathGraph 4}
-có bốn đỉnh, đánh số từ \(0\) đến \(3\). Mệnh đề
+Độ dài của đường thắng được tính bằng số ô. Còn Lean đếm gì
+khi tính độ dài một hành trình? Hãy thử với đồ thị
+\texttt{pathGraph 4} ở Hình~\ref{fig:paper-path-graph}. Mệnh đề
 \texttt{G.Adj u v} nói rằng \(u\) và \(v\) kề nhau trong đồ thị
 \texttt{G}. Bổ đề \texttt{pathGraph\_adj} cho biết hai đỉnh kề
 nhau khi và chỉ khi hai số ghi trên chúng hơn kém nhau đúng một
-đơn vị. Đi từ \(0\) qua \(1\) tới \(2\) cần hai cạnh.
+đơn vị.
 
 \input{figures/path-graph-walk}
 \LeanCode{ch22-path-graph}
 
 \Needspace{5\baselineskip}
-Một hành trình (\emph{walk}) ghi một dãy đỉnh mà hai đỉnh liên
-tiếp luôn kề nhau. Trong mã, bắt đầu với \texttt{.nil} tại đỉnh
-\(2\), rồi dùng \texttt{.cons} để ghép cạnh \(1\!-\!2\) và sau
-đó ghép cạnh \(0\!-\!1\) vào đầu. Hai chữ \texttt{rfl} kiểm tra
-\texttt{w.length} bằng \(2\) và \texttt{w.support} là danh sách
-ba đỉnh \texttt{[0, 1, 2]}.
+Trong một hành trình (\emph{walk}), hai đỉnh liên tiếp luôn kề
+nhau. Ta bắt đầu với \texttt{.nil} tại đỉnh \(2\), rồi dùng
+\texttt{.cons} hai lần để ghép vào đầu hành trình cạnh \(1\!-\!2\),
+sau đó là cạnh \(0\!-\!1\). Mỗi lần ghép, \texttt{w.length}
+tăng thêm một và \texttt{w.support} có thêm một đỉnh ở đầu.
+Hai lần dùng \texttt{rfl} xác nhận kết quả ghi bên phải hình.
 
 \subsection{Mô hình bàn Hex trong Lean}
 

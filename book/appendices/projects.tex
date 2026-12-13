@@ -132,10 +132,11 @@ Mathlib trong \texttt{LeanBook/CategoryExample.lean}.
 
 \input{figures/functor-composition}
 
-Theo hàng trên, ta hợp thành \(f\) và \(g\) rồi lấy ảnh qua
-\(F\), viết là \Verb|F.map (f ≫ g)|. Theo hàng dưới, ta lấy
-ảnh từng cấu xạ rồi hợp thành, được \Verb|F.map f ≫ F.map g|.
-Trường \Verb|F.map_comp| chứng minh hai kết quả bằng nhau.
+Mũi tên cong ở hàng dưới là ảnh của mũi tên cong ở hàng trên.
+Lean viết ảnh ấy là \Verb|F.map (f ≫ g)|. Nếu đi theo hai
+mũi tên thẳng ở hàng dưới, ta được \Verb|F.map f ≫ F.map g|.
+Trong mã dưới đây, \Verb|F.map_comp f g| chứng minh hai cấu xạ
+này bằng nhau.
 
 \LeanCode{project-functor-composition}
 
@@ -155,6 +156,7 @@ xạ theo từng chiều và chứng minh hai đẳng thức hợp thành.
 \href{https://github.com/mkaratarakis/from-paper-to-proof/blob/main/BGSMath/Exercises4.lean}{bài tập Buổi 4 của From Paper to Proof}.
 \end{exercise}
 
+\Needspace{9\baselineskip}
 \paragraph{Lời giải bài~\ref{ex:bgsmath-map-iso}.}
 Gọi \(u:X\to Y\) là cấu xạ thuận và \(v:Y\to X\) là cấu xạ
 ngược của \(e\). Chọn \(F(u)\) làm cấu xạ từ \(F(X)\) đến
@@ -195,16 +197,18 @@ hơn \(\varepsilon/(2M)\), hiệu hai tích có giá trị tuyệt đối nhỏ
 hơn \(\varepsilon\). Cùng phép ước lượng ấy, với \(u_m,v_m\) thay
 cho \(u'_n,v'_n\), cho thấy dãy tích cũng là dãy Cauchy.
 
-Bây giờ lấy \([a_0,b_0]=[1,2]\). Bình phương của trung điểm
-\(3/2\) lớn hơn \(2\), nên ta giữ nửa trái. Ở bước sau,
-\((5/4)^2<2\), nên ta giữ nửa phải. Hình~\ref{fig:rational-intervals}
-cho thấy hai bước tiếp theo.
+\Needspace{18\baselineskip}
+Bắt đầu với \([a_0,b_0]=[1,2]\). Gọi \(m\) là trung điểm của
+đoạn đang xét. Nếu \(m^2>2\), ta giữ nửa trái. Nếu \(m^2\le2\),
+ta giữ nửa phải. Đọc Hình~\ref{fig:rational-intervals} từ trên
+xuống, ta lần lượt gặp các trung điểm \(3/2,5/4,11/8,23/16\).
 
 \input{figures/rational-intervals}
 
-Các đoạn lồng nhau, có độ dài \(2^{-n}\) và luôn thỏa
-\(a_n^2\le2\le b_n^2\). Nếu \(m\ge n\) thì
-\(|a_m-a_n|\le2^{-n}\), nên \((a_n)\) là dãy Cauchy. Hơn nữa,
+Sau \(n\) lần chia đôi, đoạn \([a_n,b_n]\) có độ dài \(2^{-n}\) và thỏa
+\(a_n^2\le2\le b_n^2\). Với \(m\ge n\), hai đầu mút \(a_m,b_m\)
+đều thuộc \([a_n,b_n]\). Do đó \(|a_m-a_n|\le2^{-n}\), nên
+\((a_n)\) là dãy Cauchy. Hơn nữa,
 \[
   0\le 2-a_n^2\le (b_n+a_n)(b_n-a_n)\le4\cdot2^{-n}.
 \]
@@ -273,14 +277,16 @@ Chẳng hạn, \(f(x)=1/4+x/2\) liên tục và gửi \([0,1]\) vào
 
 \LeanCode{project-fixed-tests}
 
-Đặt \(g(x)=f(x)-x\). Phương trình tìm điểm bất động \(f(c)=c\)
-trở thành \(g(c)=0\). Trên Hình~\ref{fig:paper-fixed-point},
-hãy dóng từ giao điểm ở hình trái xuống trục hoành. Đồ thị
-của \(g\) ở hình phải cắt trục hoành tại đúng hoành độ đó.
+\Needspace{18\baselineskip}
+Trở lại hàm \(f(x)=1/4+x/2\) trong Hình~\ref{fig:paper-fixed-point}.
+Tại mỗi \(x\), lấy tung độ của đồ thị \(y=f(x)\) trừ đi tung độ
+của đường thẳng \(y=x\). Ta được \(g(x)=f(x)-x=1/4-x/2\).
+Hai tung độ bằng nhau đúng khi \(g(x)=0\).
 
 \input{figures/fixed-point}
 
-Với mọi \(f\) thỏa hai giả thiết, \(g\) liên tục trên \([0,1]\).
+Với \(f\) bất kỳ thỏa hai giả thiết, hàm \(g(x)=f(x)-x\)
+vẫn liên tục trên \([0,1]\).
 Vì \(f(0),f(1)\) đều thuộc đoạn này, ta có \(f(0)\ge0\) và
 \(f(1)\le1\). Do đó \(g(0)\ge0\) và \(g(1)\le0\). Định lý giá
 trị trung gian cho một nghiệm của \(g\) trong \([0,1]\), có thể

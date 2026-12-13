@@ -91,16 +91,17 @@ Với dãy \(4,2,1\), ta biết \(1\) đã ở đích, nên
 Thử bắt đầu ở \(5\). Hãy đọc hàng trên của
 Hình~\ref{fig:ch10-collatz} từ trái sang phải để tính các số
 trong dãy, rồi đọc hàng dưới từ phải sang trái để dựng chứng
-minh. Ở bước cuối, biết \(16\) đi tới \(1\) vẫn chưa đủ.
-Muốn dùng \texttt{odd 5}, ta còn phải chứng minh \(5\) lẻ.
+minh. Chẳng hạn, \texttt{.even 8} biến chứng minh cho \(8\)
+thành chứng minh cho \(16=2\cdot 8\). Đến bước cuối, để
+dùng \texttt{.odd 5}, ta còn phải chứng minh \(5\) lẻ.
 Bài~\ref{ex:ch10-old-3} yêu cầu viết trọn chứng minh này.
 
 \begin{figure}[htbp]
   \centering
   \input{figures/ch10-collatz}
-  \caption{Viết \(C(n)\) cho \texttt{Collatz n}. Mỗi mũi tên
-  ở hàng dưới cho biết cách dùng chứng minh ở bên phải để suy
-  ra mệnh đề ở bên trái.}
+  \caption{Viết \(C(n)\) cho \texttt{Collatz n}. Chứng minh bắt
+  đầu ở \(C(1)\) với \texttt{.base}. Tại mũi tên cuối,
+  \(h\) là chứng minh của \texttt{is\_odd 5}.}
   \label{fig:ch10-collatz}
 \end{figure}
 

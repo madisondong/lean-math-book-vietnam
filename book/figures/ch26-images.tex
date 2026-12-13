@@ -1,36 +1,36 @@
 \begin{figure}[!htbp]
-\centering
-\begin{tikzpicture}[>=stealth,
-  block/.style={draw=BookTeal,rounded corners=3pt,fill=BookTint,
-    font=\small\ttfamily,minimum width=15mm,minimum height=7mm},
-  arrow/.style={->,semithick,BookTeal},
-  title/.style={font=\sffamily\bfseries\small,text=BookTeal}]
-  \foreach \x in {0,1}{
-    \begin{scope}[xshift={\x*7.1cm}]
-      \node[block] (a) at (0,.59) {true};
-      \node[block] (b) at (0,-.59) {false};
-      \node[left] at (a.west) {$s$};
-      \node[left] at (b.west) {$t$};
-      \ifnum\x=0\relax
-        \node[title] at (1.55,1.52) {Hàm hằng};
-        \node[block] (c) at (3.15,0) {true};
-        \draw[arrow] (a.east) -- (c.165);
-        \draw[arrow] (b.east) -- (c.195);
-        \node at (1.55,-1.53) {$f(s)\cap f(t)=\{\mathtt{true}\}$};
-      \else
-        \node[title] at (1.55,1.52) {Hàm đồng nhất};
-        \node[block] (c) at (3.15,.59) {true};
-        \node[block] (d) at (3.15,-.59) {false};
-        \draw[arrow] (a) -- (c);
-        \draw[arrow] (b) -- (d);
-        \node at (1.55,-1.53) {$f(s)\cap f(t)=\varnothing$};
-      \fi
-    \end{scope}
-  }
-  \draw[BookRule] (4.85,-1.83) -- (4.85,1.83);
-\end{tikzpicture}
-\caption{Cả hai hình đều có \(s\cap t=\varnothing\), nên
-\(f(s\cap t)=\varnothing\). Chỉ ở hình trái, hai phần tử
-khác nhau cho cùng một ảnh.}
-\label{fig:ch26-images}
+  \centering
+  \begin{tikzpicture}[>=stealth,
+    setbox/.style={draw=BookTeal,rounded corners=3pt,fill=BookTint,
+      font=\small,minimum width=19mm,minimum height=7.5mm},
+    mapping/.style={->,thick,BookTeal},
+    title/.style={font=\sffamily\bfseries\small,text=BookTeal}]
+    \foreach \i in {0,1}{
+      \begin{scope}[xshift={\i*7.55cm}]
+        \node[setbox] (a) at (0,.55) {\(\{\mathtt{true}\}\)};
+        \node[setbox] (b) at (0,-.55) {\(\{\mathtt{false}\}\)};
+        \node[left] at (a.west) {\(s=\)};
+        \node[left] at (b.west) {\(t=\)};
+        \ifnum\i=0\relax
+          \node[title] at (1.5,1.45) {Hàm hằng \texttt{constTrue}};
+          \node[setbox,thick] (c) at (3.75,0) {\(\{\mathtt{true}\}\)};
+          \draw[mapping] (a.east) -- ([yshift=1.6mm]c.west);
+          \draw[mapping] (b.east) -- ([yshift=-1.6mm]c.west);
+          \node at (1.5,-1.43) {\(f(s)\cap f(t)=\{\mathtt{true}\}\)};
+        \else
+          \node[title] at (1.5,1.45) {Hàm đồng nhất \texttt{id}};
+          \node[setbox] (c) at (3.75,.55) {\(\{\mathtt{true}\}\)};
+          \node[setbox] (d) at (3.75,-.55) {\(\{\mathtt{false}\}\)};
+          \draw[mapping] (a) -- (c);
+          \draw[mapping] (b) -- (d);
+          \node at (1.5,-1.43) {\(f(s)\cap f(t)=\varnothing\)};
+        \fi
+      \end{scope}
+    }
+    \draw[BookRule,semithick] (5.25,-1.72) -- (5.25,1.72);
+  \end{tikzpicture}
+  \caption{Mỗi mũi tên nối một tập với ảnh của nó. Vì \(s\) và \(t\)
+  rời nhau nên \(f(s\cap t)=\varnothing\) trong cả hai trường hợp.
+  Với hàm hằng, hai ảnh trùng nhau. Với hàm đồng nhất, hai ảnh rời nhau.}
+  \label{fig:ch26-images}
 \end{figure}

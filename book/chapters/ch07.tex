@@ -142,24 +142,28 @@ Mọi lân cận của một điểm trên đường tròn đơn vị đều c�
 đĩa. Vì vậy phần trong của phần bù chỉ gồm miền ngoài,
 \((U^c)^\circ=\{v\in X:\lVert v\rVert>1\}\).
 
-Hình~\ref{fig:ch07-boundary} cho thấy điều gì xảy ra tại
-điểm \(a=(1,0)\). Ta có \(a\notin U\). Nhưng để thuộc
-\((U^c)^\circ\), điểm \(a\) còn cần một đĩa mở tâm \(a\)
-nằm trọn trong \(U^c\). Không có đĩa như thế, dù ta chọn
-bán kính nhỏ đến đâu.
+\Needspace{13\baselineskip}
+Hãy xét điểm \(a=(1,0)\) trong Hình~\ref{fig:ch07-boundary}.
+Ta có \(a\notin U\), nên \(a\in U^c\). Vậy \(a\) có thuộc
+\((U^c)^\circ\) không? Nhìn vào hình giữa, ta thấy đĩa nhỏ
+tâm \(a\) lấn vào \(U\). Dù thu nhỏ bán kính đến đâu, miễn
+là bán kính vẫn dương, đĩa ấy vẫn cắt \(U\).
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
   \centering
   \input{figures/ch07-boundary}
   \caption{Ba miền tô màu lần lượt biểu diễn \(p\), \(\neg p\)
-    và \(p\lor\neg p\). Nét đứt đánh dấu đường tròn bị loại.
+    và \(p\lor\neg p\). Cả ba đều không chứa điểm nào
+    trên đường tròn nét đứt.
     Phỏng theo \href{https://www.mathstat.dal.ca/~selinger/4680/files/Lecture7.pdf\#page=2}{ghi chép buổi 7, tr.~2}.}
   \label{fig:ch07-boundary}
 \end{figure}
 
-Hợp \(U\cup(U^c)^\circ\) bỏ sót cả đường tròn, nên khác
-\(X\). Theo tính đúng đắn, không thể chứng minh \(p\lor\neg p\)
-cho mọi \(p\) trong logic mệnh đề trực giác.
+Vậy \(a\notin (U^c)^\circ\). Lập luận này đúng với mọi điểm trên
+đường tròn, nên \(U\cup(U^c)^\circ\ne X\). Theo tính đúng đắn,
+không thể chứng minh \(p\lor\neg p\) cho mọi \(p\) trong logic
+mệnh đề trực giác. Ở Bài~\ref{ex:ch07-old-6}, ta sẽ dùng Lean
+để kiểm tra hiện tượng tương tự với một nửa mặt phẳng.
 
 \Needspace{7\baselineskip}
 \subsection{Một điểm bị bỏ đi và phủ định kép}

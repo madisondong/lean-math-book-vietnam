@@ -1,28 +1,28 @@
 \begin{tikzpicture}[
-  audit box/.style={draw=BookRule, fill=BookTint, align=center, font=\small,
-    inner xsep=7pt, inner ysep=5pt},
-  audit arrow/.style={draw=BookTeal, ->, >=latex, semithick},
-  audit label/.style={font=\footnotesize, text=BookTeal, inner sep=2pt}]
-  \node[audit box, text width=4.7cm] (compare) at (-0.6,0)
-    {Phát biểu Lean \(S\) đã diễn đạt đúng bài toán chưa?};
-  \node[audit box, text width=2.4cm] (revise) at (4.7,0)
-    {Sửa phát biểu \(S\)};
-  \node[audit box, text width=4.7cm] (freeze) at (-0.6,-1.55)
-    {Giữ nguyên \(S\) khi thử chứng minh};
-  \node[audit box, text width=3.7cm] (proof) at (-4.65,-3.05)
-    {Có chứng minh cho \(S\)};
-  \node[audit box, text width=3.7cm] (counterexample) at (0,-3.05)
-    {Có phản ví dụ\par Chứng minh \(\neg S\)};
-  \node[audit box, text width=4cm] (pending) at (4.65,-3.05)
-    {Chưa chứng minh hay bác bỏ được\par Ghi lại chỗ còn vướng};
-  \node[audit box, text width=7.1cm] (axioms) at (-2.35,-4.85)
-    {Chạy Lean để kiểm tra chứng minh\par Đọc \texttt{\#print axioms} của định lý};
-  \draw[audit arrow] (compare) -- node[audit label, above] {chưa} (revise);
-  \draw[audit arrow] (revise.north) -- ++(0,0.55) -| (compare.north);
-  \draw[audit arrow] (compare) -- node[audit label, right] {đúng} (freeze);
-  \draw[audit arrow] (freeze) -- (proof);
-  \draw[audit arrow] (freeze) -- (counterexample);
-  \draw[audit arrow] (freeze) -- (pending);
-  \draw[audit arrow] (proof.south) -- (proof.south |- axioms.north);
-  \draw[audit arrow] (counterexample.south) -- (counterexample.south |- axioms.north);
+  audit box/.style={draw=BookRule,fill=BookTint,align=center,font=\small,
+    inner xsep=5pt,inner ysep=4pt},
+  audit arrow/.style={draw=BookTeal,->,>=latex,semithick},
+  audit label/.style={font=\small,text=BookTeal,inner sep=3pt}]
+  \node[audit box] (compare) at (0,0)
+    {Mệnh đề \(S\) có khớp với đề bài không?};
+  \node[audit box] (revise) at (5.9,0) {Sửa lại \(S\)};
+  \node[audit box] (freeze) at (0,-1.55)
+    {Giữ nguyên \(S\) khi tìm chứng minh hoặc phản ví dụ};
+  \node[audit box,minimum width=4cm] (proof) at (-4.75,-3.35)
+    {Tìm được chứng minh\\cho \(S\)};
+  \node[audit box,minimum width=4cm] (counterexample) at (0,-3.35)
+    {Dùng phản ví dụ\\để chứng minh \(\neg S\)};
+  \node[audit box,minimum width=4cm] (pending) at (4.75,-3.35)
+    {Chưa kết luận được\\Ghi lại chỗ còn vướng};
+  \node[audit box,minimum width=8.9cm] (axioms) at (-2.375,-5.15)
+    {Dùng Lean kiểm tra chứng minh của \(S\) hoặc \(\neg S\)\\
+     Xem các tiên đề đã dùng bằng \texttt{\#print axioms}};
+  \draw[audit arrow] (compare) -- node[audit label,above] {không} (revise);
+  \draw[audit arrow] (revise.north) -- ++(0,.45) -| (compare.north);
+  \draw[audit arrow] (compare) -- node[audit label,right] {có} (freeze);
+  \draw[audit arrow] (freeze.south) -- (counterexample.north);
+  \foreach \n in {proof,pending}
+    \draw[audit arrow] (freeze.south) -- ++(0,-.38) -| (\n.north);
+  \foreach \n in {proof,counterexample}
+    \draw[audit arrow] (\n.south) -- (\n.south |- axioms.north);
 \end{tikzpicture}

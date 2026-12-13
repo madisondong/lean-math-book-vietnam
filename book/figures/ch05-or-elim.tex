@@ -4,12 +4,12 @@
   branch/.style={->, BookTeal, semithick},
   proof/.style={font=\small\ttfamily, fill=white, inner sep=2pt}
 ]
-  \node[hyp] (h) at (0,0) {\(h:p\lor q\)};
+  \node[hyp] (h) at (0,0) {\(\texttt{h}:p\lor q\)};
   \node[hyp] (p) at (3.3,0.82) {\(\texttt{hp}:p\)};
   \node[hyp] (q) at (3.3,-0.82) {\(\texttt{hq}:q\)};
   \node[hyp,draw=BookTeal] (result) at (9.1,0) {\(q\lor p\)};
-  \draw[branch] (h.east) -- (p.west);
-  \draw[branch] (h.east) -- (q.west);
-  \draw[branch] (p.east) -- node[proof] {Or.inr hp} (result.west);
-  \draw[branch] (q.east) -- node[proof] {Or.inl hq} (result.west);
+  \draw[branch] (h.east) -- (1.6,0) |- (p.west);
+  \draw[branch] (h.east) -- (1.6,0) |- (q.west);
+  \draw[branch] (p.east) -- node[proof] {Or.inr hp} (7.35,.82) |- ([yshift=1.6mm]result.west);
+  \draw[branch] (q.east) -- node[proof] {Or.inl hq} (7.35,-.82) |- ([yshift=-1.6mm]result.west);
 \end{tikzpicture}

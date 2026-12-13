@@ -84,19 +84,20 @@ ta chưa thể làm vậy, vì có thể chỉ \(q\) đúng. Để dùng
 ra \(r\) trong cả hai trường hợp. Đó là lý do \texttt{Or.elim h}
 nhận hai hàm có kiểu \(p\to r\) và \(q\to r\).
 
-Trong \texttt{or\_commutes}, đích chung của hai hàm là
+Trong \texttt{or\_commutes}, cả hai nhánh đều phải chứng minh
 \(q\lor p\). Ở nhánh trên của Hình~\ref{fig:ch05-or-elim},
-ta có \(p\). Vì \(p\) đứng bên phải trong kết luận,
-ta dùng \texttt{Or.inr}. Ở nhánh dưới, ta có \(q\) nên
-dùng \texttt{Or.inl}. Định lý \texttt{shared\_result}
-giữ nguyên cách xét trường hợp ấy cho một đích \(r\) bất kỳ.
+ta giả sử \(p\) đúng. Vì \(p\) đứng bên phải trong kết luận,
+ta dùng \texttt{Or.inr hp}. Ở nhánh dưới, ta giả sử \(q\) đúng
+và dùng \texttt{Or.inl hq}. Trong \texttt{shared\_result},
+ta thay \(q\lor p\) bằng \(r\) và nhận hai hàm chứng minh
+\(p\to r\) và \(q\to r\) làm giả thiết.
 
 \begin{figure}[htbp]
   \centering
   \input{figures/ch05-or-elim}
-  \caption{Đổi thứ tự hai vế của phép tuyển. Tên hàm dựng
-    ở mỗi nhánh phụ thuộc vào vị trí của \(p\) hoặc \(q\)
-    trong kết luận \(q\lor p\).}
+  \caption{Hai trường hợp của \texttt{Or.elim h}. Ta chọn
+    \texttt{Or.inr} hay \texttt{Or.inl} theo vị trí của mệnh đề
+    đang xét trong kết luận \(q\lor p\).}
   \label{fig:ch05-or-elim}
 \end{figure}
 

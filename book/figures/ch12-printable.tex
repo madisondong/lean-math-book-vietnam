@@ -1,31 +1,33 @@
 \begin{tikzpicture}[
-  request/.style={draw=BookTeal,rounded corners=2pt,inner sep=4pt,
-    align=center,font=\small},
+  request/.style={draw=BookTeal,rounded corners=2pt,inner sep=3pt,
+    align=center,font=\small\ttfamily},
   pair/.style={request,fill=BookTint},
-  need/.style={->,semithick,draw=BookTeal}
+  need/.style={->,>=stealth,semithick,draw=BookTeal}
 ]
   \node[pair] (root) at (0,3.9)
-    {\texttt{((1, 2), (true, (1, false)))}\\\texttt{printable\_Prod}};
-  \node[pair] (leftpair) at (-4.1,2.45)
-    {\texttt{(1, 2)}\\\texttt{printable\_Prod}};
-  \node[pair] (rightpair) at (2.25,2.45)
-    {\texttt{(true, (1, false))}\\\texttt{printable\_Prod}};
-  \node[request] (nat1) at (-4.1,1)
-    {\texttt{1}\quad\texttt{2}\\\texttt{printable\_Nat}};
-  \node[request] (bool1) at (-.35,1)
-    {\texttt{true}\\\texttt{printable\_Bool}};
-  \node[pair] (inner) at (3.8,1)
-    {\texttt{(1, false)}\\\texttt{printable\_Prod}};
-  \node[request] (nat2) at (1.8,-.5)
-    {\texttt{1}\\\texttt{printable\_Nat}};
-  \node[request] (bool2) at (5.6,-.5)
-    {\texttt{false}\\\texttt{printable\_Bool}};
+    {(Nat × Nat) × (Bool × (Nat × Bool))\\printable\_Prod};
+  \node[pair] (leftpair) at (-3.95,2.45)
+    {Nat × Nat\\printable\_Prod};
+  \node[pair] (rightpair) at (2.45,2.45)
+    {Bool × (Nat × Bool)\\printable\_Prod};
+  \node[request] (nat1) at (-5.7,1)
+    {Nat\\printable\_Nat};
+  \node[request] (nat2) at (-2.2,1)
+    {Nat\\printable\_Nat};
+  \node[request] (bool1) at (1.4,1)
+    {Bool\\printable\_Bool};
+  \node[pair] (inner) at (5.1,1)
+    {Nat × Bool\\printable\_Prod};
+  \node[request] (nat3) at (2.6,-.5)
+    {Nat\\printable\_Nat};
+  \node[request] (bool2) at (6.1,-.5)
+    {Bool\\printable\_Bool};
   \draw[need] (root) -- (leftpair);
   \draw[need] (root) -- (rightpair);
-  \draw[need] ([xshift=-6mm]leftpair.south) -- ([xshift=-6mm]nat1.north);
-  \draw[need] ([xshift=6mm]leftpair.south) -- ([xshift=6mm]nat1.north);
+  \draw[need] (leftpair) -- (nat1);
+  \draw[need] (leftpair) -- (nat2);
   \draw[need] (rightpair) -- (bool1);
   \draw[need] (rightpair) -- (inner);
-  \draw[need] (inner) -- (nat2);
+  \draw[need] (inner) -- (nat3);
   \draw[need] (inner) -- (bool2);
 \end{tikzpicture}

@@ -1,21 +1,21 @@
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
   record/.style={draw=BookTeal, fill=BookTint, rounded corners=2pt,
-    inner xsep=9pt, inner ysep=5pt},
-  projection/.style={->, semithick, draw=BookTeal},
-  edge name/.style={font=\small, fill=white, inner xsep=2pt, inner ysep=1pt}]
-\node[record] (cg) at (0,3.1) {\texttt{CommGroup}};
-\node[record] (g) at (-3,1.55) {\texttt{Group}};
-\node[record] (cm) at (3,1.55) {\texttt{CommMonoid}};
-\node[record] (m) at (0,0) {\texttt{Monoid}};
-\node[record] (carrier) at (5,0) {\texttt{Type}};
-\draw[projection] (cg) -- node[edge name, above, sloped] {\texttt{toGroup}} (g);
-\draw[projection] (cg) -- node[edge name, above, sloped] {\texttt{toCommMonoid}} (cm);
-\draw[projection] (g) -- node[edge name, below, sloped] {\texttt{toMonoid}} (m);
-\draw[projection] (cm) -- node[edge name, below, sloped] {\texttt{toMonoid}} (m);
-\draw[projection, dashed] (m) -- node[edge name, above] {\texttt{M ↦ M.carrier}} (carrier);
+    inner xsep=8pt, inner ysep=4pt,font=\ttfamily},
+  projection/.style={->, >=stealth,semithick, draw=BookTeal},
+  edge name/.style={font=\small\ttfamily,inner sep=2pt}]
+\node[record] (cg) at (0,3.35) {CommGroup};
+\node[record] (g) at (-4.35,1.7) {Group};
+\node[record] (cm) at (4.35,1.7) {CommMonoid};
+\node[record] (m) at (0,0) {Monoid};
+\node[record] (carrier) at (5.45,0) {Type};
+\draw[projection] (cg.west) -| node[pos=.25,above,edge name] {toGroup} (g.north);
+\draw[projection] (cg.east) -| node[pos=.25,above,edge name] {toCommMonoid} (cm.north);
+\draw[projection] (g.south) -- (-4.35,.82) -| node[pos=.28,above,edge name] {toMonoid} ([xshift=-4mm]m.north);
+\draw[projection] (cm.south) -- (4.35,.82) -| node[pos=.28,above,edge name] {toMonoid} ([xshift=4mm]m.north);
+\draw[projection, dashed] (m.east) -- node[above,edge name] {M ↦ M.carrier} (carrier.west);
 \end{tikzpicture}
-\caption{Hai đường từ \texttt{CommGroup} xuống \texttt{Monoid} cho cùng một kết quả. Mũi tên nét đứt lấy kiểu nền nhờ \texttt{CoeSort}.}
+\caption{Từ cùng một nhóm giao hoán, hai dãy phép chiếu cho cùng một monoid. Mũi tên nét đứt chỉ phép lấy kiểu nền nhờ \texttt{CoeSort}.}
 \label{fig:compact-coercion-diamond}
 \end{figure}

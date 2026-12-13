@@ -37,20 +37,21 @@ trong kiểu \(B(x)\). Ta gọi kết quả là một cặp phụ thuộc
 \LeanCode{ch11-dependent-pairs}
 
 \Needspace{6\baselineskip}
-Hình~\ref{fig:compact-sigma} biểu diễn cặp \texttt{p} có
-độ dài \(2\) và danh sách \texttt{[true, false]}.
-Phép chiếu \texttt{p.1} lấy \(2\). Phép chiếu \texttt{p.2}
-lấy danh sách kèm chứng minh độ dài, nên kết quả có kiểu
-\texttt{BoolList p.1}. Hàm \texttt{pr₂} viết rõ sự phụ
-thuộc này cho một họ kiểu bất kỳ.\footnote{Xem
+Gọi cặp vừa dựng là \texttt{p}. Hãy đọc hai mũi tên trong
+Hình~\ref{fig:compact-sigma}. Phép chiếu \texttt{p.1} lấy
+chỉ số \(2\). Phép chiếu \texttt{p.2} lấy danh sách kèm
+chứng minh độ dài. Vì thế \texttt{p.2} có kiểu
+\texttt{BoolList p.1}, ở đây là \texttt{BoolList 2}.
+Hàm \texttt{pr₂} dưới đây cho thấy kiểu của thành phần thứ hai
+phụ thuộc vào thành phần thứ nhất như thế nào.\footnote{Xem
 \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#relations-between--types-and--types}{Lean Compact Course, Buổi 3, tr.~16}.}
 
 \begin{figure}[htbp]
   \centering
   \input{figures/compact-sigma}
-  \caption{Mỗi ô ghi ví dụ về danh sách ở một độ dài. Hình chỉ
-    hiện phần danh sách của cặp \texttt{p}. Mũi tên
-    \texttt{p.1} lấy chỉ số \(2\) của cặp ấy.
+  \caption{Mỗi ô ở hàng dưới cho một ví dụ về danh sách kèm
+    chứng minh độ dài. Chỉ giá trị trong ô bên phải có kiểu
+    \texttt{BoolList 2}.
     Phỏng theo
     \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#representation-of-a--type}{Lean Compact Course, Buổi 3, tr.~9–11}.}
   \label{fig:compact-sigma}
@@ -157,26 +158,28 @@ cấu trúc đã cho. Trong một nhóm, nếu \(c\) lũy đẳng, tức \(c\sta
 \(c=e\). Tệp lời giải chứng minh cả hai luật giản ước và thêm
 luật giao hoán vào \texttt{Ab}.
 
+\Needspace{14\baselineskip}
 \subsection{Hai đường ép kiểu cho cùng một monoid}
 \label{sec:compact-coercion-diamond}
 
-Từ một nhóm giao hoán, có hai cách lấy monoid bên dưới.
-Qua \texttt{Group}, ta bỏ chứng minh giao hoán trước. Qua
-\texttt{CommMonoid}, ta bỏ phép nghịch đảo và các luật của nó trước.
-Hình~\ref{fig:compact-coercion-diamond} ghi tên các phép chiếu
-trên cả hai đường. Kiểu \texttt{Group} và
-\texttt{Monoid} đã khai báo ở mục trước.
-
-\input{figures/compact_coercion_diamond}
-
-Bốn khai báo \texttt{local instance} cho Lean dùng các phép
-chiếu làm phép ép kiểu \texttt{Coe}. Ví dụ cuối viết rõ từng
-phép chiếu. Hai cách lấy monoid cho kết quả bằng nhau theo
-định nghĩa, nên \texttt{rfl} chứng minh được đẳng thức.
+Một nhóm giao hoán vừa là nhóm, vừa là monoid giao hoán.
+Bốn khai báo \texttt{local instance} dưới đây cho phép Lean
+dùng bốn phép chiếu làm phép ép kiểu nhờ \texttt{Coe}.
 
 \LeanCode{compact-coercion-diamond}
 
+\Needspace{16\baselineskip}
+Hai vế của đẳng thức ở cuối đoạn mã ứng với hai nhánh trong
+Hình~\ref{fig:compact-coercion-diamond}. Ở nhánh trái,
+\texttt{toGroup} bỏ qua luật giao hoán. Ở nhánh phải,
+\texttt{toCommMonoid} bỏ qua phép nghịch đảo và các luật của nó.
+Từ đó, mỗi nhánh chỉ cần thêm một phép chiếu \texttt{toMonoid}.
+
+\input{figures/compact_coercion_diamond}
+
 \Needspace{7\baselineskip}
+Hai cách lấy monoid cho kết quả bằng nhau theo định nghĩa,
+nên \texttt{rfl} chứng minh được đẳng thức.
 Khi gọi \texttt{chosenUnit G}, Lean tự lấy monoid từ \texttt{G}
 để truyền cho hàm. Trong kiểu kết quả của \texttt{chosenUnit},
 \texttt{CoeSort} cho phép viết \texttt{M} thay cho

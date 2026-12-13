@@ -98,17 +98,15 @@ Vậy ta đã tìm được bốn điểm và sáu đường phân biệt.
 
 \subsection{A.4. Mặt phẳng Fano}
 
-Đặt tên cho bảy điểm và bảy đường bằng các số dư modulo \(7\).
-Với \(S=\{0,1,3\}\), đường \(l\) gồm ba điểm \(l+s\) với
-\(s\in S\). Trong Lean, kiểu \texttt{Fin 7} thực hiện phép trừ
-theo modulo \(7\), nên ta có thể kiểm tra điểm \(p\) bằng điều
-kiện \(p-l\in S\).
+Ta đánh số các điểm từ \(0\) đến \(6\) và cũng đánh số các đường
+như vậy. Đường \(l\) đi qua ba điểm \(l,l+1,l+3\), tính theo
+modulo \(7\). Đặt \(S=\{0,1,3\}\). Khi đó, điểm \(p\) nằm trên
+đường \(l\) khi và chỉ khi \(p-l\in S\). Đây là điều kiện
+\texttt{fanoOn p l} trong Lean, với \(p,l\) cùng có kiểu \texttt{Fin 7}.
 
-Hãy thử tìm đường qua \(4\) và \(6\) trong Hình~\ref{fig:fano}.
-Đó là đường mang số \(3\), vì cộng \(3\) vào từng phần tử của
-\(S\) cho \(\{3,4,6\}\). Trên hình, ta dùng một đường tròn để
-nối ba điểm này. Trong mô hình, điều quan trọng là ba điểm ấy
-cùng thuộc một đường.
+Hãy tìm đường qua \(4\) và \(6\) trong Hình~\ref{fig:fano}.
+Trong bảng, chỉ hàng mang số \(3\) có cả hai điểm ấy. Quả vậy,
+\(4-3=1\) và \(6-3=3\) đều thuộc \(S\).
 
 \input{figures/fano}
 

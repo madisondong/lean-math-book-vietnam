@@ -54,27 +54,29 @@ Muốn lấy một thành phần của cặp \texttt{p}, ta dùng
 \texttt{p.fst} đều lấy thành phần thứ nhất. \texttt{p.2}
 và \texttt{p.snd} lấy thành phần thứ hai.
 
-\LeanCode{ch02-products}
-\LeanOutput{ch02-products}
+\noindent
+\begin{minipage}[t]{0.66\linewidth}
+  \LeanCode{ch02-products}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+  \LeanOutput{ch02-products}
+\end{minipage}
 
-Trong bộ ba \texttt{t}, vì sao ta lại viết
-\texttt{t.2.1} để lấy thành phần thứ hai? Lean đọc
-\(A\times B\times C\) là \(A\times(B\times C)\).
-Hãy lần theo các mũi tên ở Hình~\ref{fig:ch02-projections}.
-Từ \texttt{t}, đi theo nhánh \texttt{.2} thì được cả cặp
-\texttt{("y", "z")}. Lấy tiếp thành phần thứ nhất của cặp
-này mới được \texttt{"y"}.
+Vì sao \texttt{t.2.1} lại cho ta phần tử ở giữa bộ ba?
+Lean hiểu \(A\times B\times C\) là \(A\times(B\times C)\).
+Hãy lần theo hai mũi tên đậm ở Hình~\ref{fig:ch02-projections}.
+Phép chiếu đầu tiên cho \texttt{t.2}, tức cặp \texttt{("y", "z")}.
+Lấy thành phần thứ nhất của cặp này, ta được \texttt{"y"}.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
   \centering
   \input{figures/ch02-projections}
-  \caption{Các phép chiếu của bộ ba \texttt{t}. Nhánh tô đậm
-    cho thấy cách đọc \texttt{t.2.1} từ trái sang phải.}
+  \caption{Từ \texttt{t}, đi theo nhánh \texttt{.2} rồi nhánh \texttt{.1} để lấy \texttt{"y"}.}
   \label{fig:ch02-projections}
 \end{figure}
 
-Thử tìm cách lấy \texttt{"z"}. Từ cặp vừa tìm được, ta cần
-thành phần thứ hai, nên biểu thức cần viết là \texttt{t.2.2}.
+Muốn lấy \texttt{"z"}, bạn chỉ cần đổi bước cuối. Hãy thử
+\texttt{\#eval t.2.2} để kiểm tra.
 
 Trong VS Code với tiện ích Lean, có thể gõ \verb|\x| để nhập
 \texttt{×}, \verb|\r| để nhập \texttt{→} và \verb|\mapsto| để nhập

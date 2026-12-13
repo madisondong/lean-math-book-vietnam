@@ -15,10 +15,14 @@
     \draw[BookTeal] (0,0.55) -- (0,0.7) -- (3,0.7) -- (3,0.55);
     \node[above,BookTeal] at (1.5,0.7) {Ba bước cần tính};
     \draw[black!65] (3,0.55) -- (3,0.7) -- (9,0.7) -- (9,0.55);
-    \node[above] at (6,0.7) {Đã biết dãy từ \(10\) sẽ tới \(1\)};
-    \node[below,BookTeal] at (3,-0.48) {\(10<13\)};
+    \node[above] at (6,0.7) {Sáu bước có thể bỏ qua};
+    \node[left,font=\small\ttfamily] at (-.32,-.75) {fuel};
+    \foreach \i/\fuel in {0/4,1/3,2/2,3/1}
+      \node[text=BookTeal] at (\i,-.75) {\(\fuel\)};
+    \node[right,BookTeal] at (3.35,-.75) {Dừng vì \(10<13\)};
   \end{tikzpicture}
-  \caption{Hàm \texttt{below} nhận ra \(10<13\) ở lượt thứ tư.
-  Đoạn nét đứt cho thấy sáu bước ta không cần tính lại.}
+  \caption{Khi chạy \texttt{below 13 4 13}, mỗi mũi tên liền
+  ứng với một lần tính \texttt{step}. Hàng dưới ghi số lượt
+  còn lại trước mỗi lần so sánh với \(13\).}
   \label{fig:ch24-descent}
 \end{figure}

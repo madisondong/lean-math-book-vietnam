@@ -1,6 +1,6 @@
 # Thực hành Chương 26
 
-Bài thực hành bắt đầu bằng [bản thảo `paper.tex`](paper.tex) và [chứng minh một chiều `Draft.lean`](Draft.lean). Bảy tệp trong [`outputs/`](outputs/) là bản đối chiếu đã biên tập từ một lượt chạy. Mỗi thư mục đánh số theo lượt tạo tệp. [Chương 26 trong PDF](../../../output/pdf/lean-math-vi.pdf#page=221) · [Nội dung các yêu cầu trong mã LaTeX](../../chapters/ch26.tex).
+Bài thực hành bắt đầu bằng [bản thảo `paper.tex`](paper.tex) và [chứng minh một chiều `Draft.lean`](Draft.lean). Bảy tệp trong [`outputs/`](outputs/) là bản đối chiếu đã biên tập từ một lượt chạy. Mỗi thư mục đánh số theo lượt tạo tệp. [Chương 26 trong PDF](../../../output/pdf/lean-math-vi.pdf#page=222) · [Nội dung các yêu cầu trong mã LaTeX](../../chapters/ch26.tex).
 
 ## Dựng và kiểm tra bộ mẫu từ một bản clone sạch
 

@@ -136,16 +136,15 @@ tra chuỗi \texttt{"Hi"} ở kiểu \texttt{String}.
 \Needspace{5\baselineskip}
 Kiểu của \texttt{f\_fixed} còn viết là
 \(\Pi_{x:\texttt{Bool}} T(x)\), gọi là kiểu \(\Pi\)
-(\emph{Pi type}). Với mỗi đầu vào \(x\), hàm chọn một
-giá trị trong kiểu \(T(x)\). Hai mũi tên ở
-Hình~\ref{fig:compact-pi} đi tới hai giá trị mà các ví dụ
-\texttt{rfl} vừa kiểm tra.
+(\emph{Pi type}). Đọc Hình~\ref{fig:compact-pi} từ dưới lên.
+Mỗi mũi tên đi từ một đầu vào \(x\) đến giá trị
+\texttt{f\_fixed x}. Khung lớn cho biết giá trị ấy thuộc kiểu nào.
 
 \begin{figure}[htbp]
   \centering
   \input{figures/compact-pi}
-  \caption{Hàm \texttt{f\_fixed} chọn một giá trị trong kiểu kết
-    quả ứng với mỗi đầu vào. Phỏng theo
+  \caption{Với \texttt{true}, hàm trả về số tự nhiên \(5\).
+    Với \texttt{false}, hàm trả về chuỗi \texttt{"Hi"}. Phỏng theo
     \href{https://matematiflo.github.io/LeanCompactCourse2026/slides/Lecture3.html\#representation-of-a--type-1}{Lean Compact Course, Buổi 3, tr.~14, 17}.}
   \label{fig:compact-pi}
 \end{figure}

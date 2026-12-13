@@ -1,20 +1,24 @@
-\begin{tikzpicture}[x=8.6cm,y=.76cm,font=\small]
-  \fill[BookTint] (0,2) -- (.5,2) --
-    plot[domain=.5:.18,samples=70] (\x,{1/\x}) -- (0,{1/.18}) -- cycle;
+\begin{tikzpicture}[x=9cm,y=.62cm,font=\small]
   \draw[->] (0,0) -- (1.1,0) node[right] {\(x\)};
-  \draw[->] (0,0) -- (0,5.9) node[above] {\(y\)};
+  \draw[->] (0,0) -- (0,6.9) node[above] {\(y\)};
   \node[below left] at (0,0) {\(0\)};
   \draw[dashed,BookTeal] (0,2) -- (1,2) node[right] {\(M=2\)};
   \draw[dashed,BookRule,thick] (0,4) -| (.25,0);
+  \draw[dashed,BookRule,thick] (0,6) -| ({1/6},0);
   \draw[dashed,BookRule,thick] (.5,2) -- (.5,0);
-  \draw[BookTeal,very thick,<-] plot[domain=.18:1,samples=100] (\x,{1/\x});
+  \draw[BookTeal,very thick,<-] plot[domain=.15:1,samples=120] (\x,{1/\x});
   \draw[BookTeal,thick,fill=white] (1,1) circle[radius=2.4pt];
-  \draw[BookTeal] (.67,{1/.67}) -- (.75,3.3) node[above] {\(y=1/x\)};
-  \foreach \a/\b in {.25/{\frac14},.5/{\frac12},1/1}
-    \draw (\a,0) -- (\a,-.09) node[below] {\(\b\)};
-  \foreach \a in {1,2,4}
+  \draw[BookTeal] (.7,{1/.7}) -- (.8,3.2) node[above] {\(y=1/x\)};
+  \foreach \a/\b in {0.166667/{\frac16},.25/{\frac14},.5/{\frac12},1/1}
+    \draw (\a,0) -- (\a,-.11) node[below] {\(\b\)};
+  \foreach \a in {1,2,4,6}
     \draw (0,\a) -- (-.008,\a) node[left] {\(\a\)};
-  \fill[BookTeal] (.25,4) circle[radius=2.7pt]
+  \fill[BookTeal] ({1/6},6) circle[radius=2.5pt]
+    node[right=3pt] {\(\left(\tfrac16,6\right)\)};
+  \fill[BookTeal] (.25,4) circle[radius=2.5pt]
     node[right=3pt] {\(\left(\tfrac14,4\right)\)};
   \fill[BookTeal] (.5,2) circle[radius=1.9pt];
+  \draw[BookTeal,line width=1.6pt] (0,0) -- (.5,0);
+  \foreach \a in {0,.5}
+    \draw[BookTeal,fill=white,thick] (\a,0) circle[radius=2.4pt];
 \end{tikzpicture}

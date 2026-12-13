@@ -1,17 +1,17 @@
 \begin{figure}[!htbp]
   \centering
   \begin{tikzpicture}[vertex/.style={circle,draw=BookTeal,thick,
-      fill=BookTint,minimum size=7mm,inner sep=0pt}]
+      fill=BookTeal,text=white,minimum size=8mm,inner sep=0pt}]
     \node[vertex] (v0) at (0,0) {$0$};
     \node[vertex] (v1) at (2,0) {$1$};
     \node[vertex] (v2) at (4,0) {$2$};
-    \node[vertex] (v3) at (6,0) {$3$};
-    \draw[BookTeal,very thick] (v0) -- (v1) -- (v2);
-    \draw[black!55,thick] (v2) -- (v3);
-    \draw[BookTeal] (0,-0.55) -- (0,-0.70) -- (4,-0.70) -- (4,-0.55);
-    \node[below] at (2,-0.75) {$0\to1\to2$};
+    \node[vertex,fill=white,text=black,draw=black!55] (v3) at (6,0) {$3$};
+    \draw[BookTeal,line width=1.8pt] (v0) -- (v1) (v1) -- (v2);
+    \draw[black!55] (v2) -- (v3);
+    \node[right,align=left,font=\small\ttfamily] at (7,0)
+      {w.length = 2\\w.support = [0, 1, 2]};
   \end{tikzpicture}
-  \caption{Hành trình từ \(0\) đến \(2\) đi qua ba đỉnh và hai cạnh
-  tô đậm.}
+  \caption{Hành trình \(0\to1\to2\) đi qua hai cạnh và ba đỉnh.
+  Đỉnh \(3\) thuộc đồ thị nhưng nằm ngoài hành trình.}
   \label{fig:paper-path-graph}
 \end{figure}

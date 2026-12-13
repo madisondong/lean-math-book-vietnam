@@ -8,9 +8,9 @@
   chosen/.style={->, very thick, draw=BookTeal},
   selector/.style={font=\small\ttfamily, text=BookTeal, fill=white, inner sep=2pt}
 ]
-  \node[picked] (t) at (0,2.7) {("x", ("y", "z"))};
+  \node[picked] (t) at (0,2.7) {t = ("x", ("y", "z"))};
   \node[value] (x) at (-3.0,1.35) {"x"};
-  \node[picked] (pair) at (2.3,1.35) {("y", "z")};
+  \node[picked] (pair) at (2.3,1.35) {t.2 = ("y", "z")};
   \node[picked] (y) at (0.4,0) {"y"};
   \node[value] (z) at (4.2,0) {"z"};
   \draw[projection] (t.south) -- node[selector] {.1} (x.north);

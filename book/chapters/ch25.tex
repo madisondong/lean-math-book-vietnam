@@ -226,28 +226,29 @@ cập nhật các phụ thuộc rồi kiểm tra lại tệp đang mở.\footnot
 \section{Ghi lại phiên bản để người khác dựng lại}
 \label{sec:project-build-diagnosis}
 
-An đã kiểm tra xong định lý. Để người bạn chạy lại được trên máy
-của mình, liệu chỉ cần báo phiên bản Lean và Mathlib? Trong
-\nolinkurl{lake-manifest.json} có một gói tên là \texttt{Cli}, dù
-\texttt{lakefile.toml} của sách chỉ yêu cầu \texttt{mathlib}.
-Ai đã yêu cầu gói này?
+Người bạn muốn dựng lại dự án trên máy của mình. An định gửi
+cho bạn số phiên bản Lean và mã commit của Mathlib, nhưng khi mở
+\nolinkurl{lake-manifest.json}, An thấy cả gói \texttt{Cli}.
+Tệp \texttt{lakefile.toml} của sách chỉ khai báo một gói phụ
+thuộc là \texttt{mathlib}. Vậy vì sao Lake lại tải \texttt{Cli}?
 
-An mở \nolinkurl{.lake/packages/mathlib/lakefile.lean} và thấy
-Mathlib cần \texttt{importGraph}. Đọc tiếp
-\nolinkurl{.lake/packages/importGraph/lakefile.toml}, An tìm
-được dòng yêu cầu \texttt{Cli} ở thẻ \texttt{v4.33.0}. Trên
-Hình~\ref{fig:ch25-project-dependencies}, hãy lần theo các mũi tên
-từ \texttt{LeanBook} đến \texttt{Cli}.
+An lần theo từng tệp cấu hình. Trong
+\nolinkurl{.lake/packages/mathlib/lakefile.lean}, Mathlib yêu cầu
+\texttt{importGraph}. Đến
+\nolinkurl{.lake/packages/importGraph/lakefile.toml}, An mới thấy
+tên \texttt{Cli} kèm theo thẻ \texttt{v4.33.0}. Hãy đọc hàng trên
+của Hình~\ref{fig:ch25-project-dependencies} từ trái sang phải.
 
 \input{figures/ch25-project-dependencies}
 
 \Needspace{6\baselineskip}
-\texttt{mathlib} là phụ thuộc trực tiếp (\emph{direct dependency})
-của kho sách và mục của nó ghi \texttt{inherited: false}.
-\texttt{importGraph} và \texttt{Cli} đến qua các gói khác. Chúng
-là phụ thuộc bắc cầu (\emph{transitive dependencies}) và có
-\texttt{inherited: true}. Trong mục \texttt{Cli} của manifest,
-An lấy ra bốn trường sau.
+\texttt{LeanBook} phụ thuộc trực tiếp vào \texttt{mathlib}
+(\emph{direct dependency}). Vì thế, trong tệp khóa, trường
+\texttt{inherited} của \texttt{mathlib} có giá trị \texttt{false}.
+Còn \texttt{importGraph} và \texttt{Cli} là hai gói phụ thuộc
+gián tiếp (\emph{transitive dependencies}). Trường
+\texttt{inherited} của cả hai đều bằng \texttt{true}. Chỉ nhìn
+vào đó, ta chưa biết gói nào yêu cầu \texttt{Cli}.
 
 \begin{Verbatim}[fontsize=\small]
 {
@@ -258,10 +259,10 @@ An lấy ra bốn trường sau.
 }
 \end{Verbatim}
 
-\texttt{inputRev} ở đây là thẻ Git do \texttt{importGraph} yêu cầu.
-\texttt{rev} là commit cụ thể Lake đã chọn từ tham chiếu ấy. Để kiểm
-tra bản đã lấy về trên máy, An chạy lệnh sau và nhận đúng mã commit
-ghi ở \texttt{rev}.
+Trong bốn trường trích từ mục \texttt{Cli} ở trên, \texttt{inputRev}
+ghi thẻ Git mà \texttt{importGraph} yêu cầu, còn \texttt{rev} ghi
+mã commit tương ứng. An chạy lệnh sau để xem bản \texttt{Cli} trên
+máy có đúng mã commit ấy không.
 
 \begin{Verbatim}[fontsize=\small]
 git -C .lake/packages/Cli rev-parse HEAD

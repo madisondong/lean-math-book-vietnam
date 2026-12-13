@@ -6,21 +6,24 @@
 Ở Bài~\ref{ex:ch23-old-2}, ta đã tính chín bước để đi từ \(13\)
 đến \(1\). Bây giờ hãy kiểm tra các số theo thứ tự tăng dần.
 Khi đến lượt \(13\), ta đã biết mọi số từ \(1\) đến \(12\)
-đều dẫn tới \(1\). Liệu ta có cần tính lại cả chín bước?
+đều dẫn tới \(1\). Vậy trong Hình~\ref{fig:ch24-descent},
+ta có thể dừng ở đâu?
 
 \input{figures/ch24-descent}
 
-Sau ba bước, ta gặp \(10\). Vì \(10\) đã được xét, chỉ cần
-ghép ba bước đầu với chứng minh của \Verb|Collatz 10| là đủ.
-Hình~\ref{fig:ch24-descent} còn cho thấy một điểm dễ nhầm.
-Trên đoạn đã biết, dãy lại tăng lên \(16\). Ta chỉ cần dãy
-\emph{có lúc} xuống dưới \(13\), dù sau đó nó tăng đến đâu.
+Sau ba bước, ta gặp \(10\). Ghép ba bước ấy với chứng minh
+đã có của \Verb|Collatz 10|, ta biết dãy xuất phát từ \(13\)
+sẽ tới \(1\). Dù sau \(10\) dãy lại tăng lên \(16\), ta vẫn
+có thể dừng ngay ở lần đầu gặp một số nhỏ hơn \(13\).
 
 \LeanCode{ch24-checker}
 
-\texttt{below n fuel m} đi từ \(m\) và tìm một số nhỏ hơn
-\(n\) trong số lượt đã cho. Ngưỡng \(n\) giữ nguyên qua
-mọi lời gọi đệ quy. \texttt{checkFrom fuel count n} xét
+\texttt{below n fuel m} so sánh \(m\) với \(n\) nếu còn lượt.
+Nếu chỉ cho ba lượt, \Verb|below 13 3 13| trả về \Verb|false|
+vì đã hết lượt khi tới \(10\). Thêm một lượt, ta kiểm tra được
+\(10<13\) và nhận \Verb|true|.
+
+\texttt{checkFrom fuel count n} xét
 tối đa \texttt{count} số liên tiếp bắt đầu tại
 \(n\). Vì đã có \texttt{Collatz.one}, \texttt{checkFast}
 bắt đầu từ \(2\). Trên \texttt{Nat}, cả \(0-1\) và \(1-1\)
